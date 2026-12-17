@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arıza Fizik Simülasyonları</title>
-<meta name="claude:search" content="Arıza Fizik kanalının interaktif fizik simülasyonlarının toplandığı ana sayfa. Lise TYT ve AYT fizik konuları için dokunarak denenen simülasyonlar; kuvvet, eğik düzlem, momentum çarpışması, çift yarık ve su dalgalarında girişim dahil. Her simülasyon bu sayfanın içinde açılır.">
+<meta name="claude:search" content="Arıza Fizik kanalının interaktif fizik simülasyonlarının toplandığı ana sayfa. Lise TYT ve AYT fizik konuları için dokunarak denenen simülasyonlar; kuvvet, eğik düzlem, momentum çarpışması, çembersel hareket, çift yarık ve su dalgalarında girişim dahil. Her simülasyon bu sayfanın içinde açılır.">
 <style>
 :root{--bg:#eef3f8;--card:#fff;--text:#10202f;--muted:#51647a;--line:#cfd9e4;--red:#d62828;--accent:#0b6e99;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1622;--card:#12222f;--text:#e6eef6;--muted:#9bb0c4;--line:#27394a;--red:#ff5a4f;--accent:#4cc3f0}}
@@ -128,6 +128,7 @@ a.simcard:active{transform:scale(.99);border-color:var(--red)}
    2) HTML[id] içine simülasyonun gövde HTML'ini, JS[id] içine kodunu koy.
    3) Simülasyonun CSS'ini #simhost ile öneklenmiş olarak yukarıdaki <style> içine ekle. */
 var SIMS=[
+{id:"cembersel",href:"cembersel.html",i:"🎡",t:"Çembersel Hareket",d:"9 uygulama: ipi kes, uyduyu fırlat, virajda kay, rotorda düşme!",tag:"AYT · Çembersel Hareket",yeni:true},
 {id:"yarik",href:"yarik.html",i:"🌈",t:"Çift Yarık ve Tek Yarık",d:"Perdeyi ve yarıkları sürükle: saçaklar nasıl değişiyor? Dokun, ölç!",tag:"AYT · Dalgalar · Optik",yeni:true},
 {id:"momentum",href:"momentum.html",i:"💥",t:"Momentum Çarpışması",d:"Topları sürükle, çarpıştır: momentum ve enerji korunuyor mu?",tag:"TYT · AYT · Momentum",yeni:true},
 {id:"hareket-kuvvet",href:"hareket_kuvvet.html",i:"📦",t:"Kuvvet ve Hareket",d:"Kutuyu it, sürtünmeyi değiştir: statik mi, kinetik mi?",tag:"TYT · AYT · Kuvvet",yeni:true},
