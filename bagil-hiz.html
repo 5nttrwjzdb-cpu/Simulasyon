@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bağıl Hız ve Bağıl Hareket | Arıza Fizik</title>
+<style>
+:root{--bg:#eef3f8;--card:#fff;--text:#10202f;--muted:#51647a;--line:#cfd9e4;--red:#d62828;--accent:#0b6e99}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1622;--card:#12222f;--text:#e6eef6;--muted:#9bb0c4;--line:#27394a;--red:#ff5a4f;--accent:#4cc3f0}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.back{display:inline-block;margin:0 0 8px;font-size:.9rem;font-weight:bold;color:var(--accent);text-decoration:none}
+header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+header svg{flex:none}
+h1{font-size:1.25rem;line-height:1.2;margin:0}
+.tag{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+.score{margin-left:auto;font-weight:bold;font-size:.9rem;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.stick{position:sticky;top:0;z-index:20;background:var(--card);padding:4px 0 8px;margin:-4px 0 8px;box-shadow:0 8px 8px -8px rgba(0,0,0,.35)}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.tabs{display:contents}
+.tabs button,#snd{font:inherit;font-weight:bold;font-size:.8rem;line-height:1.15;background:transparent;color:var(--text);border:2px solid var(--line);border-radius:8px;padding:8px 2px;cursor:pointer;min-width:0}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#snd{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hint{margin:0 0 8px;font-size:.88rem;background:var(--bg);border-radius:6px;padding:6px 10px}
+canvas{width:min(100%,78vh);height:auto;display:block;margin:0 auto;border-radius:6px;background:#0a3a58;touch-action:none;cursor:crosshair}
+#out{margin-top:8px;padding:6px 10px;border-left:4px solid var(--accent);background:var(--bg);font-size:.9rem;min-height:5.6em}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 14px;margin-top:10px}
+.g2{grid-template-columns:1fr 1fr}
+label{display:block;font-size:.85rem;color:var(--muted)}
+label b{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.b{font:inherit;font-size:.88rem;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}
+button.b.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.qq{font-size:.93rem;font-weight:bold;margin:10px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.opt{font:inherit;font-size:1rem;font-weight:bold;padding:12px 6px;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;cursor:pointer}
+.opt.ok{background:#2a9d4a;color:#fff;border-color:#2a9d4a}
+.opt.bad{background:#b33;color:#fff;border-color:#b33;opacity:.6}
+.fb{font-size:.88rem;margin:6px 0 0;min-height:1.3em}
+.info{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.info b{color:var(--text)}
+.fl{border:2px solid var(--red)}
+.fl p{margin:0 0 8px;font-weight:bold}
+.fl a{display:inline-block;text-decoration:none;color:#fff;font-weight:bold;font-size:.88rem;border-radius:8px;padding:8px 12px;margin:0 6px 6px 0}
+.yt{background:#d62828}.ig{background:#7b3fb0}
+[hidden]{display:none!important}
+@media (max-width:520px){.grid{gap:8px 10px}.grid label{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← Tüm simülasyonlar</a>
+<header>
+<svg width="48" height="48" viewBox="0 0 52 52" role="img" aria-label="Arıza Fizik logosu"><g fill="none" stroke="#d62828" stroke-width="3"><ellipse cx="26" cy="26" rx="23" ry="9"/><ellipse cx="26" cy="26" rx="23" ry="9" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="23" ry="9" transform="rotate(120 26 26)"/></g><circle cx="26" cy="26" r="10" fill="#d62828"/><text x="26" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" font-family="Arial,sans-serif">A</text></svg>
+<div><h1>Bağıl Hız ve Bağıl Hareket</h1><p class="tag">ARIZA FİZİK · Dokun, dene, çöz!</p></div>
+<div class="score" id="score">⭐ 0/0</div>
+</header>
+
+<div class="card">
+
+<div class="stick">
+<canvas id="c" width="640" height="360" aria-label="Bağıl hız simülasyonu"></canvas>
+<div class="bar"><div class="tabs" id="tabs">
+<button data-m="N" class="on">🚤 Nehir</button>
+<button data-m="C">🚗 İki araç</button>
+<button data-m="B">🚌 Otobüs</button>
+<button data-m="K">🔙 Kamyon</button>
+<button data-m="T">🎯 Atış</button>
+<button data-m="L">🎈 Balon</button>
+<button data-m="V">📐 Açılar</button>
+</div><button id="snd">🔊 Dinle</button></div>
+</div>
+<p class="hint" id="hint"></p>
+<div id="out"></div>
+
+<div id="pN">
+<div class="grid">
+<label>Kayık hızı: <b id="vRB"></b><input id="rb" type="range" min="2" max="10" step="1" value="5"></label>
+<label>Akıntı: <b id="vRS"></b><input id="rs" type="range" min="0" max="8" step="1" value="3"></label>
+<label>Yön (açı): <b id="vRA"></b><input id="ra" type="range" min="-70" max="70" step="1" value="0"></label>
+</div>
+<div class="row"><button class="b" id="nGo">Bırak ▶</button><button class="b alt" id="nShort">En kısa süre</button><button class="b alt" id="nStraight">Tam karşıya çık</button><button class="b alt" id="nReset">Sıfırla</button></div>
+</div>
+
+<div id="pC" hidden>
+<div class="grid g2">
+<label>A aracının hızı: <b id="vCA"></b><input id="ca" type="range" min="-20" max="20" step="1" value="10"></label>
+<label>B aracının hızı: <b id="vCB"></b><input id="cb" type="range" min="-20" max="20" step="1" value="16"></label>
+</div>
+<div class="row"><button class="b" id="cFrame">A’nın gözünden bak</button><button class="b alt" id="cSame">Aynı yön</button><button class="b alt" id="cOpp">Zıt yön</button><button class="b alt" id="cEq">Eşit hız</button></div>
+</div>
+
+<div id="pB" hidden>
+<p class="qq" id="qB"></p><div class="opts" id="oB"></div><p class="fb" id="fB"></p>
+<div class="grid g2">
+<label>Otobüsün hızı: <b id="vBV"></b><input id="bv" type="range" min="0" max="20" step="1" value="10"></label>
+<label>Kişinin otobüse göre hızı: <b id="vBU"></b><input id="bu" type="range" min="-6" max="6" step="1" value="3"></label>
+</div>
+<div class="row"><button class="b" id="bNew">Yeni soru ➜</button><button class="b alt" id="bShow">Cevabı göster</button></div>
+</div>
+
+<div id="pK" hidden>
+<p class="qq" id="qK"></p>
+<div class="grid g2">
+<label>Kamyonun hızı (dene): <b id="vKV"></b><input id="kv" type="range" min="0" max="20" step="1" value="0"></label>
+</div>
+<p class="fb" id="fK"></p>
+<div class="row"><button class="b" id="kOk">Cevabım bu ✔</button><button class="b alt" id="kHint">İpucu</button><button class="b alt" id="kNew">Yeni soru ➜</button></div>
+</div>
+
+<div id="pT" hidden>
+<div class="grid g2">
+<label>Araç hızı: <b id="vTV"></b><input id="tv" type="range" min="0" max="20" step="1" value="8"></label>
+<label>Atış hızı (araca göre): <b id="vT0"></b><input id="t0" type="range" min="2" max="20" step="1" value="12"></label>
+<label>Atış açısı: <b id="vTA"></b><input id="ta" type="range" min="0" max="180" step="1" value="60"></label>
+<label>Yükseklik h: <b id="vTH"></b><input id="th" type="range" min="0" max="20" step="1" value="0"></label>
+</div>
+<div class="row"><button class="b" id="tGo">Fırlat ▶</button><button class="b" id="tView">Araçtan bak</button><button class="b alt" id="tH">Yatay at</button><button class="b alt" id="t45">45° at</button><button class="b alt" id="tUp">Dik yukarı at</button><button class="b alt" id="tBack">Geriye at</button><button class="b alt" id="tReset">Sıfırla</button></div>
+</div>
+
+<div id="pL" hidden>
+<p class="qq" id="qL"></p><div class="opts" id="oL"></div><p class="fb" id="fL"></p>
+<div class="grid g2">
+<label>Balonun hızı (yukarı +): <b id="vLB"></b><input id="lb" type="range" min="-10" max="10" step="1" value="5"></label>
+<label>Balonun yüksekliği h: <b id="vLH"></b><input id="lh" type="range" min="10" max="80" step="5" value="40"></label>
+<label>Atış hızı (balona göre): <b id="vLU"></b><input id="lu" type="range" min="0" max="15" step="1" value="0"></label>
+<label>Atış açısı: <b id="vLA"></b><input id="la" type="range" min="-90" max="90" step="1" value="90"></label>
+</div>
+<div class="row"><button class="b" id="lGo">Bırak / At ▶</button><button class="b" id="lRel">Bırakma: balona göre</button><button class="b alt" id="lUp">Düşey yukarı</button><button class="b alt" id="lDn">Düşey aşağı</button><button class="b alt" id="lObl">Eğik at 37°</button><button class="b alt" id="lNew">Yeni soru ➜</button></div>
+</div>
+
+<div id="pV" hidden>
+<p class="qq" id="qV"></p><div class="opts" id="oV"></div><p class="fb" id="fV"></p>
+<div class="grid">
+<label>vA: <b id="vVA"></b><input id="va" type="range" min="1" max="20" step="1" value="5"></label>
+<label>vB: <b id="vVB"></b><input id="vb" type="range" min="1" max="20" step="1" value="4"></label>
+<label>Aradaki açı α: <b id="vVC"></b><input id="vc" type="range" min="0" max="180" step="1" value="37"></label>
+</div>
+<div class="row" id="angs"></div>
+<div class="row"><button class="b" id="vNew">Özel açı sorusu ➜</button><button class="b alt" id="vShow">Cevabı göster</button></div>
+</div>
+</div>
+
+<div class="card"><p class="info"><b>Temel kural:</b> v<sub>yer</sub> = v<sub>araç</sub> + v<sub>göreli</sub> (vektörel toplam). İki cismin birbirine göre hızı: <b>v<sub>BA</sub> = v<sub>B</sub> − v<sub>A</sub></b>.</p>
+<p class="info"><b>Özel açılar:</b> α=90° ve 3-4-5 → 5; 37°/53° ile 5-4-3; 45-45-90 → k√2; 30-60-90 → k√3; 120° → 3-5-7 üçgeni. Genel formül: |v<sub>BA</sub>|² = v<sub>A</sub>² + v<sub>B</sub>² − 2·v<sub>A</sub>·v<sub>B</sub>·cosα</p>
+<p class="info"><b>Sık yanılgı:</b> Akıntı karşıya geçiş süresini değiştirmez; araçtan atılan cismin yatay hızı araç hızını da içerir.</p></div>
+
+<div class="card fl"><p>Arıza Fizik’i takip et!</p><a class="yt" href="https://www.youtube.com/@arizafizik" target="_blank" rel="noopener">YouTube: @arizafizik</a><a class="ig" href="https://www.instagram.com/gokhanokkaya" target="_blank" rel="noopener">Instagram: @gokhanokkaya</a></div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('c'),ctx=cv.getContext('2d'),W=640,H=360;
+var mode='N',touched={},drag=false,last=performance.now(),T=0,prev='',lastTxt=0;
+var PAN={N:'pN',C:'pC',B:'pB',K:'pK',T:'pT',L:'pL',V:'pV'};
+function tr(n,d){return n.toFixed(d).replace('.',',')}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function arrow(x1,y1,x2,y2,c,lw){var dx=x2-x1,dy=y2-y1;if(Math.hypot(dx,dy)<4)return;var a=Math.atan2(dy,dx);ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=lw||4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*7,y2-Math.sin(a)*7);ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-14*Math.cos(a-0.45),y2-14*Math.sin(a-0.45));ctx.lineTo(x2-14*Math.cos(a+0.45),y2-14*Math.sin(a+0.45));ctx.closePath();ctx.fill()}
+function lbl(s,x,y,c,al){ctx.font='bold 20px sans-serif';ctx.textAlign=al||'center';ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.strokeText(s,x,y);ctx.fillStyle=c||'#fff';ctx.fillText(s,x,y)}
+function ring(x,y,txt,tx,ty){var pr=17+6*Math.abs(Math.sin(T*3));ctx.beginPath();ctx.arc(x,y,pr,0,6.283);ctx.strokeStyle='rgba(255,224,102,.95)';ctx.lineWidth=3;ctx.stroke();if(txt)lbl(txt,clamp(tx===undefined?x:tx,100,W-100),clamp(ty===undefined?y-30:ty,22,H-10),'#ffe066')}
+function stick(px,fy,dir,ph,col){ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=5;ctx.lineCap='round';var s=Math.sin(ph)*12;ctx.beginPath();ctx.arc(px,fy-66,9,0,6.283);ctx.fill();ctx.beginPath();ctx.moveTo(px,fy-56);ctx.lineTo(px,fy-28);ctx.moveTo(px,fy-50);ctx.lineTo(px+dir*8+s*.5,fy-36);ctx.moveTo(px,fy-28);ctx.lineTo(px+s,fy);ctx.moveTo(px,fy-28);ctx.lineTo(px-s,fy);ctx.stroke()}
+
+/* ---------- SORU MOTORU ---------- */
+var score=0,total=0,QS={};
+function upScore(){$('score').textContent='⭐ '+score+'/'+total}
+function quiz(id,q,opts,ai,expl,hint,onDone){
+ $('q'+id).innerHTML=q;var o=$('o'+id);o.innerHTML='';$('f'+id).textContent='';
+ QS[id]={ai:ai,done:false,expl:expl,hint:hint,onDone:onDone,tried:false,wrong:false};
+ opts.forEach(function(t,i){var b=document.createElement('button');b.className='opt';b.innerHTML=t;b.onclick=function(){answer(id,i,b)};o.appendChild(b)})}
+function answer(id,i,b){var s=QS[id];if(!s||s.done)return;
+ if(!s.tried){s.tried=true;total++}
+ if(i===s.ai){s.done=true;if(!s.wrong)score++;b.className='opt ok';$('f'+id).innerHTML='✅ Doğru! '+s.expl;if(s.onDone)s.onDone()}
+ else{s.wrong=true;b.className='opt bad';b.disabled=true;$('f'+id).innerHTML='❌ Tekrar dene. İpucu: '+s.hint}
+ upScore()}
+function uniqOpts(ans,cands,fmt){var seen={},out=[ans],k;seen[fmt(ans)]=1;
+ cands.forEach(function(c){var f=fmt(c);if(!seen[f]&&out.length<4&&isFinite(c)&&c>0){seen[f]=1;out.push(c)}});
+ var e=1;while(out.length<4){var c=ans+(e%2?e:-e);e++;var f=fmt(c);if(!seen[f]&&c>0){seen[f]=1;out.push(c)}}
+ return out}
+function setQuizFromVals(id,q,vals,ans,fmt,expl,hint,onDone){var u=uniqOpts(ans,vals,fmt);var idx=shuffle(u.map(function(v,i){return i}));var opts=idx.map(function(i){return fmt(u[i])});quiz(id,q,opts,idx.indexOf(0),expl,hint,onDone)}
+
+/* ================= NEHİR ================= */
+var RB=5,RS=3,RA=0,D=40,RY0=60,RY1=300,PXM=(RY1-RY0)/D,SX=200,K=11;
+var bx=0,by=0,bt=0,run=false,landed=false,lost=false,trail=[],msg='';
+function nReset(){bx=0;by=0;bt=0;run=false;landed=false;lost=false;trail=[]}
+function nVel(){var a=RA*Math.PI/180,vx=RS+RB*Math.sin(a),vy=RB*Math.cos(a);return{vx:vx,vy:vy,v:Math.hypot(vx,vy),t:D/vy,drift:vx*D/vy}}
+function nStep(dt){
+if(!run)return;var q=nVel();bx+=q.vx*dt;by+=q.vy*dt;bt+=dt;
+if(by>=D){var over=(by-D)/q.vy;bx-=q.vx*over;bt-=over;by=D;run=false;landed=true}
+var sx=SX+bx*PXM;if(sx>W-6||sx<6){run=false;lost=true}
+trail.push([SX+bx*PXM,RY1-by*PXM]);if(trail.length>900)trail.shift()}
+function drawN(){
+var a=RA*Math.PI/180,sn=Math.sin(a),cs=Math.cos(a),q=nVel(),i,x,xx,yy;
+ctx.fillStyle='#2f7d4f';ctx.fillRect(0,0,W,RY0);ctx.fillRect(0,RY1,W,H-RY1);
+var g=ctx.createLinearGradient(0,RY0,0,RY1);g.addColorStop(0,'#1d78b0');g.addColorStop(1,'#0e4a78');ctx.fillStyle=g;ctx.fillRect(0,RY0,W,RY1-RY0);
+ctx.strokeStyle='rgba(190,230,255,.38)';ctx.lineWidth=2;ctx.lineCap='round';
+var off=(T*RS*18)%90;
+for(i=0;i<5;i++){yy=RY0+32+i*50;for(x=-90+(i%2)*45;x<W+90;x+=90){xx=x+off;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+24,yy);ctx.stroke()}}
+lbl('akıntı: '+RS+' m/s ➜',W-96,RY0+24,'#bfe6ff');
+lbl('genişlik: '+D+' m',78,RY0+24,'#bfe6ff');
+ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(SX,RY0+2);ctx.lineTo(SX,RY0-30);ctx.stroke();
+ctx.fillStyle='#ffe066';ctx.beginPath();ctx.moveTo(SX,RY0-30);ctx.lineTo(SX+22,RY0-23);ctx.lineTo(SX,RY0-16);ctx.closePath();ctx.fill();
+lbl('hedef',SX-36,RY0-12,'#ffe066');
+var ex=SX+q.drift*PXM;
+ctx.setLineDash([7,6]);ctx.strokeStyle='rgba(126,231,135,.8)';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(SX,RY1);ctx.lineTo(ex,RY0);ctx.stroke();ctx.setLineDash([]);
+if(ex>4&&ex<W-4){ctx.beginPath();ctx.arc(ex,RY0,7,0,6.283);ctx.fillStyle='#7ee787';ctx.fill()}
+if(trail.length>1){ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(trail[0][0],trail[0][1]);for(i=1;i<trail.length;i++)ctx.lineTo(trail[i][0],trail[i][1]);ctx.stroke()}
+var cx=SX+bx*PXM,cy=RY1-by*PXM;
+ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.fillStyle='#fff';ctx.strokeStyle='#d62828';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-21);ctx.lineTo(10,10);ctx.lineTo(6,15);ctx.lineTo(-6,15);ctx.lineTo(-10,10);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+var tx=cx+RB*K*sn,ty=cy-RB*K*cs,fx=tx+RS*K;
+if(!landed&&!lost){arrow(cx,cy,tx,ty,'#ffe066',5);arrow(tx,ty,fx,ty,'#7cc4ff',5);arrow(cx,cy,fx,ty,'#7ee787',6);
+lbl('kayık',(cx+tx)/2-34,(cy+ty)/2,'#ffe066');
+if(RS>0)lbl('akıntı',(tx+fx)/2,ty-12,'#7cc4ff');
+lbl('yere göre',(cx+fx)/2+46,(cy+ty)/2+22,'#7ee787')}
+if(bt>0||run)lbl('t = '+tr(bt,1)+' s',W-56,28,'#fff');
+if(landed)lbl('Karşıya geçti! Sürüklenme: '+tr(bx,1)+' m',W/2,H-16,'#7ee787');
+if(lost)lbl('Akıntı kayığı çok sürükledi!',W/2,H-16,'#ff7b72');
+if(!touched.N)ring(tx,ty,'Dokun, sürükle!',tx,ty-30)}
+function nText(){
+var q=nVel(),s='Yere göre hız = kayık + akıntı = <b>'+tr(q.v,1)+' m/s</b><br>Geçiş süresi t = '+D+' / ('+RB+'·cos'+RA+'°) = <b>'+tr(q.t,1)+' s</b><br>';
+if(Math.abs(q.drift)<0.3)s+='Akıntı yönünde sürüklenme: <b>0 m</b> → tam karşıya çıkıyorsun! (süre en kısa değil)';
+else s+='Sürüklenme: <b>'+tr(Math.abs(q.drift),1)+' m</b> '+(q.drift>0?'akıntı yönünde':'akıntıya karşı')+(RA===0?' · Tam karşıya bakınca süre en kısa, ama akıntı seni sürükler.':'');
+if(msg)s='<b>'+msg+'</b><br>'+s;return s}
+function setA(v){RA=clamp(Math.round(v),-70,70);msg='';nReset();ui()}
+function nPointer(p){var dx=p[0]-SX,dy=Math.max(RY1-p[1],5);setA(Math.atan2(dx,dy)*180/Math.PI)}
+
+/* ================= İKİ ARAÇ ================= */
+var VA=10,VB=16,xA=0,xB=-30,frame='yer',SC=8;
+function cPos(x){var s=frame==='A'?(x-xA)*SC+W/2:x*SC+W/2;return((s%W)+W)%W}
+function car(x,y,col,roof){var k;for(k=-1;k<=0;k++){var px=x+k*W;ctx.fillStyle=col;rr(px-40,y-16,80,30,8);ctx.fill();ctx.fillStyle=roof;rr(px-22,y-30,44,17,6);ctx.fill();ctx.fillStyle='#bfe6ff';rr(px-17,y-27,15,11,3);ctx.fill();rr(px+2,y-27,15,11,3);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(px-22,y+14,8,0,6.283);ctx.arc(px+22,y+14,8,0,6.283);ctx.fill()}}
+function cStep(dt){xA+=VA*dt;xB+=VB*dt}
+function drawC(){
+var i,k;
+ctx.fillStyle='#2f7d4f';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#3a3f47';ctx.fillRect(0,76,W,208);
+ctx.strokeStyle='#e8e8e8';ctx.lineWidth=3;ctx.setLineDash([22,18]);ctx.beginPath();
+var lo=(frame==='A'?(-xA*SC):0)%40;ctx.moveTo(-40+lo,180);ctx.lineTo(W+40+lo,180);ctx.stroke();ctx.setLineDash([]);
+for(k=-12;k<=12;k++){var wx=(frame==='A'?xA:0)+k*10;var sx=cPos(wx);
+for(i=-1;i<=0;i++){var px=sx+i*W;ctx.fillStyle='#d9d9d9';ctx.fillRect(px-2,40,4,36);ctx.fillRect(px-2,284,4,36);ctx.fillStyle='#ffe066';ctx.fillRect(px-6,36,12,5);ctx.fillRect(px-6,320,12,5)}}
+var ax=cPos(xA),bxs=cPos(xB);
+car(ax,130,'#2b78e4','#1d5cb4');car(bxs,230,'#d62828','#a31d1d');
+lbl('A',ax,166,'#9fc8ff');lbl('B',bxs,276,'#ff9d96');
+var ay=94,by2=196;
+if(frame==='yer'){
+arrow(ax,ay,ax+VA*6,ay,'#7cc4ff',5);lbl('vA = '+VA+' m/s',ax+VA*3,ay-12,'#7cc4ff');
+arrow(bxs,by2,bxs+VB*6,by2,'#ffb0aa',5);lbl('vB = '+VB+' m/s',bxs+VB*3,by2+50,'#ffb0aa');
+lbl('Yerdeki gözlemci',W/2,28,'#fff');
+}else{
+var r=VB-VA;lbl('A durgun görünür',ax,ay-12,'#7cc4ff');
+arrow(bxs,by2,bxs+r*6,by2,'#7ee787',6);lbl('vBA = '+r+' m/s',bxs+r*3,by2+50,'#7ee787');
+lbl('A’nın gözünden bakıyorsun',W/2,28,'#fff')}
+if(!touched.C)ring(bxs+VB*6,by2,'Alt yarıya dokun!',W/2,344)}
+function cText(){
+var r=VB-VA,g=xB-xA,s='<b>v<sub>BA</sub> = v<sub>B</sub> − v<sub>A</sub> = '+VB+' − ('+VA+') = '+r+' m/s</b><br>';
+if(r===0)s+='Hızlar eşit: A’dan bakınca B duruyormuş gibi görünür.';
+else s+='A’dan bakınca B '+(r>0?'sağa':'sola')+' '+Math.abs(r)+' m/s hızla gidiyor. (B’den bakınca A: '+(-r)+' m/s)';
+if(r!==0){if(g*r<0)s+='<br>Araçlar <b>'+tr(Math.abs(g/r),1)+' s</b> sonra yan yana gelir (uzaklık '+tr(Math.abs(g),0)+' m ÷ '+Math.abs(r)+' m/s).';else if(Math.abs(g)>1)s+='<br>Araçlar birbirinden uzaklaşıyor.'}
+return s}
+function cPointer(p){var v=clamp(Math.round((p[0]-W/2)/(W/2/20)),-20,20);if(p[1]<H/2)VA=v;else VB=v;ui()}
+
+/* ============ ARAÇ ÜSTÜNDE YÜRÜYEN KİŞİ (otobüs / kamyon) ============ */
+var vpos=360,ppos=0;
+function vehStep(dt,V,u){vpos+=V*12*dt;ppos+=u*14*dt}
+function drawVeh(kind,V,u,res,resTxt){
+var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1b3a');g.addColorStop(1,'#16507a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#3a3f47';ctx.fillRect(0,240,W,60);ctx.fillStyle='#2f7d4f';ctx.fillRect(0,300,W,60);
+var k;for(k=0;k<5;k++){var pxx=40+k*150;ctx.fillStyle='#d9d9d9';ctx.fillRect(pxx-2,150,4,90);ctx.fillStyle='#ffe066';ctx.fillRect(pxx-9,146,18,6)}
+ctx.fillStyle='#8a8f98';for(k=0;k<12;k++)ctx.fillRect(k*60+10,268,30,5);
+lbl('yer (duran gözlemci)',W-130,338,'#b9ffc8');
+var L=300,span=W+L+40,xv=(((vpos%span)+span)%span)-L-20;
+var fy,x0=xv;
+if(kind==='bus'){
+ ctx.fillStyle='#e0a020';rr(x0,108,L,120,16);ctx.fill();
+ ctx.fillStyle='#1b3350';rr(x0+14,120,L-28,86,8);ctx.fill();
+ fy=204;
+}else{
+ ctx.fillStyle='#8c4b2a';ctx.fillRect(x0,192,225,34);ctx.fillStyle='#6d381f';ctx.fillRect(x0,186,225,8);
+ ctx.fillStyle='#2b78e4';rr(x0+232,150,70,76,10);ctx.fill();ctx.fillStyle='#bfe6ff';rr(x0+262,158,32,28,5);ctx.fill();
+ fy=186;
+}
+[60,L-60].forEach(function(o){ctx.fillStyle='#111';ctx.beginPath();ctx.arc(x0+o,228,20,0,6.283);ctx.fill();ctx.fillStyle='#999';ctx.beginPath();ctx.arc(x0+o,228,8,0,6.283);ctx.fill()});
+var rr2=(((ppos%200)+200)%200),px=x0+55+rr2,dir=u<0?-1:1;
+stick(px,fy,dir,ppos*0.22,'#fff');
+var cx=x0+L/2;
+arrow(cx,92,cx+V*8,92,'#7cc4ff',6);lbl((kind==='bus'?'otobüs: ':'kamyon: ')+V+' m/s',cx+V*4,72,'#7cc4ff');
+if(u!==0){var ex2=px+u*22;arrow(px,fy-82,ex2,fy-82,'#ffe066',6);lbl(Math.abs(u)+' m/s '+(u>0?'ileri':'geri'),ex2+(u>0?10:-10),fy-76,'#ffe066',u>0?'left':'right')}
+if(res!==null){arrow(px,44,px+res*8,44,'#7ee787',7);lbl(resTxt,clamp(px+res*4,120,W-120),26,'#7ee787')}
+}
+
+/* ---------- OTOBÜS ---------- */
+var BV=10,BU=3,Bsolved=false,Bshow=false;
+function rebuildB(){Bsolved=false;Bshow=false;var a=BV+BU;
+ if(BU===0){$('qB').innerHTML='Önce kişiyi yürüt: alt yarıya dokun veya kaydırıcıyı oynat.';$('oB').innerHTML='';$('fB').textContent='';QS.B=null;return}
+ var q='Otobüs yere göre <b>'+BV+' m/s</b> ile ilerliyor. İçindeki kişi otobüse göre <b>'+Math.abs(BU)+' m/s</b> hızla <b>'+(BU>0?'ileri':'geri')+'</b> yürüyor. Kişinin <b>yere göre</b> hızı kaç m/s?';
+ setQuizFromVals('B',q,[BV-BU,BV,BV+2*BU,Math.abs(BU)],a,function(v){return v+' m/s'},'v<sub>yer</sub> = '+BV+(BU>0?' + ':' − ')+Math.abs(BU)+' = '+a+' m/s.','İleri yürüyorsa hızlar toplanır, geri yürüyorsa çıkarılır (ileri yön +).',function(){Bsolved=true})}
+function bText(){var a=BV+BU;
+ return 'Otobüs (yere göre): <b>'+BV+' m/s</b><br>Kişi (otobüse göre): <b>'+(BU>0?'+':'')+BU+' m/s</b><br>Kişi (yere göre): <b>'+((Bsolved||Bshow)?'v<sub>otobüs</sub> + v<sub>kişi</sub> = '+a+' m/s':'? m/s (hesapla!)')+'</b>'}
+function bPointer(p){if(p[1]<H*0.5)BV=clamp(Math.round(p[0]/W*20),0,20);else BU=clamp(Math.round((p[0]-W/2)/(W/2)*6),-6,6);syncB()}
+function syncB(){ui();rebuildB()}
+
+/* ---------- KAMYON ---------- */
+var KU=4,KG=0,KVT=4,KV=0,Ksolved=false;
+function newK(){KU=rnd(2,6);KG=pick([0,0,1,2,3,4,5]);KVT=KU+KG;KV=0;Ksolved=false;
+ $('qK').innerHTML='Kamyonun kasasında bir kişi kamyona göre <b>geriye doğru '+KU+' m/s</b> hızla yürüyor. Yerdeki gözlemci kişiyi '+(KG===0?'<b>duruyor</b>':'<b>'+KG+' m/s ileri</b> doğru giden')+' görüyor. <b>Kamyonun hızı</b> kaç m/s? Kaydırıcıyla dene, doğruysa “Cevabım bu”ya bas.';
+ $('fK').textContent='';ui()}
+function kText(){var g=KV-KU;
+ return 'Kamyon: <b>'+KV+' m/s</b> · Kişi (kamyona göre): <b>−'+KU+' m/s</b><br>Kişinin yere göre hızı = '+KV+' − '+KU+' = <b>'+g+' m/s</b><br>Hedef: yere göre <b>'+KG+' m/s</b> '+(g===KG?'✅ tuttu!':(g<KG?'→ kamyon yetersiz, hızlandır':'→ kamyon fazla, yavaşlat'))}
+function kPointer(p){KV=clamp(Math.round(p[0]/W*20),0,20);Ksolved=false;ui()}
+
+/* ================= ARAÇTAN ATIŞ ================= */
+var TV=8,T0=12,TA=60,TH=0,tview='yer',flying=false,tlanded=false,tt=0,fsc=6,ttrail=[];
+var LPX=120,GRD=H-40;
+function tCalc(){var a=TA*Math.PI/180,vx=T0*Math.cos(a),vy=T0*Math.sin(a);var Tf=(vy+Math.sqrt(vy*vy+20*TH))/10;return{vx:vx,vy:vy,T:Tf,hmax:TH+vy*vy/20}}
+function tScale(){if(flying||tlanded)return fsc;var q=tCalc(),Tf=Math.max(q.T,0.3);
+ var xs=[0,TV*Tf,(TV+q.vx)*Tf,q.vx*Tf],xmax=Math.max.apply(null,xs),xmin=Math.min.apply(null,xs);
+ var s=Math.min((W-LPX-60)/Math.max(xmax,1),xmin<0?(LPX-40)/(-xmin):99,(GRD-70)/(TH+q.vy*q.vy/20+1),14);
+ var L=[3,4,5,6,8,10,12,14],r=3;L.forEach(function(v){if(v<=s)r=v});return r}
+function tPix(t,sc,view){var q=tCalc(),yr=GRD-16-TH*sc,y=q.vy*t-5*t*t;
+ var bxm=view==='yer'?(TV+q.vx)*t:q.vx*t;return[LPX+bxm*sc,yr-y*sc,yr]}
+function tStep(dt){if(!flying)return;var q=tCalc();tt+=dt;if(tt>=q.T){tt=q.T;flying=false;tlanded=true}
+ var p=tPix(tt,fsc,tview);ttrail.push([p[0],p[1]])}
+function tReset(){flying=false;tlanded=false;tt=0;ttrail=[]}
+function tFire(){tReset();fsc=tScale();flying=true;var q=tCalc();if(q.T<0.05){flying=false;tlanded=true;tt=q.T}}
+function drawT(){
+var sc=tScale(),q=tCalc(),i,p,yr=GRD-16-TH*sc;
+var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1b3a');g.addColorStop(1,'#16507a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+var carX=tview==='yer'?LPX+TV*tt*sc:LPX;
+var gy=yr+TH*sc+16;
+ctx.fillStyle='#2f7d4f';ctx.fillRect(0,gy,W,H-gy);
+ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;
+var sp=5*sc,shift=tview==='yer'?0:((TV*tt*sc)%sp);
+for(i=-Math.ceil(LPX/sp)-1;i<=Math.ceil(W/sp)+1;i++){var tx=LPX+i*sp-shift;if(tx<-5||tx>W+5)continue;ctx.beginPath();ctx.moveTo(tx,gy);ctx.lineTo(tx,gy+(i%2?6:12));ctx.stroke();if(tview==='yer'&&i>=0&&i%2===0&&tx<W-24)lbl(String(i*5)+' m',tx,gy+34,'#d6ffe0')}
+if(TH>0){ctx.fillStyle='#777';ctx.fillRect(0,yr+16,W,6);lbl('h = '+TH+' m',W-60,yr+10,'#ddd')}
+ctx.fillStyle='#d62828';rr(carX-42,yr,84,16,6);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(carX-24,yr+17,7,0,6.283);ctx.arc(carX+24,yr+17,7,0,6.283);ctx.fill();
+var ay=yr-16;if(TV>0){arrow(carX,ay,carX+TV*6,ay,'#7cc4ff',5);lbl('araç '+TV+' m/s',carX+TV*6+8,ay+6,'#7cc4ff','left')}
+ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(255,224,102,.65)';ctx.lineWidth=2.5;ctx.beginPath();
+for(i=0;i<=40;i++){p=tPix(q.T*i/40,sc,tview);if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1])}ctx.stroke();ctx.setLineDash([]);
+if(ttrail.length>1){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ttrail[0][0],ttrail[0][1]);for(i=1;i<ttrail.length;i++)ctx.lineTo(ttrail[i][0],ttrail[i][1]);ctx.stroke()}
+var bp=tPix(tt,sc,tview);var a=TA*Math.PI/180;
+ctx.beginPath();ctx.arc(bp[0],Math.min(bp[1],gy-9),9,0,6.283);ctx.fillStyle='#ffe066';ctx.fill();ctx.strokeStyle='#a07d00';ctx.lineWidth=2;ctx.stroke();
+if(!flying&&!tlanded){var tx2=LPX+Math.cos(a)*T0*6,ty2=yr-Math.sin(a)*T0*6;arrow(LPX,yr,tx2,ty2,'#7ee787',6);lbl('v₀ = '+T0+' m/s, '+TA+'°',clamp(tx2,110,W-110),Math.max(24,ty2-14),'#7ee787');
+ if(!touched.T)ring(tx2,ty2,'Dokun, sürükle!',W/2,64)}
+lbl(tview==='yer'?'Yerden bakıyorsun':'Araçtan bakıyorsun',W/2,26,'#fff');
+if(flying||tlanded)lbl('t = '+tr(tt,2)+' s',W-70,52,'#fff');
+if(tlanded&&Math.abs(q.vx*q.T)<0.6&&q.T>0.05)lbl('Top araca geri düştü!',W/2,60,'#7ee787')}
+function tText(){var q=tCalc(),vxg=TV+q.vx,vyy=q.vy;
+ var s='Yere göre ilk hız: yatay <b>'+tr(vxg,1)+'</b>, düşey <b>'+tr(vyy,1)+'</b> m/s<br>Araca göre: <b>'+T0+' m/s, '+TA+'°</b> · Havada kalma t = <b>'+tr(q.T,2)+' s</b><br>Maks. yükseklik: <b>'+tr(q.hmax,1)+' m</b> · Menzil (yere göre): <b>'+tr(vxg*q.T,1)+' m</b>, araca göre: <b>'+tr(q.vx*q.T,1)+' m</b>';
+ if(q.T<0.05)s='<b>h = 0 iken yatay atılan cisim hemen düşer.</b> Yüksekliği artır (h) ya da “Yatay at”a bas.';
+ else if(TA===90)s+='<br>Araçtan bakınca cisim düz yukarı çıkıp iner; yerden bakınca eğri çizer!';
+ else if(TA===180&&T0===TV)s+='<br>Yatay hız 0: yerden bakınca cisim düşey iniyor!';
+ return s}
+function tPointer(p){var sc=tScale(),yr=GRD-16-TH*sc;var dx=p[0]-LPX,dy=yr-p[1],v=Math.hypot(dx,dy)/6;var ang=Math.atan2(Math.max(dy,0),dx)*180/Math.PI;if(dy<0)ang=dx>=0?0:180;
+ TA=clamp(Math.round(ang),0,180);T0=clamp(Math.round(v),2,20);tReset();ui()}
+
+/* ================= BALON ================= */
+var LB=5,LH=40,LU=0,LA=90,LR='balon',lfly=false,llanded=false,lt=0,ltrail=[],Lsc=2.2,LX=150,LG=H-28;
+function lCalc(){var a=LA*Math.PI/180,vx=LR==='yer'?0:LU*Math.cos(a),vy=LR==='yer'?0:LB+LU*Math.sin(a);var Tf=(vy+Math.sqrt(vy*vy+20*LH))/10;return{vx:vx,vy:vy,T:Tf,hmax:LH+Math.max(vy,0)*Math.max(vy,0)/20,vend:vy-10*Tf}}
+function lReset(){lfly=false;llanded=false;lt=0;ltrail=[]}
+function lStep(dt){if(!lfly)return;var q=lCalc();lt+=dt;if(lt>=q.T){lt=q.T;lfly=false;llanded=true}ltrail.push([LX+q.vx*lt*Lsc,LG-(LH+q.vy*lt-5*lt*lt)*Lsc])}
+function drawL(){
+var q=lCalc(),i;
+var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a6fb0');g.addColorStop(1,'#a8d8f0');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#2f7d4f';ctx.fillRect(0,LG,W,H-LG);
+ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;for(i=0;i<=120;i+=10){var yy=LG-i*Lsc;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(i%50===0?22:12,yy);ctx.stroke();if(i%20===0&&i>0)lbl(i+' m',30,yy-6,'#fff','left')}
+var by2=LH+LB*lt,py=LG-Math.max(by2,0)*Lsc;
+var bcy=py-46;
+ctx.fillStyle='#e63946';ctx.beginPath();ctx.ellipse(LX,bcy,28,34,0,0,6.283);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(LX-18,bcy+24);ctx.lineTo(LX-8,py-8);ctx.moveTo(LX+18,bcy+24);ctx.lineTo(LX+8,py-8);ctx.stroke();
+ctx.fillStyle='#8c5a2b';ctx.fillRect(LX-10,py-8,20,14);
+if(LB!==0){arrow(LX+46,bcy,LX+46,bcy-LB*6,'#ffe066',6);lbl(Math.abs(LB)+' m/s '+(LB>0?'↑':'↓'),LX+100,bcy-LB*3+6,'#ffe066')}
+var op=LG-LH*Lsc;
+ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(16,32,47,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(LX,op);ctx.lineTo(LX+W,op);ctx.stroke();ctx.setLineDash([]);
+ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(20,40,80,.8)';ctx.lineWidth=2.5;ctx.beginPath();
+for(i=0;i<=40;i++){var t=q.T*i/40;var px=LX+q.vx*t*Lsc,pyy=LG-(LH+q.vy*t-5*t*t)*Lsc;if(i===0)ctx.moveTo(px,pyy);else ctx.lineTo(px,pyy)}ctx.stroke();ctx.setLineDash([]);
+if(ltrail.length>1){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ltrail[0][0],ltrail[0][1]);for(i=1;i<ltrail.length;i++)ctx.lineTo(ltrail[i][0],ltrail[i][1]);ctx.stroke()}
+var ox=LX+q.vx*lt*Lsc,oy=LG-(LH+q.vy*lt-5*lt*lt)*Lsc;
+var started=lt>0||lfly||llanded;
+ctx.beginPath();ctx.arc(started?ox:LX,started?Math.min(oy,LG-9):op,9,0,6.283);ctx.fillStyle='#ffe066';ctx.fill();ctx.strokeStyle='#a07d00';ctx.lineWidth=2;ctx.stroke();
+if(!started&&LR==='balon'&&LU>0){var a=LA*Math.PI/180;arrow(LX,op,LX+Math.cos(a)*LU*7,op-Math.sin(a)*LU*7,'#fff',5)}
+lbl('h = '+LH+' m',W-70,op-8,'#fff');
+if(lfly||llanded)lbl('t = '+tr(lt,2)+' s',W-70,26,'#fff');
+if(llanded)lbl('Yere çarptı! t = '+tr(q.T,2)+' s',W/2+60,LG-10,'#fff');
+if(!touched.L)ring(LX,bcy,'Balonu sürükle: yükseklik',W-170,60)}
+function lText(){var q=lCalc();
+ var s='Bırakma: <b>'+(LR==='yer'?'yere göre serbest (v₀=0)':'balona göre')+'</b> · yere göre ilk hız: düşey <b>'+tr(q.vy,1)+'</b>, yatay <b>'+tr(q.vx,1)+'</b> m/s<br>Havada kalma: <b>'+tr(q.T,2)+' s</b> · Yere çarpma hızı (düşey): <b>'+tr(Math.abs(q.vend),1)+' m/s</b><br>y(t) = '+LH+' + ('+tr(q.vy,0)+')t − 5t² → yere inişte y = 0';
+ if(lfly||llanded)s+='<br>Şu an balon: <b>'+tr(Math.max(LH+LB*lt,0),1)+' m</b>, cisim: <b>'+tr(Math.max(LH+q.vy*lt-5*lt*lt,0),1)+' m</b>';
+ return s}
+function lPointer(p){LH=clamp(Math.round((LG-(p[1]+46))/Lsc/5)*5,10,80);lReset();syncL()}
+function rebuildL(){var type=pick([1,2,3]),vb,Tv,h;
+ if(type===3){Tv=pick([2,3,4]);h=5*Tv*Tv;vb=pick([-10,-5,5,10]);LR='yer';LB=vb;LH=h;LU=0;lReset();
+  var q3='Balon <b>'+Math.abs(vb)+' m/s</b> hızla '+(vb>0?'yükselirken':'alçalırken')+' yerden <b>'+h+' m</b> yükseklikte bulunuyor. Cisim balondan <b>yere göre serbest</b> bırakılıyor (g=10). Cisim kaç saniye sonra yere çarpar?';
+  setQuizFromVals('L',q3,[Tv+1,Math.max(Tv-1,1),Tv+2],Tv,function(v){return v+' s'},'h = ½gt² → '+h+' = 5t² → t = '+Tv+' s. Balonun hızı etkisizdir, çünkü cisim yere göre durgun bırakıldı.','Yere göre serbest bırakınca ilk hız 0’dır: h = 5t².');
+  ui();return}
+ vb=pick([-10,-5,5,10]);Tv=pick([3,4,5]);h=5*Tv*Tv-vb*Tv;if(h<10||h>80){vb=5;Tv=4;h=60}
+ LR='balon';LB=vb;LH=h;LU=0;lReset();
+ var dir=vb>0?'yükselirken':'alçalırken';
+ if(type===1){
+  var q1='Balon <b>'+Math.abs(vb)+' m/s</b> hızla '+dir+' balondan bir cisim <b>balona göre serbest</b> bırakılıyor ve <b>'+Tv+' s</b> sonra yere çarpıyor (g=10). Cismin bırakıldığı andaki balonun <b>yerden yüksekliği</b> kaç m?';
+  setQuizFromVals('L',q1,[5*Tv*Tv+vb*Tv,5*Tv*Tv,5*Tv*Tv-Math.abs(vb)*Tv+10],h,function(v){return v+' m'},'−h = ('+vb+')·'+Tv+' − 5·'+Tv+'² → h = 5·'+Tv+'² − ('+vb+')·'+Tv+' = '+h+' m.','Balona göre serbest bırakınca cisim balonun hızıyla başlar: v₀ = v_balon (yönüne dikkat!).')
+ }else{
+  var q2='Balon yerden <b>'+h+' m</b> yükseklikte <b>'+Math.abs(vb)+' m/s</b> hızla '+dir+' cisim <b>balona göre serbest</b> bırakılıyor (g=10). Cisim kaç saniye sonra yere çarpar?';
+  setQuizFromVals('L',q2,[Tv+1,Tv-1,Tv+2,Math.round(Math.sqrt(h/5)*10)/10],Tv,function(v){return tr(v,v%1?1:0)+' s'},'−'+h+' = ('+vb+')t − 5t² → 5t² − ('+vb+')t − '+h+' = 0 → t = '+Tv+' s.','Cismin ilk hızı balonun hızıdır. Yer değiştirme −h = v₀t − 5t².')
+ }ui()}
+function syncL(){ui()}
+
+/* ================= ÖZEL AÇILAR ================= */
+var VA1=10,VB1=8,VAN=37,Vshow=false,Vsolved=false,OX=320,OY=310,KP=14;
+var COS={0:1,30:Math.sqrt(3)/2,37:0.8,45:Math.SQRT1_2,53:0.6,60:0.5,90:0,120:-0.5,127:-0.6,135:-Math.SQRT1_2,143:-0.8,150:-Math.sqrt(3)/2,180:-1};
+var SPEC=[30,37,45,53,60,90,120,135,150];
+function cosA(a){return COS.hasOwnProperty(a)?COS[a]:Math.cos(a*Math.PI/180)}
+function vS(){return VA1*VA1+VB1*VB1-2*VA1*VB1*cosA(VAN)}
+function fmtS(S){S=Math.max(S,0);var r=Math.sqrt(S);if(Math.abs(r-Math.round(r))<1e-6)return String(Math.round(r));var n=Math.round(S);if(Math.abs(S-n)<1e-6){var a=1,i;for(i=2;i*i<=n;i++)if(n%(i*i)===0)a=i;var b=n/(a*a);return (a===1?'':a)+'√'+b}return tr(r,1)}
+function buildQ(){Vsolved=false;Vshow=false;
+ var S=vS();
+ var q='<b>v<sub>A</sub> = '+VA1+' m/s</b> ve <b>v<sub>B</sub> = '+VB1+' m/s</b> hız vektörleri arasındaki açı <b>'+VAN+'°</b>. B’nin A’ya göre hızının büyüklüğü |v<sub>BA</sub>| kaç m/s?';
+ var cands=[(VA1+VB1)*(VA1+VB1),(VA1-VB1)*(VA1-VB1),VA1*VA1+VB1*VB1,VA1*VA1+VB1*VB1+2*VA1*VB1*cosA(VAN)];
+ var seen={},out=[S];seen[fmtS(S)]=1;cands.forEach(function(c){var f=fmtS(c);if(!seen[f]&&out.length<4&&c>=0){seen[f]=1;out.push(c)}});
+ var e=1;while(out.length<4){var c=S+e*3;e++;var f=fmtS(c);if(!seen[f]){seen[f]=1;out.push(c)}}
+ var idx=shuffle([0,1,2,3]);var opts=idx.map(function(i){return fmtS(out[i])+' m/s'});
+ quiz('V',q,opts,idx.indexOf(0),'|v<sub>BA</sub>|² = '+VA1+'² + '+VB1+'² − 2·'+VA1+'·'+VB1+'·cos'+VAN+'° → |v<sub>BA</sub>| = <b>'+fmtS(S)+' m/s</b>.','v<sub>BA</sub> = v<sub>B</sub> − v<sub>A</sub> vektörüdür; kosinüs teoremini kullan: v² = a² + b² − 2ab·cosα.',function(){Vsolved=true})}
+var BANK=[
+ function(k){return[3*k,4*k,90]},function(k){return[5*k,4*k,37]},function(k){return[5*k,3*k,53]},
+ function(k){return[5*k,5*k,90]},function(k){return[2*k,k,60]},function(k){return[k,k,60]},
+ function(k){return[k,k,120]},function(k){return[3*k,5*k,120]},function(k){return[3*k,8*k,60]},function(k){return[4*k,4*k,90]}];
+function newV(){var f=pick(BANK),ks=[1,2,3].filter(function(k){return f(k).slice(0,2).every(function(v){return v<=20})}),k=pick(ks.length>1?ks.slice(1):ks),r=f(k);VA1=r[0];VB1=r[1];VAN=r[2];syncV()}
+function drawV(){
+var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1b3a');g.addColorStop(1,'#16507a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+var a=VAN*Math.PI/180,x1=OX+VA1*KP,y1=OY,x2=OX+VB1*KP*Math.cos(a),y2=OY-VB1*KP*Math.sin(a);
+ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,OY);ctx.lineTo(W,OY);ctx.stroke();
+ctx.fillStyle='rgba(126,231,135,.12)';ctx.beginPath();ctx.moveTo(OX,OY);ctx.lineTo(x1,y1);ctx.lineTo(x2,y2);ctx.closePath();ctx.fill();
+arrow(OX,OY,x1,y1,'#7cc4ff',6);arrow(OX,OY,x2,y2,'#ff9d96',6);
+ctx.setLineDash([9,7]);arrow(x1,y1,x2,y2,'#7ee787',6);ctx.setLineDash([]);
+lbl('vA = '+VA1,(OX+x1)/2,OY+28,'#7cc4ff');
+var cxm=(OX+x1+x2)/3,cym=(OY+y1+y2)/3;
+function outL(ax,ay,bx2,by3,txt,col,off){var mx=(ax+bx2)/2,my=(ay+by3)/2,dx=bx2-ax,dy=by3-ay,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;if((mx-cxm)*nx+(my-cym)*ny<0){nx=-nx;ny=-ny}lbl(txt,clamp(mx+nx*off,70,W-70),clamp(my+ny*off+6,24,H-8),col)}
+outL(OX,OY,x2,y2,'vB = '+VB1,'#ff9d96',34);
+var ar=Math.max(16,Math.min(36,0.45*KP*Math.min(VA1,VB1)));ctx.strokeStyle='#ffe066';ctx.lineWidth=3;ctx.beginPath();ctx.arc(OX,OY,ar,-a,0,false);ctx.stroke();
+if(VAN>0&&VAN<180)lbl(VAN+'°',OX+(ar+26)*Math.cos(a/2),OY-(ar+26)*Math.sin(a/2)+6,'#ffe066');
+var res=(Vsolved||Vshow)?'vBA = '+fmtS(vS())+' m/s':'vBA = ?';
+outL(x1,y1,x2,y2,res,'#7ee787',52);
+if(!touched.V)ring(x2,y2,'Ucu sürükle: açı ve hız',W/2,40)}
+function vText(){var S=vS(),c=cosA(VAN);
+ return 'v<sub>BA</sub> = v<sub>B</sub> − v<sub>A</sub> (A’nın ucundan B’nin ucuna çizilen vektör)<br>cos'+VAN+'° = <b>'+tr(c,2)+'</b><br>'+((Vsolved||Vshow)?'|v<sub>BA</sub>|² = '+tr(S,1)+' → <b>|v<sub>BA</sub>| = '+fmtS(S)+' m/s</b> (≈ '+tr(Math.sqrt(S),2)+')':'|v<sub>BA</sub>|² = '+VA1+'² + '+VB1+'² − 2·'+VA1+'·'+VB1+'·cos'+VAN+'° = ? (hesapla)')}
+function vPointer(p){var dx=p[0]-OX,dy=OY-p[1];var ang=Math.atan2(Math.max(dy,0),dx)*180/Math.PI;if(dy<0)ang=dx>=0?0:180;ang=Math.round(ang);SPEC.concat([0,180]).forEach(function(s){if(Math.abs(ang-s)<=3)ang=s});VAN=clamp(ang,0,180);VB1=clamp(Math.round(Math.hypot(dx,Math.max(dy,0))/KP),1,20);syncV()}
+function syncV(){ui();buildQ()}
+
+/* ================= ORTAK ================= */
+var HINTS={N:'👆 Suyun üstüne dokun veya parmağını sürükle: kayığın yönünü sen seç, sonra “Bırak”a bas.',
+C:'👆 Üst yarıya dokun: A’nın hızı. Alt yarıya dokun: B’nin hızı. Sonra “A’nın gözünden bak”a bas.',
+B:'👆 Üst yarıya dokun: otobüsün hızı. Alt yarıya dokun: kişinin otobüse göre hızı. Sonra soruyu çöz!',
+K:'👆 Ekrana dokun veya kaydır: kamyonun hızını ayarla, kişi yere göre hedef hıza gelince “Cevabım bu”ya bas.',
+T:'👆 Aracın üstünden parmağını sürükle: atış yönü ve hızı değişir, sonra “Fırlat”a bas. “Araçtan bak” ile bakış açısını değiştir.',
+L:'👆 Balona dokun veya yukarı-aşağı sürükle: yüksekliği değiştir. Soruyu çöz, sonra “Bırak / At” ile doğrula.',
+V:'👆 Vektörün ucunu sürükle: açı (özel açılara yapışır) ve hız değişir. Soruyu çöz, “Cevabı göster” ile kontrol et.'};
+function ui(){
+$('rb').value=RB;$('rs').value=RS;$('ra').value=RA;$('vRB').textContent=RB+' m/s';$('vRS').textContent=RS+' m/s';$('vRA').textContent=RA+'°';
+$('ca').value=VA;$('cb').value=VB;$('vCA').textContent=VA+' m/s';$('vCB').textContent=VB+' m/s';
+$('cFrame').textContent=frame==='yer'?'A’nın gözünden bak':'Yerden bak';
+$('tv').value=TV;$('t0').value=T0;$('ta').value=TA;$('th').value=TH;$('vTV').textContent=TV+' m/s';$('vT0').textContent=T0+' m/s';$('vTA').textContent=TA+'°';$('vTH').textContent=TH+' m';$('tView').textContent=tview==='yer'?'Araçtan bak':'Yerden bak';
+$('lb').value=LB;$('lh').value=LH;$('lu').value=LU;$('la').value=LA;$('vLB').textContent=LB+' m/s';$('vLH').textContent=LH+' m';$('vLU').textContent=LU+' m/s';$('vLA').textContent=LA+'°';$('lRel').textContent='Bırakma: '+(LR==='yer'?'yere göre':'balona göre');
+$('va').value=VA1;$('vb').value=VB1;$('vc').value=VAN;$('vVA').textContent=VA1+' m/s';$('vVB').textContent=VB1+' m/s';$('vVC').textContent=VAN+'°';
+$('bv').value=BV;$('bu').value=BU;$('vBV').textContent=BV+' m/s';$('vBU').textContent=BU+' m/s';
+$('kv').value=KV;$('vKV').textContent=KV+' m/s';
+$('hint').textContent=HINTS[mode]}
+var SND={N:'bagil-ses-1.m4a',C:'bagil-ses-2.m4a',B:'bagil-ses-3.m4a',K:'bagil-ses-4.m4a',T:'bagil-ses-5.m4a',L:'bagil-ses-6.m4a',V:'bagil-ses-7.m4a'};
+var au=null,playing=false;
+function stopAudio(){if(au){try{au.pause()}catch(e){}au=null}playing=false;$('snd').textContent='🔊 Dinle'}
+function sndFail(f){stopAudio();$('hint').textContent='🔇 Ses dosyası ('+f+') bulunamadı. Dosyayı GitHub’a bu adla yükle.'}
+$('snd').onclick=function(){if(playing){stopAudio();return}
+ var f=SND[mode],a=new Audio(f);au=a;a.onended=stopAudio;a.onerror=function(){sndFail(f)};
+ var pr=a.play();if(pr&&pr.then)pr.then(function(){playing=true;$('snd').textContent='⏹ Durdur'}).catch(function(){sndFail(f)})};
+function setMode(m){stopAudio();mode=m;var k;for(k in PAN)$(PAN[k]).hidden=(k!==m);[].forEach.call($('tabs').children,function(b){b.className=b.getAttribute('data-m')===m?'on':'';if(b.className==='on'&&b.scrollIntoView){try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});prev='';
+ if(m==='B'&&!QS.B)rebuildB();if(m==='L'&&!QS.L)rebuildL();if(m==='V'&&!QS.V)buildQ();ui()}
+[].forEach.call($('tabs').children,function(b){b.onclick=function(){setMode(b.getAttribute('data-m'))}});
+['rb','rs','ra'].forEach(function(i){$(i).addEventListener('input',function(){RB=+$('rb').value;RS=+$('rs').value;RA=+$('ra').value;touched.N=true;msg='';nReset();ui()})});
+$('nGo').onclick=function(){touched.N=true;nReset();run=true};
+$('nShort').onclick=function(){touched.N=true;setA(0)};
+$('nStraight').onclick=function(){touched.N=true;if(RS>=RB){msg='Akıntı ('+RS+') kayığın hızından ('+RB+') büyük ya da eşit: tam karşıya çıkılamaz. Kayığı hızlandır!';nReset();ui()}else setA(-Math.asin(RS/RB)*180/Math.PI)};
+$('nReset').onclick=function(){RB=5;RS=3;RA=0;msg='';touched.N=false;nReset();ui()};
+['ca','cb'].forEach(function(i){$(i).addEventListener('input',function(){VA=+$('ca').value;VB=+$('cb').value;touched.C=true;ui()})});
+$('cFrame').onclick=function(){touched.C=true;frame=frame==='yer'?'A':'yer';ui()};
+$('cSame').onclick=function(){touched.C=true;VA=10;VB=16;xA=0;xB=-30;ui()};
+$('cOpp').onclick=function(){touched.C=true;VA=10;VB=-10;xA=0;xB=40;ui()};
+$('cEq').onclick=function(){touched.C=true;VA=12;VB=12;xA=0;xB=-30;ui()};
+['bv','bu'].forEach(function(i){$(i).addEventListener('input',function(){BV=+$('bv').value;BU=+$('bu').value;touched.B=true;syncB()})});
+$('bNew').onclick=function(){touched.B=true;BV=rnd(6,18);BU=pick([-4,-3,-2,-1,1,2,3,4]);syncB()};
+$('bShow').onclick=function(){Bshow=true;if(BU!==0)$('fB').textContent='Cevap: '+(BV+BU)+' m/s'};
+$('kv').addEventListener('input',function(){KV=+$('kv').value;touched.K=true;Ksolved=false;ui()});
+$('kOk').onclick=function(){touched.K=true;total++;if(KV===KVT){Ksolved=true;score++;$('fK').innerHTML='✅ Doğru! Kamyon '+KVT+' m/s: kişi yere göre '+KVT+' − '+KU+' = '+KG+' m/s.'}else{$('fK').innerHTML='❌ Kişinin yere göre hızı şu an '+(KV-KU)+' m/s, hedef '+KG+' m/s. Tekrar dene.'}upScore()};
+$('kHint').onclick=function(){$('fK').innerHTML='İpucu: kişi geri yürüdüğü için v<sub>yer</sub> = v<sub>kamyon</sub> − '+KU+'. Hedef '+KG+' olsun → v<sub>kamyon</sub> = '+KG+' + '+KU+'.'};
+$('kNew').onclick=function(){touched.K=true;newK()};
+['tv','t0','ta','th'].forEach(function(i){$(i).addEventListener('input',function(){TV=+$('tv').value;T0=+$('t0').value;TA=+$('ta').value;TH=+$('th').value;touched.T=true;tReset();ui()})});
+$('tGo').onclick=function(){touched.T=true;tFire()};
+$('tView').onclick=function(){touched.T=true;tview=tview==='yer'?'arac':'yer';tReset();ui()};
+$('tH').onclick=function(){touched.T=true;TA=0;TH=15;if(TV<2)TV=8;tReset();ui()};
+$('t45').onclick=function(){touched.T=true;TA=45;TH=0;tReset();ui()};
+$('tUp').onclick=function(){touched.T=true;TA=90;TH=0;if(TV<2)TV=8;tReset();ui()};
+$('tBack').onclick=function(){touched.T=true;if(TV<2)TV=8;T0=TV;TA=180;TH=10;tReset();ui()};
+$('tReset').onclick=function(){TV=8;T0=12;TA=60;TH=0;touched.T=false;tview='yer';tReset();ui()};
+['lb','lh','lu','la'].forEach(function(i){$(i).addEventListener('input',function(){LB=+$('lb').value;LH=+$('lh').value;LU=+$('lu').value;LA=+$('la').value;touched.L=true;lReset();ui()})});
+$('lGo').onclick=function(){touched.L=true;lReset();lfly=true};
+$('lRel').onclick=function(){touched.L=true;LR=LR==='yer'?'balon':'yer';lReset();ui()};
+$('lUp').onclick=function(){touched.L=true;LR='balon';LA=90;if(LU<2)LU=10;lReset();ui()};
+$('lDn').onclick=function(){touched.L=true;LR='balon';LA=-90;if(LU<2)LU=10;lReset();ui()};
+$('lObl').onclick=function(){touched.L=true;LR='balon';LA=37;if(LU<2)LU=10;lReset();ui()};
+$('lNew').onclick=function(){touched.L=true;rebuildL()};
+['va','vb','vc'].forEach(function(i){$(i).addEventListener('input',function(){VA1=+$('va').value;VB1=+$('vb').value;VAN=+$('vc').value;touched.V=true;ui();buildQ()})});
+var angBox=$('angs');[0,30,37,45,53,60,90,120,135,150,180].forEach(function(a){var b=document.createElement('button');b.className='b alt';b.textContent=a+'°';b.onclick=function(){touched.V=true;VAN=a;syncV()};angBox.appendChild(b)});
+$('vNew').onclick=function(){touched.V=true;newV()};
+$('vShow').onclick=function(){Vshow=true;$('fV').textContent='Cevap: '+fmtS(vS())+' m/s'};
+
+function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+function hit(e){var p=pt(e);touched[mode]=true;
+ if(mode==='N')nPointer(p);else if(mode==='C')cPointer(p);else if(mode==='B')bPointer(p);else if(mode==='K')kPointer(p);else if(mode==='T')tPointer(p);else if(mode==='L')lPointer(p);else vPointer(p)}
+cv.addEventListener('pointerdown',function(e){drag=true;hit(e)});
+cv.addEventListener('pointermove',function(e){if(drag)hit(e)});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){drag=false})});
+function loop(){
+var n=performance.now(),dt=Math.min(0.05,(n-last)/1000);last=n;T+=dt;
+ctx.clearRect(0,0,W,H);var s='';
+if(mode==='N'){nStep(dt*1.5);drawN();s=nText()}
+else if(mode==='C'){cStep(dt);drawC();s=cText()}
+else if(mode==='B'){vehStep(dt,BV,BU);var okB=Bsolved||Bshow;drawVeh('bus',BV,BU,okB?BV+BU:null,'yere göre: '+(BV+BU)+' m/s');if(!okB)lbl('yere göre: ?',W/2,26,'#7ee787');if(!touched.B)ring(W/2,262,'Alt yarıya dokun: kişiyi yürüt',W/2,296);s=bText()}
+else if(mode==='K'){vehStep(dt,KV,-KU);drawVeh('truck',KV,-KU,KV-KU,'yere göre: '+(KV-KU)+' m/s');if(!touched.K)ring(W/2,262,'Dokun, sürükle: kamyon hızı',W/2,296);s=kText()}
+else if(mode==='T'){tStep(dt);drawT();s=tText()}
+else if(mode==='L'){lStep(dt);drawL();s=lText()}
+else{drawV();s=vText()}
+if(n-lastTxt>120){lastTxt=n;if(s!==prev){$('out').innerHTML=s;prev=s}}
+requestAnimationFrame(loop)}
+ui();newK();
+loop();
+window.__bagil={nVel:nVel,tCalc:tCalc,lCalc:lCalc,fmtS:fmtS,vS:vS,QS:QS,setMode:setMode,get:function(){return{mode:mode,RA:RA,bx:bx,bt:bt,landed:landed,VA:VA,VB:VB,BV:BV,BU:BU,KV:KV,KVT:KVT,KG:KG,KU:KU,TA:TA,T0:T0,TV:TV,TH:TH,tt:tt,tl:tlanded,LB:LB,LH:LH,LR:LR,lt:lt,ll:llanded,VAN:VAN,VA1:VA1,VB1:VB1,score:score,total:total}}};
+})();
+</script>
+</body>
+</html>
