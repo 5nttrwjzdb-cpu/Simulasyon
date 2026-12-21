@@ -210,7 +210,7 @@ var TW1=2,TM=2,TR1=4,TR2=1,TI0=4,tR=4,tTar=4,tTh=0,tL=0,Tshow=false,Tsolved=fals
 function tI(r){return TI0+2*TM*r*r}
 function tRe(){tL=tI(TR1)*TW1}
 function tOm(r){return tL/tI(r)}
-function tStep(dt){var d=tTar-tR;if(Math.abs(d)>0.002){tR+=Math.min(Math.abs(d),1.3*dt)*(d>0?1:-1)}else tR=tTar;tTh+=tOm(tR)*dt*0.7}
+function tStep(dt){var d=tTar-tR;if(Math.abs(d)>0.002){tR+=Math.min(Math.abs(d),3.2*dt)*(d>0?1:-1)}else tR=tTar;tTh+=tOm(tR)*dt*0.7}
 function drawT(){
 bg();var cx=230,cy=185,S=38,om=tOm(tR),I=tI(tR),k;
 ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,4*S+16,0,6.283);ctx.stroke();
@@ -374,7 +374,7 @@ function newY(){YR=pick([2,2.5,3,4,5]);syncY()}
 var IM=1,IR1=3,IR2=1,IW=2,iR=3,iTar=3,iTh=0,IL=0,Ishow=false,Isolved=false;
 function iRe(){IL=IM*IR1*IR1*IW}
 function iOm(r){return IL/(IM*r*r)}
-function iStep(dt){var d=iTar-iR;if(Math.abs(d)>0.002)iR+=Math.min(Math.abs(d),1.0*dt)*(d>0?1:-1);else iR=iTar;iTh+=iOm(iR)*dt*0.7}
+function iStep(dt){var d=iTar-iR;if(Math.abs(d)>0.002)iR+=Math.min(Math.abs(d),2.6*dt)*(d>0?1:-1);else iR=iTar;iTh+=iOm(iR)*dt*0.7}
 function drawI(){
 bg();var cx=220,cy=165,S=32,om=iOm(iR),x=cx+iR*S*Math.cos(iTh),y=cy+iR*S*Math.sin(iTh);
 ctx.fillStyle='#3a3f47';ctx.beginPath();ctx.arc(cx,cy,4*S+20,0,6.283);ctx.fill();
