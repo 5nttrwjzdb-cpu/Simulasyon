@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Açısal Momentum ve Korunumu | Arıza Fizik</title>
+<style>
+:root{--bg:#eef3f8;--card:#fff;--text:#10202f;--muted:#51647a;--line:#cfd9e4;--red:#d62828;--accent:#0b6e99}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1622;--card:#12222f;--text:#e6eef6;--muted:#9bb0c4;--line:#27394a;--red:#ff5a4f;--accent:#4cc3f0}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.back{display:inline-block;margin:0 0 8px;font-size:.9rem;font-weight:bold;color:var(--accent);text-decoration:none}
+header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+header svg{flex:none}
+h1{font-size:1.25rem;line-height:1.2;margin:0}
+.tag{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+.score{margin-left:auto;font-weight:bold;font-size:.9rem;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.stick{position:sticky;top:0;z-index:20;background:var(--card);padding:4px 0 8px;margin:-4px 0 8px;box-shadow:0 8px 8px -8px rgba(0,0,0,.35)}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.tabs{display:contents}
+.tabs button,#snd{font:inherit;font-weight:bold;font-size:.8rem;line-height:1.15;background:transparent;color:var(--text);border:2px solid var(--line);border-radius:8px;padding:8px 2px;cursor:pointer;min-width:0}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#snd{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hint{margin:0 0 8px;font-size:.88rem;background:var(--bg);border-radius:6px;padding:6px 10px}
+canvas{width:min(100%,78vh);height:auto;display:block;margin:0 auto;border-radius:6px;background:#0a3a58;touch-action:none;cursor:crosshair}
+#out{margin-top:8px;padding:6px 10px;border-left:4px solid var(--accent);background:var(--bg);font-size:.9rem;min-height:5.6em}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 14px;margin-top:10px}
+.g2{grid-template-columns:1fr 1fr}
+label{display:block;font-size:.85rem;color:var(--muted)}
+label b{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.b{font:inherit;font-size:.88rem;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}
+button.b.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.qq{font-size:.93rem;font-weight:bold;margin:10px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.opt{font:inherit;font-size:1rem;font-weight:bold;padding:12px 6px;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;cursor:pointer}
+.opt.ok{background:#2a9d4a;color:#fff;border-color:#2a9d4a}
+.opt.bad{background:#b33;color:#fff;border-color:#b33;opacity:.6}
+.fb{font-size:.88rem;margin:6px 0 0;min-height:1.3em}
+.info{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.info b{color:var(--text)}
+.fl{border:2px solid var(--red)}
+.fl p{margin:0 0 8px;font-weight:bold}
+.fl a{display:inline-block;text-decoration:none;color:#fff;font-weight:bold;font-size:.88rem;border-radius:8px;padding:8px 12px;margin:0 6px 6px 0}
+.yt{background:#d62828}.ig{background:#7b3fb0}
+[hidden]{display:none!important}
+@media (max-width:520px){.grid{gap:8px 10px}.grid label{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← Tüm simülasyonlar</a>
+<header>
+<svg width="48" height="48" viewBox="0 0 52 52" role="img" aria-label="Arıza Fizik logosu"><g fill="none" stroke="#d62828" stroke-width="3"><ellipse cx="26" cy="26" rx="23" ry="9"/><ellipse cx="26" cy="26" rx="23" ry="9" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="23" ry="9" transform="rotate(120 26 26)"/></g><circle cx="26" cy="26" r="10" fill="#d62828"/><text x="26" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" font-family="Arial,sans-serif">A</text></svg>
+<div><h1>Açısal Momentum ve Korunumu</h1><p class="tag">ARIZA FİZİK · Dokun, dene, çöz!</p></div>
+<div class="score" id="score">⭐ 0/0</div>
+</header>
+
+<div class="card">
+
+<div class="stick">
+<canvas id="c" width="640" height="360" aria-label="Açısal momentum simülasyonu"></canvas>
+<div class="bar"><div class="tabs" id="tabs">
+<button data-m="T" class="on">🧍 Patenci</button>
+<button data-m="D">🥏 Disk+halka</button>
+<button data-m="W">🚲 Tekerlek</button>
+<button data-m="C">🔨 Çubuk</button>
+<button data-m="Y">🪐 Yörünge</button>
+<button data-m="I">🧵 İp</button>
+<button data-m="E">📐 I hesabı</button>
+</div><button id="snd">🔊 Dinle</button></div>
+</div>
+<p class="hint" id="hint"></p>
+<div id="out"></div>
+
+<div id="pT">
+<p class="qq" id="qT"></p><div class="opts" id="oT"></div><p class="fb" id="fT"></p>
+<div class="grid g2">
+<label>Başlangıç hızı ω₁: <b id="vTW"></b><input id="tw" type="range" min="1" max="6" step="1" value="2"></label>
+<label>Her ağırlığın kütlesi m: <b id="vTM"></b><input id="tm" type="range" min="1" max="4" step="1" value="2"></label>
+<label>Başlangıç uzaklık r₁: <b id="vTR1"></b><input id="tr1" type="range" min="1" max="4" step="1" value="4"></label>
+<label>Son uzaklık r₂: <b id="vTR2"></b><input id="tr2" type="range" min="1" max="4" step="1" value="1"></label>
+</div>
+<div class="row"><button class="b" id="tPull">Kolları çek ▶</button><button class="b alt" id="tOpen">Kolları aç</button><button class="b alt" id="tNew">Yeni soru ➜</button><button class="b alt" id="tShow">Cevabı göster</button></div>
+</div>
+
+<div id="pD" hidden>
+<p class="qq" id="qD"></p><div class="opts" id="oD"></div><p class="fb" id="fD"></p>
+<div class="grid g2">
+<label>Disk kütlesi M: <b id="vDM"></b><input id="dM" type="range" min="1" max="10" step="1" value="4"></label>
+<label>Halka kütlesi m: <b id="vDm"></b><input id="dm" type="range" min="1" max="10" step="1" value="2"></label>
+<label>Disk hızı ω₁: <b id="vDW"></b><input id="dw" type="range" min="2" max="12" step="1" value="6"></label>
+</div>
+<div class="row"><button class="b" id="dGo">Halkayı bırak ▶</button><button class="b alt" id="dReset">Sıfırla</button><button class="b alt" id="dNew">Yeni soru ➜</button><button class="b alt" id="dShow">Cevabı göster</button></div>
+</div>
+
+<div id="pW" hidden>
+<p class="qq" id="qW"></p><div class="opts" id="oW"></div><p class="fb" id="fW"></p>
+<div class="grid g2">
+<label>Tekerlek hızı ω<sub>t</sub>: <b id="vWW"></b><input id="ww" type="range" min="5" max="40" step="5" value="20"></label>
+<label>Tekerlek I<sub>t</sub>: <b id="vWI"></b><input id="wi" type="range" min="1" max="4" step="1" value="2"></label>
+<label>Tabure + kişi I<sub>s</sub>: <b id="vWS"></b><input id="ws" type="range" min="2" max="20" step="1" value="8"></label>
+<label>Eksen açısı φ: <b id="vWP"></b><input id="wp" type="range" min="0" max="180" step="1" value="0"></label>
+</div>
+<div class="row" id="wang"></div>
+<div class="row"><button class="b" id="wFlip">Tekeri ters çevir ▶</button><button class="b alt" id="wReset">Sıfırla</button><button class="b alt" id="wNew">Yeni soru ➜</button><button class="b alt" id="wShow">Cevabı göster</button></div>
+</div>
+
+<div id="pC" hidden>
+<p class="qq" id="qC"></p><div class="opts" id="oC"></div><p class="fb" id="fC"></p>
+<div class="grid g2">
+<label>Çubuk kütlesi M: <b id="vCM"></b><input id="cM" type="range" min="1" max="10" step="1" value="3"></label>
+<label>Çubuk boyu L: <b id="vCL"></b><input id="cL" type="range" min="1" max="2" step="1" value="2"></label>
+<label>Top kütlesi m: <b id="vCm"></b><input id="cm" type="range" min="1" max="5" step="1" value="1"></label>
+<label>Top hızı v: <b id="vCV"></b><input id="cv" type="range" min="1" max="20" step="1" value="6"></label>
+</div>
+<div class="row"><button class="b" id="cGo">Fırlat ▶</button><button class="b alt" id="cReset">Sıfırla</button><button class="b alt" id="cNew">Yeni soru ➜</button><button class="b alt" id="cShow">Cevabı göster</button></div>
+</div>
+
+<div id="pY" hidden>
+<p class="qq" id="qY"></p><div class="opts" id="oY"></div><p class="fb" id="fY"></p>
+<div class="grid g2">
+<label>En uzak uzaklık r<sub>a</sub> (r<sub>p</sub>=1): <b id="vYR"></b><input id="yr" type="range" min="1" max="5" step="0.5" value="3"></label>
+</div>
+<div class="row"><button class="b alt" id="yCirc">Daire</button><button class="b alt" id="y2">r<sub>a</sub> = 2r<sub>p</sub></button><button class="b alt" id="y4">r<sub>a</sub> = 4r<sub>p</sub></button><button class="b alt" id="yNew">Yeni soru ➜</button><button class="b alt" id="yShow">Cevabı göster</button></div>
+</div>
+
+<div id="pI" hidden>
+<p class="qq" id="qI"></p><div class="opts" id="oI"></div><p class="fb" id="fI"></p>
+<div class="grid g2">
+<label>Cismin kütlesi m: <b id="vIM"></b><input id="im" type="range" min="1" max="4" step="1" value="1"></label>
+<label>Başlangıç yarıçap r₁: <b id="vIR1"></b><input id="ir1" type="range" min="1" max="4" step="1" value="3"></label>
+<label>Başlangıç hızı ω₁: <b id="vIW"></b><input id="iw" type="range" min="1" max="6" step="1" value="2"></label>
+<label>Son yarıçap r₂: <b id="vIR2"></b><input id="ir2" type="range" min="1" max="4" step="1" value="1"></label>
+</div>
+<div class="row"><button class="b" id="iPull">İpi çek ▶</button><button class="b alt" id="iOpen">Bırak (r₁)</button><button class="b alt" id="iNew">Yeni soru ➜</button><button class="b alt" id="iShow">Cevabı göster</button></div>
+</div>
+
+<div id="pE" hidden>
+<p class="qq" id="qE"></p><div class="opts" id="oE"></div><p class="fb" id="fE"></p>
+<div class="row" id="shp"></div>
+<div class="grid g2">
+<label>Kütle m: <b id="vEM"></b><input id="em" type="range" min="1" max="12" step="1" value="2"></label>
+<label>Yarıçap R (veya boy L): <b id="vER"></b><input id="er" type="range" min="1" max="5" step="1" value="3"></label>
+<label>Açısal hız ω: <b id="vEW"></b><input id="ew" type="range" min="1" max="10" step="1" value="4"></label>
+</div>
+<div class="row"><button class="b" id="eNew">Yeni soru ➜</button><button class="b alt" id="eShow">Cevabı göster</button></div>
+</div>
+</div>
+
+<div class="card"><p class="info"><b>Temel kural:</b> açısal momentum <b>L = I·ω</b>. Dışarıdan tork yoksa <b>L sabit kalır</b>: I büyürse ω küçülür, I küçülürse ω büyür.</p>
+<p class="info"><b>Eylemsizlik momentleri:</b> noktasal kütle m·r² · halka m·R² · disk ½mR² · küre ⅖mR² · çubuk (ucundan) ⅓mL² · çubuk (ortasından) 1⁄12 mL²</p>
+<p class="info"><b>Sık yanılgı:</b> Kollar çekilince ω artar, L aynı kalır ama kinetik enerji artar (kaslar iş yapar). Yapışmalı çarpışmada L korunur, enerji korunmaz. Kepler: yakınken hızlı, uzakken yavaş (r·v sabit).</p></div>
+
+<div class="card fl"><p>Arıza Fizik’i takip et!</p><a class="yt" href="https://www.youtube.com/@arizafizik" target="_blank" rel="noopener">YouTube: @arizafizik</a><a class="ig" href="https://www.instagram.com/gokhanokkaya" target="_blank" rel="noopener">Instagram: @gokhanokkaya</a></div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('c'),ctx=cv.getContext('2d'),W=640,H=360;
+var mode='T',touched={},drag=false,last=performance.now(),T=0,prev='',lastTxt=0;
+var PAN={T:'pT',D:'pD',W:'pW',C:'pC',Y:'pY',I:'pI',E:'pE'};
+function tr(n,d){return n.toFixed(d).replace('.',',')}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function arrow(x1,y1,x2,y2,c,lw){var dx=x2-x1,dy=y2-y1;if(Math.hypot(dx,dy)<4)return;var a=Math.atan2(dy,dx);ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=lw||4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*7,y2-Math.sin(a)*7);ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-14*Math.cos(a-0.45),y2-14*Math.sin(a-0.45));ctx.lineTo(x2-14*Math.cos(a+0.45),y2-14*Math.sin(a+0.45));ctx.closePath();ctx.fill()}
+function lbl(s,x,y,c,al){ctx.font='bold 20px sans-serif';ctx.textAlign=al||'center';ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.strokeText(s,x,y);ctx.fillStyle=c||'#fff';ctx.fillText(s,x,y)}
+function ring(x,y,txt,tx,ty){var pr=17+6*Math.abs(Math.sin(T*3));ctx.beginPath();ctx.arc(x,y,pr,0,6.283);ctx.strokeStyle='rgba(255,224,102,.95)';ctx.lineWidth=3;ctx.stroke();if(txt)lbl(txt,clamp(tx===undefined?x:tx,100,W-100),clamp(ty===undefined?y-30:ty,22,H-10),'#ffe066')}
+var score=0,total=0,QS={};
+function upScore(){$('score').textContent='⭐ '+score+'/'+total}
+function quiz(id,q,opts,ai,expl,hint,onDone){
+ $('q'+id).innerHTML=q;var o=$('o'+id);o.innerHTML='';$('f'+id).textContent='';
+ QS[id]={ai:ai,done:false,expl:expl,hint:hint,onDone:onDone,tried:false,wrong:false};
+ opts.forEach(function(t,i){var b=document.createElement('button');b.className='opt';b.innerHTML=t;b.onclick=function(){answer(id,i,b)};o.appendChild(b)})}
+function answer(id,i,b){var s=QS[id];if(!s||s.done)return;
+ if(!s.tried){s.tried=true;total++}
+ if(i===s.ai){s.done=true;if(!s.wrong)score++;b.className='opt ok';$('f'+id).innerHTML='✅ Doğru! '+s.expl;if(s.onDone)s.onDone()}
+ else{s.wrong=true;b.className='opt bad';b.disabled=true;$('f'+id).innerHTML='❌ Tekrar dene. İpucu: '+s.hint}
+ upScore()}
+function uniqOpts(ans,cands,fmt){var seen={},out=[ans],k;seen[fmt(ans)]=1;
+ cands.forEach(function(c){var f=fmt(c);if(!seen[f]&&out.length<4&&isFinite(c)&&c>0){seen[f]=1;out.push(c)}});
+ var e=1;while(out.length<4){var c=ans+(e%2?e:-e);e++;var f=fmt(c);if(!seen[f]&&c>0){seen[f]=1;out.push(c)}}
+ return out}
+function setQuizFromVals(id,q,vals,ans,fmt,expl,hint,onDone){var u=uniqOpts(ans,vals,fmt);var idx=shuffle(u.map(function(v,i){return i}));var opts=idx.map(function(i){return fmt(u[i])});quiz(id,q,opts,idx.indexOf(0),expl,hint,onDone)}
+function nf(v){var r=Math.round(v);if(Math.abs(v-r)<1e-9)return String(r);if(Math.abs(v*10-Math.round(v*10))<1e-9)return tr(v,1);return tr(v,2)}
+function dg(a,b){var p=Math.max(a,b);return a===b?a:p}
+function bg(){var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1b3a');g.addColorStop(1,'#16507a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function dot(x,y,r,c,s){ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fillStyle=c;ctx.fill();if(s){ctx.strokeStyle=s;ctx.lineWidth=2;ctx.stroke()}}
+function line(x1,y1,x2,y2,c,w){ctx.strokeStyle=c;ctx.lineWidth=w||3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function bar(x,y,w,frac,c,name,val){ctx.fillStyle='rgba(255,255,255,.14)';rr(x,y,w,16,6);ctx.fill();ctx.fillStyle=c;rr(x,y,Math.max(4,w*clamp(frac,0,1)),16,6);ctx.fill();lbl(name,x-6,y+15,'#fff','right');lbl(val,x+w/2,y+36,c,'center')}
+var COS={0:1,30:Math.sqrt(3)/2,45:Math.SQRT1_2,60:0.5,90:0,120:-0.5,135:-Math.SQRT1_2,150:-Math.sqrt(3)/2,180:-1};
+function cosA(a){return COS.hasOwnProperty(a)?COS[a]:Math.cos(a*Math.PI/180)}
+function isInt(v){return Math.abs(v-Math.round(v))<1e-9}
+function wFmt(v){return nf(v)+' rad/s'}
+
+/* ================= 1) PATENCİ / HALTERLİ TABURE ================= */
+var TW1=2,TM=2,TR1=4,TR2=1,TI0=4,tR=4,tTar=4,tTh=0,tL=0,Tshow=false,Tsolved=false;
+function tI(r){return TI0+2*TM*r*r}
+function tRe(){tL=tI(TR1)*TW1}
+function tOm(r){return tL/tI(r)}
+function tStep(dt){var d=tTar-tR;if(Math.abs(d)>0.002){tR+=Math.min(Math.abs(d),1.3*dt)*(d>0?1:-1)}else tR=tTar;tTh+=tOm(tR)*dt*0.7}
+function drawT(){
+bg();var cx=230,cy=185,S=38,om=tOm(tR),I=tI(tR),k;
+ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,4*S+16,0,6.283);ctx.stroke();
+ctx.setLineDash([6,6]);ctx.lineWidth=2;ctx.strokeStyle='rgba(126,231,135,.7)';ctx.beginPath();ctx.arc(cx,cy,TR1*S,0,6.283);ctx.stroke();ctx.strokeStyle='rgba(255,224,102,.7)';ctx.beginPath();ctx.arc(cx,cy,TR2*S,0,6.283);ctx.stroke();ctx.setLineDash([]);
+for(k=0;k<2;k++){var ang=tTh+k*Math.PI,x=cx+tR*S*Math.cos(ang),y=cy+tR*S*Math.sin(ang);
+ var tl=Math.min(om*0.12,1.6);ctx.strokeStyle='rgba(255,224,102,.35)';ctx.lineWidth=9;ctx.beginPath();ctx.arc(cx,cy,tR*S,ang-tl,ang);ctx.stroke();
+ line(cx,cy,x,y,'#cfd9e4',5);dot(x,y,7+3*TM,'#ffe066','#a07d00')}
+dot(cx,cy,25,'#e8e8e8','#7a8794');dot(cx+Math.cos(tTh)*16,cy+Math.sin(tTh)*16,6,'#d62828');
+lbl('r = '+nf(tR)+' m',cx,cy+4*S+38,'#fff');
+var Imax=tI(4),Iw=tL/tI(0.5),Km=tL*tL/(2*tI(0.5)),K=0.5*I*om*om,X=480,bw=140;
+bar(X,52,bw,1,'#7ee787','L',nf(tL)+' (sabit)');
+bar(X,110,bw,I/Imax,'#ffe066','I',nf(I)+' kg·m²');
+bar(X,168,bw,om/Iw,'#7cc4ff','ω',nf(om)+' rad/s');
+bar(X,226,bw,K/Km,'#ff9d3d','K',nf(K)+' J');
+if(!touched.T)ring(cx+tR*S,cy,'Dokun, sürükle: kolları aç/kapa',W/2,40)}
+function tText(){var I=tI(tR),om=tOm(tR),K=0.5*I*om*om,K1=0.5*tI(TR1)*TW1*TW1;
+ return 'L = I₁ω₁ = '+nf(tI(TR1))+' · '+nf(TW1)+' = <b>'+nf(tL)+'</b> (dış tork yok → sabit)<br>Şimdi r = '+nf(tR)+' m: I = '+TI0+' + 2·'+TM+'·r² = <b>'+nf(I)+'</b> kg·m² → ω = L/I = <b>'+nf(om)+'</b> rad/s<br>Kinetik enerji K = ½Iω² = '+nf(K)+' J (başta '+nf(K1)+' J): kollar çekilince K artar, çünkü kaslar iş yapar.'}
+function tPointer(p){var d=Math.hypot(p[0]-230,p[1]-185)/38;tR=tTar=clamp(Math.round(d*2)/2,0.5,4)}
+function buildT(){Tsolved=false;Tshow=false;tRe();var I1=tI(TR1),I2=tI(TR2),w2=TW1*I1/I2;
+ var q='Dönen bir tabure üzerindeki kişi ve tabure birlikte I₀ = <b>'+TI0+' kg·m²</b> eylemsizlik momentine sahip. Kişi her elinde <b>'+TM+' kg</b>’lık ağırlık tutuyor. Ağırlıklar eksenden <b>r₁ = '+TR1+' m</b> uzaktayken sistem <b>ω₁ = '+TW1+' rad/s</b> ile dönüyor. Ağırlıklar <b>r₂ = '+TR2+' m</b>’ye '+(TR2<TR1?'çekilince':(TR2>TR1?'açılınca':'getirilince'))+' ω₂ kaç rad/s olur? (Sürtünme yok)';
+ setQuizFromVals('T',q,[TW1,TW1*TR1/TR2,TW1*TR1*TR1/(TR2*TR2),TW1*I2/I1,w2+1,w2*2],w2,wFmt,'I = I₀ + 2mr²: I₁ = '+nf(I1)+', I₂ = '+nf(I2)+'. L korunur: I₁ω₁ = I₂ω₂ → ω₂ = '+nf(TW1)+'·'+nf(I1)+'/'+nf(I2)+' = <b>'+nf(w2)+' rad/s</b>.','Dış tork yok → L = I·ω sabit. Önce I₁ ve I₂’yi hesapla: I = I₀ + 2·m·r².',function(){Tsolved=true;tR=tTar=TR1;tTar=TR2})}
+function newT(){var c=[];[2,4].forEach(function(i0){[1,2].forEach(function(m){[2,3,4].forEach(function(r1){[1,2,3].forEach(function(r2){if(r2>=r1)return;var I1=i0+2*m*r1*r1,I2=i0+2*m*r2*r2;[1,2,3,4,5,6].forEach(function(w){if(isInt(w*I1/I2)&&w*I1/I2<=40)c.push([i0,m,r1,r2,w])})})})})});
+ var s=pick(c);TI0=s[0];TM=s[1];TR1=s[2];TR2=s[3];TW1=s[4];tR=tTar=TR1;buildT();ui()}
+
+/* ================= 2) DİSK + HALKA ================= */
+var DM=4,Dm=2,DW=6,dph=0,dy=0,dvy=0,dth=0,Dshow=false,Dsolved=false,DYM=170;
+function dI1(){return 0.5*DM}function dI2(){return Dm}
+function dW2(){return DM*DW/(DM+2*Dm)}
+function dStep(dt){var w=dph===2?dW2():DW;dth+=w*dt*0.5;if(dph===1){dvy+=1100*dt;dy+=dvy*dt;if(dy>=DYM){dy=DYM;dph=2}}}
+function drawD(){
+bg();var cx=320,cy=235,rx=170,ry=46,i,w=dph===2?dW2():DW;
+ctx.fillStyle='#10304d';ctx.beginPath();ctx.ellipse(cx,cy+20,rx,ry,0,0,6.283);ctx.fill();ctx.fillRect(cx-rx,cy,2*rx,20);
+ctx.fillStyle='#2c6f9c';ctx.beginPath();ctx.ellipse(cx,cy+20,rx,ry,0,0,Math.PI);ctx.lineTo(cx-rx,cy);ctx.fill();
+ctx.fillStyle='#3c8fc4';ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,6.283);ctx.fill();
+ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;
+for(i=0;i<6;i++){var a=dth+i*Math.PI/3;line(cx,cy,cx+rx*Math.cos(a),cy+ry*Math.sin(a),'rgba(255,255,255,.5)',3)}
+dot(cx,cy,5,'#fff');
+var ry0=cy-DYM+dy;
+ctx.strokeStyle='#ff9d3d';ctx.lineWidth=11;ctx.beginPath();ctx.ellipse(cx,ry0,rx-4,ry-3,0,0,6.283);ctx.stroke();
+if(dph===2){var a2=dth+0.5;dot(cx+(rx-4)*Math.cos(a2),ry0+(ry-3)*Math.sin(a2),6,'#fff')}
+if(dph===0)lbl('halka: durgun',cx,ry0+ry+22,'#ffd9a8');
+lbl('ω = '+nf(w)+' rad/s',cx,cy+ry+44,'#7cc4ff');
+var L=dI1()*DW,K1=0.5*dI1()*DW*DW,K2=0.5*(dI1()+dI2())*dW2()*dW2();
+lbl('L = '+nf(L)+' kg·m²/s (sabit)',16,28,'#7ee787','left');
+lbl('K: '+nf(K1)+' J'+(dph===2?' → '+nf(K2)+' J':''),16,56,'#ff9d3d','left');
+if(!touched.D)ring(cx-rx+30,cy,'Dokun, sürükle: hız ve halka kütlesi',W/2,H-10)}
+function dText(){var I1=dI1(),I2=dI2(),L=I1*DW,w2=dW2(),K1=0.5*I1*DW*DW,K2=0.5*(I1+I2)*w2*w2;
+ return 'R = 1 m: I<sub>disk</sub> = ½MR² = <b>'+nf(I1)+'</b>, I<sub>halka</sub> = mR² = <b>'+nf(I2)+'</b> kg·m²<br>L = I<sub>disk</sub>·ω₁ = '+nf(I1)+' · '+nf(DW)+' = <b>'+nf(L)+'</b> → ω₂ = L/(I<sub>disk</sub>+I<sub>halka</sub>) = <b>'+nf(w2)+' rad/s</b><br>K: '+nf(K1)+' J → '+nf(K2)+' J. Kaybolan enerji ısıya gider: L korunur, K korunmaz.'}
+function dPointer(p){if(dph!==0)return;DW=clamp(Math.round(2+10*p[0]/W),2,12);Dm=clamp(Math.round(1+9*(1-p[1]/H)),1,10);buildD()}
+function dReset(){dph=0;dy=0;dvy=0}
+function buildD(){Dsolved=false;Dshow=false;var w2=dW2();
+ var q='Yarıçapı R = 1 m, kütlesi <b>M = '+DM+' kg</b> olan homojen disk yatay düzlemde <b>ω₁ = '+DW+' rad/s</b> ile dönüyor. Aynı yarıçaplı, kütlesi <b>m = '+Dm+' kg</b> olan ince bir halka, duran hâlde diskin üstüne bırakılıyor ve disk ile birlikte dönüyor. Son açısal hız ω₂ kaç rad/s? (Disk: ½MR², halka: mR²)';
+ setQuizFromVals('D',q,[DW,DW*DM/(DM+Dm),DW*(DM+2*Dm)/DM,DW*DM/(DM+4*Dm),w2+1],w2,wFmt,'I<sub>disk</sub> = ½·'+DM+'·1² = '+nf(dI1())+', I<sub>halka</sub> = '+Dm+'·1² = '+nf(dI2())+'. L korunur: '+nf(dI1())+'·'+DW+' = ('+nf(dI1())+'+'+nf(dI2())+')·ω₂ → ω₂ = <b>'+nf(w2)+' rad/s</b>.','L = Iω korunur. Halka durgun bırakıldığı için başta L sadece diskte. Toplam I = ½MR² + mR².',function(){Dsolved=true})}
+function newD(){var c=[],M,m,w;for(M=2;M<=10;M++)for(m=1;m<=8;m++)for(w=2;w<=12;w++){var r=M*w/(M+2*m);if(isInt(r)&&r>=1)c.push([M,m,w])}
+ var s=pick(c);DM=s[0];Dm=s[1];DW=s[2];dReset();buildD();ui()}
+
+/* ================= 3) TEKERLEK VE TABURE ================= */
+var WW=20,WI=2,WS=8,WP=0,wFl=false,wth=0,wsp=0;
+function wOm(){return WI*WW*(1-cosA(WP))/WS}
+function wStep(dt){if(wFl){WP=Math.min(180,WP+70*dt);if(WP>=180)wFl=false}wsp+=WW*dt*0.35;wth+=wOm()*dt*0.8}
+function drawW(){
+bg();var cx=210,cy=300,rx=100,ry=26,i;
+ctx.fillStyle='#8a8f98';ctx.fillRect(cx-6,cy-70,12,70);
+ctx.fillStyle='#10304d';ctx.beginPath();ctx.ellipse(cx,cy+8,rx,ry,0,0,6.283);ctx.fill();ctx.fillStyle='#2c6f9c';ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,6.283);ctx.fill();
+for(i=0;i<4;i++){var a=wth+i*Math.PI/2;line(cx,cy,cx+rx*0.95*Math.cos(a),cy+ry*0.95*Math.sin(a),'rgba(255,255,255,.55)',3)}
+line(cx,cy-12,cx,cy-96,'#e8e8e8',9);dot(cx,cy-112,15,'#e8e8e8');
+var hx=cx+60,hy=cy-70;line(cx,cy-82,hx,hy,'#e8e8e8',6);
+var wcx=hx+40,wcy=hy-30,ph=WP*Math.PI/180,ux=Math.sin(ph),uy=-Math.cos(ph);
+line(cx+4,cy-82,wcx-2,wcy+4,'#e8e8e8',5);
+ctx.save();ctx.translate(wcx,wcy);ctx.rotate(ph);ctx.fillStyle='rgba(255,224,102,.22)';ctx.strokeStyle='#ffe066';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(0,0,64,20,0,0,6.283);ctx.fill();ctx.stroke();
+for(i=0;i<4;i++){var b=wsp+i*Math.PI/2;line(0,0,64*Math.cos(b),20*Math.sin(b),'rgba(255,255,255,.7)',2)}
+ctx.restore();
+arrow(wcx,wcy,wcx+ux*58,wcy+uy*58,'#7ee787',5);lbl('L tekerlek',wcx+ux*58+(ux>=0?8:-8),wcy+uy*58-4,'#7ee787',ux>=0?'left':'right');
+var Lt=WI*WW,X=470,bw=140,Lv=Lt*cosA(WP),Ls=Lt-Lv;
+bar(X,70,bw,1,'#7ee787','L₁',nf(Lt)+' (başta)');
+bar(X,128,bw,Math.abs(Lv)/Lt,'#ffe066','Lt',nf(Lv)+' (tekerlek)');
+bar(X,186,bw,Math.abs(Ls)/Math.max(Lt*2,1),'#7cc4ff','Ls',nf(Ls)+' (tabure)');
+lbl('φ = '+Math.round(WP)+'°',cx,cy+ry+50,'#fff');
+lbl('ω tabure = '+nf(wOm())+' rad/s',cx,cy+ry+22,'#7cc4ff');
+if(!touched.W)ring(wcx+ux*58,wcy+uy*58,'Oku sürükle: tekeri çevir',W/2,30)}
+function wText(){var Lt=WI*WW,om=wOm();
+ return 'Tekerlek: L<sub>t</sub> = I<sub>t</sub>·ω<sub>t</sub> = '+WI+' · '+WW+' = <b>'+nf(Lt)+'</b>. Başta tabure durgun.<br>Düşey bileşen korunur: L<sub>t</sub> = L<sub>t</sub>·cosφ + I<sub>s</sub>·ω<sub>s</sub><br>'+nf(Lt)+'·(1 − cos'+Math.round(WP)+'°) = '+WS+'·ω<sub>s</sub> → <b>ω<sub>s</sub> = '+nf(om)+' rad/s</b>'}
+function wPointer(p){var wcx=310,wcy=200,dx=p[0]-wcx,dy=p[1]-wcy;var a=Math.atan2(Math.abs(dx),-dy)*180/Math.PI;a=clamp(Math.round(a),0,180);[0,30,45,60,90,120,135,150,180].forEach(function(s){if(Math.abs(a-s)<=3)a=s});WP=a;wFl=false;syncW()}
+function buildW(){Wsolved=false;Wshow=false;var om=wOm(),ph=Math.round(WP);
+ var how=ph===180?'ters çevriliyor (L aşağı yönlü oluyor)':ph===90?'yatay tutuluyor (eksen yatay)':'düşeyle '+ph+'° açı yapacak şekilde eğiliyor';
+ if(ph===0){$('qW').innerHTML='Önce tekerleği çevir: oku sürükle ya da φ kaydırıcısını oynat.';$('oW').innerHTML='';$('fW').textContent='';QS.W=null;return}
+ var q='Düşey eksenli tabure üzerindeki kişi (tabure + kişi I<sub>s</sub> = <b>'+WS+' kg·m²</b>) elinde, ekseni düşey ve L’si yukarı yönlü olan I<sub>t</sub> = <b>'+WI+' kg·m²</b>’lik tekeri <b>ω<sub>t</sub> = '+WW+' rad/s</b> ile döndürüyor. Tabure başta duruyor. Tekerleğin ekseni '+how+'. Tabure kaç rad/s ile döner?';
+ var Lt=WI*WW;
+ setQuizFromVals('W',q,[Lt/WS,Lt*(1+cosA(ph))/WS,Lt*cosA(ph)/WS,2*Lt/WS,om+1],om,wFmt,'L<sub>t</sub> = '+WI+'·'+WW+' = '+nf(Lt)+'. Düşey L korunur: '+nf(Lt)+' = '+nf(Lt)+'·cos'+ph+'° + '+WS+'·ω<sub>s</sub> → ω<sub>s</sub> = <b>'+nf(om)+' rad/s</b>.','Düşey bileşen korunur: L<sub>ilk</sub> = L<sub>t</sub>cosφ + I<sub>s</sub>ω<sub>s</sub>. φ = 180° ise cos = −1.',function(){Wsolved=true})}
+var Wsolved=false,Wshow=false;
+function syncW(){ui();buildW()}
+function newW(){var c=[];[1,2].forEach(function(i){[10,20,30,40].forEach(function(w){[60,90,120,180].forEach(function(p){[4,5,6,8,10,12,15,20].forEach(function(s){var om=i*w*(1-cosA(p))/s;if(Math.abs(om*2-Math.round(om*2))<1e-9&&om>=1&&om<=30)c.push([i,w,p,s])})})})});
+ var s=pick(c);WI=s[0];WW=s[1];WP=s[2];WS=s[3];wFl=false;syncW()}
+
+/* ================= 4) ÇUBUK + SAPLANAN TOP ================= */
+var CM=3,CL=2,Cm=1,CV=6,CD=2,cph=0,cby=330,cth=0,Cshow=false,Csolved=false,PVX=190,PVY=170,CS=70;
+function cI(){return CM*CL*CL/3}
+function cOm(){return Cm*CV*CD/(cI()+Cm*CD*CD)}
+function cReset(){cph=0;cby=330;cth=0}
+function cStep(dt){if(cph===1){cby-=(60+CV*10)*dt;if(cby<=PVY){cby=PVY;cph=2}}else if(cph===2){cth+=Math.min(cOm(),5)*dt*0.5}}
+function drawC(){
+bg();var i;ctx.fillStyle='rgba(255,255,255,.06)';ctx.fillRect(0,0,W,H);
+ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;for(i=0;i<W;i+=40)line(i,0,i,H,'rgba(255,255,255,.06)',1);for(i=0;i<H;i+=40)line(0,i,W,i,'rgba(255,255,255,.06)',1);
+var bx=PVX+CD*CS,by=cph<2?cby:PVY;
+ctx.save();ctx.translate(PVX,PVY);ctx.rotate(-cth);
+ctx.fillStyle='#cfd9e4';rr(-8,-6,CL*CS+16,12,5);ctx.fill();
+if(cph===2)dot(CD*CS,0,8+3*Cm,'#ffe066','#a07d00');
+ctx.restore();
+dot(PVX,PVY,7,'#d62828','#fff');lbl('eksen',PVX-12,PVY+26,'#ffb0aa','right');
+if(cph<2){dot(bx,by,8+3*Cm,'#ffe066','#a07d00');if(cph===0){arrow(bx,by,bx,by-CV*6-10,'#7ee787',5);lbl('v = '+CV+' m/s',bx+16,by-CV*3,'#7ee787','left')}}
+line(PVX,PVY+34,bx,PVY+34,'rgba(255,224,102,.8)',3);lbl('d = '+nf(CD)+' m',(PVX+bx)/2,PVY+56,'#ffe066');
+lbl('üstten görünüş (sürtünmesiz masa)',W-12,26,'#bfe6ff','right');
+var L=Cm*CV*CD,I=cI()+Cm*CD*CD;
+if(cph===2)lbl('ω = '+nf(cOm())+' rad/s',470,H-40,'#7cc4ff');
+lbl('L = m·v·d = '+nf(L),16,H-40,'#7ee787','left');
+if(!touched.C)ring(PVX+CD*CS,PVY,'Dokun: çarpma noktası',W/2,72)}
+function cText(){var L=Cm*CV*CD,Ir=cI(),I=Ir+Cm*CD*CD,om=cOm(),K1=0.5*Cm*CV*CV,K2=0.5*I*om*om;
+ return 'Çubuk (ucundan): I = ⅓ML² = ⅓·'+CM+'·'+CL+'² = <b>'+nf(Ir)+'</b> kg·m²<br>L<sub>önce</sub> = m·v·d = '+Cm+'·'+CV+'·'+nf(CD)+' = <b>'+nf(L)+'</b> → I<sub>toplam</sub> = '+nf(Ir)+' + '+Cm+'·'+nf(CD)+'² = '+nf(I)+' → <b>ω = '+nf(om)+' rad/s</b><br>K: '+nf(K1)+' J → '+nf(K2)+' J (kayıp ısıya). Yapışmalı çarpışmada L korunur, K korunmaz.'}
+function cPointer(p){if(cph!==0)return;CD=clamp(Math.round((p[0]-PVX)/CS*2)/2,0.5,CL);syncC()}
+function buildC(){Csolved=false;Cshow=false;if(CD>CL)CD=CL;var d=CD,om=cOm(),L=Cm*CV*d;
+ var q='Sürtünmesiz yatay masada, bir ucundan sabit eksene bağlı, kütlesi <b>M = '+CM+' kg</b> ve boyu <b>L = '+CL+' m</b> olan homojen çubuk duruyor. Kütlesi <b>m = '+Cm+' kg</b> olan top <b>v = '+CV+' m/s</b> hızla çubuğa dik gelip '+(d===CL?'serbest ucuna':'eksenden '+nf(d)+' m uzaktaki noktasına')+' saplanıyor. Çubuk + top kaç rad/s ile döner? (⅓ML²)';
+ setQuizFromVals('C',q,[L/(cI()),Cm*CV/(CM+Cm),L/(Cm*d*d),om*2,om+1],om,wFmt,'L<sub>önce</sub> = m·v·d = '+nf(L)+'. I = ⅓ML² + m·d² = '+nf(cI())+' + '+nf(Cm*d*d)+' = '+nf(cI()+Cm*d*d)+'. ω = L/I = <b>'+nf(om)+' rad/s</b>.','Çarpışmada eksene göre açısal momentum korunur: m·v·d = (⅓ML² + m·d²)·ω.',function(){Csolved=true})}
+function syncC(){cReset();ui();buildC()}
+function newC(){var c=[];[3,6,9].forEach(function(M){[1,2].forEach(function(L){[1,2,3].forEach(function(m){for(var v=2;v<=20;v++){var om=m*v*L/(M*L*L/3+m*L*L);if(isInt(om*2)&&om>=1&&om<=12)c.push([M,L,m,v])}})})});
+ var s=pick(c);CM=s[0];CL=s[1];Cm=s[2];CV=s[3];CD=CL;syncC()}
+
+/* ================= 5) YÖRÜNGE (KEPLER) ================= */
+var YR=3,YM=0,Yshow=false,Ysolved=false,YQ={vp:30,k:3},SX=470,SY=190,YS=80;
+function yEl(){var a=(1+YR)/2,e=(YR-1)/(YR+1);return{a:a,e:e,b:a*Math.sqrt(1-e*e)}}
+function yE(M,e){var E=M,i;for(i=0;i<30;i++)E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return E}
+function yPos(M){var o=yEl(),E=yE(M,o.e);return[o.a*(Math.cos(E)-o.e),o.b*Math.sin(E)]}
+function yStep(dt){YM+=dt*6.283/9}
+function drawY(){
+bg();var o=yEl(),i;
+ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(SX-o.a*o.e*YS,SY,o.a*YS,o.b*YS,0,0,6.283);ctx.stroke();
+function wedge(M0,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(SX,SY);var n=14;for(i=0;i<=n;i++){var p=yPos(M0+(i/n)*0.5-0.25);ctx.lineTo(SX+p[0]*YS,SY-p[1]*YS)}ctx.closePath();ctx.fill()}
+wedge(0,'rgba(255,224,102,.45)');wedge(Math.PI,'rgba(124,196,255,.45)');
+dot(SX,SY,14,'#ffb02e','#ff7a00');
+var p=yPos(YM),px=SX+p[0]*YS,py=SY-p[1]*YS;
+dot(px,py,9,'#7ee787','#2a9d4a');
+var r=Math.hypot(p[0],p[1]),vr=Math.sqrt((2/r-1/o.a)/(2-1/o.a));
+var tx=-o.b*Math.sin(yE(YM,o.e)),ty=o.b*Math.cos(yE(YM,o.e)),tn=Math.hypot(tx,ty)||1;
+arrow(px,py,px+tx/tn*vr*40,py-ty/tn*vr*40,'#ff9d3d',5);
+lbl('r = '+nf(Math.round(r*100)/100)+' rp',px,py-18,'#fff');
+lbl('v = '+nf(Math.round(vr*100)/100)+' vp',px,py+30,'#ff9d3d');
+lbl('Güneş',SX,SY+36,'#ffd9a8');
+lbl('yakın: hızlı',SX+YS-6,SY+66,'#ffe066','center');lbl('uzak: yavaş',SX-YR*YS,SY+66,'#7cc4ff','center');
+lbl('r·v = '+nf(Math.round(r*vr*100)/100)+' (sabit)',16,28,'#7ee787','left');
+if(!touched.Y)ring(SX-YR*YS,SY,'Sola sürükle: yörünge uzasın',W/2,H-14)}
+function yText(){var o=yEl(),p=yPos(YM),r=Math.hypot(p[0],p[1]),vr=Math.sqrt((2/r-1/o.a)/(2-1/o.a));
+ return 'En yakın: r<sub>p</sub> = 1, en uzak: r<sub>a</sub> = <b>'+nf(YR)+'</b> r<sub>p</sub> → v<sub>a</sub> = v<sub>p</sub>·r<sub>p</sub>/r<sub>a</sub> = <b>'+nf(Math.round(100/YR)/100)+'</b> v<sub>p</sub><br>Şimdi: r = '+nf(Math.round(r*100)/100)+' → v = '+nf(Math.round(vr*100)/100)+' v<sub>p</sub> ve r·v = '+nf(Math.round(r*vr*100)/100)+' (açısal momentum sabit)<br>Sarı ve mavi dilimlerin alanı eşit (aynı sürede taranır): Kepler’in 2. yasası.'}
+function yPointer(p){if(p[0]<SX-30){YR=clamp(Math.round((SX-p[0])/YS*2)/2,1,5);syncY()}}
+function buildY(){Ysolved=false;Yshow=false;var k=YR,va=pick([4,6,8,10]);if(k===1){$('qY').innerHTML='Yörünge daire: r<sub>a</sub> = r<sub>p</sub>. Sola sürükleyip yörüngeyi uzat, sonra soruyu çöz.';$('oY').innerHTML='';$('fY').textContent='';QS.Y=null;return}
+ YQ.k=k;YQ.va=va;var vp=k*va,rp=pick([2,3,4]);
+ var q='Bir kuyruklu yıldız Güneş çevresinde eliptik yörüngede dolanıyor. Güneş’e en yakın noktada (r<sub>p</sub> = <b>'+rp+'</b> birim) hızı <b>'+nf(vp)+' km/s</b>. En uzak noktadaki uzaklığı r<sub>a</sub> = <b>'+nf(k*rp)+'</b> birim. O noktadaki hızı kaç km/s?';
+ setQuizFromVals('Y',q,[vp,vp*k,va*k,va*2,va+2],va,function(v){return nf(v)+' km/s'},'Merkezî kuvvet → L sabit: m·v<sub>p</sub>·r<sub>p</sub> = m·v<sub>a</sub>·r<sub>a</sub> → v<sub>a</sub> = '+nf(vp)+'·'+rp+'/'+nf(k*rp)+' = <b>'+nf(va)+' km/s</b>.','Yakında hızlı, uzakta yavaş: v·r sabit. Uzaklık '+nf(k)+' kat artarsa hız '+nf(k)+' kat azalır.',function(){Ysolved=true})}
+function syncY(){ui();buildY()}
+function newY(){YR=pick([2,2.5,3,4,5]);syncY()}
+
+/* ================= 6) İPLE ÇEKİLEN CİSİM ================= */
+var IM=1,IR1=3,IR2=1,IW=2,iR=3,iTar=3,iTh=0,IL=0,Ishow=false,Isolved=false;
+function iRe(){IL=IM*IR1*IR1*IW}
+function iOm(r){return IL/(IM*r*r)}
+function iStep(dt){var d=iTar-iR;if(Math.abs(d)>0.002)iR+=Math.min(Math.abs(d),1.0*dt)*(d>0?1:-1);else iR=iTar;iTh+=iOm(iR)*dt*0.7}
+function drawI(){
+bg();var cx=220,cy=165,S=32,om=iOm(iR),x=cx+iR*S*Math.cos(iTh),y=cy+iR*S*Math.sin(iTh);
+ctx.fillStyle='#3a3f47';ctx.beginPath();ctx.arc(cx,cy,4*S+20,0,6.283);ctx.fill();
+ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(126,231,135,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,IR1*S,0,6.283);ctx.stroke();ctx.strokeStyle='rgba(255,224,102,.8)';ctx.beginPath();ctx.arc(cx,cy,IR2*S,0,6.283);ctx.stroke();ctx.setLineDash([]);
+var tl=Math.min(om*0.12,1.6);ctx.strokeStyle='rgba(255,224,102,.3)';ctx.lineWidth=9;ctx.beginPath();ctx.arc(cx,cy,iR*S,iTh-tl,iTh);ctx.stroke();
+line(cx,cy,x,y,'#e8e8e8',3);dot(cx,cy,8,'#111','#bbb');dot(x,y,8+3*IM,'#ffe066','#a07d00');
+var hy=cy+4*S+24;line(cx,cy,cx,hy,'#aaa',2);dot(cx,hy,8,'#ff9d96');arrow(cx+26,hy-14,cx+26,hy+16,'#ff9d96',5);lbl('ipi çek',cx+36,hy+8,'#ff9d96','left');
+lbl('r = '+nf(iR)+' m',cx,28,'#fff');
+var v=om*iR,Tn=IM*om*om*iR,K=0.5*IM*v*v,X=480,bw=140;
+bar(X,52,bw,1,'#7ee787','L',nf(IL)+' (sabit)');
+bar(X,110,bw,om/(IL/(IM*0.25)),'#7cc4ff','ω',nf(om)+' rad/s');
+bar(X,168,bw,v/(IL/(IM*0.5)),'#ffe066','v',nf(v)+' m/s');
+bar(X,226,bw,Tn/(IL*IL/(IM*Math.pow(0.5,3))),'#ff9d3d','T',nf(Math.round(Tn*10)/10)+' N');
+if(!touched.I)ring(x,y,'Dokun, sürükle: ipi çek',480,H-16)}
+function iText(){var om=iOm(iR),v=om*iR,Tn=IM*om*om*iR,K=0.5*IM*v*v,K1=0.5*IM*Math.pow(iOm(IR1)*IR1,2);
+ return 'L = m·r²·ω = '+IM+'·'+IR1+'²·'+IW+' = <b>'+nf(IL)+'</b> (ip kuvveti merkezden geçer → tork yok)<br>r = '+nf(iR)+' m: ω = L/(mr²) = <b>'+nf(om)+' rad/s</b>, v = ωr = <b>'+nf(v)+' m/s</b>, ip gerilmesi T = mω²r = '+nf(Math.round(Tn*10)/10)+' N<br>K = ½mv² = '+nf(K)+' J (başta '+nf(K1)+' J): ipi çeken kişi iş yapar.'}
+function iPointer(p){iR=iTar=clamp(Math.round(Math.hypot(p[0]-220,p[1]-165)/32*2)/2,0.5,4)}
+function buildI(){Isolved=false;Ishow=false;iRe();var w2=IW*IR1*IR1/(IR2*IR2),v1=IW*IR1,v2=v1*IR1/IR2,type=(IR1!==IR2&&Math.random()<0.5)?'v':'w';
+ var q='Sürtünmesiz yatay masada, kütlesi <b>'+IM+' kg</b> olan cisim, masadaki delikten geçen bir ipin ucuna bağlı ve <b>r₁ = '+IR1+' m</b> yarıçaplı çembersel yörüngede <b>ω₁ = '+IW+' rad/s</b> ile dönüyor. İp aşağıdan yavaşça çekilerek yarıçap <b>r₂ = '+IR2+' m</b> yapılıyor. '+(type==='v'?'Cismin yeni çizgisel hızı v₂ kaç m/s olur?':'Cismin yeni açısal hızı ω₂ kaç rad/s olur?');
+ if(type==='v')setQuizFromVals('I',q,[v1,v1*IR1*IR1/(IR2*IR2),v1*IR2/IR1,w2,v2+2],v2,function(v){return nf(v)+' m/s'},'L = m·v·r sabit → v₂ = v₁·r₁/r₂. v₁ = ω₁r₁ = '+nf(v1)+' → v₂ = '+nf(v1)+'·'+IR1+'/'+IR2+' = <b>'+nf(v2)+' m/s</b>.','İp kuvveti eksenden geçer, tork yok: m·v·r sabit.',function(){Isolved=true});
+ else setQuizFromVals('I',q,[IW,IW*IR1/IR2,IW*IR2/IR1,v2,w2+2],w2,wFmt,'L = m·r²·ω sabit → ω₂ = ω₁·(r₁/r₂)² = '+nf(IW)+'·('+IR1+'/'+IR2+')² = <b>'+nf(w2)+' rad/s</b>.','L = m·r²·ω sabit. Yarıçap yarıya inerse ω dört katına çıkar.',function(){Isolved=true})}
+function syncI(){iR=iTar=IR1;ui();buildI()}
+function newI(){var c=[];[1,2,3,4].forEach(function(m){[2,3,4].forEach(function(r1){[1,2,3].forEach(function(r2){if(r2>=r1)return;[1,2,3,4].forEach(function(w){var w2=w*r1*r1/(r2*r2);if(isInt(w2)&&w2<=36&&isInt(w*r1*r1/(r2*r2)))c.push([m,r1,r2,w])})})})});
+ var s=pick(c);IM=s[0];IR1=s[1];IR2=s[2];IW=s[3];syncI()}
+
+/* ================= 7) EYLEMSİZLİK MOMENTLERİ ================= */
+var SH={ring:{n:'Halka',f:1,v:'R',fs:'mR²'},disk:{n:'Disk',f:0.5,v:'R',fs:'½mR²'},sphere:{n:'Küre',f:0.4,v:'R',fs:'⅖mR²'},rodC:{n:'Çubuk (orta)',f:1/12,v:'L',fs:'1⁄12 mL²'},rodE:{n:'Çubuk (uç)',f:1/3,v:'L',fs:'⅓mL²'}};
+var ES='disk',EM=2,ER=3,EW=4,Eth=0,Eshow=false,Esolved=false;
+function eI(s,m,r){return SH[s].f*m*r*r}
+function eStep(dt){Eth+=EW*dt*0.5}
+function drawE(){
+bg();var cx=250,cy=185,S=30,k=SH[ES],R=ER*S,i;
+if(ES==='ring'){ctx.strokeStyle='#ffb36b';ctx.lineWidth=14;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.stroke();dot(cx+R*Math.cos(Eth),cy+R*Math.sin(Eth),8,'#fff')}
+else if(ES==='disk'){ctx.fillStyle='#3c8fc4';ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();for(i=0;i<4;i++)line(cx,cy,cx+R*Math.cos(Eth+i*Math.PI/2),cy+R*Math.sin(Eth+i*Math.PI/2),'rgba(255,255,255,.6)',3)}
+else if(ES==='sphere'){var g=ctx.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);g.addColorStop(0,'#9be0b0');g.addColorStop(1,'#1f7a4a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();line(cx,cy-R,cx,cy+R,'rgba(255,255,255,.5)',3);for(i=0;i<3;i++){var yy=cy-R*0.55+i*R*0.55,rw=Math.sqrt(Math.max(R*R-(yy-cy)*(yy-cy),0));dot(cx+rw*Math.cos(Eth+i*1.3),yy,6,'#fff')}}
+else{var Lp=ER*S*1.7,off=ES==='rodC'?Lp/2:0;ctx.save();ctx.translate(cx,cy);ctx.rotate(Eth);ctx.fillStyle='#cfd9e4';rr(-off-6,-7,Lp+12,14,6);ctx.fill();ctx.restore();dot(cx,cy,7,'#d62828','#fff')}
+dot(cx,cy,4,'#d62828');
+var I=eI(ES,EM,ER),L=I*EW,K=0.5*I*EW*EW;
+lbl(k.n+': I = '+k.fs.replace('mL²','m·L²').replace('mR²','m·R²'),16,28,'#fff','left');
+lbl('I = '+nf(Math.round(I*100)/100)+' kg·m²',16,56,'#ffe066','left');
+lbl('L = Iω = '+nf(Math.round(L*100)/100),16,84,'#7ee787','left');
+lbl('K = ½Iω² = '+nf(Math.round(K*100)/100)+' J',16,112,'#ff9d3d','left');
+if(!touched.E)ring(cx+R*Math.cos(Eth),cy+R*Math.sin(Eth),'Sürükle: ω değişir. Aşağıdan şekil seç',W/2,H-14)}
+function eText(){var k=SH[ES],I=eI(ES,EM,ER),v=k.v;
+ return k.n+': I = '+k.fs+' = '+(k.f===1?'':k.f===0.5?'½·':k.f===0.4?'⅖·':k.f===1/3?'⅓·':'1⁄12·')+EM+'·'+ER+'² = <b>'+nf(Math.round(I*100)/100)+'</b> kg·m² ('+v+' = '+ER+' m)<br>L = I·ω = '+nf(Math.round(I*100)/100)+' · '+EW+' = <b>'+nf(Math.round(I*EW*100)/100)+'</b> kg·m²/s'}
+function ePointer(p){EW=clamp(Math.round(1+9*p[0]/W),1,10);syncE()}
+function buildE(){Esolved=false;Eshow=false;var k=SH[ES],I=eI(ES,EM,ER),type=(window.__etype=Math.random()<0.6?'I':'L');
+ var rn=k.v==='R'?'yarıçapı':'boyu',desc=ES==='ring'?'ince halkanın':ES==='disk'?'homojen diskin':ES==='sphere'?'içi dolu homojen kürenin':ES==='rodC'?'homojen çubuğun orta noktasından geçen eksene göre':'homojen çubuğun bir ucundan geçen eksene göre';
+ var q=type==='I'?'Kütlesi <b>'+EM+' kg</b>, '+rn+' <b>'+ER+' m</b> olan '+desc+' '+(ES.indexOf('rod')===0?'':'merkezinden geçen dik eksene göre ')+'eylemsizlik momenti kaç kg·m²?':'Kütlesi <b>'+EM+' kg</b>, '+rn+' <b>'+ER+' m</b> olan '+desc+' '+(ES.indexOf('rod')===0?'':'merkezinden geçen dik eksene göre ')+'<b>ω = '+EW+' rad/s</b> ile dönüyor. Açısal momentumu kaç kg·m²/s?';
+ var mult=type==='I'?1:EW,cands=Object.keys(SH).map(function(s){return eI(s,EM,ER)*mult}).filter(function(v){return v!==I*mult});
+ setQuizFromVals('E',q,cands.concat([I*mult*2]),I*mult,function(v){return nf(Math.round(v*100)/100)+(type==='I'?' kg·m²':' kg·m²/s')},'I = '+k.fs+' = '+nf(Math.round(I*100)/100)+' kg·m²'+(type==='I'?'.':'. L = I·ω = '+nf(Math.round(I*EW*100)/100)+'.')+' Cevap: <b>'+nf(Math.round(I*mult*100)/100)+'</b>.','Önce şekle uygun formülü seç: halka mR², disk ½mR², küre ⅖mR², çubuk ortadan 1⁄12 mL², uçtan ⅓mL².',function(){Esolved=true})}
+function syncE(){ui();buildE()}
+var EMASS={ring:[1,2,3,4,5,6],disk:[2,4,6,8,10],sphere:[5,10],rodC:[6,12],rodE:[3,6,9,12]};
+function newE(){ES=pick(Object.keys(SH));EM=pick(EMASS[ES]);ER=pick([1,2,3,4]);EW=rnd(2,9);syncE()}
+
+/* ================= ORTAK ================= */
+var HINTS={T:'👆 Patencinin çevresine dokun veya sürükle: kollar açılır/kapanır. Soruyu çöz, “Kolları çek” ile doğrula.',
+D:'👆 Ekrana dokun: sağa-sola hız, aşağı-yukarı halkanın kütlesi. “Halkayı bırak” ile dönüşü izle.',
+W:'👆 Yeşil oku sürükle ya da φ’yi ayarla: tekerleği çevir. Tabure ne yöne döner?',
+C:'👆 Ekrana dokun: topun çarpacağı yeri seç (eksene uzaklık). “Fırlat” ile izle.',
+Y:'👆 Gezegenin solundaki boş alana dokun, sürükle: yörünge uzar. Sarı ve mavi alanlar eşit!',
+I:'👆 Cismin çevresine dokun, sürükle: ipi çek ya da bırak. Yarıçap küçülünce ne olur?',
+E:'👆 Alttan şekli seç, ekrana dokunup sürükle: ω değişir. I ve L anında hesaplanır.'};
+function ui(){
+$('tw').value=TW1;$('tm').value=TM;$('tr1').value=TR1;$('tr2').value=TR2;$('vTW').textContent=TW1+' rad/s';$('vTM').textContent=TM+' kg';$('vTR1').textContent=TR1+' m';$('vTR2').textContent=TR2+' m';
+$('dM').value=DM;$('dm').value=Dm;$('dw').value=DW;$('vDM').textContent=DM+' kg';$('vDm').textContent=Dm+' kg';$('vDW').textContent=DW+' rad/s';
+$('ww').value=WW;$('wi').value=WI;$('ws').value=WS;$('wp').value=Math.round(WP);$('vWW').textContent=WW+' rad/s';$('vWI').textContent=WI+' kg·m²';$('vWS').textContent=WS+' kg·m²';$('vWP').textContent=Math.round(WP)+'°';
+$('cM').value=CM;$('cL').value=CL;$('cm').value=Cm;$('cv').value=CV;$('vCM').textContent=CM+' kg';$('vCL').textContent=CL+' m';$('vCm').textContent=Cm+' kg';$('vCV').textContent=CV+' m/s';
+$('yr').value=YR;$('vYR').textContent=nf(YR)+' r_p';
+$('im').value=IM;$('ir1').value=IR1;$('iw').value=IW;$('ir2').value=IR2;$('vIM').textContent=IM+' kg';$('vIR1').textContent=IR1+' m';$('vIW').textContent=IW+' rad/s';$('vIR2').textContent=IR2+' m';
+$('em').value=EM;$('er').value=ER;$('ew').value=EW;$('vEM').textContent=EM+' kg';$('vER').textContent=ER+' m';$('vEW').textContent=EW+' rad/s';
+[].forEach.call($('shp').children,function(b){b.className='b'+(b.getAttribute('data-s')===ES?'':' alt')});
+$('hint').textContent=HINTS[mode]}
+var SND={T:'acisal-ses-1.m4a',D:'acisal-ses-2.m4a',W:'acisal-ses-3.m4a',C:'acisal-ses-4.m4a',Y:'acisal-ses-5.m4a',I:'acisal-ses-6.m4a',E:'acisal-ses-7.m4a'};
+var au=null,playing=false;
+function stopAudio(){if(au){try{au.pause()}catch(e){}au=null}playing=false;$('snd').textContent='🔊 Dinle'}
+function sndFail(f){stopAudio();$('hint').textContent='🔇 Ses dosyası ('+f+') bulunamadı. Dosyayı GitHub’a bu adla yükle.'}
+$('snd').onclick=function(){if(playing){stopAudio();return}
+ var f=SND[mode],a=new Audio(f);au=a;a.onended=stopAudio;a.onerror=function(){sndFail(f)};
+ var pr=a.play();if(pr&&pr.then)pr.then(function(){playing=true;$('snd').textContent='⏹ Durdur'}).catch(function(){sndFail(f)})};
+var BUILD={T:buildT,D:buildD,W:buildW,C:buildC,Y:buildY,I:buildI,E:buildE};
+function setMode(m){stopAudio();mode=m;var k;for(k in PAN)$(PAN[k]).hidden=(k!==m);[].forEach.call($('tabs').children,function(b){b.className=b.getAttribute('data-m')===m?'on':''});prev='';
+ if(!QS[m]){if(m==='T')newT();else if(m==='D')newD();else if(m==='W')newW();else if(m==='C')newC();else if(m==='Y')newY();else if(m==='I')newI();else newE()}
+ ui()}
+[].forEach.call($('tabs').children,function(b){b.onclick=function(){setMode(b.getAttribute('data-m'))}});
+var shpBox=$('shp');Object.keys(SH).forEach(function(s){var b=document.createElement('button');b.className='b alt';b.setAttribute('data-s',s);b.textContent=SH[s].n;b.onclick=function(){touched.E=true;ES=s;EM=pick(EMASS[s]);syncE()};shpBox.appendChild(b)});
+[10,20,30,40].forEach(function(){});
+/* T */
+['tw','tm','tr1','tr2'].forEach(function(i){$(i).addEventListener('input',function(){TW1=+$('tw').value;TM=+$('tm').value;TR1=+$('tr1').value;TR2=+$('tr2').value;touched.T=true;tR=tTar=TR1;tRe();ui();buildT()})});
+$('tPull').onclick=function(){touched.T=true;tR=tTar=TR1;tTar=TR2};
+$('tOpen').onclick=function(){touched.T=true;tTar=TR1};
+$('tNew').onclick=function(){touched.T=true;newT()};
+$('tShow').onclick=function(){Tshow=true;var I1=tI(TR1),I2=tI(TR2);$('fT').textContent='Cevap: '+nf(TW1*I1/I2)+' rad/s'};
+/* D */
+['dM','dm','dw'].forEach(function(i){$(i).addEventListener('input',function(){DM=+$('dM').value;Dm=+$('dm').value;DW=+$('dw').value;touched.D=true;dReset();ui();buildD()})});
+$('dGo').onclick=function(){touched.D=true;if(dph===0){dph=1;dy=0;dvy=0}};
+$('dReset').onclick=function(){dReset()};
+$('dNew').onclick=function(){touched.D=true;newD()};
+$('dShow').onclick=function(){$('fD').textContent='Cevap: '+nf(dW2())+' rad/s'};
+/* W */
+['ww','wi','ws','wp'].forEach(function(i){$(i).addEventListener('input',function(){WW=+$('ww').value;WI=+$('wi').value;WS=+$('ws').value;WP=+$('wp').value;wFl=false;touched.W=true;syncW()})});
+var wang=$('wang');[0,60,90,120,180].forEach(function(a){var b=document.createElement('button');b.className='b alt';b.textContent=a+'°';b.onclick=function(){touched.W=true;WP=a;wFl=false;syncW()};wang.appendChild(b)});
+$('wFlip').onclick=function(){touched.W=true;WP=0;wFl=true;syncW()};
+$('wReset').onclick=function(){WP=0;wFl=false;wth=0;syncW()};
+$('wNew').onclick=function(){touched.W=true;newW()};
+$('wShow').onclick=function(){if(WP>0)$('fW').textContent='Cevap: '+nf(wOm())+' rad/s'};
+/* C */
+['cM','cL','cm','cv'].forEach(function(i){$(i).addEventListener('input',function(){CM=+$('cM').value;CL=+$('cL').value;Cm=+$('cm').value;CV=+$('cv').value;if(CD>CL)CD=CL;touched.C=true;syncC()})});
+$('cGo').onclick=function(){touched.C=true;cReset();cph=1};
+$('cReset').onclick=function(){cReset()};
+$('cNew').onclick=function(){touched.C=true;newC()};
+$('cShow').onclick=function(){$('fC').textContent='Cevap: '+nf(cOm())+' rad/s'};
+/* Y */
+$('yr').addEventListener('input',function(){YR=+$('yr').value;touched.Y=true;syncY()});
+$('yCirc').onclick=function(){touched.Y=true;YR=1;syncY()};
+$('y2').onclick=function(){touched.Y=true;YR=2;syncY()};
+$('y4').onclick=function(){touched.Y=true;YR=4;syncY()};
+$('yNew').onclick=function(){touched.Y=true;newY()};
+$('yShow').onclick=function(){if(YR>1)$('fY').textContent='Cevap: '+nf(YQ.va)+' km/s'};
+/* I */
+['im','ir1','iw','ir2'].forEach(function(i){$(i).addEventListener('input',function(){IM=+$('im').value;IR1=+$('ir1').value;IW=+$('iw').value;IR2=+$('ir2').value;touched.I=true;syncI()})});
+$('iPull').onclick=function(){touched.I=true;iR=iTar=IR1;iTar=IR2};
+$('iOpen').onclick=function(){touched.I=true;iTar=IR1};
+$('iNew').onclick=function(){touched.I=true;newI()};
+$('iShow').onclick=function(){$('fI').textContent='Cevap: ω₂ = '+nf(IW*IR1*IR1/(IR2*IR2))+' rad/s, v₂ = '+nf(IW*IR1*IR1/IR2)+' m/s'};
+/* E */
+['em','er','ew'].forEach(function(i){$(i).addEventListener('input',function(){EM=+$('em').value;ER=+$('er').value;EW=+$('ew').value;touched.E=true;syncE()})});
+$('eNew').onclick=function(){touched.E=true;newE()};
+$('eShow').onclick=function(){var I=eI(ES,EM,ER);$('fE').textContent='Cevap: I = '+nf(Math.round(I*100)/100)+' kg·m², L = '+nf(Math.round(I*EW*100)/100)+' kg·m²/s'};
+
+function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+function hit(e){var p=pt(e);touched[mode]=true;
+ if(mode==='T')tPointer(p);else if(mode==='D')dPointer(p);else if(mode==='W')wPointer(p);else if(mode==='C')cPointer(p);else if(mode==='Y')yPointer(p);else if(mode==='I')iPointer(p);else ePointer(p)}
+cv.addEventListener('pointerdown',function(e){drag=true;hit(e)});
+cv.addEventListener('pointermove',function(e){if(drag)hit(e)});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){drag=false})});
+function loop(){
+var n=performance.now(),dt=Math.min(0.05,(n-last)/1000);last=n;T+=dt;
+ctx.clearRect(0,0,W,H);var s='';
+if(mode==='T'){tStep(dt);drawT();s=tText()}
+else if(mode==='D'){dStep(dt);drawD();s=dText()}
+else if(mode==='W'){wStep(dt);drawW();s=wText()}
+else if(mode==='C'){cStep(dt);drawC();s=cText()}
+else if(mode==='Y'){yStep(dt);drawY();s=yText()}
+else if(mode==='I'){iStep(dt);drawI();s=iText()}
+else{eStep(dt);drawE();s=eText()}
+if(n-lastTxt>120){lastTxt=n;if(s!==prev){$('out').innerHTML=s;prev=s}}
+requestAnimationFrame(loop)}
+newT();ui();setMode('T');
+loop();
+window.__am={QS:QS,setMode:setMode,get:function(){return{mode:mode,TW1:TW1,TM:TM,TR1:TR1,TR2:TR2,TI0:TI0,DM:DM,Dm:Dm,DW:DW,WW:WW,WI:WI,WS:WS,WP:WP,CM:CM,CL:CL,Cm:Cm,CV:CV,CD:CD,YR:YR,YQ:YQ,IM:IM,IR1:IR1,IR2:IR2,IW:IW,ES:ES,EM:EM,ER:ER,EW:EW,etype:window.__etype,score:score,total:total}},calc:{w2T:function(){return TW1*tI(TR1)/tI(TR2)},w2D:dW2,wsW:wOm,wC:cOm,i:function(){return{w:IW*IR1*IR1/(IR2*IR2),v:IW*IR1*IR1/IR2}},E:function(){return eI(ES,EM,ER)}}};
+})();
+
+</script>
+</body>
+</html>
