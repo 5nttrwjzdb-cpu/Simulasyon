@@ -23,7 +23,7 @@ h1{font-size:1.25rem;line-height:1.2;margin:0}
 .tabs{display:contents}
 .tabs button,#snd{font:inherit;font-weight:bold;font-size:.7rem;line-height:1.1;white-space:nowrap;overflow:hidden;background:transparent;color:var(--text);border:2px solid var(--line);border-radius:8px;padding:7px 1px;cursor:pointer;min-width:0}
 .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-#snd{background:var(--accent);color:#fff;border-color:var(--accent)}
+#snd{background:#2e9e5b;color:#fff;border-color:#2e9e5b}
 .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .hint{margin:0 0 8px;font-size:.88rem;background:var(--bg);border-radius:6px;padding:6px 10px}
 canvas{width:min(100%,44vh);height:auto;display:block;margin:0 auto;border-radius:6px;background:#0a3a58;touch-action:none;cursor:crosshair}
@@ -50,6 +50,7 @@ button.b.alt{background:transparent;color:var(--text);border:1px solid var(--lin
 .yt{background:#d62828}.ig{background:#7b3fb0}
 [hidden]{display:none!important}
 @media (max-width:520px){.grid{gap:8px 10px}.grid label{font-size:.78rem}}
+button:active,.opt:active{transform:scale(.95);filter:brightness(.88)}button{-webkit-tap-highlight-color:rgba(11,110,153,.3);touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -446,6 +447,10 @@ $('yr').value=YR;$('vYR').textContent=nf(YR)+' r_p';
 $('im').value=IM;$('ir1').value=IR1;$('iw').value=IW;$('ir2').value=IR2;$('vIM').textContent=IM+' kg';$('vIR1').textContent=IR1+' m';$('vIW').textContent=IW+' rad/s';$('vIR2').textContent=IR2+' m';
 $('em').value=EM;$('er').value=ER;$('ew').value=EW;$('vEM').textContent=EM+' kg';$('vER').textContent=ER+' m';$('vEW').textContent=EW+' rad/s';
 [].forEach.call($('shp').children,function(b){b.className='b'+(b.getAttribute('data-s')===ES?'':' alt')});
+[].forEach.call($('wang').children,function(b){b.className='b'+(parseInt(b.textContent,10)===Math.round(WP)?'':' alt')});
+$('yCirc').className='b'+(YR<=1.001?'':' alt');$('y2').className='b'+(Math.abs(YR-2)<.001?'':' alt');$('y4').className='b'+(Math.abs(YR-4)<.001?'':' alt');
+$('tPull').className='b'+(tTar===TR2?'':' alt');$('tOpen').className='b'+(tTar===TR1?'':' alt');
+$('iPull').className='b'+(iTar===IR2?'':' alt');$('iOpen').className='b'+(iTar===IR1?'':' alt');
 $('hint').textContent=HINTS[mode]}
 var SND={T:'acisal-ses-1.m4a',D:'acisal-ses-2.m4a',W:'acisal-ses-3.m4a',C:'acisal-ses-4.m4a',Y:'acisal-ses-5.m4a',I:'acisal-ses-6.m4a',E:'acisal-ses-7.m4a'};
 var au=null,playing=false;
