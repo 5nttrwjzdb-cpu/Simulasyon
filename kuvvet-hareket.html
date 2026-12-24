@@ -118,7 +118,7 @@ body.fs #seg3{display:none}body.fs #fsQ .pn,body.fs #fsN .pn{display:block}body.
 <div class="seg3" id="seg3"><button data-p="pAyar" class="on">⚙ Ayar</button><button data-p="pSoru">❓ Soru</button><button data-p="pNeden">📖 Neden?</button><button class="alt" id="slow">🐢 ×1</button></div>
 </div>
 <h2 class="mh">Deney seç</h2>
-<div class="tabs" id="tabs"><button data-m="0" class="on">📦 Newton II (F = m·a)</button><button data-m="1">🧊 Sürtünmeli (kinetik/durgun)</button><button data-m="2">🔗 İple bağlı iki cisim</button><button data-m="3">🛗 Asansör ve tartı</button><button data-m="4">🎡 Atwood makarası</button><button data-m="5">🤝 Etki-tepki (temas)</button><button data-m="6">💥 Birbirini iten kütleler</button><button data-m="7">⛰ Eğik düzlemde temas</button></div>
+<div class="tabs" id="tabs"><button data-m="0" class="on">📦 Newton II (F = m·a)</button><button data-m="1">🧊 Sürtünmeli (kinetik/durgun)</button><button data-m="2">🔗 İple bağlı iki cisim</button><button data-m="3">🛗 Asansör ve tartı</button><button data-m="4">🎡 Atwood makarası</button><button data-m="5">🤝 Etki-tepki (temas)</button><button data-m="6">💥 Birbirini iten kütleler</button><button data-m="7">⛰ Eğik düzlemde temas</button><button data-m="8">🧪 Serbest laboratuvar</button></div>
 <div class="pn on" id="pAyar">
 <div id="out"></div>
 <p class="hint" id="hint"></p>
@@ -272,14 +272,16 @@ var CFG=[
  {n:'Atwood',s:[['Sol kütle m₁',.5,5,.5,2,' kg',1],['Sağ kütle m₂',.5,5,.5,3,' kg',1]],ex:'🔄 Cisim'},
  {n:'Etki-tepki (temas)',s:[['İten m₁',.5,5,.5,2,' kg',1],['İtilen m₂',.5,5,.5,3,' kg',1],['Kuvvet F',1,40,.5,10,' N',1]],ex:null},
  {n:'Birbirini iten',s:[['Sol kütle m₁',.5,5,.5,2,' kg',1],['Sağ kütle m₂',.5,5,.5,4,' kg',1],['İtme kuvveti F',2,20,1,8,' N',0]],ex:'💥 İt'},
- {n:'Eğik düzlemde temas',s:[['Eğim θ',15,50,1,30,'°',0],['Alttaki m₁',.5,5,.5,2,' kg',1],['Üstteki m₂',.5,5,.5,3,' kg',1],['μ₁ (alt)',0,.8,.05,.5,'',2],['μ₂ (üst)',0,.8,.05,.1,'',2]],ex:'🔄 Cisim'}];
+ {n:'Eğik düzlemde temas',s:[['Eğim θ',15,50,1,30,'°',0],['Alttaki m₁',.5,5,.5,2,' kg',1],['Üstteki m₂',.5,5,.5,3,' kg',1],['μ₁ (alt)',0,.8,.05,.5,'',2],['μ₂ (üst)',0,.8,.05,.1,'',2]],ex:'🔄 Cisim'},
+ {n:'Serbest laboratuvar',s:[['Kütle m',.5,10,.5,2,' kg',1],['Kuvvet F',0,80,1,10,' N',0],['Sürtünme μ',0,1,.05,.2,'',2]],ex:'🎯 Ancak'}];
+function isLab(){return mode===1||mode===8}
 var mode=0,S={run:true,slow:1,t:0,vals:[]},IP={sel:0};
 function V(i){return S.vals[i]}
 var X0=-2.1,X1=2.1;
 function ipInit(){var sel=IP.sel||0;IP={sel:sel,x:X0+.5,v:0,wait:.7,done:false,y:0,cut:false,t:0};if(mode===3)IP.y=V(1)>=0?0:2.6;if(mode===4)IP.y=0;if(mode===6){IP.x=0;IP.v1=0;IP.v2=0;IP.x1=0;IP.x2=0;IP.wait=1.3}if(mode===7){IP.s1=LR-1.3;IP.s2=LR-.4;IP.v1=0;IP.v2=0;IP.wait=.7}}
 function calc(){var o={};
  if(mode===0){var m=V(0),F=V(1);o.m=m;o.F=F;o.a=F/m;o.N=m*G;o.f=0}
- else if(mode===1){var m=V(0),F=V(1),mu=V(2);o.m=m;o.F=F;o.mu=mu;o.N=m*G;o.fmax=mu*m*G;o.stay=F<=o.fmax+1e-9;o.f=o.stay?F:o.fmax;o.a=o.stay?0:(F-o.fmax)/m;o.Fc=o.fmax}
+ else if(isLab()){var m=V(0),F=V(1),mu=V(2);o.m=m;o.F=F;o.mu=mu;o.N=m*G;o.fmax=mu*m*G;o.stay=F<=o.fmax+1e-9;o.f=o.stay?F:o.fmax;o.a=o.stay?0:(F-o.fmax)/m;o.Fc=o.fmax}
  else if(mode===2){var m1=V(0),m2=V(1),F=V(2);o.m1=m1;o.m2=m2;o.F=F;o.a=F/(m1+m2);o.T=m2*o.a;o.N1=m1*G;o.N2=m2*G;o.sel=IP.sel%2;o.m=o.sel?m2:m1;o.N=o.sel?o.N2:o.N1}
  else if(mode===3){var m=V(0),a=IP.cut?-G:V(1);o.m=m;o.a=a;o.N=Math.max(0,m*(G+a));o.read=o.N/G;o.cut=IP.cut}
  else if(mode===4){var m1=V(0),m2=V(1);o.m1=m1;o.m2=m2;o.a=(m2-m1)*G/(m1+m2);o.T=2*m1*m2*G/(m1+m2);o.sel=IP.sel%2;o.m=o.sel?m2:m1}
@@ -288,7 +290,7 @@ function calc(){var o={};
  else{var th=V(0)*PI/180,m1=V(1),m2=V(2),mu1=V(3),mu2=V(4),c=Math.cos(th),s=Math.sin(th);o.th=th;o.m1=m1;o.m2=m2;o.mu1=mu1;o.mu2=mu2;o.a1f=G*(s-mu1*c);o.a2f=G*(s-mu2*c);o.ac=G*s-(mu1*m1+mu2*m2)*G*c/(m1+m2);o.contact=o.a2f>o.a1f+1e-9;o.a=o.contact?o.ac:null;o.C=o.contact?Math.max(0,m1*(o.ac-G*s+mu1*G*c)):0;o.N1=m1*G*c;o.N2=m2*G*c;o.sel=IP.sel%2;o.m=o.sel?m2:m1;o.N=o.sel?o.N2:o.N1;o.Fp=o.m*G*s;o.Fn=o.N}
  return o}
 function stepE(dt){var o=calc();if(IP.done){IP.wait-=dt;if(IP.wait<=0)ipInit();return}if(IP.wait>0){IP.wait-=dt;return}IP.t+=dt;
- if(mode<=2){IP.v+=o.a*dt;IP.x+=IP.v*dt;if(IP.x>X1-.6){IP.done=true;IP.wait=1.4}}
+ if((mode<=2||mode===8)){IP.v+=o.a*dt;IP.x+=IP.v*dt;if(IP.x>X1-.6){IP.done=true;IP.wait=1.4}}
  else if(mode===3){var a=o.a;IP.v+=a*dt;IP.y+=IP.v*dt;if(IP.y>2.6||IP.y<0){IP.y=clampi(IP.y,0,2.6);IP.done=true;IP.wait=1.2}}
  else if(mode===4){IP.v+=o.a*dt;IP.y+=IP.v*dt;if(Math.abs(IP.y)>1.3){IP.done=true;IP.wait=1.4}}
  else if(mode===5){IP.v+=o.a*dt;IP.x+=IP.v*dt;if(IP.x>X1-1.6){IP.done=true;IP.wait=1.4}}
@@ -308,9 +310,9 @@ function groundDrawE(){var q=[P(-4.5,0,-2.2),P(4.5,0,-2.2),P(4.5,0,2.2),P(-4.5,0
 function scene(o){if(mode===7){sceneSlope(o);return}groundDraw();FP=null;
  if(mode===5){track();var h=.3,w1=.3+.05*V(0),w2=.3+.05*V(1),x1=IP.x,x2=x1+w1+w2+.02;blk(x2,0,w2,h,[240,150,70],'m₂ = '+fm(V(1),1)+' kg');blk(x1,0,w1,h,[90,170,255],'m₁ = '+fm(V(0),1)+' kg');FP={sets:[{at:[x1,h,0],w:w1,who:1},{at:[x2,h,0],w:w2,who:2}]};neon('a = F/(m₁+m₂) = '+fm(o.a,2)+' m/s²',360,24,'#9fd0ff','#4aa3ff');return}
  if(mode===6){track();var h=.3,w1=.3+.05*V(0),w2=.3+.05*V(1),x1=IP.x1-w1-.01,x2=IP.x2+w2+.01;blk(x1,0,w1,h,[90,170,255],'m₁ = '+fm(V(0),1)+' kg');blk(x2,0,w2,h,[240,150,70],'m₂ = '+fm(V(1),1)+' kg');FP={sets:[{at:[x1,h,0],w:w1,who:1},{at:[x2,h,0],w:w2,who:2}]};neon(o.pushing?'İTİYORLAR: etki = tepki':(IP.t<o.tau?'Hazır: it!':'İTME BİTTİ: sabit hızla ayrılıyorlar'),360,24,o.pushing?'#ffd84d':'#9fd0ff',o.pushing?'#ffb000':'#4aa3ff');var vp1=P(x1,h*2+.3,0),vp2=P(x2,h*2+.3,0);tag('v₁ = '+fm(Math.abs(IP.v1),2)+' m/s',vp1[0],vp1[1],'#fff');tag('v₂ = '+fm(Math.abs(IP.v2),2)+' m/s',vp2[0],vp2[1],'#fff');return}
- if(mode<=2){track();var h=.3;
-  if(mode<2){var w=.3+.05*V(0),x=IP.x;blk(x,0,w,h,[90,170,255],'m = '+fm(V(0),1)+' kg');FP={at:[x,h,0],w:w};
-   var fp=P(x+w,h,0);if(mode===1)neon(o.stay?'DURUYOR ✔ (F ≤ μ·N)':'HAREKET EDİYOR ✖',360,24,o.stay?'#59ff9a':'#ff9a5a',o.stay?'#33ff88':'#ff7a30');else neon('a = F/m = '+fm(o.a,2)+' m/s²',360,24,'#9fd0ff','#4aa3ff');
+ if((mode<=2||mode===8)){track();var h=.3;
+  if((mode<2||mode===8)){var w=.3+.05*V(0),x=IP.x;blk(x,0,w,h,[90,170,255],'m = '+fm(V(0),1)+' kg');FP={at:[x,h,0],w:w};
+   var fp=P(x+w,h,0);if(isLab())neon(o.stay?'DURUYOR ✔ (F ≤ μ·N)':'HAREKET EDİYOR ✖',360,24,o.stay?'#59ff9a':'#ff9a5a',o.stay?'#33ff88':'#ff7a30');else neon('a = F/m = '+fm(o.a,2)+' m/s²',360,24,'#9fd0ff','#4aa3ff');
    // hız göstergesi
    var vp=P(x,h*2+.35,0);tag('v = '+fm(IP.v,1)+' m/s',vp[0],vp[1],'#fff')}
   else{var w1=.3+.05*V(0),w2=.3+.05*V(1),x1=IP.x,x2=x1-w1-w2-.45;
@@ -351,7 +353,7 @@ function forcesFor(o){if(!FP)return null;var L=[],role='';FO_sets=null;
  var at=FP.at||(FP.sets&&FP.sets[0].at);
  if(mode===0){var m=o.m;F('F','F',[1,0,0],o.F,'Uygulanan kuvvet: cismi sağa çeker. Bileşke kuvvet bu: F_net = F.');F('mg','mg',[0,-1,0],m*G,'Ağırlık: Dünya’nın çekimi, aşağı.');F('N','N',[0,1,0],o.N,'Normal kuvvet: masanın tepkisi, mg ile dengelenir.');
   role='Düşeyde N = mg dengede. Yatayda bileşke F = m·a → a = F/m = '+fm(o.a,2)+' m/s². Kütle büyükse ivme küçük.'}
- else if(mode===1){var m=o.m;F('F','F',[1,0,0],o.F,'Uygulanan kuvvet sağa.');F('f','f',[-1,0,0],o.f,o.stay?'Durgun sürtünme: F ile aynı büyüklükte, zıt yönde. Cisim duruyor (f = F ≤ μ·N).':'Kinetik sürtünme: hareketi engeller. f = μ·N.');F('mg','mg',[0,-1,0],m*G,'Ağırlık.');F('N','N',[0,1,0],o.N,'Normal kuvvet: N = mg.');
+ else if(isLab()){var m=o.m;F('F','F',[1,0,0],o.F,'Uygulanan kuvvet sağa.');F('f','f',[-1,0,0],o.f,o.stay?'Durgun sürtünme: F ile aynı büyüklükte, zıt yönde. Cisim duruyor (f = F ≤ μ·N).':'Kinetik sürtünme: hareketi engeller. f = μ·N.');F('mg','mg',[0,-1,0],m*G,'Ağırlık.');F('N','N',[0,1,0],o.N,'Normal kuvvet: N = mg.');
   role=o.stay?'Cisim duruyor: f = F. Sürtünme F’yi tam dengeliyor, bileşke 0.':'Bileşke = F − μ·N = m·a → a = '+fm(o.a,2)+' m/s².'}
  else if(mode===2){var s=o.sel,m=o.m;if(s===0){F('F','F',[1,0,0],o.F,'Dışarıdan çekme kuvveti m₁’e uygulanıyor.');F('T','T',[-1,0,0],o.T,'İp gerilmesi m₁’i geri çeker (m₂’yi ileri çeker).')}else{F('T','T',[1,0,0],o.T,'İp gerilmesi: m₂’yi ileri çeker. T = m₂·a.')}
   F('mg','mg',[0,-1,0],m*G,'Ağırlık.');F('N','N',[0,1,0],o.N,'Normal kuvvet.');
@@ -416,7 +418,7 @@ function frame(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(S.run){var 
  draw();if(ts-ro>120){ro=ts;readout();updFx()}requestAnimationFrame(frame)}
 function readout(){var o=calc(),l1,l2,l3;
  if(mode===0){l1='<b>F_net</b> = F = '+fm(o.F,1)+' N (düşeyde N = mg dengeli)';l2='<b>a</b> = F/m = '+fm(o.a,2)+' m/s²';l3='Hız: <b>v</b> = a·t = '+fm(IP.v,1)+' m/s · Kütle 2 katına çıkarsa ivme yarıya düşer.'}
- else if(mode===1){l1='<b>N</b> = mg = '+fm(o.N,1)+' N · <b>f_max</b> = μ·N = '+fm(o.fmax,1)+' N · <b>F</b> = '+fm(o.F,1)+' N';l2=o.stay?'<b>Duruyor ✔</b> (F ≤ f_max): sürtünme f = F = '+fm(o.f,1)+' N':'<b>Hareket ✖</b> (F > f_max): a = (F − μ·N)/m = '+fm(o.a,2)+' m/s²';l3='Harekete geçmek için gereken en küçük kuvvet: <b>F = μ·m·g</b> = '+fm(o.fmax,1)+' N'}
+ else if(isLab()){l1='<b>N</b> = mg = '+fm(o.N,1)+' N · <b>f_max</b> = μ·N = '+fm(o.fmax,1)+' N · <b>F</b> = '+fm(o.F,1)+' N';l2=o.stay?'<b>Duruyor ✔</b> (F ≤ f_max): sürtünme f = F = '+fm(o.f,1)+' N':'<b>Hareket ✖</b> (F > f_max): a = (F − μ·N)/m = '+fm(o.a,2)+' m/s²';l3='Harekete geçmek için gereken en küçük kuvvet: <b>F = μ·m·g</b> = '+fm(o.fmax,1)+' N'}
  else if(mode===2){l1='<b>Sistem:</b> a = F/(m₁+m₂) = '+fm(o.a,2)+' m/s²';l2='<b>İp:</b> T = m₂·a = '+fm(o.T,1)+' N';l3='<b>m₁:</b> F − T = m₁·a → '+fm(o.F,1)+' − '+fm(o.T,1)+' = '+fm(o.m1*o.a,1)+' N ✔'}
  else if(mode===3){l1='<b>N</b> = m(g + a) = '+fm(o.N,1)+' N → <b>tartı</b> '+fm(o.read,1)+' kg gösterir';l2='Gerçek kütle: '+fm(o.m,0)+' kg · ağırlık mg = '+fm(o.m*G,0)+' N';l3=o.cut?'<b>Serbest düşme:</b> a = −g, N = 0 → <b>ağırlıksızlık</b>':(o.a>0?'Yukarı ivme: tartı <b>fazla</b> gösterir':(o.a<0?'Aşağı ivme: tartı <b>az</b> gösterir':'İvme yok: tartı gerçek kütleyi gösterir'))}
  else if(mode===4){l1='<b>a</b> = (m₂ − m₁)·g/(m₁ + m₂) = '+fm(o.a,2)+' m/s²';l2='<b>T</b> = 2·m₁·m₂·g/(m₁ + m₂) = '+fm(o.T,1)+' N';l3=Math.abs(o.a)<.01?'<b>Dengede ✔</b> (m₁ = m₂): T = mg':(o.a>0?'Sağ (m₂) ağır: aşağı iner':'Sol (m₁) ağır: aşağı iner')}
@@ -435,7 +437,8 @@ var HINT=['📐 F kuvvetini ve kütleyi değiştir: a = F/m. Oklara dokun!',
  '🎡 Ağır olan tarafa dokun, aşağı iner. m₁ = m₂ yapınca denge! 🔄 Cisim ile kuvvetleri seç.',
  '🤝 m₁ , m₂’yi iter; m₂ de m₁’i AYNI büyüklükte geri iter. Mavi ve turuncu oklara dokun!',
  '💥 İki blok birbirini iter: kuvvetler eşit ve zıt, ama hafif olan daha hızlı gider. 💥 İt ile tekrarla.',
- '⛰ Üstteki bloğun μ’sü küçükse alttakine çarpar, ikisi birlikte kayar. 🔄 Cisim: kuvvetleri seç.'];
+ '⛰ Üstteki bloğun μ’sü küçükse alttakine çarpar, ikisi birlikte kayar. 🔄 Cisim: kuvvetleri seç.',
+ '🧪 Serbest laboratuvar: kütle, kuvvet ve sürtünmeyi sen seç. Kuvvet f_max değerini geçince cisim kayar. Oklara dokun!'];
 var INFO=[['<b>Newton II:</b> F_net = m·a. Bileşke kuvvet sıfırdan farklıysa cisim ivmelenir.','Kütle büyükse aynı kuvvetle ivme küçük olur. Düşeyde N = mg dengelenir, hareket yatayda olur.'],
  ['<b>Sürtünme:</b> durgun sürtünme f ≤ μ·N, F kadar büyür. F, f_max’ı aşarsa cisim hareket eder.','Hareket başlayınca kinetik sürtünme f = μ·N sabit kalır; a = (F − μ·N)/m.'],
  ['<b>İple bağlı cisimler:</b> aynı ivmeyle hareket eder. Sistem: F = (m₁+m₂)·a.','Her cisme ayrı yaz: m₂ için T = m₂·a, m₁ için F − T = m₁·a. T, F’den küçüktür.'],
@@ -443,7 +446,8 @@ var INFO=[['<b>Newton II:</b> F_net = m·a. Bileşke kuvvet sıfırdan farklıys
  ['<b>Atwood:</b> m₁·g − T = m₁·a ve T − m₂·g = m₂·a.','a = (m₂ − m₁)g/(m₁+m₂). İp gerilmesi T = 2m₁m₂g/(m₁+m₂), hiçbir ağırlığa eşit değil.'],
  ['<b>Newton III (etki-tepki):</b> A, B’ye kuvvet uygularsa B de A’ya eşit büyüklükte ve zıt yönde kuvvet uygular.','Çift FARKLI cisimlere etki eder, bu yüzden birbirini dengelemez. m₂’yi sadece N₁₂ ivmelendirir: N₁₂ = m₂·a.'],
  ['<b>Birbirini iten cisimler:</b> F₁₂ = F₂₁. Aynı süre aynı kuvvet → eşit ve zıt itme (impuls).','Hafif olan daha çok ivmelenir ve daha hızlı gider: m₁v₁ = m₂v₂. Toplam momentum sıfır kalır.'],
- ['<b>Eğik düzlemde temas:</b> farklı μ yüzünden a₁ ≠ a₂. Üstteki daha hızlıysa alttakini iter.','Birlikte hareketinde a = g·sinθ − (μ₁m₁+μ₂m₂)g·cosθ/(m₁+m₂). Temas kuvveti N₁₂ = N₂₁.']];
+ ['<b>Eğik düzlemde temas:</b> farklı μ yüzünden a₁ ≠ a₂. Üstteki daha hızlıysa alttakini iter.','Birlikte hareketinde a = g·sinθ − (μ₁m₁+μ₂m₂)g·cosθ/(m₁+m₂). Temas kuvveti N₁₂ = N₂₁.'],
+ ['<b>Serbest laboratuvar:</b> cisim için net kuvvet F − f. Duran cismi kaydırmak için F > μ·m·g olmalı.','Kayarken <b>a = (F − μ·m·g)/m</b>. Kütleyi artır: ivme küçülür, sürtünmeyi azalt: ivme büyür.']];
 function buildSliders(){var c=CFG[mode];for(var i=0;i<5;i++){var l=$('l'+i);if(i>=c.s.length){l.style.display='none';continue}l.style.display='';var d=c.s[i];$('t'+i).textContent=d[0];var s=$('s'+i);s.min=d[1];s.max=d[2];s.step=d[3];s.value=S.vals[i]}}
 function upd(){var c=CFG[mode];for(var i=0;i<c.s.length;i++)$('v'+i).textContent=fm(S.vals[i],c.s[i][6])+c.s[i][5]}
 function setRun(v){S.run=v;$('go').textContent=S.run?'⏸ Durdur':'▶ Başlat'}
@@ -454,7 +458,7 @@ function setMode(m){mode=m;var c=CFG[m];S.vals=c.s.map(function(d){return d[4]})
 for(var i=0;i<5;i++)(function(i){$('s'+i).oninput=function(){S.vals[i]=+this.value;upd();ipInit()}})(i);
 $('go').onclick=function(){setRun(!S.run)};
 $('reset').onclick=function(){var c=CFG[mode];S.vals=c.s.map(function(d){return d[4]});buildSliders();upd();S.t=0;ipInit()};
-$('ex').onclick=function(){if(mode===1){S.vals[1]=Math.min(40,Math.round(V(2)*V(0)*G*2)/2);buildSliders();upd();ipInit()}
+$('ex').onclick=function(){if(isLab()){S.vals[1]=Math.min(40,Math.round(V(2)*V(0)*G*2)/2);buildSliders();upd();ipInit()}
  else if(mode===3){IP.cut=true;IP.v=Math.min(0,IP.v)}
  else if(mode===6){ipInit();IP.wait=0}
  else{IP.sel=(IP.sel||0)+1;SELF=null}};
@@ -495,7 +499,7 @@ function newQ(){var q;
  [function(){return mk('Eğik düzlemde üstteki blok alttakinden hızlı kayıyorsa ne olur?','Alttakini iter, birlikte hareket ederler',['Ayrılırlar','Durlar','Alttaki yukarı çıkar'])},
   function(){return mk('Temas halinde alt blok için N₂₁ ne yönündedir?','Eğim boyunca aşağı',['Eğim boyunca yukarı','Eğime dik','Düşey yukarı'])},
   function(){return mk('Birlikte hareketlerinde temas kuvvetleri için?','N₁₂ = N₂₁ (etki-tepki)',['N₁₂ > N₂₁','N₁₂ < N₂₁','İkisi de sıfır'])}]];
- q=rnd(Qs[mode])();Q=q;done=false;$('qq').textContent=q.q;$('fb').textContent='';var o=$('opts');o.innerHTML='';
+ q=rnd(Qs[mode===8?1:mode])();Q=q;done=false;$('qq').textContent=q.q;$('fb').textContent='';var o=$('opts');o.innerHTML='';
  q.opts.forEach(function(t){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(b,t)};o.appendChild(b)})}
 $('qNew').onclick=newQ;
 $('qShow').onclick=function(){if(done)return;done=true;[].forEach.call($('opts').children,function(x){if(x.textContent===Q.ans)x.classList.add('ok')});$('fb').textContent='Cevap: '+Q.ans};

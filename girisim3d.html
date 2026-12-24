@@ -119,7 +119,7 @@ body.fs #seg3{display:none}body.fs #fsQ .pn,body.fs #fsN .pn{display:block}body.
 <div class="seg3" id="seg3"><button data-p="pAyar" class="on">⚙ Ayar</button><button data-p="pSoru">❓ Soru</button><button data-p="pNeden">📖 Neden?</button><button class="alt" id="slow">🐢 ×1</button></div>
 </div>
 <h2 class="mh">Deney seç</h2>
-<div class="tabs" id="tabs"><button data-m="0" class="on">💧 İki kaynak girişimi</button><button data-m="1">🔀 Faz farkı</button><button data-m="2">🎵 Vuru (farklı frekans)</button><button data-m="3">🪢 Duran dalga</button><button data-m="4">📶 Çok kaynak</button></div>
+<div class="tabs" id="tabs"><button data-m="0" class="on">💧 İki kaynak girişimi</button><button data-m="1">🔀 Faz farkı</button><button data-m="2">🎵 Vuru (farklı frekans)</button><button data-m="3">🪢 Duran dalga</button><button data-m="4">📶 Çok kaynak</button><button data-m="5">🧪 Serbest laboratuvar</button></div>
 <div class="pn on" id="pAyar">
 <div id="out"></div>
 <p class="hint" id="hint"></p>
@@ -255,21 +255,23 @@ var CFG=[
  {n:'Faz farkı',s:[['Dalga boyu λ',2,6,.5,3,' cm',1],['Kaynak aralığı d',3,20,1,10,' cm',0],['Faz farkı Δφ',0,360,15,0,'°',0]],ex:'🎯 Zıt faz (180°)'},
  {n:'Vuru',s:[['Dalga boyu λ₁',2,6,.5,3,' cm',1],['Frekans oranı f₂/f₁',1,1.6,.05,1.2,'',2]],ex:null},
  {n:'Duran dalga',s:[['Dalga boyu λ',2,8,.5,4,' cm',1]],ex:'🔁 Sabit/Serbest uç'},
- {n:'Çok kaynak',s:[['Kaynak sayısı N',2,6,1,4,'',0],['Kaynak aralığı d',2,10,.5,5,' cm',1],['Dalga boyu λ',2,6,.5,3,' cm',1]],ex:null}];
+ {n:'Çok kaynak',s:[['Kaynak sayısı N',2,6,1,4,'',0],['Kaynak aralığı d',2,10,.5,5,' cm',1],['Dalga boyu λ',2,6,.5,3,' cm',1]],ex:null},
+ {n:'Serbest laboratuvar',s:[['Dalga boyu λ',1.5,8,.5,3,' cm',1],['Kaynak aralığı d',2,30,1,10,' cm',0],['Faz farkı Δφ',0,360,15,0,'°',0]],ex:'🎯 Zıt faz (180°)'}];
+function isLab(){return mode===1||mode===5}
 var mode=0,S={run:true,slow:1,t:0,vals:[]},IP={},showF=true,SELF=null,FO=null;
 function V(i){return S.vals[i]}
 var SY=84,CX0=360;
 function ipInit(){var fr=IP.fixed==null?true:IP.fixed;IP={pt:IP.pt||null,hist:[],k:0,over:null,fixed:fr,drag:null,dragged:0}}
 function params(){var p={lam:30,d:100,dphi:0,f2:1,n:2,mode:mode,w1:2*PI*1.2,w2:2*PI*1.2};
  if(mode===0){p.lam=V(0)*10;p.d=V(1)*10}
- else if(mode===1){p.lam=V(0)*10;p.d=V(1)*10;p.dphi=V(2)*PI/180}
+ else if(isLab()){p.lam=V(0)*10;p.d=V(1)*10;p.dphi=V(2)*PI/180}
  else if(mode===2){p.lam=V(0)*10;p.d=100;p.f2=V(1);p.w2=p.w1*p.f2}
  else if(mode===3){p.lam=V(0)*10}
  else{p.n=V(0);p.d=V(1)*10;p.lam=V(2)*10}
  var S_=[];
  if(mode===3){S_=[]}
- else if(IP.over&&IP.over.length===(mode===4?p.n:2)){S_=IP.over.map(function(q,i){return{x:q[0],y:q[1],ph:(mode===1&&i===1)?p.dphi:0,k:2*PI/p.lam,w:p.w1}})}
- else{var n=mode===4?p.n:2;for(var i=0;i<n;i++){var x=CX0+(i-(n-1)/2)*p.d;S_.push({x:x,y:SY,ph:(mode===1&&i===1)?p.dphi:0,k:2*PI/p.lam,w:p.w1})}}
+ else if(IP.over&&IP.over.length===(mode===4?p.n:2)){S_=IP.over.map(function(q,i){return{x:q[0],y:q[1],ph:(isLab()&&i===1)?p.dphi:0,k:2*PI/p.lam,w:p.w1}})}
+ else{var n=mode===4?p.n:2;for(var i=0;i<n;i++){var x=CX0+(i-(n-1)/2)*p.d;S_.push({x:x,y:SY,ph:(isLab()&&i===1)?p.dphi:0,k:2*PI/p.lam,w:p.w1})}}
  if(mode===2&&S_.length>1){S_[1].k=S_[0].k*p.f2;S_[1].w=p.w2}
  p.src=S_;return p}
 function dsrc(p){return p.src.length>1?[p.src[0],p.src[1]]:null}
@@ -297,7 +299,7 @@ function scene(o){var p=o,cs=5,t=S.t*(mode===3?1.6:1.0);
  // vuru grafiği
  if(mode===2&&IP.pt){var gx=W-262,gy=SH-132,gw=250,gh=120;g.fillStyle='rgba(6,14,22,.88)';rr(gx,gy,gw,gh,10);g.fill();g.strokeStyle='rgba(255,255,255,.25)';g.stroke();var H_=IP.hist;[[0,'#ffd84d'],[1,'#ff7ac8'],[2,'#ffffff']].forEach(function(e){g.strokeStyle=e[1];g.lineWidth=e[0]===2?2.4:1.2;g.globalAlpha=e[0]===2?1:.6;g.beginPath();H_.forEach(function(h,i){var X=gx+8+i/260*(gw-16),Y=gy+gh/2-h[e[0]]*(gh/2-10)/(e[0]===2?2.1:1.1)*.9;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();g.globalAlpha=1});g.fillStyle='#9fc2cb';g.font='bold 10px sans-serif';g.textAlign='left';g.fillText('seçilen noktadaki dalgalar: sarı S₁, pembe S₂, beyaz TOPLAM',gx+8,gy+12)}
  var tt;if(mode===0)tt='Sarı: kuvvetlenme · Kırmızı: sönme (düğüm çizgisi)';
- else if(mode===1)tt='Faz farkı Δφ = '+fm(p.dphi*180/PI,0)+'° → merkez '+(Math.abs(p.dphi-PI)<.1?'SÖNÜK (düğüm)':(p.dphi<.05?'KUVVETLİ':'kaymış'));
+ else if(isLab())tt='Faz farkı Δφ = '+fm(p.dphi*180/PI,0)+'° → merkez '+(Math.abs(p.dphi-PI)<.1?'SÖNÜK (düğüm)':(p.dphi<.05?'KUVVETLİ':'kaymış'));
  else if(mode===2)tt='Vuru frekansı |f₂ − f₁| = '+fm(Math.abs(p.f2-1)*1.2,2)+' Hz';
  else if(mode===3)tt='Duran dalga: düğüm = hiç hareket etmez, karın = en çok';
  else tt=p.src.length+' kaynak: sıcak çizgiler ışın gibi dar demetler';
@@ -305,8 +307,8 @@ function scene(o){var p=o,cs=5,t=S.t*(mode===3?1.6:1.0);
 function forcesFor(o){var p=o,role='';
  if(IP.pt){var x=IP.pt[0],y=IP.pt[1];
   if(mode===3){var kk=2*PI/p.lam,rf=IP.fixed?PI:0,ph=((kk*x+rf/2)/PI),fr=Math.abs(ph-Math.round(ph)),n=Math.round(ph);role='x = '+fm(x/p.lam,2)+' λ → '+(fr<.1?'KARIN (maksimum titreşim)':(Math.abs(fr-.5)<.1?'DÜĞÜM (hiç titreşmez)':'ara bölge'))+'. Düğümler arası yarım dalga boyu (λ/2) kadardır.'}
-  else if(p.src.length>=2){var n=dphase(p,x,y),an=Math.abs(n),fr=Math.abs(an-Math.round(an));role='Yol farkı Δ = |r₁ − r₂| = '+fm(Math.abs(dxy(p,x,y)),2)+' λ'+(mode===1?' · faz farkı da var: toplam '+fm(n,2)+' λ':'')+' → '+(mode===2?'(frekanslar farklı: sabit desen yok, vuru olur)':(fr<.12?'KUVVETLENME (aynı faz)':(Math.abs(fr-.5)<.12?'SÖNME (zıt faz)':'ara bölge')))}
- }else role={0:'Bir noktaya dokun: iki kaynağa uzaklıkları ve yol farkı görünsün. Kaynakları parmakla sürükle!',1:'Faz farkını değiştir: kuvvetlenme çizgileri kayar. 180°de merkez söner!',2:'Frekanslar biraz farklı: bir noktaya dokun, toplam dalganın şiddeti yavaşça artıp azalır (vuru).',3:'Karşılıklı gelen iki dalga duran dalga oluşturur. Dokun: düğüm mü karın mı?',4:'Kaynak sayısını artır: kuvvetlenme demetleri daralır. Kaynakları sürükle.'}[mode];
+  else if(p.src.length>=2){var n=dphase(p,x,y),an=Math.abs(n),fr=Math.abs(an-Math.round(an));role='Yol farkı Δ = |r₁ − r₂| = '+fm(Math.abs(dxy(p,x,y)),2)+' λ'+(isLab()?' · faz farkı da var: toplam '+fm(n,2)+' λ':'')+' → '+(mode===2?'(frekanslar farklı: sabit desen yok, vuru olur)':(fr<.12?'KUVVETLENME (aynı faz)':(Math.abs(fr-.5)<.12?'SÖNME (zıt faz)':'ara bölge')))}
+ }else role={0:'Bir noktaya dokun: iki kaynağa uzaklıkları ve yol farkı görünsün. Kaynakları parmakla sürükle!',1:'Faz farkını değiştir: kuvvetlenme çizgileri kayar. 180°de merkez söner!',5:'Serbest laboratuvar: λ, d ve faz farkını değiştir, kaynakları sürükle!',2:'Frekanslar biraz farklı: bir noktaya dokun, toplam dalganın şiddeti yavaşça artıp azalır (vuru).',3:'Karşılıklı gelen iki dalga duran dalga oluşturur. Dokun: düğüm mü karın mı?',4:'Kaynak sayısını artır: kuvvetlenme demetleri daralır. Kaynakları sürükle.'}[mode];
  return{at:[0,0,0],list:[],hit:[],role:role,fs:1,sets:null}}
 function drawForces(o){FO=forcesFor(o)}
 
@@ -332,7 +334,7 @@ function frame(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(S.run){var 
  draw();if(ts-ro>120){ro=ts;readout();updFx()}requestAnimationFrame(frame)}
 function readout(){var o=calc(),l1,l2,l3,lam=o.lam/10,d=o.d/10;
  if(mode===0){var A=2*Math.floor(d/lam)+1,N=2*Math.floor(d/lam+.5);l1='<b>Kuvvetlenme:</b> |r₁ − r₂| = m·λ · <b>Sönme:</b> |r₁ − r₂| = (m + ½)·λ';l2='d/λ = '+fm(d/lam,1)+' → <b>'+A+'</b> kuvvetlenme, <b>'+N+'</b> sönme çizgisi';l3='λ artarsa çizgi sayısı <b>azalır</b>, d artarsa <b>artar</b>.'}
- else if(mode===1){l1='Kaynaklar arası faz farkı <b>Δφ = '+fm(o.dphi*180/PI,0)+'°</b>';l2='Kuvvetlenme: <b>Δ + Δφ/2π = mλ</b> → çizgiler kayar';l3=Math.abs(o.dphi-PI)<.1?'<b>Zıt fazlı kaynaklar:</b> merkez çizgi artık <b>sönme</b> çizgisi!':(o.dphi<.05?'<b>Aynı fazlı:</b> merkez çizgi kuvvetlenme.':'Çizgiler faz kadar bir tarafa kaymış.')}
+ else if(isLab()){l1='Kaynaklar arası faz farkı <b>Δφ = '+fm(o.dphi*180/PI,0)+'°</b>';l2='Kuvvetlenme: <b>Δ + Δφ/2π = mλ</b> → çizgiler kayar';l3=Math.abs(o.dphi-PI)<.1?'<b>Zıt fazlı kaynaklar:</b> merkez çizgi artık <b>sönme</b> çizgisi!':(o.dphi<.05?'<b>Aynı fazlı:</b> merkez çizgi kuvvetlenme.':'Çizgiler faz kadar bir tarafa kaymış.')}
  else if(mode===2){l1='<b>f₁</b> = 1,20 Hz · <b>f₂</b> = '+fm(1.2*o.f2,2)+' Hz';l2='<b>Vuru frekansı</b> f_vuru = |f₂ − f₁| = '+fm(Math.abs(1.2*o.f2-1.2),2)+' Hz';l3='Bir noktaya dokun: sarı ve pembe dalgalar toplanınca beyaz <b>zarf</b> yavaşça büyüyüp küçülür.'}
  else if(mode===3){l1='Duran dalga: <b>düğümler arası</b> = λ/2 = '+fm(lam/2,2)+' cm';l2=IP.fixed?'<b>Sabit uç</b> (ters faz yansıma): uçta düğüm var.':'<b>Serbest uç</b>: uçta karın var.';l3='Karınlar en çok, düğümler hiç titreşmez. Enerji yer değiştirmez!'}
  else{l1='<b>'+o.src.length+' kaynak</b>, aralık d = '+fm(d,1)+' cm, λ = '+fm(lam,1)+' cm';l2='Kuvvetlenme yönleri: d·sinθ = m·λ';l3='N arttıkça ana demetler <b>daha dar ve parlak</b> olur.'}
@@ -343,12 +345,14 @@ var HINT=['💧 Kaynakları parmakla sürükle, λ ve d’yi değiştir. Bir nok
  '🔀 Faz farkını değiştir: çizgiler kayıyor. 🎯 ile 180° yap: merkez söner!',
  '🎵 f₂’yi f₁’den biraz farklı yap. Noktaya dokun: toplam dalga yavaşça büyüyüp küçülür (vuru).',
  '🪢 Düğümleri (kırmızı) ve karınları (sarı) gör. 🔁 ile uç türünü değiştir.',
- '📶 Kaynak sayısını artır: kuvvetlenme demetleri daralır. Kaynakları sürükle.'];
+ '📶 Kaynak sayısını artır: kuvvetlenme demetleri daralır. Kaynakları sürükle.',
+ '🧪 Serbest laboratuvar: λ, kaynak aralığı ve faz farkını sen seç. Kaynakları sürükle, bir noktaya dokun!'];
 var INFO=[['<b>İki kaynak girişimi:</b> iki dalga bir noktada yol farkı Δ = |r₁ − r₂| ile buluşur.','Δ = mλ → dalgalar aynı fazda toplanır (kuvvetlenme). Δ = (m+½)λ → zıt fazda söner. Çizgiler hiperbol şeklindedir.'],
  ['<b>Faz farkı:</b> kaynaklar aynı anda salınmıyorsa toplam fark Δ + Δφ/2π olur.','Δφ = 180° ise merkezde Δ = 0 olsa bile dalgalar zıt fazdadır: merkez çizgi söner.'],
  ['<b>Vuru:</b> frekansları biraz farklı iki dalga toplanınca genlik yavaşça artıp azalır.','Vuru frekansı f_vuru = |f₁ − f₂|. Müzik aletlerini akord ederken duyulan “vıv vıv” budur.'],
  ['<b>Duran dalga:</b> aynı λ’da, zıt yönlerde ilerleyen iki dalganın toplamıdır.','Düğüm noktaları hiç titreşmez; komşu düğümler λ/2 uzaktadır. Sabit uçta düğüm, serbest uçta karın oluşur.'],
- ['<b>Çok kaynak:</b> N kaynağın dalgaları yalnızca d·sinθ = mλ yönlerinde aynı fazda toplanır.','N büyüdükçe bu demetler daralır ve parlaklaşır; bu, kırınım ağının mantığıdır.']];
+ ['<b>Çok kaynak:</b> N kaynağın dalgaları yalnızca d·sinθ = mλ yönlerinde aynı fazda toplanır.','N büyüdükçe bu demetler daralır ve parlaklaşır; bu, kırınım ağının mantığıdır.'],
+ ['<b>Serbest laboratuvar:</b> iki kaynağın dalgaları yol farkı Δ = |r₁ − r₂| ile buluşur. Δ = mλ → kuvvetlenme, Δ = (m+½)λ → sönme.','Faz farkı Δφ eklenince tüm desen kayar: 180°de merkez söner. d büyürse çizgiler sıklaşır, λ büyürse seyrelir.']];
 function buildSliders(){var c=CFG[mode];for(var i=0;i<5;i++){var l=$('l'+i);if(!l)continue;if(i>=c.s.length){l.style.display='none';continue}l.style.display='';var d=c.s[i];$('t'+i).textContent=d[0];var s=$('s'+i);s.min=d[1];s.max=d[2];s.step=d[3];s.value=S.vals[i]}}
 function upd(){var c=CFG[mode];for(var i=0;i<c.s.length;i++)$('v'+i).textContent=fm(S.vals[i],c.s[i][6])+c.s[i][5]}
 function setRun(v){S.run=v;$('go').textContent=S.run?'⏸ Durdur':'▶ Başlat'}
@@ -360,7 +364,7 @@ for(var i=0;i<5;i++)(function(i){$('s'+i).oninput=function(){S.vals[i]=+this.val
 $('go').onclick=function(){setRun(!S.run)};
 $('reset').onclick=function(){var c=CFG[mode];S.vals=c.s.map(function(d){return d[4]});buildSliders();upd();S.t=0;IP.over=null;IP.pt=(mode===2)?[360,300]:null;IP.hist=[]};
 $('ex').onclick=function(){var p=params();
- if(mode===1){S.vals[2]=(S.vals[2]===180)?0:180;buildSliders();upd();return}
+ if(isLab()){S.vals[2]=(S.vals[2]===180)?0:180;buildSliders();upd();return}
  if(mode===3){IP.fixed=!IP.fixed;return}
  if(mode===0){var L=[],y=300;for(var x=20;x<700;x+=1){var a=dphase(p,x,y),b=dphase(p,x+1,y),s1=Math.floor(a*2),s2=Math.floor(b*2);if(s1!==s2)L.push(x)}L.sort(function(a,b){return Math.abs(a-360)-Math.abs(b-360)||a-b});if(!L.length)return;IP.k=(IP.k||0)%L.length;IP.pt=[L[IP.k],y];IP.k++}};
 var SL=[1,.5,.25];$('slow').onclick=function(){var i=(SL.indexOf(S.slow)+1)%3;S.slow=SL[i];this.textContent='🐢 ×'+String(S.slow).replace('.',',')};
@@ -393,7 +397,7 @@ function newQ(){var q;
  [function(){return mk('Kaynak sayısı N artırılırsa kuvvetlenme demetleri?','Daralır ve parlaklaşır',['Genişler','Kaybolur','Sönükleşir'])},
   function(){return mk('Çok kaynaklı sistemde kuvvetlenme yönleri?','d·sinθ = mλ',['d·cosθ = mλ','sinθ = d','λ·sinθ = d'])},
   function(){return mk('Bu düzen hangi aygıtın mantığıdır?','Kırınım ağı',['Mercek','Ayna','Prizma'])}]];
- q=rnd(Qs[mode])();Q=q;done=false;$('qq').textContent=q.q;$('fb').textContent='';var o=$('opts');o.innerHTML='';
+ q=rnd(Qs[mode===5?1:mode])();Q=q;done=false;$('qq').textContent=q.q;$('fb').textContent='';var o=$('opts');o.innerHTML='';
  q.opts.forEach(function(t){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(b,t)};o.appendChild(b)})}
 $('qNew').onclick=newQ;
 $('qShow').onclick=function(){if(done)return;done=true;[].forEach.call($('opts').children,function(x){if(x.textContent===Q.ans)x.classList.add('ok')});$('fb').textContent='Cevap: '+Q.ans};

@@ -61,7 +61,7 @@ h2{font-size:1rem;margin:14px 0 4px;color:var(--gold)}
 <div class="stick">
 <canvas id="c" width="1440" height="1040" aria-label="Basit harmonik hareket simülasyonu"></canvas>
 <div class="bar"><button class="big" id="go">⏸ Durdur</button><button class="big alt" id="reset">↺ Sıfırla</button><button class="big snd" id="snd">🔊 Dinle</button></div>
-<div class="tabs" id="tabs"><button data-m="spring" class="on">🔩 Yay</button><button data-m="springs">🔗 Yay sistemi</button><button data-m="pend">🕰 Sarkaç</button><button data-m="hook">🪝 Kancalı</button><button data-m="planet">🪐 Gezegen</button><button data-m="lift">🛗 Asansör</button><button data-m="vert">⬇ Düşey yay</button><button data-m="energy">⚡ Enerji</button></div>
+<div class="tabs" id="tabs"><button data-m="spring" class="on">🔩 Yay</button><button data-m="springs">🔗 Yay sistemi</button><button data-m="pend">🕰 Sarkaç</button><button data-m="hook">🪝 Kancalı</button><button data-m="planet">🪐 Gezegen</button><button data-m="lift">🛗 Asansör</button><button data-m="vert">⬇ Düşey yay</button><button data-m="energy">⚡ Enerji</button><button data-m="lab">🧪 Serbest laboratuvar</button></div>
 </div>
 <div id="out"></div>
 <p class="hint" id="hint"></p>
@@ -77,7 +77,7 @@ h2{font-size:1rem;margin:14px 0 4px;color:var(--gold)}
 <label id="lA"><span id="tA">Genlik A</span>: <b id="vA"></b><input id="sa" type="range" min="0.1" max="0.5" step="0.05" value="0.3"></label>
 </div>
 <div class="chips" id="subrow" style="display:none"><button data-s="one" class="on">Tek yay</button><button data-s="series">Seri</button><button data-s="par">Paralel</button><button data-s="cut">✂ Kes</button></div>
-<div class="chips" id="planrow" style="display:none"><button data-g="1.6" class="on">🌙 Ay 1,6</button><button data-g="3.7">🔴 Mars 3,7</button><button data-g="25">🟠 Jüpiter 25</button><button data-g="0.6">🧊 Plüton 0,6</button></div>
+<div class="chips" id="planrow" style="display:none"><button data-g="10">🌍 Dünya 10</button><button data-g="1.6" class="on">🌙 Ay 1,6</button><button data-g="3.7">🔴 Mars 3,7</button><button data-g="25">🟠 Jüpiter 25</button><button data-g="0.6">🧊 Plüton 0,6</button></div>
 <div class="chips" id="liftrow" style="display:none"><button data-a="5" class="on">⬆ Yukarı hızlan</button><button data-a="0">➡ Sabit hız</button><button data-a="-5">⬇ Aşağı hızlan</button><button data-a="-10">🪂 Serbest düşme</button></div>
 <div class="row"><button class="b alt" id="slow">🐢 Hız: ×1</button><button class="b alt" id="gbtn" style="display:none">🌍 g = 10</button></div>
 <h2>Soru</h2>
@@ -95,10 +95,10 @@ g.setTransform(2,0,0,2,0,0);
 var $=function(i){return document.getElementById(i)};
 var PI=Math.PI,G=10;
 var mode='spring';
-var S={m:1,k:50,k2:100,d:1,n:2,sub:'one',L:1,hk:.6,x0:.3,th0:.25,t:0,run:true,slow:1,drag:false,gm:10,gp:1.6,acc:5};
+var S={gb:10,m:1,k:50,k2:100,d:1,n:2,sub:'one',L:1,hk:.6,x0:.3,th0:.25,t:0,run:true,slow:1,drag:false,gm:10,gp:1.6,acc:5};
 var HS={th:.4,om:0,clock:0,lastUp:null,Tm:null,E:0,hist:[]};
 var CAMS={spring:{p:[.5,1.5,-4.3],t:[0,.35,0],F:1000},pend:{p:[.5,1.9,-5.8],t:[0,1.05,0],F:900}};
-CAMS.springs=CAMS.spring;CAMS.energy=CAMS.spring;CAMS.hook=CAMS.pend;CAMS.planet=CAMS.pend;CAMS.lift=CAMS.pend;
+CAMS.springs=CAMS.spring;CAMS.energy=CAMS.spring;CAMS.hook=CAMS.pend;CAMS.planet=CAMS.pend;CAMS.lift=CAMS.pend;CAMS.lab=CAMS.pend;
 CAMS.vert={p:[.5,1.9,-5.8],t:[0,1.1,0],F:900};
 var cam,fv,rv,uv;
 function nrm(a){var l=Math.hypot(a[0],a[1],a[2]);return[a[0]/l,a[1]/l,a[2]/l]}
@@ -134,8 +134,8 @@ function arrow2(p,q,col,w){var dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(
 function txt(t,x,y,col,sz,al){g.font='bold '+sz+'px sans-serif';g.textAlign=al||'center';g.fillStyle=col;g.fillText(t,x,y)}
 function tag(t,x,y,col){g.font='bold 12px sans-serif';var w=g.measureText(t).width+12;g.fillStyle='rgba(8,30,40,.85)';g.beginPath();if(g.roundRect)g.roundRect(x-w/2,y-11,w,22,11);else g.rect(x-w/2,y-11,w,22);g.fill();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1);g.textBaseline='alphabetic'}
 // ---- dinamik
-function isPend(m){return m==='pend'||m==='hook'||m==='planet'||m==='lift'}
-function geff(){return mode==='planet'?S.gp:mode==='lift'?Math.max(0,G+S.acc):G}
+function isPend(m){return m==='pend'||m==='hook'||m==='planet'||m==='lift'||m==='lab'}
+function geff(){return mode==='planet'?S.gp:mode==='lift'?Math.max(0,G+S.acc):mode==='lab'?Math.max(0,S.gb+S.acc):G}
 function hkE(){return Math.min(S.hk,S.L-.15)}
 function keffS(){var a=S.k,b=S.k2;if(S.sub==='series')return a*b/(a+b);if(S.sub==='par')return a+b;if(S.sub==='cut')return a*S.n;return a*Math.pow(S.d,4)}
 function dyn(){var kk,x0,w;
@@ -226,7 +226,7 @@ function scenePlanet(){
   var tt=P(ox,py-S.L-r-.2,0);tag('T = '+fm(o[5].T,2)+' s',tt[0],tt[1]+34,i?'#ffb27a':'#8fc1ff')})}
 function dynFor(ge){var w=Math.sqrt(ge/S.L);return{w:w,T:2*PI/w}}
 function sceneLift(){
- var py=2.05,L=S.L,ge=Math.max(0,G+S.acc),sp=S.acc>0?-1:S.acc<0?1:0;
+ var py=2.05,L=S.L,ge=geff(),sp=S.acc>0?-1:S.acc<0?1:0;
  // kuyu çizgileri (hareket hissi)
  var ph=((S.t*(S.acc===0?0:Math.abs(S.acc)*.12))%.5)*(S.acc>0?-1:1);
  g.strokeStyle='rgba(120,255,230,.22)';g.lineWidth=1.5;
@@ -302,9 +302,9 @@ function draw(){
  var bg=g.createLinearGradient(0,0,0,SH);bg.addColorStop(0,mode==='planet'?'#1a1a2e':'#143946');bg.addColorStop(1,'#0a1c24');g.fillStyle=bg;g.fillRect(0,0,W,SH);
  g.save();g.beginPath();g.rect(0,0,W,SH);g.clip();
  setCam();var st=state(S.t);
- if(mode==='pend')scenePend(st);else if(mode==='vert')sceneVert(st);else if(mode==='hook')sceneHook();else if(mode==='planet')scenePlanet();else if(mode==='lift')sceneLift();else sceneSpring(st);
+ if(mode==='pend')scenePend(st);else if(mode==='vert')sceneVert(st);else if(mode==='hook')sceneHook();else if(mode==='planet')scenePlanet();else if(mode==='lift'||mode==='lab')sceneLift();else sceneSpring(st);
  if(mode==='hook'){var l=HS.th>=0?S.L:S.L-hkE(),om=HS.om,K=.5*S.m*Math.pow(l*om,2),U=S.m*G*l*(1-Math.cos(HS.th));bars(K,U,HS.E,false)}
- else if(mode!=='planet'&&mode!=='lift')bars(st.K,st.U,st.E,mode==='energy');
+ else if(mode!=='planet'&&mode!=='lift'&&mode!=='lab')bars(st.K,st.U,st.E,mode==='energy');
  g.restore();graph(st)}
 // ---- döngü
 var last=0,ro=0;
@@ -326,8 +326,8 @@ function readout(){var st=state(S.t),d=st.d,p=isPend(mode),l1,l2,l3;
   $('out').innerHTML=l1+'<br>'+l2+'<br>'+l3;return}
  if(mode==='planet'){var tE=2*PI*Math.sqrt(S.L/G),tP=2*PI*Math.sqrt(S.L/S.gp);
   $('out').innerHTML='<b>Dünya</b> (g = 10): T = '+fm(tE,2)+' s<br><b>Gezegen</b> (g = '+fm(S.gp,1)+'): T = '+fm(tP,2)+' s<br><b>T<sub>gezegen</sub> / T<sub>Dünya</sub></b> = '+fm(tP/tE,2)+' (= √(10/g))';return}
- if(mode==='lift'){var ge=Math.max(0,G+S.acc);
-  $('out').innerHTML='<b>g_etkin</b> = g + a = '+fm(G,0)+' + ('+fm(S.acc,0)+') = '+fm(ge,0)+' m/s²<br><b>T</b> = '+(ge>.02?fm(2*PI*Math.sqrt(S.L/ge),2)+' s':'∞ (salınım yok)')+' · Dünya’da/sabit hızda T = '+fm(2*PI*Math.sqrt(S.L/G),2)+' s<br>'+(S.acc>0?'Yukarı hızlanma: ağırlık artar, T <b>azalır</b>':S.acc<0?(ge>.02?'Aşağı hızlanma: ağırlık azalır, T <b>artar</b>':'Serbest düşme: ağırlıksız, <b>salınım yok</b>'):'Sabit hız: T <b>değişmez</b>');return}
+ if(mode==='lift'||mode==='lab'){var ge=geff();
+  $('out').innerHTML='<b>g_etkin</b> = g + a = '+fm(mode==='lab'?S.gb:G,1)+' + ('+fm(S.acc,0)+') = '+fm(ge,1)+' m/s²<br><b>T</b> = '+(ge>.02?fm(2*PI*Math.sqrt(S.L/ge),2)+' s':'∞ (salınım yok)')+' · Dünya’da/sabit hızda T = '+fm(2*PI*Math.sqrt(S.L/G),2)+' s<br>'+(S.acc>0?'Yukarı hızlanma: ağırlık artar, T <b>azalır</b>':S.acc<0?(ge>.02?'Aşağı hızlanma: ağırlık azalır, T <b>artar</b>':'Serbest düşme: ağırlıksız, <b>salınım yok</b>'):'Sabit hız: T <b>değişmez</b>');return}
  l1=(mode==='springs'?'<b>k_eş</b> = '+fm(d.kk,1)+' N/m · ':'')+'<b>T</b> = '+fm(d.T,2)+' s · <b>f</b> = '+fm(1/d.T,2)+' Hz · <b>ω</b> = '+fm(d.w,2)+' rad/s';
  l2=(p?'<b>θ</b> = '+fm(st.s/S.L*180/PI,0)+'°':'<b>x</b> = '+fm(st.s,2)+' m')+' · <b>v</b> = '+fm(st.v,2)+' m/s · <b>a</b> = '+fm(st.a,1)+' m/s²';
  l3='<b>K</b> = '+fm(st.K,2)+' J · <b>U</b> = '+fm(st.U,2)+' J · <b>E</b> = '+fm(st.E,2)+' J';
@@ -338,7 +338,8 @@ var HINT={spring:'👆 Kutuyu sürükle: genliği sen belirle, bırak. Sağdaki 
  pend:'👆 Topu sürükle (küçük açı), bırak. Kütleyi değiştir: periyot değişmez! Boyu uzat: periyot artar.',
  hook:'🪝 Topu sürükle, bırak. İp kancaya takılınca boy kısalır. Kanca mesafesini (h) değiştir, ölçülen T’yi kurama bak.',
  planet:'🪐 Aynı sarkaç, aynı bırakış: solda Dünya, sağda seçtiğin gezegen. Hangisi daha yavaş?',
- lift:'🛗 Asansör ivmesini seç (slider ya da düğmeler). Sarkaç asansörde hızlanma yönüne göre sanki farklı bir g’de salınır.',
+ lab:'🧪 Serbest laboratuvar: sarkaç boyu, genlik, gezegen (g) ve asansör ivmesini sen seç. Periyot T = 2π√(L/g_etkin): g_etkin = g + a!',
+  lift:'🛗 Asansör ivmesini seç (slider ya da düğmeler). Sarkaç asansörde hızlanma yönüne göre sanki farklı bir g’de salınır.',
  vert:'👆 Kütleyi aşağı-yukarı sürükle, bırak. 🌍/🌙 düğmesiyle g’yi değiştir: periyot aynı kalır, denge konumu kayar.',
  energy:'👆 Kutuyu sürükle. Denge konumunda hepsi K, uçlarda hepsi U; toplam E hep sabit.'};
 var INFO={spring:['<b>Kural:</b> Geri çağırıcı kuvvet F = −k·x. Periyot <b>T = 2π√(m/k)</b>.','Kütle artarsa T artar, k artarsa T azalır. <b>Genlik T’yi değiştirmez.</b>'],
@@ -346,14 +347,15 @@ var INFO={spring:['<b>Kural:</b> Geri çağırıcı kuvvet F = −k·x. Periyot 
  pend:['<b>Kural:</b> Küçük açıda <b>T = 2π√(L/g)</b>.','T yalnızca L ve g’ye bağlıdır. <b>Kütle ve genlik T’yi etkilemez.</b> L 4 katına çıkarsa T 2 katına çıkar.'],
  hook:['<b>Kanca:</b> İp kancaya takılınca bir yarım salınım L, diğeri L′ = L − h boyuyla yapılır.','<b>T = π√(L/g) + π√(L′/g)</b>: iki yarım periyodun toplamı. Kanca ne kadar aşağıdaysa (L′ küçükse) periyot o kadar kısalır.'],
  planet:['<b>T = 2π√(L/g)</b>: g küçükse sarkaç yavaşlar, büyükse hızlanır.','Ay’da (g = 1,6) T, Dünya’dakinin √(10/1,6) ≈ 2,5 katıdır. Önemli olan kütle değil, yalnızca <b>g</b>’dir.'],
- lift:['<b>Asansörde g_etkin = g + a</b> (yukarı hızlanma +, aşağı −). T = 2π√(L/g_etkin).','Yukarı hızlanırsa T <b>azalır</b>, aşağı hızlanırsa <b>artar</b>. Sabit hızda değişmez. Serbest düşmede g_etkin = 0: sarkaç salınmaz!'],
+ lab:['<b>Serbest laboratuvar:</b> gezegeni (g) ve asansör ivmesini (a) birlikte seç: g_etkin = g + a.','Sarkaç için <b>T = 2π√(L/g_etkin)</b>; kütleye ve genliğe (küçük açılarda) bağlı değildir. g_etkin = 0 olursa salınım olmaz!'],
+  lift:['<b>Asansörde g_etkin = g + a</b> (yukarı hızlanma +, aşağı −). T = 2π√(L/g_etkin).','Yukarı hızlanırsa T <b>azalır</b>, aşağı hızlanırsa <b>artar</b>. Sabit hızda değişmez. Serbest düşmede g_etkin = 0: sarkaç salınmaz!'],
  vert:['<b>Kural:</b> Düşey yayda da <b>T = 2π√(m/k)</b>; g yok!','g yalnız denge konumunu kaydırır: Δℓ = m·g/k. Ay’da da T aynı kalır.'],
  energy:['<b>Kural:</b> E = ½·k·A² (sabit). K = ½mv², U = ½kx².','Denge konumunda (x = 0) hız en büyük, enerji tamamen kinetik. Uçlarda (x = ±A) tamamen potansiyel.']};
 function show(id,on){$(id).style.display=on?'':'none'}
 function layout(){var m=mode,p=isPend(m),sp=m==='springs',su=S.sub;
  show('lK',!p&&(m!=='springs'||su!=='cut'||true));show('lK2',sp&&(su==='series'||su==='par'));show('lD',sp&&su==='one');show('lN',sp&&su==='cut');
- show('lL',p);show('lH',m==='hook');show('lAc',m==='lift');show('lA',true);
- show('subrow',sp);show('planrow',m==='planet');show('liftrow',m==='lift');show('gbtn',m==='vert');
+ show('lL',p);show('lH',m==='hook');show('lAc',m==='lift'||m==='lab');show('lA',true);
+ show('subrow',sp);show('planrow',m==='planet'||m==='lab');show('liftrow',m==='lift'||m==='lab');show('gbtn',m==='vert');
  $('tK').textContent=sp&&(su==='series'||su==='par')?'Yay sabiti k₁':'Yay sabiti k';
  $('tA').textContent=p?'Başlangıç açısı':'Genlik A';
  var sa=$('sa');if(p){sa.min=m==='hook'?-.6:.05;sa.max=m==='hook'?.6:.35;sa.step=.01;sa.value=S.th0}else{sa.min=.1;sa.max=m==='vert'?.4:.5;sa.step=.05;sa.value=Math.min(m==='vert'?.4:.5,Math.abs(S.x0))}}
@@ -379,7 +381,7 @@ $('sh').oninput=function(){S.hk=+this.value;rst()};
 $('sac').oninput=function(){S.acc=+this.value;S.t=0;document.querySelectorAll('#liftrow button').forEach(function(b){b.className=''});sync()};
 $('sa').oninput=function(){var v=+this.value;if(isPend(mode))S.th0=v;else S.x0=v;rst()};
 $('subrow').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.sub=b.getAttribute('data-s');[].forEach.call($('subrow').children,function(x){x.className=x===b?'on':''});layout();S.t=0;sync();newQ()});
-$('planrow').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.gp=+b.getAttribute('data-g');[].forEach.call($('planrow').children,function(x){x.className=x===b?'on':''});S.t=0;newQ()});
+$('planrow').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(mode==='lab')S.gb=+b.getAttribute('data-g');else S.gp=+b.getAttribute('data-g');[].forEach.call($('planrow').children,function(x){x.className=x===b?'on':''});S.t=0;newQ()});
 $('liftrow').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.acc=+b.getAttribute('data-a');[].forEach.call($('liftrow').children,function(x){x.className=x===b?'on':''});S.t=0;sync()});
 $('go').onclick=function(){S.run=!S.run;this.textContent=S.run?'⏸ Durdur':'▶ Başlat'};
 $('reset').onclick=function(){S.m=1;S.k=50;S.k2=100;S.d=1;S.n=2;S.L=mode==='hook'?1.2:1;S.hk=.6;S.x0=.3;S.th0=mode==='hook'?.4:.25;S.acc=5;S.t=0;S.run=true;S.gm=10;$('gbtn').textContent='🌍 g = 10';$('go').textContent='⏸ Durdur';if(mode==='hook')hookInit();layout();sync()};
@@ -396,14 +398,14 @@ cv.addEventListener('pointermove',function(e){if(S.drag)drag(e)});
 function up(){if(S.drag){S.drag=false;S.run=true;$('go').textContent='⏸ Durdur';cv.style.cursor='grab'}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // ---- ses
-var au=null,idx={spring:1,pend:2,vert:3,energy:4,springs:5,hook:6,planet:7,lift:8};
+var au=null,idx={spring:1,pend:2,vert:3,energy:4,springs:5,hook:6,planet:7,lift:8,lab:9};
 $('snd').onclick=function(){if(au){au.pause()}au=new Audio('bhh-ses-'+idx[mode]+'.m4a');au.onerror=function(){$('hint').textContent='🔊 Ses dosyası (bhh-ses-'+idx[mode]+'.m4a) henüz yüklenmedi.'};var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})};
 // ---- soru
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var Q=null,sc=0,tot=0,done=false;
 function mk(q,ans,wr){var seen={};seen[ans]=1;var w=[];wr.forEach(function(x){if(!seen[x]){seen[x]=1;w.push(x)}});var k=2;while(w.length<3){var x=fm(parseFloat(String(ans).replace(',','.'))*(k++),2)+(ans.slice(ans.search(/ [^ ]+$/)));if(!seen[x]){seen[x]=1;w.push(x)}}return{q:q,ans:ans,opts:shuf([ans].concat(w.slice(0,3)))}}
-function newQ(){var pool={pend:['pT','pC','pM'],vert:['T','vC','vm'],energy:['E','vm','T'],spring:['T','vm','C','E'],springs:['sq'],hook:['hk'],planet:['pl'],lift:['lf']}[mode],k=rnd(pool),q;
+function newQ(){var pool={pend:['pT','pC','pM'],vert:['T','vC','vm'],energy:['E','vm','T'],spring:['T','vm','C','E'],springs:['sq'],hook:['hk'],planet:['pl'],lift:['lf'],lab:['lf']}[mode],k=rnd(pool),q;
  if(k==='T'){var m=rnd([1,2,4]),kk=rnd([25,50,100,200]),T=2*PI*Math.sqrt(m/kk);q=mk('m = '+m+' kg kütle, k = '+kk+' N/m yaya bağlı. Periyot kaç s? (π = 3,14)',fm(T,2)+' s',[fm(Math.sqrt(m/kk),2)+' s',fm(2*PI*Math.sqrt(kk/m),2)+' s',fm(1/T,2)+' s'])}
  else if(k==='vm'){var w=rnd([2,5,10]),m2=rnd([1,2]),A=rnd([.1,.2,.5]);q=mk('m = '+m2+' kg, k = '+(m2*w*w)+' N/m, genlik A = '+fm(A,1)+' m. En büyük hız kaç m/s?',fm(A*w,1)+' m/s',[fm(A*w*w,1)+' m/s',fm(A/w,2)+' m/s',fm(A*w/2,2)+' m/s'])}
  else if(k==='E'){var k2=rnd([100,200,400]),A2=rnd([.1,.2,.3]);q=mk('k = '+k2+' N/m, genlik A = '+fm(A2,1)+' m. Toplam enerji kaç J?',fm(.5*k2*A2*A2,2)+' J',[fm(k2*A2*A2,2)+' J',fm(.5*k2*A2,2)+' J',fm(k2*A2,2)+' J'])}
@@ -490,6 +492,93 @@ window.addEventListener('resize',function(){paintFx();paintDr()});
 if(window.ResizeObserver)new ResizeObserver(function(){paintFx();paintDr()}).observe(wrap);
 paintFx();paintDr();setMode('tap');
 window.__yg_api={setMode:setMode,arrows:function(){return arrows.length}};
+})();
+</script>
+<script>
+/* Arıza Fizik · Tam ekran + Ayar/Soru/Neden? katmanı */
+(function(){
+if(window.__yg2)return;window.__yg2=1;
+function $(i){return document.getElementById(i)}
+var cv=$('c');if(!cv)return;
+var stick=document.querySelector('.stick');
+if(!stick){stick=document.createElement('div');stick.className='stick';cv.parentNode.insertBefore(stick,cv);stick.appendChild(cv)}
+var css=document.createElement('style');css.textContent=
+'.stick{position:sticky;top:0;z-index:20}'+
+'#fsBtn2{position:absolute;top:10px;right:10px;z-index:25;width:40px;height:40px;border:0;border-radius:10px;background:rgba(5,13,17,.62);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}'+
+'.seg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0 0}'+
+'.seg3 button{font:inherit;font-weight:bold;border:2px solid #2c5663;background:#1d3d49;color:#eaf6f8;border-radius:12px;padding:10px 4px;font-size:.88rem;min-height:44px;cursor:pointer}'+
+'.seg3 button.on{background:#19b5a5;border-color:#19b5a5;color:#06241f}'+
+'.nedenCard{display:none}.nedenCard.on{display:block}'+
+'#fl2,#fr2,#fd1,#fd2,#fd3{display:none}'+
+'#tabsHost .tabs button{background:linear-gradient(#3b6b79,#27505c)!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:0 3px 0 #173a44!important;font-family:inherit;font-weight:bold}#tabsHost .tabs button.on{background:linear-gradient(#27d3be,#12968a)!important;box-shadow:0 3px 0 #0b625a!important}'+
+'#tabsHost .tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:7px;overflow:visible!important;margin:4px 0 8px!important;touch-action:auto!important}#tabsHost .tabs button{min-height:44px;font-size:.88rem!important;white-space:normal!important;padding:8px 6px!important;min-width:0!important;flex:none!important;width:auto}#tabsHost h2{font-size:1rem;margin:12px 0 2px;color:#ffd84d}'+
+'.top2{margin-top:8px}.top2 #snd{display:block;width:100%;min-height:52px;font-size:1.02rem;white-space:normal;line-height:1.15;padding:8px 6px}'+
+'body.fs2{overflow:hidden}'+
+'body.fs2 .stick{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;background:#050d11!important;padding:0!important;margin:0!important;box-shadow:none;overflow:hidden}'+
+'body.fs2 .stick>.cbox{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none!important;margin:0!important;padding:0!important}body.fs2 .stick canvas{width:100%!important;height:100%!important;max-width:none!important;border:0!important;border-radius:0!important;margin:0!important}'+
+'body.fs2 #seg3{display:none}'+
+'body.fs2 #fsBtn2{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));background:#d62828;z-index:60}'+
+'body.fs2 #fl2{display:grid;grid-template-columns:1fr;gap:6px;position:absolute;left:max(6px,env(safe-area-inset-left));top:8px;z-index:30;width:132px;max-height:calc(100dvh - 16px);overflow:auto;align-content:start}'+
+'body.fs2 #fr2{display:grid;grid-template-columns:1fr;gap:6px;position:absolute;right:max(6px,env(safe-area-inset-right));top:58px;z-index:30;width:124px;max-height:calc(100dvh - 66px);overflow:auto;align-content:start}'+
+'body.fs2 #fl2 *,body.fs2 #fr2 button{font-size:.78rem!important}'+
+'body.fs2 #fl2 .bar,body.fs2 #fl2 .bar4,body.fs2 #fl2 .tabs,body.fs2 #fl2 .seg{display:grid!important;grid-template-columns:1fr;gap:5px;margin:0;overflow:visible}'+
+'body.fs2 #fl2 button{width:100%;min-height:34px;padding:6px 4px;white-space:normal;line-height:1.1}'+
+'body.fs2 #fr2 button{min-height:38px;padding:6px 4px;white-space:normal;line-height:1.1;font:inherit;font-weight:bold;border:0;border-radius:10px;background:rgba(39,80,92,.95);color:#fff}'+
+'body.fs2 #fd1.open,body.fs2 #fd2.open,body.fs2 #fd3.open{display:block;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(calc(100vw - 290px),560px);max-height:62dvh;overflow:auto;background:rgba(10,25,30,.96);border:2px solid #2c5663;border-radius:14px;padding:10px;z-index:40;color:#eaf6f8}'+
+'@media (orientation:portrait){body.fs2 #fd1.open,body.fs2 #fd2.open,body.fs2 #fd3.open{width:calc(100vw - 16px);bottom:150px;max-height:42dvh}body.fs2 #fl2{width:104px}body.fs2 #fr2{width:100px}}'+
+'body.fs2 #fd1 canvas{display:none}body.fs2 #fd2 .nedenCard{display:block}'+
+'body.fs2 #fd1 .card,body.fs2 #fd2 .card,body.fs2 #fd3 .card{background:transparent;border:0;padding:0;margin:0}';
+document.head.appendChild(css);
+// bölme: stick'ten sonraki kardeşler (Ayar/Soru) ve bilgi kartları (Neden?)
+var tabsHost=null,tabsEl=$('tabs');
+if(tabsEl){tabsHost=document.createElement('div');tabsHost.id='tabsHost';var h2=document.createElement('h2');h2.textContent='Deney seç';tabsHost.appendChild(h2);stick.parentNode.insertBefore(tabsHost,stick.nextSibling);tabsHost.appendChild(tabsEl)}
+var par=stick.parentNode;
+var after=[];for(var n=stick.nextElementSibling;n;n=n.nextElementSibling)if(n!==tabsHost)after.push(n);
+var topCard=stick.closest('.card');
+var infoCards=[];[].forEach.call(document.querySelectorAll('.info'),function(e){if(e.closest('.voice')||e.closest('.fl'))return;var c=e.closest('.infobox')||e.closest('.card')||e.parentNode;if(c.contains(stick)||c===document.body||infoCards.indexOf(c)>=0)return;infoCards.push(c)});
+after=after.filter(function(a){return infoCards.indexOf(a)<0});
+var cb=cv;while(cb.parentNode!==stick)cb=cb.parentNode;
+infoCards.forEach(function(c){c.classList.add('nedenCard')});
+cb.classList.add('cbox');
+var sndB=$('snd');if(sndB){var t2=document.createElement('div');t2.className='top2';cb.parentNode.insertBefore(t2,cb.nextSibling);t2.appendChild(sndB)}
+var fb=document.createElement('button');fb.id='fsBtn2';fb.title='Tam ekran';fb.setAttribute('aria-label','Tam ekran');fb.textContent='⛶';stick.appendChild(fb);
+var seg=document.createElement('div');seg.className='seg3';seg.id='seg3';
+seg.innerHTML='<button data-p="a" class="on">⚙ Ayar</button><button data-p="q">❓ Soru</button><button data-p="n">📖 Neden?</button>';
+stick.appendChild(seg);
+['fl2','fr2','fd1','fd2','fd3'].forEach(function(id){var d=document.createElement('div');d.id=id;stick.appendChild(d)});
+function visQ(){var l=[].slice.call(document.querySelectorAll('.qq'));for(var i=0;i<l.length;i++)if(l[i].offsetParent)return l[i];return l[0]}
+function goto(t){if(!t||document.body.classList.contains('fs2'))return;setTimeout(function(){window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.pageYOffset-stick.offsetHeight-8),behavior:'smooth'})},30)}
+seg.addEventListener('click',function(e){var b=e.target.closest('button[data-p]');if(!b)return;var p=b.getAttribute('data-p');
+ [].forEach.call(seg.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});
+ infoCards.forEach(function(c){c.classList.toggle('on',p==='n')});
+ if(p==='n'){goto(infoCards[0])}else if(p==='q'){goto(visQ())}else{goto($('out')||after[0])}});
+// ---- tam ekran
+var FSM=[],FS=false;
+function mv(el,to){if(!el)return;var ph=document.createComment('ph');el.parentNode.insertBefore(ph,el);FSM.push([el,ph]);to.appendChild(el)}
+function drawer(id){['fd1','fd2','fd3'].forEach(function(d){var e=$(d);if(d===id)e.classList.toggle('open');else e.classList.remove('open')})}
+function fit(){if(!FS)return;var r=cv.width/cv.height,w=Math.min(window.innerWidth,window.innerHeight*r);cb.style.setProperty('width',w+'px','important');cb.style.setProperty('height',(w/r)+'px','important')}
+function mkb(t,id,fn){var b=document.createElement('button');b.id=id;b.textContent=t;b.onclick=fn;return b}
+function enter(){if(FS)return;FS=true;document.body.classList.add('fs2');FSM=[];
+ [].slice.call(stick.children).forEach(function(el){if(el===cb||el===fb||el===seg||/^(fl2|fr2|fd1|fd2|fd3)$/.test(el.id))return;mv(el,$('fl2'))});
+ if(tabsHost)mv(tabsHost,$('fd3'));
+ infoCards.forEach(function(el){mv(el,$('fd2'))});
+ after.forEach(function(el){mv(el,$('fd1'))});
+ if(tabsHost)$('fr2').appendChild(mkb('🧪 Deney','fsT',function(){drawer('fd3')}));
+ $('fr2').appendChild(mkb('🎚 Ayar / Soru','fsA',function(){drawer('fd1')}));
+ $('fr2').appendChild(mkb('📖 Neden?','fsN',function(){drawer('fd2')}));
+ fb.textContent='✕';fb.title='Kapat';fit();
+ try{var e=document.documentElement;if(e.requestFullscreen){e.requestFullscreen().then(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(x){}}).catch(function(){})}}catch(x){}
+ setTimeout(function(){window.scrollTo(0,0)},0)}
+function leave(){if(!FS)return;FS=false;document.body.classList.remove('fs2');['fd1','fd2','fd3'].forEach(function(d){$(d).classList.remove('open')});
+ ['fsA','fsN','fsT'].forEach(function(i){var e=$(i);if(e)e.remove()});
+ FSM.reverse().forEach(function(p){p[1].parentNode.insertBefore(p[0],p[1]);p[1].remove()});FSM=[];
+ cb.style.removeProperty('width');cb.style.removeProperty('height');fb.textContent='⛶';fb.title='Tam ekran';
+ try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(x){}}
+fb.onclick=function(){FS?leave():enter()};
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,200)});
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&FS)leave()});
+if(tabsEl)tabsEl.addEventListener('click',function(){if(FS)$('fd3').classList.remove('open')});
+window.__yg2api={enter:enter,leave:leave};
 })();
 </script>
 </body></html>
