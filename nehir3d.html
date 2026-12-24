@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nehirde Karşıya Geçiş (3B) | Arıza Fizik</title>
+<style>
+:root{--bg:#0d1f26;--card:#16303a;--card2:#1d3d49;--text:#eaf6f8;--muted:#9fc2cb;--line:#2c5663;--accent:#19b5a5;--gold:#ffd84d;--red:#ff5a4f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(25,181,165,.35)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:10px}
+.back{display:inline-block;margin:0 0 6px;font-size:.9rem;font-weight:bold;color:var(--gold);text-decoration:none}
+header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+h1{font-size:1.2rem;line-height:1.2;margin:0}
+.tag{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.score{margin-left:auto;font-weight:bold;font-size:.95rem;white-space:nowrap;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:12px}
+.stick{position:sticky;top:0;z-index:20;background:var(--card);padding:4px 0 8px;margin:-4px 0 8px;box-shadow:0 8px 10px -8px rgba(0,0,0,.6)}
+canvas{width:100%;height:auto;display:block;border-radius:12px;background:#2f7f88;touch-action:none;cursor:crosshair;border:2px solid #0b2a32}
+.bar{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px;margin-top:8px}
+button{font:inherit;font-weight:bold;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.95);filter:brightness(.85)}
+.big{font-size:.82rem;line-height:1.1;white-space:nowrap;border:0;border-radius:12px;padding:12px 2px;color:#fff;background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a}
+.big.alt{background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44}
+.big.warn{background:linear-gradient(#ff7a5a,#e0482b);box-shadow:0 3px 0 #9b2c17}
+.big.snd{background:linear-gradient(#6ea8ff,#3e78d6);box-shadow:0 3px 0 #264f94}
+#out{margin-top:8px;padding:8px 10px;border-left:4px solid var(--gold);background:var(--card2);border-radius:0 10px 10px 0;font-size:.9rem;min-height:4.6em}
+#out b{color:var(--gold)}
+.seg{display:flex;gap:6px;margin-top:6px}.seg .b{flex:1;padding:8px 4px;font-size:.85rem}
+.hint{margin:8px 0 0;font-size:.86rem;background:var(--card2);border-radius:10px;padding:7px 10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 12px;margin-top:10px}
+label{display:block;font-size:.82rem;color:var(--muted)}
+label b{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b{font-size:.9rem;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:10px 14px}
+.b.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.b.on{background:var(--gold);color:#222}
+h2{font-size:1rem;margin:14px 0 4px;color:var(--gold)}
+.qq{font-size:.95rem;font-weight:bold;margin:6px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.opt{font-size:1rem;padding:13px 6px;border:2px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px}
+.opt.ok{background:#2a9d4a;border-color:#2a9d4a}
+.opt.bad{background:#a33;border-color:#a33;opacity:.6}
+.fb{font-size:.9rem;margin:6px 0 0;min-height:1.4em}
+.info{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.info b{color:var(--text)}
+.fl{border:2px solid var(--red)}
+.fl p{margin:0 0 8px;font-weight:bold}
+.fl a{display:inline-block;text-decoration:none;color:#fff;font-weight:bold;font-size:.88rem;border-radius:10px;padding:9px 13px;margin:0 6px 6px 0}
+.yt{background:#d62828}.ig{background:#7b3fb0}
+@media (max-width:520px){.grid{gap:8px 8px}.grid label{font-size:.74rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← Tüm simülasyonlar</a>
+<header><div><h1>Nehirde Karşıya Geçiş</h1><p class="tag">ARIZA FİZİK · Dokun, dene, çöz!</p></div><div class="score" id="score">⭐ 0/0</div></header>
+<div class="card">
+<div class="stick">
+<canvas id="c" width="1440" height="1000" aria-label="Nehir simülasyonu"></canvas>
+<div class="bar"><button class="big" id="go">▶ Başlat</button><button class="big alt" id="reset">↺ Sıfırla</button><button class="big warn" id="race">🏁 Yarıştır</button><button class="big snd" id="snd">🔊 Dinle</button></div>
+</div>
+<div class="seg"><button class="b on" id="mDraw">✏ Çiz</button><button class="b alt" id="mScroll">✋ Kaydır</button><button class="b alt" id="mClear">🧹 Sil</button></div>
+<div id="out"></div>
+<p class="hint" id="hint">✏ Parmağınla teknenin gideceği yönü ÇİZ: tekne çizdiğin yöne döner. Tek dokunuş da yön verir. Sayfayı kaydırmak için ✋ Kaydır’a bas.</p>
+<div class="grid">
+<label>Akıntı v<sub>a</sub>: <b id="vA"></b><input id="va" type="range" min="1" max="6" step="1" value="3"></label>
+<label>Tekne v<sub>t</sub>: <b id="vT"></b><input id="vt" type="range" min="2" max="10" step="1" value="5"></label>
+<label>Yönelme açısı: <b id="vTh"></b><input id="th" type="range" min="20" max="160" step="1" value="90"></label>
+</div>
+<div class="row"><button class="b" id="pDik">⬆ Dik yönel</button><button class="b alt" id="pZero">↖ Sürüklenmeyi sıfırla</button><button class="b alt" id="pFast">⚡ Hızlı oynat: <span id="spd">×2</span></button></div>
+<h2>Soru</h2>
+<div class="qq" id="qq"></div>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="row"><button class="b" id="qNew">Yeni soru ➜</button><button class="b alt" id="qShow">Cevabı göster</button></div>
+</div>
+<div class="card"><p class="info"><b>Kural:</b> Geçiş süresini yalnızca teknenin <b>kıyıya dik</b> hız bileşeni belirler: t = d / (v<sub>t</sub>·sinθ). En kısa süre için θ = 90°.</p>
+<p class="info"><b>Sürüklenme:</b> x = (v<sub>a</sub> + v<sub>t</sub>·cosθ)·t. Dik yönelince x = v<sub>a</sub>·t. Akıntıya karşı yönelip sürüklenmeyi sıfırlamak süreyi <b>uzatır</b>.</p></div>
+<div class="card fl"><p>Arıza Fizik’i takip et!</p><a class="yt" href="https://www.youtube.com/@arizafizik">YouTube: @arizafizik</a><a class="ig" href="https://www.instagram.com/gokhanokkaya">Instagram: @gokhanokkaya</a></div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var cv=$('c'),ctx=cv.getContext('2d'),W=720,H=500,DPR=2;
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+function nf(x){return (Math.round(x*100)/100).toString().replace('.',',')}
+// ---- kamera
+var CAM={p:[40,62,-40],t:[40,0,24],F:560};
+(function(){var f=nrm(sb(CAM.t,CAM.p)),r=nrm(crs([0,1,0],f));CAM.f=f;CAM.r=r;CAM.u=crs(f,r)})();
+function sb(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}function dt(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function crs(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function nrm(a){var l=Math.hypot(a[0],a[1],a[2]);return[a[0]/l,a[1]/l,a[2]/l]}
+function P(x,y,z){var d=sb([x,y,z],CAM.p),dz=dt(d,CAM.f),s=CAM.F/dz;return[W/2+dt(d,CAM.r)*s,H/2-dt(d,CAM.u)*s]}
+function unproj(px,py){var d=[CAM.f[0]+(px-W/2)/CAM.F*CAM.r[0]-(py-H/2)/CAM.F*CAM.u[0],CAM.f[1]+(px-W/2)/CAM.F*CAM.r[1]-(py-H/2)/CAM.F*CAM.u[1],CAM.f[2]+(px-W/2)/CAM.F*CAM.r[2]-(py-H/2)/CAM.F*CAM.u[2]];var k=-CAM.p[1]/d[1];return[CAM.p[0]+d[0]*k,CAM.p[2]+d[2]*k]}
+function poly(pts,fill,stroke,lw){ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke()}}
+function quad(x0,z0,x1,z1,y,fill){poly([P(x0,y,z0),P(x1,y,z0),P(x1,y,z1),P(x0,y,z1)],fill)}
+function ln(a,b,c,w,d){var p=P(a[0],a[1],a[2]),q=P(b[0],b[1],b[2]);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(d||[]);ctx.lineCap='round';ctx.stroke();ctx.setLineDash([])}
+function arrow(a,b,c,w){var p=P(a[0],a[1],a[2]),q=P(b[0],b[1],b[2]),dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);if(l<3)return;var ux=dx/l,uy=dy/l,h=Math.min(18,l*.5);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0]-ux*h*.6,q[1]-uy*h*.6);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke();ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-ux*h-uy*h*.5,q[1]-uy*h+ux*h*.5);ctx.lineTo(q[0]-ux*h+uy*h*.5,q[1]-uy*h-ux*h*.5);ctx.closePath();ctx.fillStyle=c;ctx.fill()}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function tag(pt,txt,bg,fg,size,dx,dy){var p=P(pt[0],pt[1],pt[2]);ctx.font='bold '+(size||18)+'px "Trebuchet MS",sans-serif';var w=ctx.measureText(txt).width+18,h=(size||18)+12,x=clamp(p[0]+(dx||0),w/2+4,W-w/2-4),y=clamp(p[1]+(dy||0),h/2+4,H-h/2-4);rr(x-w/2,y-h/2,w,h,h/2);ctx.fillStyle=bg;ctx.fill();ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+1)}
+function box(cx,cz,sx,sz,y0,y1,rot,top,side){var c=Math.cos(rot),s=Math.sin(rot);function pt(u,v,y){return P(cx+u*c-v*s,y,cz+u*s+v*c)}var cs=[[-sx,-sz],[sx,-sz],[sx,sz],[-sx,sz]];for(var i=0;i<4;i++){var a=cs[i],b=cs[(i+1)%4];poly([pt(a[0],a[1],y0),pt(b[0],b[1],y0),pt(b[0],b[1],y1),pt(a[0],a[1],y1)],side)}poly(cs.map(function(q){return pt(q[0],q[1],y1)}),top)}
+function boat(x,z,hx,hz,body,roof,alpha){ctx.save();ctx.globalAlpha=alpha==null?1:alpha;var rot=Math.atan2(hz,hx),c=Math.cos(rot),s=Math.sin(rot);function pt(u,v,y){return P(x+u*c-v*s,y,z+u*s+v*c)}
+ var o=[[7,0],[3.5,2.4],[-5.5,2.4],[-6.5,1.6],[-6.5,-1.6],[-5.5,-2.4],[3.5,-2.4]];
+ poly(o.map(function(q){return pt(q[0]+1.3,q[1]-1.3,.02)}),'rgba(0,25,40,.4)');
+ for(var i=0;i<o.length;i++){var a=o[i],b=o[(i+1)%o.length];poly([pt(a[0],a[1],0),pt(b[0],b[1],0),pt(b[0],b[1],1.7),pt(a[0],a[1],1.7)],'rgba(0,0,0,.3)')}
+ poly(o.map(function(q){return pt(q[0],q[1],1.7)}),body,'rgba(255,255,255,.7)',2);
+ poly([pt(6,0,1.72),pt(3,1.2,1.72),pt(3,-1.2,1.72)],'rgba(255,255,255,.35)');
+ box(x-.5*c,z-.5*s,1.9,1.6,1.7,3.8,rot,roof,'rgba(255,255,255,.9)');ctx.restore()}
+// ---- durum
+var VA=3,VT=5,TH=90,D=80,SX=15,sim=null,ghost=null,mode='free',fast=2,trail=[],trailG=[];
+var speeds=[1,2,3];
+function gv(th,va,vt){var r=th*Math.PI/180;return[va+vt*Math.cos(r),vt*Math.sin(r)]}
+function pred(th){var g=gv(th,VA,VT);var t=D/g[1];return{t:t,x:g[0]*t,vx:g[0],vy:g[1]}}
+// ---- çizim
+function draw(now){ctx.setTransform(DPR,0,0,DPR,0,0);var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5aa3ad');g.addColorStop(1,'#2f7f88');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ quad(-60,-40,160,0,0,'#2fb08f');quad(-60,80,160,130,0,'#2fb08f');
+ var gr=ctx.createLinearGradient(0,P(0,0,80)[1],0,P(0,0,0)[1]);gr.addColorStop(0,'#3aa2d6');gr.addColorStop(1,'#2381b8');quad(-60,0,160,80,0,gr);
+ ctx.globalAlpha=.5;for(var x=-60;x<=160;x+=10){ln([x,0,-40],[x,0,0],'#b7ffe8',1.3);ln([x,0,80],[x,0,130],'#b7ffe8',1.3)}for(var z=-40;z<=0;z+=10)ln([-60,0,z],[160,0,z],'#b7ffe8',1.3);for(z=80;z<=130;z+=10)ln([-60,0,z],[160,0,z],'#b7ffe8',1.3);ctx.globalAlpha=1;
+ var fl=(now/1000)*VA*2;for(var r=0;r<7;r++){var zz=5+r*11.5;for(var j=0;j<9;j++){var xx=((j*20+r*9+fl)%220)-60;ctx.globalAlpha=.45;ln([xx,.05,zz],[xx+2+VA*.8,.05,zz],'#eefcff',2.2)}}ctx.globalAlpha=1;
+ ln([-60,0,0],[160,0,0],'#fff',2);ln([-60,0,80],[160,0,80],'#fff',2);
+ // başlangıç + 80 m ölçü
+ var sp=P(SX,.05,0);ctx.beginPath();ctx.ellipse(sp[0],sp[1],13,5,0,0,7);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+ ln([2,.1,0],[2,.1,80],'#ffd84d',3);ln([-1,.1,0],[5,.1,0],'#ffd84d',3);ln([-1,.1,80],[5,.1,80],'#ffd84d',3);tag([2,.1,40],'80 m','#ffd84d','#222',17,0,0);
+ // akıntı okları
+ for(var q=0;q<2;q++)arrow([50,.2,22+q*36],[50+VA*5,.2,22+q*36],'#eefcff',4);tag([52+VA*2.5,.2,52],'akıntı '+VA+' m/s','#0b4f7a','#fff',15,0,0);
+ var pr=pred(TH),bx,bz;
+ if(mode==='free'){bx=SX;bz=0;
+  var hx=Math.cos(TH*Math.PI/180),hz=Math.sin(TH*Math.PI/180);
+  // tahmin yolu
+  ln([SX,.2,0],[SX+pr.x,.2,D],'#ffe66b',3,[9,7]);var ep=P(SX+pr.x,.2,D);ctx.beginPath();ctx.arc(ep[0],ep[1],7,0,7);ctx.fillStyle='#ff5a4f';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  boat(bx,bz,hx,hz,'#ff9f1c','#fff3d6');
+  arrow([bx,2.6,bz],[bx+hx*VT*2.2,2.6,bz+hz*VT*2.2],'#ffd84d',5);arrow([bx,2.6,bz],[bx+VA*2.2,2.6,bz],'#5dff9a',4);arrow([bx,2.6,bz],[bx+pr.vx*2.2,2.6,bz+pr.vy*2.2],'#ffffff',4);
+ }else{
+  drawTrail(trailG,'#8a5cff');drawTrail(trail,'#ff9f1c');
+  if(ghost){var gp=ghost.pos();boat(gp[0],gp[1],ghost.hx,ghost.hz,'#8a5cff','#e8dcff')}
+  if(sim){var p=sim.pos();boat(p[0],p[1],sim.hx,sim.hz,'#ff9f1c','#fff3d6');
+   arrow([p[0],2.6,p[1]],[p[0]+sim.vx*2.2,2.6,p[1]+sim.vy*2.2],'#fff',4);
+   tag([p[0],3,p[1]],'t = '+nf(sim.tt)+' s','#ff9f1c','#222',16,60,-18);
+   if(ghost){var gq=ghost.pos();tag([gq[0],3,gq[1]],'t = '+nf(ghost.tt)+' s','#8a5cff','#fff',16,-60,-18)}}
+ }
+ if(drawA){var age=drawA.live?0:(performance.now()-drawA.t)/1000;if(age<4){ctx.save();ctx.globalAlpha=drawA.live?1:Math.max(0,1-age/4);arrow([drawA.a[0],.3,drawA.a[1]],[drawA.b[0],.3,drawA.b[1]],'#7bf0ff',6);var L=Math.hypot(drawA.b[0]-drawA.a[0],drawA.b[1]-drawA.a[1]);if(L>3)tag([drawA.b[0],.3,drawA.b[1]],'θ = '+Math.round(thFrom(drawA.a,drawA.b))+'°','#0b4f7a','#fff',16,0,-18);ctx.restore()}else drawA=null}
+ // iskele
+ ctx.fillStyle='rgba(0,0,0,.35)';rr(10,H-30,160,22,11);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 13px "Trebuchet MS",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('Arıza Fizik · @gokhanokkaya',20,H-19)}
+function drawTrail(tr,c){if(tr.length<2)return;ctx.beginPath();tr.forEach(function(p,i){var q=P(p[0],.15,p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.strokeStyle=c;ctx.lineWidth=5;ctx.lineCap='round';ctx.stroke()}
+// ---- hareket
+function mk(th,col){var g=gv(th,VA,VT),r=th*Math.PI/180;var o={hx:Math.cos(r),hz:Math.sin(r),vx:g[0],vy:g[1],tt:0,done:false,T:D/g[1]};o.pos=function(){return[SX+o.vx*o.tt,o.vy*o.tt]};return o}
+function thZero(){return VA>=VT?null:Math.acos(-VA/VT)*180/Math.PI}
+function start(withGhost){if(sim&&!sim.done&&mode==='run'){}mode='run';sim=mk(TH);trail=[];ghost=null;trailG=[];if(withGhost){var z=thZero();if(z!=null)ghost=mk(z)}msg();$('go').textContent='⏸ Durdur'}
+function stopRun(){mode='free';sim=null;ghost=null;trail=[];trailG=[];$('go').textContent='▶ Başlat';msg()}
+var last=0;
+function frame(now){var dts=Math.min(.05,(now-last)/1000||0);last=now;
+ if(mode==='run'&&sim){sim.tt+=dts*fast;if(sim.tt>=sim.T){sim.tt=sim.T;sim.done=true}trail.push(sim.pos());
+  if(ghost){ghost.tt+=dts*fast;if(ghost.tt>=ghost.T){ghost.tt=ghost.T;ghost.done=true}trailG.push(ghost.pos())}
+  if(sim.done&&(!ghost||ghost.done)){mode='end';$('go').textContent='▶ Tekrar'}msg()}
+ draw(now);requestAnimationFrame(frame)}
+function msg(){var pr=pred(TH),zt=thZero(),o='';
+ if(mode==='free'||mode==='end'||mode==='run'){o='<b>θ = '+TH+'°</b> · v<sub>y</sub> = '+nf(pr.vy)+' m/s → <b>t = '+nf(pr.t)+' s</b><br>v<sub>x</sub> = '+nf(pr.vx)+' m/s → <b>sürüklenme x = '+nf(pr.x)+' m</b>';
+  if(mode==='end'){o+='<br>✅ Karşıya geçti: '+nf(sim.T)+' s, '+nf(sim.vx*sim.T)+' m sürüklendi'+(ghost?'. Mor tekne: '+nf(ghost.T)+' s':'');if(TH===90&&zt!=null){var tz=D/Math.sqrt(VT*VT-VA*VA);o+='<br>🏁 Sürüklenmesiz geçiş '+nf(tz)+' s sürer: <b>dik yönelmek daha hızlı</b>'}}
+  else if(mode==='free'&&zt!=null&&Math.abs(TH-zt)<1.5)o+='<br>↖ Bu açıda sürüklenme ≈ 0 ama süre uzadı.'}
+ $('out').innerHTML=o;$('vA').textContent=VA+' m/s';$('vT').textContent=VT+' m/s';$('vTh').textContent=TH+'°';$('va').value=VA;$('vt').value=VT;$('th').value=TH}
+// ---- kontroller
+function setTH(v){TH=clamp(Math.round(v),20,160);if(mode!=='free')stopRun();msg()}
+$('th').oninput=function(){setTH(+this.value)};
+$('va').oninput=function(){VA=+this.value;if(mode!=='free')stopRun();msg();newQ(true)};
+$('vt').oninput=function(){VT=+this.value;if(mode!=='free')stopRun();msg();newQ(true)};
+$('pDik').onclick=function(){setTH(90)};
+$('pZero').onclick=function(){var z=thZero();if(z==null){$('out').innerHTML='Akıntı ≥ tekne hızı: sürüklenmeyi sıfırlamak mümkün değil!';return}setTH(z)};
+$('go').onclick=function(){if(mode==='run'){stopRun()}else start(false)};
+$('reset').onclick=function(){stopRun();setTH(90)};
+$('race').onclick=function(){if(thZero()==null){$('out').innerHTML='Akıntı ≥ tekne hızı: yarıştırmak için tekne hızını artır.';return}setTH(90);mode='free';start(true)};
+$('pFast').onclick=function(){var i=(speeds.indexOf(fast)+1)%3;fast=speeds[i];$('spd').textContent='×'+fast};
+var drawMode=true,pd=null,drawA=null;
+function gp(e){var r=cv.getBoundingClientRect();return unproj((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H)}
+function thFrom(a,b){var th=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(th<0)th=th<-90?160:20;return th}
+cv.addEventListener('pointerdown',function(e){var g=gp(e);pd={x:e.clientX,y:e.clientY,a:g,moved:false};if(drawMode){try{cv.setPointerCapture(e.pointerId)}catch(x){}}});
+cv.addEventListener('pointermove',function(e){if(!pd||!drawMode)return;if(Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>8)pd.moved=true;if(pd.moved){var g=gp(e);drawA={a:pd.a,b:g,live:true,t:0};if(mode!=='free')stopRun();var L=Math.hypot(g[0]-pd.a[0],g[1]-pd.a[1]);if(L>3){TH=clamp(Math.round(thFrom(pd.a,g)),20,160);msg()}}});
+cv.addEventListener('pointerup',function(e){if(!pd)return;var g=gp(e);if(drawMode&&pd.moved&&drawA){drawA.live=false;drawA.t=performance.now();var L=Math.hypot(g[0]-pd.a[0],g[1]-pd.a[1]);if(L>3)setTH(thFrom(pd.a,g))}
+ else if(Math.hypot(e.clientX-pd.x,e.clientY-pd.y)<8){if(mode!=='free')stopRun();setTH(thFrom([SX,0],g));drawA={a:[SX,0],b:g,live:false,t:performance.now()}}pd=null});
+cv.addEventListener('pointercancel',function(){pd=null});
+$('mDraw').onclick=function(){drawMode=true;cv.style.touchAction='none';$('mDraw').className='b on';$('mScroll').className='b alt';$('hint').textContent='✏ Parmağınla teknenin gideceği yönü ÇİZ: tekne çizdiğin yöne döner. Tek dokunuş da yön verir.'};
+$('mScroll').onclick=function(){drawMode=false;cv.style.touchAction='pan-y';$('mScroll').className='b on';$('mDraw').className='b alt';$('hint').textContent='✋ Kaydırma açık: parmağınla sayfayı yukarı-aşağı kaydır. Yön çizmek için ✏ Çiz’e bas.'};
+$('mClear').onclick=function(){drawA=null};
+// ---- ses
+var au=null,playing=false;function stopAudio(){if(au){try{au.pause()}catch(e){}au=null}playing=false;$('snd').textContent='🔊 Dinle'}
+$('snd').onclick=function(){if(playing){stopAudio();return}var f='nehir3d-ses-1.m4a',a=new Audio(f);au=a;a.onended=stopAudio;a.onerror=function(){stopAudio();$('hint').textContent='🔇 Ses dosyası ('+f+') bulunamadı.'};var p=a.play();if(p&&p.then)p.then(function(){playing=true;$('snd').textContent='⏹ Durdur'}).catch(function(){stopAudio();$('hint').textContent='🔇 Ses dosyası ('+f+') bulunamadı.'})};
+// ---- quiz
+var score=0,total=0,Q=null;
+function fm(t,x){return nf(t)+' s, '+nf(x)+' m'}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function newQ(fromSlider){var t=D/VT,x=VA*t,tz=D/Math.sqrt(Math.max(1,VT*VT-VA*VA)),c=[[t,x],[D/VA,VT*D/VA],[tz,0],[t,0],[tz,VA*tz],[t,VT*t]],seen={},opts=[];var ans=fm(t,x);seen[ans]=1;opts.push({txt:ans,ok:true});c.forEach(function(q){var s=fm(q[0],q[1]);if(!seen[s]&&isFinite(q[0])&&opts.length<4){seen[s]=1;opts.push({txt:s,ok:false})}});
+ Q={ans:ans,done:false,wrong:false,tried:false,ex:'Dik yönelince t = '+D+'/'+VT+' = '+nf(t)+' s, x = '+VA+'·'+nf(t)+' = '+nf(x)+' m'};
+ $('qq').innerHTML='Nehir genişliği '+D+' m, akıntı '+VA+' m/s, tekne hızı '+VT+' m/s. Tekne <b>en kısa sürede</b> karşıya geçmek istiyor. Süre ve sürüklenme?';
+ $('opts').innerHTML='';shuffle(opts).forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o.txt;b.onclick=function(){if(Q.done)return;if(!Q.tried){Q.tried=true;total++}if(o.ok){Q.done=true;if(!Q.wrong)score++;b.className='opt ok';$('fb').innerHTML='✅ Doğru! '+Q.ex+'. ▶ Başlat’la dene.';if(TH!==90)setTH(90)}else{Q.wrong=true;b.className='opt bad';b.disabled=true;$('fb').innerHTML='❌ Tekrar dene. İpucu: en kısa süre için dik yönel; süreyi sadece dik hız belirler.'}$('score').textContent='⭐ '+score+'/'+total};$('opts').appendChild(b)});$('fb').textContent=''}
+$('qNew').onclick=function(){newQ()};
+$('qShow').onclick=function(){if(Q){$('fb').innerHTML='Cevap: '+Q.ans+'. '+Q.ex}};
+newQ();msg();requestAnimationFrame(frame);
+window.__t={get:function(){return{VA:VA,VT:VT,TH:TH,mode:mode,sim:sim&&{tt:sim.tt,T:sim.T}}},setTH:setTH};
+</script>
+</body>
+</html>

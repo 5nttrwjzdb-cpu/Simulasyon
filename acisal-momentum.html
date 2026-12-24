@@ -533,5 +533,67 @@ window.__am={QS:QS,setMode:setMode,get:function(){return{mode:mode,TW1:TW1,TM:TM
 })();
 
 </script>
+<script>/* Arıza Fizik · Yeni Görünüm katmanı: koyu 3B tema + Dokun/Çiz/Kaydır modları (hiçbir simülasyon koduna dokunmaz) */
+(function(){
+if(window.__yg)return;window.__yg=1;
+var css='html:root{--bg:#0d1f26;--card:#16303a;--text:#eaf6f8;--muted:#9fc2cb;--line:#2c5663;--accent:#19b5a5;--red:#ff5a4f}'+
+'html body{background:#0d1f26;color:#eaf6f8}'+
+'html .card{background:#16303a;border-color:#2c5663;border-radius:14px}'+
+'html .stick{background:#16303a}'+
+'html .back,html .hub a.back{color:#ffd84d}'+
+'html h1{color:#fff}html .score{color:#ffd84d}'+
+'html .hint,html #out,html .info,html .qq{color:#eaf6f8}html .hint{background:#1d3d49}'+
+'html #out{background:#1d3d49;border-left-color:#ffd84d;border-radius:0 10px 10px 0}'+
+'html canvas{border:2px solid #0b2a32;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 40px rgba(0,0,0,.25)}'+
+'html .tabs button,html #snd{background:linear-gradient(#3b6b79,#27505c);color:#fff;border:0;border-radius:12px;box-shadow:0 3px 0 #173a44;padding:10px 2px}'+
+'html .tabs button.on{background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a}'+
+'html #snd{background:linear-gradient(#6ea8ff,#3e78d6);box-shadow:0 3px 0 #264f94}'+
+'html button.b{background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a;border:0;border-radius:10px;padding:10px 14px;color:#fff}'+
+'html button.b.alt{background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44;color:#fff;border:0}'+
+'html .opt{background:#1d3d49;color:#eaf6f8;border-color:#2c5663;border-radius:12px}'+
+'html .opt.ok{background:#2a9d4a;border-color:#2a9d4a}html .opt.bad{background:#a33;border-color:#a33}'+
+'html label,html label b{color:#9fc2cb}html label b{color:#fff}'+
+'html input[type=range]{height:30px;accent-color:#19b5a5}'+
+'button:active{transform:scale(.95);filter:brightness(.85)}'+
+'button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(25,181,165,.35)}'+
+'.yg-seg{display:flex;gap:6px;margin-top:6px}.yg-seg button{flex:1;font:inherit;font-weight:bold;font-size:.85rem;border:0;border-radius:10px;padding:8px 4px;color:#fff;background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44;cursor:pointer}'+
+'.yg-seg button.on{background:linear-gradient(#ffe066,#f2b705);color:#222;box-shadow:0 3px 0 #9b7a00}'+
+'.yg-wrap{position:relative;line-height:0}.yg-wrap canvas.fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;border:0!important;box-shadow:none!important;background:none!important;border-radius:12px}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var cv=document.querySelector('canvas');if(!cv)return;
+// sarmalayıcı + derinlik (zemin ızgarası) + çizim katmanı
+var wrap=document.createElement('div');wrap.className='yg-wrap';cv.parentNode.insertBefore(wrap,cv);wrap.appendChild(cv);
+var fx=document.createElement('canvas');fx.className='fx';wrap.appendChild(fx);
+var dr=document.createElement('canvas');dr.className='fx';dr.style.pointerEvents='none';dr.style.touchAction='none';wrap.appendChild(dr);
+var arrows=[],mode='tap',cur=null,COL=['#7bf0ff','#ffe066','#ff9ecb','#9dff8a'];
+function fit(c){var r=wrap.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function paintFx(){var d=fit(fx),g=fx.getContext('2d'),w=fx.width,h=fx.height;g.clearRect(0,0,w,h);
+ var hz=h*.58;g.strokeStyle='rgba(130,255,230,.13)';g.lineWidth=1*d;
+ for(var i=-12;i<=12;i++){g.beginPath();g.moveTo(w/2+i*w*.02,hz);g.lineTo(w/2+i*w*.17,h);g.stroke()}
+ for(var k=1;k<=9;k++){var y=hz+(h-hz)*Math.pow(k/9,1.7);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ var rg=g.createRadialGradient(w*.5,h*.12,h*.05,w*.5,h*.5,h*.95);rg.addColorStop(0,'rgba(255,255,255,.10)');rg.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=rg;g.fillRect(0,0,w,h)}
+function paintDr(){var d=fit(dr),g=dr.getContext('2d');g.clearRect(0,0,dr.width,dr.height);arrows.concat(cur?[cur]:[]).forEach(function(a,i){var x0=a.x0*d,y0=a.y0*d,x1=a.x1*d,y1=a.y1*d,L=Math.hypot(x1-x0,y1-y0);if(L<6)return;var c=COL[a.c%COL.length];g.save();g.lineCap='round';g.strokeStyle=c;g.fillStyle=c;g.lineWidth=5*d;g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=6*d;
+ var ux=(x1-x0)/L,uy=(y1-y0)/L,h=Math.min(22*d,L*.45);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-ux*h*.6,y1-uy*h*.6);g.stroke();g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*h-uy*h*.5,y1-uy*h+ux*h*.5);g.lineTo(x1-ux*h+uy*h*.5,y1-uy*h-ux*h*.5);g.closePath();g.fill();
+ g.beginPath();g.arc(x0,y0,6*d,0,7);g.fill();
+ var ang=Math.round((Math.atan2(-(y1-y0),x1-x0)*180/Math.PI+360)%360),t='θ = '+ang+'°';g.font='bold '+(15*d)+'px sans-serif';var tw=g.measureText(t).width+14*d,tx=Math.min(Math.max((x0+x1)/2,tw/2+4),dr.width-tw/2-4),ty=Math.min(Math.max((y0+y1)/2-16*d,14*d),dr.height-14*d);
+ g.shadowBlur=0;g.fillStyle='rgba(8,30,40,.88)';g.beginPath();g.roundRect?g.roundRect(tx-tw/2,ty-12*d,tw,24*d,12*d):g.rect(tx-tw/2,ty-12*d,tw,24*d);g.fill();g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(t,tx,ty+1);g.restore()})}
+function pos(e){var r=wrap.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+dr.addEventListener('pointerdown',function(e){if(mode!=='draw')return;var p=pos(e);cur={x0:p[0],y0:p[1],x1:p[0],y1:p[1],c:arrows.length};try{dr.setPointerCapture(e.pointerId)}catch(x){}paintDr()});
+dr.addEventListener('pointermove',function(e){if(!cur)return;var p=pos(e);cur.x1=p[0];cur.y1=p[1];paintDr()});
+function end(){if(cur){if(Math.hypot(cur.x1-cur.x0,cur.y1-cur.y0)>=10)arrows.push(cur);if(arrows.length>4)arrows.shift();cur=null;paintDr()}}
+dr.addEventListener('pointerup',end);dr.addEventListener('pointercancel',end);
+// mod çubuğu
+var seg=document.createElement('div');seg.className='yg-seg';
+seg.innerHTML='<button data-m="tap" class="on">👆 Dokun</button><button data-m="draw">✏ Çiz</button><button data-m="scroll">✋ Kaydır</button><button data-m="clear" style="flex:.55">🧹</button>';
+var host=document.querySelector('.stick')||wrap.parentNode;host.appendChild(seg);
+function setMode(m){mode=m;[].forEach.call(seg.querySelectorAll('button'),function(b){b.className=b.getAttribute('data-m')===m?'on':''});
+ dr.style.pointerEvents=m==='tap'?'none':'auto';dr.style.touchAction=m==='draw'?'none':'pan-y';dr.style.cursor=m==='draw'?'crosshair':'default'}
+seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.getAttribute('data-m');if(m==='clear'){arrows=[];cur=null;paintDr();return}setMode(m)});
+window.addEventListener('resize',function(){paintFx();paintDr()});
+if(window.ResizeObserver)new ResizeObserver(function(){paintFx();paintDr()}).observe(wrap);
+paintFx();paintDr();setMode('tap');
+window.__yg_api={setMode:setMode,arrows:function(){return arrows.length}};
+})();
+</script>
 </body>
 </html>
