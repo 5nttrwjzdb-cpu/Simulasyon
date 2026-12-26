@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TUZAK SORU · Karekod yönlendirme · Arıza Fizik</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b1733;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+a{color:#b6f23a;font-weight:700}.k{max-width:420px;padding:24px}</style></head>
+<body><div class="k"><h1>TUZAK SORU</h1><p id="m">Yönlendiriliyorsun…</p><p><a id="l" href="https://www.youtube.com/@arizafizik">Açılmazsa dokun</a></p></div>
+<script>
+// Kitaptaki karekodlar bu sabit sayfaya gelir: ?b=bölüm & s=soru (Shorts) | v=1 (uzun video) | sim=1
+// Video bağlantıları yayınlandıkça aşağıya eklenir; basılı karekod hiç değişmez.
+var KANAL = 'https://www.youtube.com/@arizafizik';
+var SIM = 'https://5nttrwjzdb-cpu.github.io/Simulasyon/';
+var B = {
+  1: {v: KANAL + '/videos', s: {}, sim: SIM + 'duzlem-ayna.html'},
+  2: {v: KANAL + '/videos', s: {}, sim: SIM + 'cembersel3d.html'}
+};
+var p = new URLSearchParams(location.search), b = B[p.get('b')] || {}, hedef = KANAL;
+if (p.get('s')) hedef = (b.s && b.s[p.get('s')]) || KANAL + '/shorts';
+else if (p.get('v')) hedef = b.v || KANAL + '/videos';
+else if (p.get('sim')) hedef = b.sim || SIM;
+document.getElementById('l').href = hedef;
+location.replace(hedef);
+</script></body></html>
