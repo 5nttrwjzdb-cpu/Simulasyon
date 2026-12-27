@@ -1,22 +1,65 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TUZAK SORU · Karekod yönlendirme · Arıza Fizik</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b1733;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
-a{color:#b6f23a;font-weight:700}.k{max-width:420px;padding:24px}</style></head>
-<body><div class="k"><h1>TUZAK SORU</h1><p id="m">Yönlendiriliyorsun…</p><p><a id="l" href="https://www.youtube.com/@arizafizik">Açılmazsa dokun</a></p></div>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arıza Fizik · Karekod</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1733;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#bar{position:fixed;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:8px;padding:0 10px;background:linear-gradient(90deg,#140a3a,#3b1c78);z-index:5;box-shadow:0 2px 12px #0008}
+#bar .t{flex:1;min-width:0}#bar b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bar small{color:#b6f23a;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;text-decoration:none;color:#0b1733;background:#b6f23a;white-space:nowrap}
+.btn.p{background:#ff4fa3;color:#fff}.btn.c{background:#00b8f0;color:#fff}
+#f{position:fixed;top:52px;left:0;width:100%;height:calc(100% - 52px);border:0;background:#0b1733}
+#k{max-width:460px;margin:0 auto;padding:76px 20px 30px;text-align:center}
+#k h1{font-size:22px;margin:.2em 0}#k p{color:#c9d4ff;line-height:1.45}
+#k .l{display:flex;flex-direction:column;gap:10px;margin-top:18px}#k .l .btn{justify-content:center;font-size:15px;padding:13px}
+.tag{display:inline-block;background:#ff4fa3;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+#ok{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#b6f23a;color:#0b1733;font-weight:800;padding:9px 16px;border-radius:999px;z-index:6;display:none;font-size:13px;box-shadow:0 4px 18px #0009}
+</style></head><body>
+<div id="bar"><a href="#" id="home" class="btn" style="padding:8px 10px;background:#fff">⟵</a><div class="t"><b id="tt">ARIZA FİZİK</b><small id="st">Karekod</small></div><span id="xb"></span></div>
+<div id="k"></div><div id="ok"></div>
 <script>
-// Kitaptaki karekodlar bu sabit sayfaya gelir: ?b=bölüm & s=soru (Shorts) | v=1 (uzun video) | sim=1
-// Video bağlantıları yayınlandıkça aşağıya eklenir; basılı karekod hiç değişmez.
-var KANAL = 'https://www.youtube.com/@arizafizik';
-var SIM = 'https://5nttrwjzdb-cpu.github.io/Simulasyon/';
-var B = {
-  1: {v: KANAL + '/videos', s: {}, sim: SIM + 'duzlem-ayna.html'},
-  2: {v: KANAL + '/videos', s: {}, sim: SIM + 'cembersel3d.html'}
-};
-var p = new URLSearchParams(location.search), b = B[p.get('b')] || {}, hedef = KANAL;
-if (p.get('s')) hedef = (b.s && b.s[p.get('s')]) || KANAL + '/shorts';
-else if (p.get('v')) hedef = b.v || KANAL + '/videos';
-else if (p.get('sim')) hedef = b.sim || SIM;
-document.getElementById('l').href = hedef;
-location.replace(hedef);
+var D = {"map": {"1": {"ad": "TUZAK SORU · Optik", "yakin": ["duzlem-ayna", "kuresel-ayna", "aydinlanma-isik-akisi"], "q": {"1": ["duzlem-ayna", "Ayna boyu"], "2": ["kuresel-ayna", "Çukur ve tümsek yan yana"], "3": [null, null, "mercekler"], "4": [null, null, "renk"], "5": [null, null, "golge"], "k1": ["duzlem-ayna", "Görüntü çizimi"], "k2": ["kuresel-ayna", "Çukur: görüntü özellikleri"], "k3": ["kuresel-ayna", "Tümsek: görüntü özellikleri"], "k4": ["duzlem-ayna", "Görüş alanı"], "k5": ["aydinlanma-isik-akisi", "Uzaklık (ters kare)"]}}, "2": {"ad": "TUZAK SORU · Çembersel Hareket ve Açısal Momentum", "yakin": ["cembersel3d", "acisal-momentum"], "q": {}}, "3": {"ad": "TUZAK SORU · Kuvvet ve Newton’un Yasaları", "yakin": ["kuvvet-hareket"], "q": {}}, "4": {"ad": "TUZAK SORU · Vektörler ve Bağıl Hareket", "yakin": ["bagil-hiz", "nehir3d"], "q": {}}, "6": {"ad": "TUZAK SORU · Enerji, İtme ve Momentum", "yakin": ["momentum3d"], "q": {}}, "8": {"ad": "TUZAK SORU · Dalga Mekaniği", "yakin": ["yarik-3d", "girisim3d"], "q": {}}, "12": {"ad": "TUZAK SORU · Newton Yasaları ve Sürtünme", "yakin": ["kuvvet-hareket", "egik-duzlem"], "q": {}}, "23": {"ad": "TUZAK SORU · Basit Harmonik Hareket", "yakin": ["basit-harmonik-hareket"], "q": {}}, "24": {"ad": "TUZAK SORU · Tork, Denge, Kütle Merkezi", "yakin": ["acisal-momentum"], "q": {}}, "ea": {"ad": "Elektriksel Kuvvet ve Elektriksel Alan", "yakin": [], "q": {}, "yok": "elektrik-alan"}, "tk": {"ad": "Tork", "yakin": ["acisal-momentum"], "q": {}, "yok": "tork"}, "km": {"ad": "Kütle Merkezi ve Ağırlık Merkezi", "yakin": [], "q": {}, "yok": "denge-kutle-merkezi"}, "bm": {"ad": "Basit Makineler", "yakin": ["egik-duzlem"], "yok": "basit-makineler", "q": {"30": ["egik-duzlem", "Dışarıdan kuvvet"], "31": ["egik-duzlem", "Dışarıdan kuvvet"], "32": ["egik-duzlem", "Sürtünmesiz"], "34": ["egik-duzlem", "Sürtünmeli (kritik açı)"]}}, "121": {"ad": "12. Sınıf Konu Anlatımı · Tork", "yakin": ["acisal-momentum"], "q": {}, "yok": "tork"}}, "sims": {"cembersel3d": ["Çembersel Hareket", ["Yatay ip", "Düşey çember", "Hız treni (loop)", "Konik sarkaç", "Eğimli viraj", "Silindir (rotor)", "Ölüm kuyusu (motosiklet)", "Köprü-çukur", "Serbest laboratuvar"]], "duzlem-ayna": ["Düzlem Ayna", ["Görüntü çizimi", "Görüş alanı", "Kendini görme", "Arkadan geçen", "Kesişen aynalar", "Paralel aynalar", "Hareketli ayna", "Serbest laboratuvar", "Ayna boyu", "Perde alanı"]], "kuresel-ayna": ["Küresel Aynalar", ["Çukur: özel ışınlar", "Çukur: görüntü özellikleri", "Tümsek: özel ışınlar", "Tümsek: görüntü özellikleri", "Çukur ve tümsek yan yana", "Herhangi bir ışın", "Yarım ayna", "İki aynalı sistemler", "Serbest laboratuvar"]], "aydinlanma-isik-akisi": ["Aydınlanma ve Işık Akısı", ["Uzaklık (ters kare)", "Akı ve alan", "Eğik gelme (cosα)", "Delikli levha", "İki lamba", "Masa lambası", "Serbest laboratuvar"]], "egik-duzlem": ["Eğik Düzlem", ["Sürtünmesiz", "Sürtünmeli (kritik açı)", "Dışarıdan kuvvet", "Makaralı sistem", "Yuvarlanma yarışı", "Serbest laboratuvar"]], "kuvvet-hareket": ["Kuvvet ve Hareket", ["Newton II (F = m·a)", "Sürtünmeli (kinetik/durgun)", "İple bağlı iki cisim", "Asansör ve tartı", "Atwood makarası", "Etki-tepki (temas)", "Birbirini iten kütleler", "Eğik düzlemde temas", "Serbest laboratuvar"]], "yarik-3d": ["Çift Yarık · Tek Yarık", []], "girisim3d": ["Girişim", []], "acisal-momentum": ["Açısal Momentum ve Korunumu", ["Patenci", "Disk+halka", "Tekerlek", "Çubuk", "Yörünge", "İp", "I hesabı", "Serbest laboratuvar"]], "bagil-hiz": ["Bağıl Hız ve Bağıl Hareket", []], "basit-harmonik-hareket": ["Basit Harmonik Hareket", []], "momentum3d": ["Momentum ve Çarpışmalar", []], "nehir3d": ["Nehirde Karşıya Geçiş", []]}, "yokad": {"tork": "Tork", "denge-kutle-merkezi": "Denge ve Kütle Merkezi", "basit-makineler": "Basit Makineler", "elektrik-alan": "Elektrik Alan", "mercekler": "Mercekler", "renk": "Renk ve Filtreler", "golge": "Gölge", "newton": "Newton Yasaları"}};
+var SIM = 'https://5nttrwjzdb-cpu.github.io/Simulasyon/', KANAL = 'https://www.youtube.com/@arizafizik';
+var p = new URLSearchParams(location.search), b = p.get('b') || '', q = p.get('q'), B = D.map[b] || {ad: 'Arıza Fizik', q: {}, yakin: []};
+var $ = function (i) { return document.getElementById(i); };
+$('home').href = SIM;
+function norm(s) { return (s || '').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9]+/g, ''); }
+function btns(extra) {
+  var h = '', sv = B.s && q && B.s[q], cz = B.cz && q && B.cz[q];
+  if (cz) h += '<a class="btn c" href="' + cz + '">🎧 Sesli çözüm</a>';
+  if (sv) h += '<a class="btn p" href="' + sv + '">▶ Çözüm videosu</a>';
+  return h + (extra || '');
+}
+// eski karekodlar: s = Shorts, v = uzun video, sim = bölüm simülasyonu
+if (!q && p.get('s')) location.replace((B.s && B.s[p.get('s')]) || KANAL + '/shorts');
+else if (!q && p.get('v')) location.replace(B.v || KANAL + '/videos');
+else if (!q && p.get('sim')) { var y0 = (B.yakin || [])[0]; location.replace(y0 ? SIM + y0 + '.html' : SIM); }
+else {
+  var e = (q && B.q[q]) || [null, null, null], page = e[0], deney = e[1];
+  $('tt').textContent = B.ad + (q ? ' · ' + (q[0] == 'k' ? 'Kendini Dene ' + q.slice(1) : 'Soru ' + q) : '');
+  if (page) {
+    var S = D.sims[page] || [page, []];
+    $('st').textContent = '🧪 ' + S[0] + (deney ? ' · ' + deney : '');
+    $('xb').innerHTML = btns();
+    var f = document.createElement('iframe'); f.id = 'f'; f.allow = 'fullscreen; autoplay'; f.src = SIM + page + '.html'; document.body.appendChild(f);
+    $('k').style.display = 'none';
+    if (deney) f.addEventListener('load', function () {
+      var n = 0, hedef = norm(deney);
+      (function dene() {
+        try {
+          var d = f.contentDocument, bs = d.querySelectorAll('button'), ok = null;
+          for (var i = 0; i < bs.length; i++) { var tx = norm(bs[i].textContent); if (tx == hedef) { ok = bs[i]; break; } if (!ok && tx.indexOf(hedef) >= 0) ok = bs[i]; }
+          if (ok) { ok.click(); d.defaultView.scrollTo(0, 0); var o = $('ok'); o.textContent = '🧪 Deney açıldı: ' + deney; o.style.display = 'block'; setTimeout(function () { o.style.display = 'none'; }, 2600); return; }
+        } catch (x) {}
+        if (n++ < 40) setTimeout(dene, 150);
+      })();
+    });
+  } else {
+    var yok = e[2] || B.yok, ad = yok ? (D.yokad[yok] || yok) : B.ad;
+    var h = '<span class="tag">3B DENEY HAZIRLANIYOR</span><h1>' + ad + '</h1><p>Bu sorunun simülasyon deneyi yapım aşamasında. Hazır olduğunda bu karekod doğrudan deneyi açacak; kitabını değiştirmene gerek yok.</p><div class="l">';
+    h += btns();
+    (B.yakin || []).forEach(function (pg) { var S = D.sims[pg]; if (S) h += '<a class="btn" href="' + SIM + pg + '.html">🧪 ' + S[0] + '</a>'; });
+    h += '<a class="btn c" href="' + SIM + '">Tüm simülasyonlar</a><a class="btn p" href="' + KANAL + '">▶ YouTube: Arıza Fizik</a></div>';
+    $('k').innerHTML = h; $('st').textContent = q ? 'Soru ' + q : 'Karekod';
+  }
+}
 </script></body></html>
