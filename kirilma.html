@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Işığın Kırılması | Arıza Fizik</title>
+<style>
+:root{--bg:#0d1f26;--card:#16303a;--card2:#1d3d49;--text:#eaf6f8;--muted:#9fc2cb;--line:#2c5663;--accent:#19b5a5;--gold:#ffd84d;--red:#ff5a4f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(25,181,165,.35)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:10px}
+.back{display:inline-block;margin:0 0 6px;font-size:.9rem;font-weight:bold;color:var(--gold);text-decoration:none}
+header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+h1{font-size:1.2rem;line-height:1.2;margin:0}
+.tag{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.score{margin-left:auto;font-weight:bold;font-size:.95rem;white-space:nowrap;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:12px}
+.stick{position:sticky;top:0;z-index:20;background:var(--card);padding:4px 0 8px;margin:-4px 0 8px;box-shadow:0 8px 10px -8px rgba(0,0,0,.6)}
+canvas{width:100%;height:auto;display:block;border-radius:12px;background:#0b2630;touch-action:none;cursor:grab;border:2px solid #0b2a32}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0 10px}
+.bar2{display:flex;gap:5px;margin-top:6px}.bar2 button{flex:1;font-size:.85rem;padding:8px 4px;min-height:40px}
+.jmp{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}.jmp button{flex:1 1 0;min-width:0;font-size:.78rem;padding:8px 3px;min-height:38px}
+
+/* ===== TAM EKRAN ===== */
+#fsBtn{position:absolute;top:10px;right:10px;z-index:40;width:44px;height:44px;border:0;border-radius:12px;background:rgba(10,28,36,.78);color:#fff;font-size:1.3rem;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#fsL,#fsR,#fsSet,#fsTabs,#fsQ,#fsN{display:none}
+body.fs{overflow:hidden;touch-action:none}
+body.fs .stick{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;background:#050d11!important;padding:0!important;margin:0!important;box-shadow:none}
+body.fs .yg-wrap{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*720/570),calc(100dvh*720/570));aspect-ratio:720/570}
+body.fs .yg-wrap canvas{border-radius:0;border:0}
+body.fs #fsBtn{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));background:rgba(200,50,50,.9)}
+body.fs #fsL{display:flex;flex-direction:column;gap:6px;position:absolute;left:max(6px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:30;width:84px}
+body.fs #fsR{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:absolute;right:max(6px,env(safe-area-inset-right));top:62px;z-index:30;width:172px;max-height:calc(100dvh - 70px);overflow:auto;align-content:start}
+body.fs #fsL .bar4{display:flex;flex-direction:column;gap:6px;margin:0}
+body.fs #fsR .jmp{display:contents!important}
+body.fs #fsR .jmp span{display:contents}
+body.fs .bar4 button,body.fs .jmp button,body.fs #fsR .fsb,body.fs .yg-seg button{width:100%;min-height:38px;font-size:.8rem;padding:6px 2px;opacity:.92;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+body.fs #fsR .yg-seg{display:contents}
+body.fs .yg-seg button{font-size:.78rem;padding:8px 2px}
+body.fs #fsSet.open,body.fs #fsTabs.open,body.fs #fsQ.open,body.fs #fsN.open{display:block;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(calc(100vw - 190px),560px);max-height:62dvh;overflow:auto;background:rgba(8,22,30,.94);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px;z-index:35}
+body.fs #fsTabs.open .tabs{margin:0}
+body.fs #fsSet .grid{margin:0}
+.fsHint{display:none}
+@media (orientation:portrait){body.fs .fsHint{display:block;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);z-index:31;background:rgba(0,0,0,.65);color:#ffe24a;border-radius:10px;padding:6px 12px;font-size:.8rem;white-space:nowrap}
+ body.fs #fsL{top:auto;bottom:58px;transform:none;flex-direction:row;width:auto;left:6px;right:6px}body.fs #fsL .bar4{flex-direction:row;width:100%}
+ body.fs #fsR{top:auto;bottom:122px;right:6px;width:calc(100vw - 12px);grid-template-columns:repeat(4,1fr)}
+ body.fs #fsR .jmp,body.fs #fsR .yg-seg{display:contents!important}
+ body.fs .bar4 button,body.fs .jmp button,body.fs #fsR .fsb{width:auto;flex:1;min-width:58px}
+ body.fs #fsSet.open,body.fs #fsTabs.open,body.fs #fsQ.open,body.fs #fsN.open{width:calc(100vw - 16px);bottom:250px;max-height:42dvh}}
+.mh{margin:10px 0 0;font-size:.95rem}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font-size:.9rem;min-height:46px;line-height:1.15;white-space:normal;padding:8px 6px!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips button{flex:1 1 auto;font-size:.82rem;padding:9px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text)}.chips button.on{background:var(--gold);color:#222;border-color:var(--gold)}
+.bar4{display:grid;grid-template-columns:1.25fr 1fr 1.05fr 1fr 1.05fr;gap:5px;margin-top:8px}
+.bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+button{font:inherit;font-weight:bold;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.95);filter:brightness(.85)}
+.big{font-size:.78rem;line-height:1.1;white-space:nowrap;border:0;border-radius:12px;padding:12px 2px;color:#fff;background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a}
+.big.alt{background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44}
+.big.snd{background:linear-gradient(#6ea8ff,#3e78d6);box-shadow:0 3px 0 #264f94}
+#out{margin-top:8px;padding:8px 10px;border-left:4px solid var(--gold);background:var(--card2);border-radius:0 10px 10px 0;font-size:.88rem;min-height:5.2em}
+#out b{color:var(--gold)}
+.hint{margin:8px 0 0;font-size:.86rem;background:var(--card2);border-radius:10px;padding:7px 10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:10px}
+label{display:block;font-size:.82rem;color:var(--muted)}
+label b{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b{font-size:.9rem;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:10px 14px}
+.b.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+h2{font-size:1rem;margin:14px 0 4px;color:var(--gold)}
+.qq{font-size:.95rem;font-weight:bold;margin:6px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.opt{font-size:1rem;padding:13px 6px;border:2px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px}
+.opt.ok{background:#2a9d4a;border-color:#2a9d4a}
+.opt.bad{background:#a33;border-color:#a33;opacity:.6}
+.fb{font-size:.9rem;margin:6px 0 0;min-height:1.4em}
+.info{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.info b{color:var(--text)}
+.fl{border:2px solid var(--red)}
+.fl p{margin:0 0 8px;font-weight:bold}
+.fl a{display:inline-block;text-decoration:none;color:#fff;font-weight:bold;font-size:.88rem;border-radius:10px;padding:9px 13px;margin:0 6px 6px 0}
+.yt{background:#d62828}.ig{background:#7b3fb0}
+body:not(.fs) .yg-wrap{aspect-ratio:720/508;overflow:hidden}
+.top{display:flex;gap:7px;align-items:stretch;margin-top:6px}
+.top .snd{flex:0 0 108px;font-size:.95rem;white-space:normal;line-height:1.15;padding:8px 4px;min-height:54px}
+#fexp{flex:1;font-size:.8rem;line-height:1.3;background:var(--card2);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:5px 8px;min-height:54px;max-height:5.4em;overflow:auto;color:#fff}
+#fexp small{color:var(--muted)}
+.bar4{grid-template-columns:1.25fr 1fr 1.05fr 1fr!important}
+body.fs #fexp{display:none}
+body.fs .top{position:absolute;top:8px;left:8px;z-index:35;margin:0;display:block}
+body.fs .top .snd{width:92px;min-height:40px;font-size:.8rem}
+.tabs{margin:4px 0 8px!important}.tabs button{min-height:40px!important;font-size:.85rem!important}
+.seg3{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin:6px 0 8px}
+.seg3 button{border:2px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:10px 4px;font-size:.88rem;min-height:44px}
+.seg3 button.on{background:var(--accent);border-color:var(--accent);color:#06241f}
+.seg3 #slow{border:2px solid var(--line);padding:10px 8px;font-size:.82rem}
+.pn{display:none}.pn.on{display:block}
+.pn .info{font-size:.95rem;color:var(--text)}
+body.fs #seg3{display:none}body.fs #fsQ .pn,body.fs #fsN .pn{display:block}body.fs #fsQ .opt{padding:9px 6px;font-size:.9rem}body.fs #fsN .info{font-size:.9rem}
+.stick .seg3{margin:6px 0 0}
+body.fs .bar4 button,body.fs .jmp button,body.fs #fsR .fsb{white-space:normal;word-break:break-word;overflow:hidden;line-height:1.1;font-size:.72rem;display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px}#fexp{position:relative;padding-left:52px}#fexp:before{content:'';position:absolute;left:7px;top:7px;width:36px;height:36px;border-radius:50%;background:url(data:image/jpeg;base64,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) center/cover;border:2px solid var(--gold)}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← Tüm simülasyonlar</a>
+<header><div><h1>Işığın Kırılması</h1><p class="tag">ARIZA FİZİK · Dokun, dene, çöz!</p></div><div class="score" id="score">⭐ 0/0</div></header>
+<div class="card">
+<div class="stick">
+<canvas id="c" width="1440" height="1140" aria-label="Işığın Kırılması simülasyonu"></canvas>
+<button id="fsBtn" aria-label="Tam ekran" title="Tam ekran">⛶</button>
+<div id="fsL"></div><div id="fsR"></div><div id="fsSet"></div><div id="fsTabs"></div><div id="fsQ"></div><div id="fsN"></div><div class="fsHint">↻ Telefonu yan çevirirsen daha büyük görünür</div>
+<div class="top" id="topline"><button class="big snd" id="snd">🔊 Dinle</button><div id="fexp"></div></div>
+<div class="bar4" id="bar"><button class="big" id="go">⏸ Durdur</button><button class="big alt" id="reset">↺ Sıfırla</button><button class="big alt" id="fcb">📐 Açılar</button><button class="big alt" id="stp">⏭ Adım</button></div>
+
+<div class="jmp" id="jmp"><button class="big alt" id="ex">🔁 Sıradaki hazır düzen</button><span id="jbtns" style="display:contents"></span></div>
+<div class="seg3" id="seg3"><button data-p="pAyar" class="on">⚙ Ayar</button><button data-p="pSoru">❓ Soru</button><button data-p="pNeden">📖 Neden?</button><button class="alt" id="slow">🐢 ×1</button></div>
+</div>
+<h2 class="mh">Deney seç</h2>
+<div class="tabs" id="tabs"><button data-m="0" class="on">🌊 Hava–su–cam geçişi</button><button data-m="1">🎯 Sınır açısı ve tam yansıma</button><button data-m="2">🌈 Renkler ve kırılma indisi</button><button data-m="3">🎨 Renklere göre sınır açısı</button><button data-m="4">🔺 Prizmadan geçiş (döndür)</button><button data-m="5">🪞 Dik prizma ve tam yansıma</button><button data-m="6">⚪ Küresel yüzeyler</button><button data-m="7">💧 Çukur ayna önüne su/cam</button><button data-m="8">🔍 Düzlem ayna önüne cam/su</button><button data-m="9">🧪 Serbest laboratuvar</button></div>
+<div class="pn on" id="pAyar">
+<div id="out"></div>
+<p class="hint" id="hint"></p>
+<div class="grid">
+<label id="l0"><span id="t0"></span>: <b id="v0"></b><input id="s0" type="range"></label>
+<label id="l1"><span id="t1"></span>: <b id="v1"></b><input id="s1" type="range"></label>
+<label id="l2"><span id="t2"></span>: <b id="v2"></b><input id="s2" type="range"></label>
+<label id="l3"><span id="t3"></span>: <b id="v3"></b><input id="s3" type="range"></label>
+<label id="l4"><span id="t4"></span>: <b id="v4"></b><input id="s4" type="range"></label>
+<label id="l5"><span id="t5"></span>: <b id="v5"></b><input id="s5" type="range"></label>
+<label id="l6"><span id="t6"></span>: <b id="v6"></b><input id="s6" type="range"></label>
+
+</div>
+</div>
+<div class="pn" id="pSoru">
+<div class="qq" id="qq"></div>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="row"><button class="b" id="qNew">Yeni soru ➜</button><button class="b alt" id="qShow">Cevabı göster</button></div>
+</div>
+<div class="pn" id="pNeden"><p class="info" id="info1"></p><p class="info" id="info2"></p></div>
+</div>
+<div class="card fl"><p>Arıza Fizik’i takip et!</p><a class="yt" href="https://www.youtube.com/@arizafizik">YouTube: @arizafizik</a><a class="ig" href="https://www.instagram.com/gokhanokkaya">Instagram: @gokhanokkaya</a></div>
+</div>
+<script>
+(function(){
+window.__ygNoFx=true;
+var cv=document.getElementById('c'),g=cv.getContext('2d'),W=720,H=570,SH=508;
+g.setTransform(2,0,0,2,0,0);
+var $=function(i){return document.getElementById(i)};
+var PI=Math.PI,D2R=PI/180,R2D=180/PI;
+var U=40,OX=360,OY=252;
+function sx(x){return OX+x*U}function sy(y){return OY-y*U}
+function wx(px){return (px-OX)/U}function wy(py){return (OY-py)/U}
+function fm(n,d){return n.toFixed(d).replace('.',',').replace('-','−')}
+function clampi(x,a,b){return Math.max(a,Math.min(b,x))}
+function cl2(v,a,b){return Math.max(a,Math.min(b,v))}
+function rr(x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)}
+function tag(t,x,y,col){g.font='bold 12px sans-serif';var w=g.measureText(t).width+14;g.fillStyle='rgba(8,22,30,.86)';rr(x-w/2,y-11,w,22,11);g.fill();g.fillStyle=col||'#d8ecff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1);g.textBaseline='alphabetic'}
+function neon(t,x,y,col,glow){g.save();g.font='bold 14px sans-serif';var w=Math.min(W-16,g.measureText(t).width+26);g.shadowColor=glow;g.shadowBlur=14;g.fillStyle='rgba(6,18,30,.88)';rr(x-w/2,y-15,w,30,15);g.fill();g.strokeStyle=col;g.lineWidth=2.2;g.stroke();g.shadowBlur=0;g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1);g.restore()}
+function neonT(t){neon(t,360,24,'#ffe28a','#ffc83d')}
+// ---------- ortamlar (kırılma indisi, dalga boyuna bağlı) ----------
+function sell(l,B,C){var x=l*l,s=1;for(var i=0;i<3;i++)s+=B[i]*x/(x-C[i]);return Math.sqrt(s)}
+var RAW={
+ su:function(l){return 1.32406+.003074/(l*l)},
+ cam:function(l){return sell(l,[1.03961212,.231792344,1.01046945],[.00600069867,.0200179144,103.560653])},
+ flint:function(l){return sell(l,[1.73759695,.313747346,1.89878101],[.013188707,.0623068142,155.23629])},
+ elmas:function(l){return 2.378+.0121/(l*l)},
+ ozel:function(l){return 1.5+.0045/(l*l)}};
+var MED=[{k:'hava',ad:'Hava',n0:1},{k:'su',ad:'Su',n0:1.33},{k:'cam',ad:'Cam',n0:1.5},{k:'flint',ad:'Flint cam',n0:1.8},{k:'elmas',ad:'Elmas',n0:2.42}];
+var OZEL={k:'ozel',ad:'Özel ortam',n0:1.6};
+var DXG=1;
+function nOf(m,l){if(m.k==='hava')return 1;return m.n0+(RAW[m.k](l/1000)-RAW[m.k](.5893))*DXG}
+var LY=589.3;
+var C7=[{ad:'Kırmızı',l:700,c:'#ff3030'},{ad:'Turuncu',l:620,c:'#ff8c1a'},{ad:'Sarı',l:580,c:'#ffe41a'},{ad:'Yeşil',l:530,c:'#33ff55'},{ad:'Mavi',l:470,c:'#2fa8ff'},{ad:'Lacivert',l:445,c:'#4a55ff'},{ad:'Mor',l:410,c:'#c040ff'}];
+function lamCol(l){if(l===LY)return'#fff2b8';for(var i=0;i<7;i++)if(C7[i].l===l)return C7[i].c;return'#fff'}
+// ---------- ışın izleyici ----------
+var EPS=1e-6,SC={pcs:[],bg:MED[0]};
+function hitL(x,y,dx,dy,a){var ex=a.x1-a.x0,ey=a.y1-a.y0,den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)return null;
+ var t=((a.x0-x)*ey-(a.y0-y)*ex)/den,s=((a.x0-x)*dy-(a.y0-y)*dx)/den;
+ if(t>EPS&&s>=-1e-9&&s<=1+1e-9){var L=Math.hypot(ex,ey);return{t:t,nx:-ey/L,ny:ex/L}}return null}
+function hitA(x,y,dx,dy,a){var ox=x-a.cx,oy=y-a.cy,b=ox*dx+oy*dy,cc=ox*ox+oy*oy-a.R*a.R,disc=b*b-cc;if(disc<0)return null;var sq=Math.sqrt(disc),ts=[-b-sq,-b+sq];
+ for(var k=0;k<2;k++){var t=ts[k];if(t<=EPS)continue;var qx=x+dx*t,qy=y+dy*t,ph=Math.atan2(qy-a.cy,qx-a.cx),dd=((ph-a.a0)%(2*PI)+4*PI)%(2*PI);if(dd<=(a.a1-a.a0)+1e-9)return{t:t,nx:(qx-a.cx)/a.R,ny:(qy-a.cy)/a.R}}return null}
+function PL(x0,y0,x1,y1,mp,mm,o){var p={t:'l',x0:x0,y0:y0,x1:x1,y1:y1,mp:mp,mm:mm};if(o)for(var k in o)p[k]=o[k];SC.pcs.push(p);return p}
+function PA(cx,cy,R,a0,a1,mp,mm,o){var p={t:'a',cx:cx,cy:cy,R:R,a0:a0,a1:a1,mp:mp,mm:mm};if(o)for(var k in o)p[k]=o[k];SC.pcs.push(p);return p}
+function polyPcs(pts,inside,outside,o){for(var i=0;i<pts.length;i++){var a=pts[i],b=pts[(i+1)%pts.length];PL(a[0],a[1],b[0],b[1],inside,outside,Object.assign({},o||{}))}}
+// pts saat yönünün tersi (CCW) olmalı: sol taraf = iç
+function fres(n1,n2,ci,ct){var rs=(n1*ci-n2*ct)/(n1*ci+n2*ct),rp=(n1*ct-n2*ci)/(n1*ct+n2*ci);return(rs*rs+rp*rp)/2}
+// r0:{x,y,dx,dy,l,I,id,depth}  segs: çıktı; ev: olaylar (yalnız ana ışın zinciri)
+function trace(r0,segs,ev){var st=[r0],cnt=0;
+ while(st.length&&cnt<60){var r=st.pop();cnt++;var I=r.I,steps=0;var x=r.x,y=r.y,dx=r.dx,dy=r.dy,main=!r.refl;
+  while(steps++<16&&I>.02){var best=null;
+   for(var k=0;k<SC.pcs.length;k++){var p=SC.pcs[k];var h=p.t==='l'?hitL(x,y,dx,dy,p):hitA(x,y,dx,dy,p);if(h&&(!best||h.t<best.t)){best=h;best.p=p}}
+   if(!best){segs.push({x0:x,y0:y,x1:x+dx*60,y1:y+dy*60,I:I,l:r.l,id:r.id,k:r.k,last:true,main:main,dep:r.depth,q:steps-1});break}
+   var hx=x+dx*best.t,hy=y+dy*best.t,nx=best.nx,ny=best.ny;
+   segs.push({x0:x,y0:y,x1:hx,y1:hy,I:I,l:r.l,id:r.id,k:r.k,main:main,dep:r.depth,q:steps-1});
+   var against=(nx*dx+ny*dy)<0;if(!against){nx=-nx;ny=-ny}
+   var ci=-(nx*dx+ny*dy);if(ci<0)ci=0;
+   var p=best.p;
+   if(p.mirror){ev&&ev.push({id:r.id,k:r.k,p:p,x:hx,y:hy,nx:nx,ny:ny,i:Math.acos(Math.min(1,ci)),mirror:true,l:r.l,dep:r.depth,main:main,dx:dx,dy:dy});
+    dx=dx+2*ci*nx;dy=dy+2*ci*ny;x=hx;y=hy;continue}
+   var m1=against?p.mp:p.mm,m2=against?p.mm:p.mp;var n1=nOf(m1,r.l),n2=nOf(m2,r.l);
+   var eta=n1/n2,s2=eta*eta*(1-ci*ci);
+   var e={id:r.id,k:r.k,p:p,x:hx,y:hy,nx:nx,ny:ny,i:Math.acos(Math.min(1,ci)),n1:n1,n2:n2,m1:m1,m2:m2,l:r.l,dep:r.depth,main:main,dx:dx,dy:dy};
+   if(s2>1){e.tir=true;ev&&ev.push(e);dx=dx+2*ci*nx;dy=dy+2*ci*ny;x=hx;y=hy;continue}
+   var ct=Math.sqrt(1-s2),R=fres(n1,n2,ci,ct);e.r=Math.acos(Math.min(1,ct));e.R=R;
+   if(I*R>.045&&(r.depth||0)<2)st.push({x:hx,y:hy,dx:dx+2*ci*nx,dy:dy+2*ci*ny,l:r.l,I:I*R,id:r.id,k:r.k,depth:(r.depth||0)+1,refl:true});
+   I*=1-R;var ndx=eta*dx+(eta*ci-ct)*nx,ndy=eta*dy+(eta*ci-ct)*ny,L=Math.hypot(ndx,ndy);dx=ndx/L;dy=ndy/L;e.tx=dx;e.ty=dy;ev&&ev.push(e);x=hx;y=hy}}}
+function rayAt(x,y,deg,l,I,id,k){return{x:x,y:y,dx:Math.cos(deg*D2R),dy:Math.sin(deg*D2R),l:l,I:I==null?1:I,id:id||0,k:k||'r0',depth:0}}
+// ---------- çizim yardımcıları ----------
+function glowSeg(s,wd,mix){var col=lamCol(s.l),a=Math.min(1,.10+.9*s.I);if(s.I<.06)a=.35*Math.min(1,s.I*12);
+ g.save();g.lineCap='round';g.strokeStyle=col;g.globalAlpha=a*.28;g.lineWidth=(wd||2.6)*3.2;g.beginPath();g.moveTo(sx(s.x0),sy(s.y0));g.lineTo(sx(s.x1),sy(s.y1));g.stroke();
+ g.globalAlpha=a;g.lineWidth=wd||2.6;g.stroke();g.restore()}
+function drawSegs(segs,wd,add){g.save();if(add)g.globalCompositeOperation='lighter';segs.forEach(function(s){glowSeg(s,wd)});g.restore()}
+function lnW(x0,y0,x1,y1,col,w,dash,al){g.save();g.strokeStyle=col;g.lineWidth=w||1.5;if(dash)g.setLineDash(dash);if(al!=null)g.globalAlpha=al;g.beginPath();g.moveTo(sx(x0),sy(y0));g.lineTo(sx(x1),sy(y1));g.stroke();g.restore()}
+function dotW(x,y,r,col,stroke){g.save();g.fillStyle=col;g.beginPath();g.arc(sx(x),sy(y),r,0,7);g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1.5;g.stroke()}g.restore()}
+function labW(t,x,y,col,dx,dy){tag(t,sx(x)+(dx||0),sy(y)+(dy||0),col)}
+function angArc(x,y,a0,a1,rad,col,label,lw){g.save();g.strokeStyle=col;g.lineWidth=lw||2;g.beginPath();g.arc(sx(x),sy(y),rad,-a0,-a1,a1>a0);g.stroke();
+ if(label){var am=(a0+a1)/2,rl=rad+13;g.fillStyle=col;g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.85)';g.shadowBlur=4;g.fillText(label,sx(x)+Math.cos(am)*rl,sy(y)-Math.sin(am)*rl)}g.restore()}
+function normalLine(x,y,nx,ny,L){L=L||1.9;lnW(x-nx*L,y-ny*L,x+nx*L,y+ny*L,'rgba(255,255,255,.55)',1.4,[5,5])}
+function ang(dx,dy){return Math.atan2(dy,dx)}
+function fillPoly(pts,fill,stroke,lw){g.save();g.beginPath();pts.forEach(function(p,i){var X=sx(p[0]),Y=sy(p[1]);i?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||2;g.stroke()}g.restore()}
+var MCOL={hava:'rgba(0,0,0,0)',su:'rgba(60,140,255,.30)',cam:'rgba(150,230,215,.22)',flint:'rgba(190,200,255,.26)',elmas:'rgba(235,245,255,.30)',ozel:'rgba(255,200,140,.24)'};
+function medFill(m){return MCOL[m.k]||MCOL.cam}
+function medRim(m){return m.k==='su'?'rgba(150,210,255,.9)':m.k==='elmas'?'rgba(255,255,255,.95)':m.k==='flint'?'rgba(210,215,255,.9)':'rgba(190,255,240,.85)'}
+function rotP(p,c,a){var ca=Math.cos(a),sa=Math.sin(a),x=p[0]-c[0],y=p[1]-c[1];return[c[0]+x*ca-y*sa,c[1]+x*sa+y*ca]}
+function nfm(m,l){return fm(nOf(m,l||LY),m.k==='hava'?2:2)}
+function nTxt(m){return fm(m.n0,2)}
+// ---------- durum ----------
+var NL5=['Hava','Su','Cam','Flint cam','Elmas'],NL4=['Su','Cam','Flint cam','Elmas'],NL2=['Hava','Su'];
+var CFG=[
+ {n:'Geçiş',s:[['Gelme açısı i',0,85,.5,50,'°',1],['Üst ortam',0,4,1,0,'',0,NL5],['Orta katman',0,4,1,1,'',0,NL5],['Alt ortam',0,4,1,2,'',0,NL5],['Orta katmanın kalınlığı',.6,3.2,.2,1.6,' birim',1]],ex:'🔁 Sıradaki hazır düzen'},
+ {n:'Sınır',s:[['Gelme açısı i',0,89,.1,30,'°',1],['Yoğun ortam',0,3,1,1,'',0,NL4],['Seyrek ortam',0,2,1,0,'',0,['Hava','Su','Cam']],['Otomatik tara (1 = açık)',0,1,1,0,'',0]],ex:'🎯 Sınır açısına getir'},
+ {n:'Renk',s:[['Gelme açısı i',5,85,1,55,'°',0],['Ortam',0,3,1,1,'',0,NL4],['Renk farkını büyüt',1,100,1,40,'×',0],['Gösterilen renk',0,7,1,0,'',0,['Hepsi','Kırmızı','Turuncu','Sarı','Yeşil','Mavi','Lacivert','Mor']]],ex:'🎨 Kırmızı ↔ mor karşılaştır'},
+ {n:'Renk sınırı',s:[['Gelme açısı i',20,89,.1,42,'°',1],['Yoğun ortam',0,3,1,1,'',0,NL4],['Çevre (seyrek) ortam',0,1,1,0,'',0,NL2],['Renk farkını büyüt',1,12,1,6,'×',0],['Otomatik tara (1 = açık)',0,1,1,0,'',0]],ex:'🎯 Sınır açılarının ortasına getir'},
+ {n:'Prizma',s:[['Prizmayı döndür ψ',-20,40,.5,12,'°',1],['Tepe açısı A',30,75,5,60,'°',0],['Prizma maddesi',0,3,1,1,'',0,NL4],['Beyaz ışık (1 = açık)',0,1,1,1,'',0],['Renk farkını büyüt',1,12,1,6,'×',0],['Işın yüksekliği',-1.5,1.5,.1,0,' birim',1],['Çevre ortam',0,1,1,0,'',0,NL2]],ex:'🎯 En küçük sapmaya getir'},
+ {n:'Yansıtan prizma',s:[['Prizmayı döndür ψ',-50,50,.5,0,'°',1],['Prizma türü',0,1,1,0,'',0,['90° saptıran','180° döndüren']],['Prizma maddesi',0,3,1,1,'',0,NL4],['Çevre ortam',0,1,1,0,'',0,NL2],['Işın yüksekliği',-1,1,.1,0,' birim',1],['Gizli ortam',0,2,1,0,'',0,['Kapalı','Gizli: n = ?','Cevabı göster']]],ex:'🎯 Sınır durumunu bul'},
+ {n:'Küre',s:[['Şekil',0,2,1,0,'',0,['Cam küre','Yarım küre (eğri yüz önde)','Yarım küre (düz yüz önde)']],['Ortam',0,3,1,1,'',0,NL4],['Çevre ortam',0,1,1,0,'',0,NL2],['Işın sayısı',3,15,2,7,'',0],['Demet genişliği',.3,1.9,.1,1.2,' birim',1],['Beyaz ışık (1 = açık)',0,1,1,0,'',0],['Renk farkını büyüt',1,10,1,6,'×',0]],ex:'⚪ Sıradaki şekil'},
+ {n:'Çukur ayna',s:[['Sıvı/cam derinliği d',0,7,.1,2,' birim',1],['Madde',0,2,1,0,'',0,['Su','Cam','Elmas']],['Yarıçap R (f = R/2)',4,8,.5,6,' birim',1],['Işık demeti eğimi α',0,20,1,0,'°',0],['Işık kaynağı',0,1,1,0,'',0,['Paralel demet','Noktasal cisim']],['Cisim uzaklığı',1.2,4,.1,2,' f',1],['Işın sayısı',3,11,2,7,'',0]],ex:'💧 Derinliği değiştir'},
+ {n:'Düzlem ayna',s:[['Cam/su kalınlığı t',0,3,.2,1.8,' birim',1],['Cam–ayna boşluğu g',0,2,.2,0,' birim',1],['Madde',0,2,1,1,'',0,['Su','Cam','Elmas']],['Cisim uzaklığı a',.8,4.5,.1,2.2,' birim',1],['Işın sayısı',3,9,2,5,'',0],['Boş aynayla karşılaştır (1)',0,1,1,1,'',0]],ex:'🔁 Cam yok ↔ cam var'},
+ {n:'Lab',s:[['Şekil',0,4,1,1,'',0,['Dikdörtgen blok','Eşkenar prizma','Cam küre','Yarım küre','Dik prizma 45°']],['Madde',0,4,1,1,'',0,['Su','Cam','Flint cam','Elmas','Özel n']],['Özel n',1.05,2.6,.05,1.6,'',2],['Çevre ortam',0,1,1,0,'',0,NL2],['Işın türü',0,2,1,0,'',0,['Tek ışın','Işın demeti (5)','Beyaz ışık']],['Işın yönü',-35,35,1,0,'°',0],['Şekli döndür',-90,90,1,20,'°',0]],ex:'🎲 Rastgele düzen'}];
+var mode=0,S={run:true,slow:1,t:0,vals:[]},IP={};
+function V(i){return S.vals[i]}
+var HND=[],DRAG=null,JD=false,SELF=null,FO=null,showF=true,REGS=[],RS={};
+function m5(i){return MED[Math.round(i)]}function m4(i){return MED[Math.round(i)+1]}
+function setV(i,v){var d=CFG[mode].s[i];v=Math.max(d[1],Math.min(d[2],Math.round(v/d[3])*d[3]));S.vals[i]=+v.toFixed(3)}
+function hnd(k,x,y,f,gl){HND.push({k:k,x:x,y:y,f:f,gl:gl})}
+function reg(k,x0,y0,x1,y1,name,desc,col){REGS.push({k:k,name:name,p:[sx(x0),sy(y0)],q:[sx(x1),sy(y1)],desc:desc,col:col})}
+function paintBg(){var c=bgc.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,SH);
+ var gr=c.createLinearGradient(0,0,0,SH);gr.addColorStop(0,'#0e1c27');gr.addColorStop(1,'#060f17');c.fillStyle=gr;c.fillRect(0,0,W,SH);
+ c.fillStyle='rgba(120,175,215,.17)';for(var x=-9;x<=9;x++)for(var y=-6;y<=6;y++){c.beginPath();c.arc(sx(x),sy(y),1.3,0,7);c.fill()}
+ var vg=c.createRadialGradient(360,250,140,360,250,440);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');c.fillStyle=vg;c.fillRect(0,0,W,SH)}
+var bgc=document.createElement('canvas');bgc.width=1440;bgc.height=Math.round(SH*2);
+function wrapA(a){while(a>PI)a-=2*PI;while(a<=-PI)a+=2*PI;return a}
+// olay çizimi: gelme ve kırılma açıları
+function hitMarks(e,opt){opt=opt||{};if(!showF)return;var a1=Math.atan2(e.ny,e.nx),a2=Math.atan2(-e.dy,-e.dx);a2=a1+wrapA(a2-a1);
+ normalLine(e.x,e.y,e.nx,e.ny,opt.nl||1.7);
+ angArc(e.x,e.y,a1,a2,opt.rad||30,opt.ci||'#ffe28a',opt.li!==undefined?opt.li:'i',2);
+ if(e.tir||opt.refl){var a3=Math.atan2(e.dy+2*Math.cos(e.i)*e.ny,e.dx+2*Math.cos(e.i)*e.nx);a3=a1+wrapA(a3-a1);angArc(e.x,e.y,a1,a3,(opt.rad||30)+9,'#9dffb0',opt.lr!==undefined?opt.lr:'i′',2)}
+ if(!e.tir&&e.tx!==undefined&&!opt.noT){var b1=Math.atan2(-e.ny,-e.nx),b2=Math.atan2(e.ty,e.tx);b2=b1+wrapA(b2-b1);angArc(e.x,e.y,b1,b2,(opt.rad||30)+2,opt.cr||'#7be6ff',opt.lt!==undefined?opt.lt:'r',2)}}
+function segsOf(segs,id,main){return segs.filter(function(s){return (id===undefined||s.id===id)&&(main===undefined||s.main===main)})}
+function regSegs(segs,namer){segs.forEach(function(s,i){var nm=namer(s,i);if(!nm)return;reg('s'+i,s.x0,s.y0,Math.abs(s.x1)>60?s.x0+(s.x1-s.x0)*.12:s.x1,Math.abs(s.y1)>60?s.y0+(s.y1-s.y0)*.12:s.y1,nm[0],nm[1],nm[2]||'#fff')})}
+function lamName(l){for(var i=0;i<7;i++)if(C7[i].l===l)return C7[i].ad;return'Sarı-beyaz'}
+function vTxt(n){return fm(3/n,2)+'×10⁸ m/s'}
+function curveBox(x,y,w,h,title){g.save();g.fillStyle='rgba(6,16,26,.84)';rr(x,y,w,h,8);g.fill();g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1;g.stroke();g.fillStyle='#9fc2cb';g.font='bold 11px sans-serif';g.textAlign='left';g.textBaseline='alphabetic';g.fillText(title,x+8,y+14);g.restore()}
+// ---------- DENEY 0: hava – su – cam (üç katman) ----------
+function layerFill(y0,y1,m,label,lx,col){var a=sy(y0),b=sy(y1);g.fillStyle=medFill(m);g.fillRect(0,Math.min(a,b),W,Math.abs(b-a));if(m.k==='hava'){g.fillStyle='rgba(255,255,255,.015)';g.fillRect(0,Math.min(a,b),W,Math.abs(b-a))}
+ tag(label,lx,(a+b)/2,col||'#d8ecff')}
+function mlabel(m,extra){return m.ad.toUpperCase()+' · n = '+fm(m.n0,2)+(extra||'')}
+function sE0(){var iA=V(0),i=iA*D2R,mT=m5(V(1)),mM=m5(V(2)),mB=m5(V(3)),t=V(4),y1=.3+t/2,y2=.3-t/2;
+ SC.pcs=[];PL(-30,y1,30,y1,mT,mM);PL(-30,y2,30,y2,mM,mB);
+ layerFill(y1,6.4,mT,mlabel(mT),590,'#ffe9a0');layerFill(y2,y1,mM,mlabel(mM),590,'#ffe9a0');layerFill(-6.4,y2,mB,mlabel(mB),590,'#ffe9a0');
+ lnW(-9,y1,9,y1,'rgba(220,240,255,.7)',2);lnW(-9,y2,9,y2,'rgba(220,240,255,.7)',2);
+ var L=3.7,S0=[-L*Math.sin(i),y1+L*Math.cos(i)],segs=[],ev=[];
+ trace({x:S0[0],y:S0[1],dx:Math.sin(i),dy:-Math.cos(i),l:LY,I:1,id:0,k:'r0',depth:0},segs,ev);
+ var me=ev.filter(function(e){return e.main});
+ drawSegs(segs,3);
+ me.forEach(function(e,k){hitMarks(e,{rad:k?26:30,li:'θ'+(k+1),lt:'θ'+(k+2),lr:'θ′',nl:1.5})});
+ var mainSegs=segs.filter(function(s){return s.main});
+ regSegs(segs,function(s,k){if(!s.main)return['yansıyan ışın (kısmi)','Kısmi yansıma: ışığın küçük bir bölümü yüzeyden geri yansır; yansıma açısı gelme açısına eşittir.','#9dffb0'];
+  var q=mainSegs.indexOf(s);return[['gelen ışın','Gelen ışın: '+mT.ad+' ortamından geliyor. Yüzey normaliyle yaptığı açı θ₁ = '+fm(iA,1)+'°.','#ffe28a'],['orta ortamdaki ışın','Orta katmandaki ışın: '+mM.ad+' (n = '+fm(mM.n0,2)+'). n·sinθ değeri hiç değişmez.','#7be6ff'],['alt ortamdaki ışın','Alt ortamdaki ışın: '+mB.ad+' (n = '+fm(mB.n0,2)+').','#9dffb0']][q]||['ışın','','#fff']});
+ // kaynak
+ dotW(S0[0],S0[1],7,'#ffd24a','#7a5a00');labW('Işık kaynağı',S0[0],S0[1],'#ffe9a0',0,-18);
+ hnd('src',S0[0],S0[1],function(x,y){setV(0,Math.atan2(-x,Math.max(.2,y-y1))*R2D)},'↻');
+ var th=[iA];me.forEach(function(e){if(e.r!==undefined&&!e.tir)th.push(e.r*R2D)});
+ RS={mT:mT,mM:mM,mB:mB,me:me,th:th,i:iA,inv:mT.n0*Math.sin(i),tir:me.some(function(e){return e.tir})};
+ var tt=me.filter(function(e){return e.tir})[0];
+ neonT(tt?'TAM YANSIMA: ışın bu yüzeyden geçemez':'n · sinθ her katmanda aynı: '+fm(RS.inv,3));
+ IP.role='Işık, ortam değiştirince yönünü değiştirir: seyrek ortamdan yoğun ortama geçerken normale yaklaşır, yoğundan seyreğe geçerken normalden uzaklaşır.'}
+// ---------- DENEY 1: sınır açısı ----------
+function sE1(){var iA=V(0),i=iA*D2R,mD=m4(V(1)),mR=m5(V(2)),n1=mD.n0,n2=mR.n0,hasC=n1>n2+1e-9,tc=hasC?Math.asin(n2/n1)*R2D:null;
+ SC.pcs=[];PL(-30,0,30,0,mR,mD);
+ g.fillStyle=medFill(mD);g.fillRect(0,sy(0),W,H);if(mR.k!=='hava'){g.fillStyle=medFill(mR);g.fillRect(0,0,W,sy(0))}
+ tag(mlabel(mD,' (yoğun)'),582,sy(-3.6),'#ffe9a0');tag(mlabel(mR,' (seyrek)'),582,sy(3.6),'#ffe9a0');
+ lnW(-9,0,9,0,'rgba(220,240,255,.8)',2.2);
+ var L=3.9,S0=[-L*Math.sin(i),-L*Math.cos(i)],segs=[],ev=[];
+ if(hasC){var tcr=tc*D2R;lnW(0,0,-L*1.05*Math.sin(tcr),-L*1.05*Math.cos(tcr),'rgba(255,170,60,.85)',1.8,[7,5]);labW('θc = '+fm(tc,1)+'°',-L*1.05*Math.sin(tcr),-L*1.05*Math.cos(tcr),'#ffcf8a',-34,18)}
+ trace({x:S0[0],y:S0[1],dx:Math.sin(i),dy:Math.cos(i),l:LY,I:1,id:0,k:'r0'},segs,ev);
+ drawSegs(segs,3.2);
+ var e=ev.filter(function(q){return q.main})[0];
+ if(e){hitMarks(e,{rad:34,li:'i',lt:'r',lr:'i′',nl:2.2})}
+ var st=!hasC?'yok':(Math.abs(iA-tc)<.35?'sinir':(iA<tc?'kirilma':'tam'));
+ if(st==='sinir')labW('r = 90° : ışın yüzeyi sıyırır',2.6,0,'#9dffb0',0,-18);
+ regSegs(segs,function(s,k){if(s.id!==0)return;if(s.main&&k===0)return['gelen ışın','Gelen ışın yoğun ortamdan seyrek ortama doğru gidiyor. Gelme açısı i = '+fm(iA,1)+'°.','#ffe28a'];
+  if(!s.main)return['yansıyan ışın','Yansıyan ışın: '+(st==='tam'?'tam yansımada ışığın tamamı geri döner (i′ = i).':'ışığın küçük bir bölümü yansır.'),'#9dffb0'];
+  return['kırılan ışın','Kırılan ışın seyrek ortama geçer ve normalden uzaklaşır: r > i. Sınır açısında r = 90° olur.','#7be6ff']});
+ dotW(S0[0],S0[1],7,'#ffd24a','#7a5a00');hnd('src',S0[0],S0[1],function(x,y){setV(0,Math.atan2(-x,Math.max(.2,-y))*R2D)},'↻');
+ RS={mD:mD,mR:mR,n1:n1,n2:n2,hasC:hasC,tc:tc,st:st,i:iA,r:e&&e.r!==undefined?e.r*R2D:null};
+ neonT(st==='yok'?'n₂ ≥ n₁ : sınır açısı yok':(st==='tam'?'TAM YANSIMA  (i > θc)':(st==='sinir'?'i = θc : kırılan ışın yüzeyi sıyırır':'Kırılma var  (i < θc)')));
+ IP.role='Yoğun ortamdan seyreğe giden ışın normalden uzaklaşır. Gelme açısı sınır açısını aşınca ışık seyrek ortama geçemez; tamamı yansır.'}
+// ---------- DENEY 2: renk ve kırılma ----------
+function curvePanel(m,dots,x,y,w,h){curveBox(x,y,w,h,'n – λ grafiği ('+m.ad+')');var l0=400,l1=700,nn0=nOf(m,l0),nn1=nOf(m,l1),lo=Math.min(nn0,nn1),hi=Math.max(nn0,nn1),pad=(hi-lo)*.35+1e-4;lo-=pad;hi+=pad;
+ g.save();g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;g.strokeRect(x+34,y+22,w-44,h-40);
+ g.strokeStyle='#ffd84d';g.lineWidth=2;g.beginPath();for(var k=0;k<=30;k++){var l=l0+(l1-l0)*k/30,n=nOf(m,l),X=x+34+(w-44)*(l-l0)/(l1-l0),Y=y+22+(h-40)*(1-(n-lo)/(hi-lo));k?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();
+ dots.forEach(function(c){var n=nOf(m,c.l),X=x+34+(w-44)*(c.l-l0)/(l1-l0),Y=y+22+(h-40)*(1-(n-lo)/(hi-lo));g.fillStyle=c.c;g.beginPath();g.arc(X,Y,4.5,0,7);g.fill();g.strokeStyle='#000';g.lineWidth=.8;g.stroke()});
+ g.fillStyle='#9fc2cb';g.font='10px sans-serif';g.textAlign='center';g.fillText('400',x+34,y+h-4);g.fillText('550',x+34+(w-44)/2,y+h-4);g.fillText('700 nm',x+w-20,y+h-4);g.textAlign='right';g.fillText(fm(hi,3),x+31,y+30);g.fillText(fm(lo,3),x+31,y+h-20);g.restore()}
+function sE2(){var iA=V(0),i=iA*D2R,m=m4(V(1)),k=V(2),sel=V(3);DXG=k;
+ SC.pcs=[];PL(-30,0,30,0,MED[0],m);
+ g.fillStyle=medFill(m);g.fillRect(0,sy(0),W,H);tag(mlabel(m),600,sy(-5.3),'#ffe9a0');tag('HAVA · n = 1,00',620,sy(5.4),'#d8ecff');
+ lnW(-9,0,9,0,'rgba(220,240,255,.85)',2.2);
+ var L=4.2,S0=[-L*Math.sin(i),L*Math.cos(i)],segs=[],ev=[],cols=sel?[C7[sel-1]]:C7;
+ cols.forEach(function(c,ci){trace({x:S0[0],y:S0[1],dx:Math.sin(i),dy:-Math.cos(i),l:c.l,I:sel?1:.62,id:ci,k:'c'+ci},segs,ev)});
+ var sc=-4.85;lnW(-9,sc,9,sc,'rgba(255,255,255,.35)',3);labW('perde',-8,sc,'#cfe6ff',0,-13);
+ segs=segs.filter(function(s){return s.main});
+ g.save();g.globalCompositeOperation='lighter';segs.forEach(function(s){glowSeg(s,2.4)});g.restore();
+ var rows=[];
+ cols.forEach(function(c,ci){var ee=ev.filter(function(q){return q.id===ci&&q.main})[0],n=nOf(m,c.l);rows.push({c:c,n:n,r:ee?ee.r*R2D:0});
+  if(ee&&ee.dy<0){var ls=segs.filter(function(s){return s.id===ci&&s.last})[0];if(ls){var t=(sc-ls.y0)/((ls.y1-ls.y0)||1),xp=ls.x0+(ls.x1-ls.x0)*t;dotW(xp,sc,6,c.c,'#fff')}}});
+ var e0=ev.filter(function(q){return q.main})[0];if(e0)hitMarks(e0,{rad:36,li:'i',lt:'r',nl:2,cr:'#ffffff'});
+ regSegs(segs,function(s,q){if(s.y0>=-.001&&s.y1>=-.001&&sel===0)return['gelen beyaz ışık','Beyaz ışık yedi renkten oluşur. Hepsi aynı gelme açısıyla yüzeye çarpar.','#fff4c0'];var c=C7[sel?sel-1:(C7.findIndex?C7.findIndex(function(z){return z.l===s.l}):0)];if(!c)return;
+  if(s.y0>=-.001&&s.y1>=-.001)return;var n=nOf(m,c.l);return[c.ad.toLowerCase()+' ışık',c.ad+' ışık (λ = '+c.l+' nm): n = '+fm(n,3)+' · ortamdaki hızı v = c/n = '+vTxt(n)+' · ortamdaki dalga boyu λ/n = '+fm(c.l/n,0)+' nm.',c.c]});
+ dotW(S0[0],S0[1],7,'#fff4c0','#7a5a00');
+ hnd('src',S0[0],S0[1],function(x,y){setV(0,Math.atan2(-x,Math.max(.2,y))*R2D)},'↻');
+ curvePanel(m,cols,10,300,250,124);
+ if(!sel){curveBox(8,44,176,150,'Kırılma açısı r (büyütülmüş)');g.save();g.font='bold 11px sans-serif';g.textBaseline='middle';
+  rows.forEach(function(r,q){var y=74+q*17;g.fillStyle=r.c.c;g.beginPath();g.arc(22,y,5,0,7);g.fill();g.fillStyle='#d8ecff';g.textAlign='left';g.fillText(r.c.ad,32,y);g.fillStyle='#ffd84d';g.textAlign='right';g.fillText('r = '+fm(r.r,2)+'°',172,y)});
+  g.fillStyle='#9dffb0';g.textAlign='left';g.fillText('Fark: '+fm(Math.abs(rows[0].r-rows[6].r),2)+'°',16,190);g.restore()}
+ RS={m:m,rows:rows,i:iA,k:k,sel:sel};
+ neonT(k>1?'Renk farkı ×'+k+' büyütüldü (gerçek fark çok küçük)':'Gerçek renk farkı (×1): çok küçük');
+ IP.role='Beyaz ışık yedi renkten oluşur. Kırılma indisi dalga boyuna bağlıdır: mor ışığın n değeri en büyük, kırmızının en küçüktür; bu yüzden mor en çok kırılır.'}
+// ---------- DENEY 3: renklere göre sınır açısı ----------
+function sE3(){var iA=V(0),i=iA*D2R,mD=m4(V(1)),mR=m5(V(2)===0?0:1),k=V(3);DXG=k;
+ if(V(4)&&S.run){}
+ SC.pcs=[];PL(-30,0,30,0,mR,mD);
+ g.fillStyle=medFill(mD);g.fillRect(0,sy(0),W,H);if(mR.k!=='hava'){g.fillStyle=medFill(mR);g.fillRect(0,0,W,sy(0))}
+ tag(mlabel(mD)+' (yoğun)',560,sy(-5.5),'#ffe9a0');tag(mlabel(mR)+' (seyrek)',560,sy(5.5),'#ffe9a0');
+ lnW(-9,0,9,0,'rgba(220,240,255,.85)',2.2);
+ var L=3.9,S0=[-L*Math.sin(i),-L*Math.cos(i)],segs=[],ev=[];
+ C7.forEach(function(c,ci){trace({x:S0[0],y:S0[1],dx:Math.sin(i),dy:Math.cos(i),l:c.l,I:.62,id:ci,k:'c'+ci},segs,ev)});
+ g.save();g.globalCompositeOperation='lighter';segs.forEach(function(s){glowSeg(s,2.4)});g.restore();
+ var same=mD.k===mR.k,rows=C7.map(function(c){var n1=nOf(mD,c.l),n2=nOf(mR,c.l),has=n1>n2+1e-9,tc=has?Math.asin(n2/n1)*R2D:null;return{c:c,n1:n1,n2:n2,tc:tc,ok:has?iA<tc:true}});
+ // tablo
+ curveBox(8,44,268,150,'Sınır açısı  θc = asin(n₂/n₁)');
+ g.save();g.font='bold 11px sans-serif';g.textBaseline='middle';
+ rows.forEach(function(r,q){var y=74+q*17;g.fillStyle=r.c.c;g.beginPath();g.arc(22,y,5,0,7);g.fill();g.fillStyle='#d8ecff';g.textAlign='left';g.fillText(r.c.ad,32,y);g.textAlign='right';g.fillText('n='+fm(r.n1,3),120,y);g.fillStyle='#ffd84d';g.fillText(r.tc===null?'—':'θc='+fm(r.tc,2)+'°',196,y);
+  g.fillStyle=r.tc===null?'#9fc2cb':(r.ok?'#7be6ff':'#9dffb0');g.textAlign='left';g.fillText(r.tc===null?'':(r.ok?'geçer':'TAM YANS.'),204,y)});g.restore();
+ hitMarks(ev.filter(function(q){return q.main})[0]||{x:0,y:0,nx:0,ny:1,dx:0,dy:1,i:0},{rad:34,li:'i',noT:true,nl:2});
+ regSegs(segs,function(s,q){var c=null;for(var z=0;z<7;z++)if(C7[z].l===s.l)c=C7[z];if(!c)return;var r=rows[C7.indexOf(c)];if(s.y1<=0.001&&s.y0<=0.001&&s.main&&s.dep===0)return;
+  return[c.ad.toLowerCase(),c.ad+' ışığın '+(r.tc===null?'sınır açısı yok':'sınır açısı θc = '+fm(r.tc,2)+'°')+' (n = '+fm(r.n1,3)+'). '+(r.tc!==null&&!r.ok?'Bu renk için i > θc olduğundan tam yansıma yapıyor.':'Bu renk için kırılıp seyrek ortama çıkıyor.'),c.c]});
+ dotW(S0[0],S0[1],7,'#fff4c0','#7a5a00');hnd('src',S0[0],S0[1],function(x,y){setV(0,Math.atan2(-x,Math.max(.2,-y))*R2D)},'↻');
+ RS={mD:mD,mR:mR,rows:rows,i:iA,k:k,same:same};
+ var nt=rows.filter(function(r){return r.tc!==null&&!r.ok}).length;
+ neonT(same?'Aynı ortam: yüzey yok':(nt===0?'Hiçbir renk tam yansımada değil':(nt===7?'Yedi renk de tam yansımada':nt+' renk tam yansımada · '+(7-nt)+' renk geçiyor')));
+ IP.role='Sınır açısı ortam çiftine ve ışığın rengine bağlıdır. Mor ışığın n değeri büyük olduğundan sınır açısı en küçüktür: önce mor tam yansır, en son kırmızı.'}
+// ---------- ortak yardımcılar (2) ----------
+function qname(s,names){return names[Math.min(s.q||0,names.length-1)]}
+function colOf(l){for(var i=0;i<7;i++)if(C7[i].l===l)return C7[i];return null}
+function finalDir(segs,id){var f=null;segs.forEach(function(s){if(s.id===id&&s.main&&s.last)f=s});return f}
+function lineX(a,b){ // iki doğrunun kesişimi (a,b: {x0,y0,x1,y1})
+ var d1x=a.x1-a.x0,d1y=a.y1-a.y0,d2x=b.x1-b.x0,d2y=b.y1-b.y0,den=d1x*d2y-d1y*d2x;if(Math.abs(den)<1e-10)return null;
+ var t=((b.x0-a.x0)*d2y-(b.y0-a.y0)*d2x)/den,u=((b.x0-a.x0)*d1y-(b.y0-a.y0)*d1x)/den;return{x:a.x0+d1x*t,y:a.y0+d1y*t,t:t,u:u}}
+function pairImage(r1,r2){var s1=[],s2=[];trace(r1,s1,null);trace(r2,s2,null);var a=finalDir(s1,r1.id),b=finalDir(s2,r2.id);if(!a||!b)return null;var p=lineX(a,b);if(!p)return null;p.real=(p.t>0&&p.u>0);return p}
+function rotAll(pts,a,c){c=c||[0,0];return pts.map(function(p){return rotP(p,c,a)})}
+function bodyFill(pathFn,m){g.save();g.beginPath();pathFn();g.fillStyle=medFill(m);g.fill();g.strokeStyle=medRim(m);g.lineWidth=2.2;g.shadowColor=medRim(m);g.shadowBlur=8;g.stroke();g.restore()}
+function pathPoly(pts){return function(){pts.forEach(function(p,i){var X=sx(p[0]),Y=sy(p[1]);i?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath()}}
+function pathArc(cx,cy,R,a0,a1,chord){return function(){g.arc(sx(cx),sy(cy),R*U,-a0,-a1,a1>a0);if(chord)g.closePath()}}
+function rotHandle(k,ang0,idx,R,pivot,sg){pivot=pivot||[0,0];sg=sg||1;var a=(ang0+sg*V(idx))*D2R;hnd(k,pivot[0]+R*Math.cos(a),pivot[1]+R*Math.sin(a),function(x,y){var d=(Math.atan2(y-pivot[1],x-pivot[0])*R2D-ang0)*sg;while(d>180)d-=360;while(d<-180)d+=360;setV(idx,d)},'↻')}
+function wrapDeg(d){while(d>180)d-=360;while(d<-180)d+=360;return d}
+var HN=1.62,LABT={x:0,y:.3};
+// ---------- DENEY 4: prizma ----------
+function prismPts(A,rot){var s=3.4,h=s*Math.cos(A/2),b=s*Math.sin(A/2),cy=h/3;return rotAll([[-b,-cy],[b,-cy],[0,h-cy]],rot)}
+function deltaCurve(A,nr){var out=[];for(var d=1;d<=89;d+=1){var i=d*D2R,s=Math.sin(i)/nr;if(s>1)continue;var r1=Math.asin(s),r2=A-r1,e=nr*Math.sin(r2);if(r2<0||e>1)continue;out.push([d,(i+Math.asin(e)-A)*R2D])}return out}
+function sE4(){var psi=-V(0)*D2R,A=V(1)*D2R,m=m4(V(2)),white=V(3),k=V(4),by=V(5),sur=MED[Math.round(V(6))];DXG=k;
+ var pts=prismPts(A,psi);SC.pcs=[];polyPcs(pts,m,sur);
+ if(sur.k!=='hava'){g.fillStyle=medFill(sur);g.fillRect(0,0,W,SH);tag(mlabel(sur),600,sy(-5.3),'#d8ecff')}
+ bodyFill(pathPoly(pts),m);
+ var segs=[],ev=[],evY=[],sY=[];
+ var cols=white?C7:[{l:LY,ad:'Sarı'}];
+ cols.forEach(function(c,ci){trace({x:-8.4,y:by,dx:1,dy:0,l:c.l,I:white?.62:1,id:ci,k:'c'+ci,depth:0},segs,ev)});
+ trace({x:-8.4,y:by,dx:1,dy:0,l:LY,I:1,id:99,k:'y',depth:0},sY,evY);
+ if(white){g.save();g.globalCompositeOperation='lighter';segs.forEach(function(s){glowSeg(s,2.4)});g.restore()}else drawSegs(segs,3.2);
+ var m1=evY.filter(function(e){return e.main}),fy=finalDir(sY,99),dl=null,inc=null;
+ if(m1.length){inc=m1[0].i*R2D;hitMarks(m1[0],{rad:30,li:'i',lt:'r₁',nl:1.5});if(m1[1]&&!m1[1].tir)hitMarks(m1[1],{rad:30,li:'r₂',lt:'e',nl:1.5,ci:'#7be6ff',cr:'#9dffb0',noT:false})}
+ var tirIn=m1.some(function(e){return e.tir});
+ if(fy&&!tirIn&&m1.length>=2){dl=-Math.atan2(fy.y1-fy.y0,fy.x1-fy.x0)*R2D; // aşağı sapma +
+  var P0=lineX({x0:-8.4,y0:by,x1:-7.4,y1:by},fy);if(P0){var ox=P0.x,oy=P0.y;lnW(ox-2.4,oy,ox+2.8,oy,'rgba(255,255,255,.55)',1.3,[5,5]);var a2=Math.atan2(fy.y1-fy.y0,fy.x1-fy.x0);angArc(ox,oy,0,a2,60,'#ff9ecb','δ',2.2)}}
+ var nrel=nOf(m,LY)/nOf(sur,LY),dmin=nrel>Math.sin(A/2)?(2*Math.asin(Math.min(1,nrel*Math.sin(A/2)))-A)*R2D:null;
+ // δ – i grafiği
+ curveBox(452,40,258,132,'δ – i grafiği (sarı ışık)');
+ var cu=deltaCurve(A,nrel);
+ if(cu.length>1){var dmx=Math.max.apply(null,cu.map(function(q){return q[1]})),dmn=Math.min.apply(null,cu.map(function(q){return q[1]}));if(dl!==null){dmx=Math.max(dmx,dl);dmn=Math.min(dmn,dl)}var pd=(dmx-dmn)*.1+2;dmx+=pd;dmn-=pd;
+  var bx=486,by0=58,bw=214,bh=96;g.save();g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=1;g.strokeRect(bx,by0,bw,bh);
+  function PX(i){return bx+bw*i/90}function PY(d){return by0+bh*(1-(d-dmn)/(dmx-dmn))}
+  g.strokeStyle='#ffd84d';g.lineWidth=2;g.beginPath();cu.forEach(function(q,j){j?g.lineTo(PX(q[0]),PY(q[1])):g.moveTo(PX(q[0]),PY(q[1]))});g.stroke();
+  if(dmin!==null){g.setLineDash([4,4]);g.strokeStyle='#9dffb0';g.beginPath();g.moveTo(bx,PY(dmin));g.lineTo(bx+bw,PY(dmin));g.stroke();g.setLineDash([])}
+  if(inc!==null&&dl!==null){g.fillStyle='#ff9ecb';g.beginPath();g.arc(PX(inc),PY(dl),5.5,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke()}
+  g.fillStyle='#9fc2cb';g.font='10px sans-serif';g.textAlign='center';g.fillText('0°',bx,by0+bh+11);g.fillText('i',bx+bw/2,by0+bh+11);g.fillText('90°',bx+bw,by0+bh+11);g.restore()}
+ var mainOnly=segs;
+ regSegs(segs,function(s){var c=white?colOf(s.l):null;var nm=white&&c?c.ad.toLowerCase()+' ':'';if(!s.main)return['yansıyan ışın','Prizma yüzeyinden küçük bir bölüm yansır.','#9dffb0'];
+  return qname(s,[[nm+'gelen ışın','Gelen ışın prizmanın sol yüzüne çarpar; yüzeyin normaliyle yaptığı açı i = '+(inc===null?'–':fm(inc,1))+'°.','#ffe28a'],[nm+'prizma içindeki ışın','Prizma içinde ışın normale yaklaşır (seyrekten yoğuna). Yoğun ortamda ışığın hızı azalır: v = c/n.','#7be6ff'],[nm+'çıkan ışın','Prizmadan çıkan ışın normalden uzaklaşır ve tabana doğru sapar. Toplam sapma açısı δ.','#9dffb0']])});
+ dotW(-8.1,by,6,'#ffd24a','#7a5a00');hnd('src',-7.7,by,function(x,y){setV(5,y)},'⇅');rotHandle('rot',90,0,2.5,null,-1);
+ if(dl!==null&&white){var fn=[];C7.forEach(function(c,ci){var f=finalDir(segs,ci);if(f)fn.push(-Math.atan2(f.y1-f.y0,f.x1-f.x0)*R2D)});RS.spread=fn.length?Math.abs(fn[0]-fn[fn.length-1]):0}
+ RS={m:m,sur:sur,A:V(1),psi:V(0),inc:inc,dl:dl,dmin:dmin,nrel:nrel,tir:tirIn,white:white,k:k,spread:RS.spread||0,nmeas:(dmin!==null&&dl!==null&&Math.abs(dl-dmin)<.3)?Math.sin((A+dl*D2R)/2)/Math.sin(A/2):null};
+ var nearMin=dmin!==null&&dl!==null&&Math.abs(dl-dmin)<.12;
+ neonT(tirIn?'Işın prizma içinde tam yansıma yaptı':(dl===null?'Işın prizmayı kaçırdı':(nearMin?'En küçük sapma: δmin = '+fm(dmin,2)+'°':'δ = '+fm(dl,2)+'°')));
+ IP.role='Prizmada ışık iki kez kırılır ve tabana doğru sapar. Beyaz ışıkta mor en çok, kırmızı en az sapar. Prizmayı döndürünce sapma açısı değişir; en küçük değerini simetrik geçişte alır.'}
+// ---------- DENEY 5: dik üçgen prizma ----------
+function e5build(psiDeg,typ,m,sur,yoff,l,id){var a=4,P=[[0,0],[a,0],[0,a]],cx=a/3,cy=a/3;var base=typ===0?-90:135,rot=(base+psiDeg)*D2R;
+ var pts=rotAll(P.map(function(p){return[p[0]-cx,p[1]-cy]}),rot);SC.pcs=[];var n0=SC.pcs.length;polyPcs(pts,m,sur);SC.pcs[n0+1].hyp=true;
+ var segs=[],ev=[];trace({x:-8.4,y:yoff,dx:1,dy:0,l:l,I:1,id:id||0,k:'r',depth:0},segs,ev);return{pts:pts,segs:segs,ev:ev}}
+function hypInfo(psiDeg,typ,m,sur,yoff){var o=e5build(psiDeg,typ,m,sur,yoff,LY);var h=o.ev.filter(function(e){return e.p&&e.p.hyp&&e.main})[0];return h?{tir:!!h.tir,i:h.i*R2D}:null}
+function sE5(){var typ=Math.round(V(1)),psi=V(0),sur=MED[Math.round(V(3))],yoff=V(4),hid=Math.round(V(5)),m=m4(V(2));
+ if(hid>0){m={k:'ozel',ad:'Gizli ortam',n0:HN};RAW.ozel=function(l){return HN+.0045/(l*l)-.0045/(.5893*.5893)}}
+ var o=e5build(psi,typ,m,sur,yoff,LY);
+ if(sur.k!=='hava'){g.fillStyle=medFill(sur);g.fillRect(0,0,W,SH)}
+ bodyFill(pathPoly(o.pts),hid===1?{k:'ozel'}:m);
+ drawSegs(o.segs,3.2);
+ var ev=o.ev.filter(function(e){return e.main}),h=ev.filter(function(e){return e.p.hyp})[0];
+ ev.forEach(function(e,q){hitMarks(e,{rad:24+q*2,li:e.p.hyp?(e.tir?'i':'i'):'i',lt:'r',lr:'i′',nl:1.3})});
+ var fin=finalDir(o.segs,0),dv=null;if(fin){var a2=Math.atan2(fin.y1-fin.y0,fin.x1-fin.x0)*R2D;dv=Math.abs(wrapDeg(a2))}
+ var nm=hid===1?'?':fm(m.n0,2),thc=sur.n0/m.n0;thc=thc<1?Math.asin(thc)*R2D:null;
+ if(h&&thc!==null){var hp=h;lnW(hp.x-hp.nx*1.9,hp.y-hp.ny*1.9,hp.x+hp.nx*1.9,hp.y+hp.ny*1.9,'rgba(255,255,255,.0)',1)}
+ regSegs(o.segs,function(s){if(!s.main)return['yansıyan ışın','Yüzeyden küçük bir bölüm yansır.','#9dffb0'];return qname(s,['gelen ışın','prizma içinde','tam yansıyan ışın','çıkan ışın'].map(function(t,z){return[t,['Gelen ışın dik gelirse hiç sapmaz.','Prizma içindeki ışın dik üçgenin eğik yüzüne (hipotenüse) çarpar.',h&&h.tir?'Gelme açısı sınır açısından büyük: ışık dışarı çıkamaz, TAM YANSIMA olur.':'Işın yüzeyi geçip dışarı çıkıyor (gelme açısı sınır açısından küçük).','Işın prizmadan çıkar.'][z],['#ffe28a','#7be6ff','#9dffb0','#7be6ff'][z]]})[0])});
+ dotW(-8.1,yoff,6,'#ffd24a','#7a5a00');hnd('src',-7.7,yoff,function(x,y){setV(4,y)},'⇅');rotHandle('rot',typ===0?-45:90,0,2.5);
+ RS={typ:typ,psi:psi,m:m,sur:sur,hid:hid,hyp:h?{tir:!!h.tir,i:h.i*R2D}:null,thc:thc,dv:dv,nShow:nm};
+ neonT(h?(h.tir?'TAM YANSIMA · hipotenüse gelme açısı '+fm(h.i*R2D,1)+'°':'Işın hipotenüsten çıkıyor · i = '+fm(h.i*R2D,1)+'°'):'Işın hipotenüse ulaşmıyor');
+ IP.role='Dik üçgen prizma, camın sınır açısının (≈ 42°) 45° den küçük olması sayesinde ışığı kayıpsız yansıtır. Dürbün ve periskoplarda ayna yerine kullanılır.'}
+// ---------- DENEY 6: küresel yüzey ----------
+function sE6(){var sh=Math.round(V(0)),m=m4(V(1)),sur=MED[Math.round(V(2))],N=Math.round(V(3)),hw=V(4),white=V(5),k=V(6);DXG=k;var R=2,c0=1,nb=sur.n0,n=m.n0;SC.pcs=[];
+ var xf=null,rows=[];
+ if(sh===0){PA(c0,0,R,0,2*PI,sur,m);xf=c0+n*R/(2*(n-nb));}
+ else if(sh===1){PA(c0,0,R,PI/2,3*PI/2,sur,m);PL(c0,-R,c0,R,m,sur);xf=c0+R*nb*nb/(n*(n-nb))}
+ else{PA(c0,0,R,-PI/2,PI/2,sur,m);PL(c0,-R,c0,R,sur,m);xf=c0+R+nb*R/(n-nb)}
+ if(sur.k!=='hava'){g.fillStyle=medFill(sur);g.fillRect(0,0,W,SH);tag(mlabel(sur),600,sy(-5.3),'#d8ecff')}
+ g.save();if(sh===0)bodyFill(pathArc(c0,0,R,0,2*PI,false),m);else if(sh===1)bodyFill(pathArc(c0,0,R,PI/2,3*PI/2,true),m);else bodyFill(pathArc(c0,0,R,-PI/2,PI/2,true),m);g.restore();
+ if(sh===1){}// düz yüz x=c0
+ lnW(-9,0,9,0,'rgba(255,255,255,.22)',1,[3,6]);
+ var segs=[],ev=[],ys=[];for(var q=0;q<N;q++)ys.push(N===1?0:-hw+2*hw*q/(N-1));
+ ys.forEach(function(y,q){if(white)C7.forEach(function(c,ci){trace({x:-8.5,y:y,dx:1,dy:0,l:c.l,I:.5,id:q*8+ci,k:'c',depth:0},segs,ev)});else trace({x:-8.5,y:y,dx:1,dy:0,l:LY,I:1,id:q*8,k:'r',depth:0},segs,ev)});
+ if(white){g.save();g.globalCompositeOperation='lighter';segs.forEach(function(s){glowSeg(s,2.2)});g.restore()}else drawSegs(segs,2.6);
+ // kenar ışın ekseni kesişimi (yansımasız ana ışın)
+ function axisX(id){var f=finalDir(segs,id);if(!f)return null;var dy=f.y1-f.y0;if(Math.abs(dy)<1e-9)return null;var t=-f.y0/dy;if(t<=0)return null;return f.x0+(f.x1-f.x0)*t}
+ var ie=ys.map(function(y,q){return[Math.abs(y),q]}).sort(function(a,b){return b[0]-a[0]})[0][1];
+ var ip=0;ys.forEach(function(y,q){if(Math.abs(y)>1e-6&&(ip===0||Math.abs(y)<Math.abs(ys[ip])))ip=q});
+ var xE=axisX(ie*8),xP=ys.length>1?axisX(ip*8):null;
+ // paraksiyal marker
+ var dx=xf;dotW(xf,0,0,'#fff');g.save();g.translate(sx(xf),sy(0));g.rotate(PI/4);g.fillStyle='#ffd84d';g.strokeStyle='#7a5a00';g.lineWidth=1.5;g.fillRect(-6,-6,12,12);g.strokeRect(-6,-6,12,12);g.restore();labW('F (paraksiyal)',xf,0,'#ffe9a0',0,22);
+ if(xE!==null&&Math.abs(xE-xf)>.02){dotW(xE,0,5.5,'#ff6b6b','#fff');labW('kenar ışın',xE,0,'#ffb0b0',0,-20)}
+ var chrom=null;if(white&&ys.length>1){var xr=axisX(ip*8+0),xv=axisX(ip*8+6);if(xr!==null&&xv!==null){chrom=[xr,xv];dotW(xr,0,4.5,'#ff3030','#fff');dotW(xv,0,4.5,'#c040ff','#fff')}}
+ if(sh===0&&sur.k==='hava'&&n>1){}
+ regSegs(segs,function(s){if(!s.main||s.q===undefined)return null;if(s.id%8!==0&&!white)return null;if(s.q===0&&(Math.round(s.id/8)%2===0))return['gelen ışın','Eksene paralel gelen ışınlar küre yüzeyinde kırılır ve odağa doğru toplanır.','#ffe28a'];if(s.q===1)return['küre içindeki ışın','Ortam yoğun olduğu için ışın normale yaklaşarak kırılır.','#7be6ff'];if(s.q>=2)return['çıkan ışın','Çıkan ışınlar eksene doğru toplanır. Kenardan gelen ışınlar eksenin daha yakınından geçer (küresel sapma).','#9dffb0'];return null});
+ hnd('w',-6.8,ys[ys.length-1],function(x,y){setV(4,Math.abs(y))},'⇅');
+ RS={sh:sh,m:m,sur:sur,n:n,nb:nb,xf:xf,xE:xE,xP:xP,chrom:chrom,c0:c0,R:R,hw:hw,white:white,k:k,fc:sh===0?xf-c0:null};
+ neonT(['Cam küre: ışığı toplar','Yarım küre, eğri yüz önde','Yarım küre, düz yüz önde'][sh]+(xE!==null&&Math.abs(xE-xf)>.05?' · kenar ışın daha yakın toplanır':''));
+ IP.role='Küresel yüzeyde her ışın o noktadaki normale göre kırılır. Eksene yakın ışınlar odakta toplanır; kenardan gelenler odağa gelmeden eksene ulaşır (küresel sapma). Renkler ayrı noktalarda toplanır (renk sapması).'}
+// ---------- DENEY 7: çukur ayna + sıvı ----------
+function sE7(){var d=V(0),m=MED[1+Math.round(V(1))],R=V(2),al=V(3)*D2R,src=Math.round(V(4)),kf=V(5),N=Math.round(V(6)),f=R/2,Vx=5.6,Cx=Vx-R,xs=Vx-d,hh=2.1;
+ var tm=Math.asin(Math.min(1,hh/R));SC.pcs=[];
+ PA(Cx,0,R,-tm,tm,MED[0],MED[0],{mirror:true});
+ if(d>.05){PL(xs,-9,xs,9,MED[0],m)}
+ if(d>.05){g.fillStyle=medFill(m);g.beginPath();g.moveTo(sx(xs),0);g.lineTo(sx(xs),SH);g.lineTo(W,SH);g.lineTo(W,0);g.closePath();g.fill();lnW(xs,-6,xs,6,'rgba(190,230,255,.9)',2.2);tag(m.ad+' (n = '+fm(m.n0,2)+')',sx(xs)+62,sy(4.8),'#ffe9a0')}
+ // ayna
+ g.save();g.strokeStyle='#cfd8dc';g.lineWidth=5;g.shadowColor='#fff';g.shadowBlur=6;g.beginPath();g.arc(sx(Cx),sy(0),R*U,tm,-tm,true);g.stroke();g.restore();
+ // hatch arkasi
+ g.save();g.strokeStyle='rgba(180,190,200,.5)';g.lineWidth=1.4;for(var q=-tm;q<=tm+1e-6;q+=tm/6){var X=sx(Cx)+R*U*Math.cos(q),Y=sy(0)-R*U*Math.sin(q);g.beginPath();g.moveTo(X,Y);g.lineTo(X+9,Y-4*Math.sin(q)+0);g.stroke()}g.restore();
+ lnW(-9,0,9,0,'rgba(255,255,255,.22)',1,[3,6]);
+ dotW(Cx,0,3.5,'#fff');labW('M (merkez)',Cx,0,'#d8ecff',0,17);dotW(Vx-f,0,3.5,'#ffd84d');labW('F',Vx-f,0,'#ffe9a0',0,-17);
+ var segs=[],ev=[],ids=[],chief;
+ if(src===0){var dx=Math.cos(al),dy=Math.sin(al),px=-dy,py=dx,hw=1.7;for(var q=0;q<N;q++){var h=N===1?0:-hw+2*hw*q/(N-1);trace({x:Vx-dx*14+px*h,y:-dy*0+(-dy*14)*0+ (0-dy*14)+py*h,dx:dx,dy:dy,l:LY,I:1,id:q,k:'r',depth:0},segs,ev)}
+  chief=function(h){return{x:Vx-dx*14+px*h,y:-dy*14+py*h,dx:dx,dy:dy,l:LY,I:1,id:900,k:'p',depth:0}}}
+ else{var do_=Math.max(kf*f,d+.4),sxp=Vx-do_;var amax=Math.min(26*D2R,Math.atan(1.7/(do_-0)));
+  for(var q=0;q<N;q++){var a=N===1?0:-amax+2*amax*q/(N-1);trace({x:sxp,y:0,dx:Math.cos(a),dy:Math.sin(a),l:LY,I:1,id:q,k:'r',depth:0},segs,ev)}
+  dotW(sxp,0,6,'#ffd24a','#7a5a00');labW('kaynak',sxp,0,'#ffe9a0',0,-17);chief=function(a){return{x:sxp,y:0,dx:Math.cos(a),dy:Math.sin(a),l:LY,I:1,id:900,k:'p',depth:0}};RS.sxp=sxp;RS.do_=do_;
+  hnd('src',sxp,0,function(x,y){setV(5,(Vx-x)/f)},'✥')}
+ drawSegs(segs,2.4);
+ // paraksiyal görüntü/odak
+ var r1,r2;if(src===0){r1=chief(-.035);r2=chief(.035);r1.id=901;r2.id=902}else{r1=chief(-.012);r2=chief(.012);r1.id=901;r2.id=902}
+ var pi=pairImage(r1,r2),th=null,thx;
+ var dd=d>.05?d:0;
+ if(src===0&&Math.abs(al)<1e-6){thx=Vx-(dd+(f-dd)/m.n0);if(dd===0)thx=Vx-f}
+ else if(src===1){var u=(RS.do_-dd),oq=dd+(dd>0?m.n0:1)*u,di=1/(1/f-1/oq),xi=dd>0?dd+(di-dd)/m.n0:di;thx=Vx-xi;RS.di=di;RS.xi=xi}
+ if(pi&&isFinite(pi.x)&&pi.x>-9&&pi.x<9&&Math.abs(pi.y)<6){g.save();g.translate(sx(pi.x),sy(pi.y));g.rotate(PI/4);g.fillStyle=pi.real?'#9dffb0':'#ffffff';g.strokeStyle='#073';g.lineWidth=1.6;g.fillRect(-6.5,-6.5,13,13);g.strokeRect(-6.5,-6.5,13,13);g.restore();labW(src===0?(pi.real?'odak':'sanal odak'):(pi.real?'gerçek görüntü':'sanal görüntü'),pi.x,pi.y,'#d9ffe2',0,-20)}
+ if(src===0&&dd>0){var fx0=Vx-f;g.save();g.setLineDash([4,4]);g.strokeStyle='rgba(255,216,77,.6)';g.lineWidth=1.4;g.beginPath();g.moveTo(sx(fx0),sy(-.5));g.lineTo(sx(fx0),sy(.5));g.stroke();g.restore();labW('f (sıvısız)',fx0,-.5,'#ffe9a0',0,16)}
+ regSegs(segs,function(s){if(!s.main)return null;if(s.q===0&&s.id%2===0)return['gelen ışın','Işık önce '+(d>.05?'havada ilerler; sıvının yüzeyinde kırılır.':'doğrudan aynaya gider.'),'#ffe28a'];return null});
+ var fp=src===0&&Math.abs(al)<1e-6?(Vx-thx):(pi?Vx-pi.x:null);
+ RS={d:d,m:m,R:R,f:f,fp:src===0&&Math.abs(al)<1e-6?(Vx-thx):null,src:src,pi:pi,tilt:V(3),n:m.n0,fpNum:pi?Vx-pi.x:null,xi:RS.xi,di:RS.di,kf:kf,do_:RS.do_};
+ neonT(d<=.05?'Sıvı yok: ayna ışığı odakta toplar':(src===0?'Sıvı içindeki odak aynaya daha yakın: f′ = d + (f − d)/n':'Sıvının görüntü konumunu kaydırması'));
+ IP.role='Ayna ışığı ortamdan bağımsız yansıtır; ama yansıyan ışın sıvının yüzeyinden havaya çıkarken kırılır. Bu yüzden odak ve görüntü, sıvısız duruma göre değişir: sıvıda ışın ayna yönünde daha dik gider, odak aynaya yaklaşır.'}
+// ---------- DENEY 8: düzlem ayna + cam/su ----------
+function sE8(){var t=V(0),gp=V(1)+.004,m=MED[1+Math.round(V(2))],a=V(3),N=Math.round(V(4)),cmp=V(5),Xm=.6,xb=Xm-gp,xa=xb-t,xo=xa-a,n=m.n0;SC.pcs=[];
+ PL(Xm,-6,Xm,6,MED[0],MED[0],{mirror:true});
+ if(t>.05){polyPcs([[xa,-3.4],[xb,-3.4],[xb,3.4],[xa,3.4]],m,MED[0])}
+ // ayna görünümü
+ g.save();g.fillStyle='rgba(170,185,200,.2)';g.fillRect(sx(Xm),0,W-sx(Xm),SH);g.strokeStyle='#dfe8ee';g.lineWidth=5;g.shadowColor='#fff';g.shadowBlur=7;g.beginPath();g.moveTo(sx(Xm),0);g.lineTo(sx(Xm),SH);g.stroke();g.restore();
+ g.save();g.strokeStyle='rgba(180,190,200,.4)';g.lineWidth=1.3;for(var y=-6;y<=6;y+=.5){g.beginPath();g.moveTo(sx(Xm)+2,sy(y));g.lineTo(sx(Xm)+12,sy(y)+7);g.stroke()}g.restore();
+ tag('DÜZLEM AYNA',sx(Xm)+74,sy(4.7),'#e8f1f5');
+ if(t>.05){g.fillStyle=medFill(m);g.fillRect(sx(xa),sy(3.4),sx(xb)-sx(xa),sy(-3.4)-sy(3.4));g.strokeStyle=medRim(m);g.lineWidth=2;g.strokeRect(sx(xa),sy(3.4),sx(xb)-sx(xa),sy(-3.4)-sy(3.4));tag(m.ad+' n = '+fm(n,2),(sx(xa)+sx(xb))/2,sy(-3.9),'#ffe9a0')}
+ lnW(-9,0,Xm,0,'rgba(255,255,255,.18)',1,[3,6]);
+ var oh=.9,tipx=xo,tipy=oh;
+ // cisim oku
+ function arrowO(x,hh,col,al_,dash){g.save();g.globalAlpha=al_;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=4;if(dash)g.setLineDash([5,4]);g.beginPath();g.moveTo(sx(x),sy(0));g.lineTo(sx(x),sy(hh)+8);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(sx(x),sy(hh)-1);g.lineTo(sx(x)-7,sy(hh)+13);g.lineTo(sx(x)+7,sy(hh)+13);g.closePath();g.fill();g.restore()}
+ arrowO(xo,oh,'#ffd24a',1);labW('cisim',xo,0,'#ffe9a0',0,16);
+ var amax=Math.min(34*D2R,Math.atan(3.2/Math.max(.1,Xm-xo)));var segs=[],ev=[];
+ for(var q=0;q<N;q++){var an=N===1?0:-amax*.85+2*amax*.85*q/(N-1);trace({x:tipx,y:tipy,dx:Math.cos(an),dy:Math.sin(an),l:LY,I:1,id:q,k:'r',depth:0},segs,ev)}
+ drawSegs(segs,2.4);
+ // sanal uzantılar: son doğrunun geri uzantısı, ayna arkasında
+ var fin=[];for(var q=0;q<N;q++){var f=finalDir(segs,q);if(f){fin.push(f);var dxl=f.x1-f.x0,dyl=f.y1-f.y0,ln=Math.hypot(dxl,dyl);var bx=f.x0,by=f.y0;g.save();g.setLineDash([5,5]);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=1.3;g.beginPath();g.moveTo(sx(bx),sy(by));g.lineTo(sx(bx-dxl/ln*30),sy(by-dyl/ln*30));g.stroke();g.restore()}}
+ var r1={x:tipx,y:tipy,dx:Math.cos(.04),dy:Math.sin(.04),l:LY,I:1,id:901,k:'p',depth:0},r2={x:tipx,y:tipy,dx:Math.cos(-.04),dy:Math.sin(-.04),l:LY,I:1,id:902,k:'p',depth:0};
+ var pi=pairImage(r1,r2);
+ var xg=Xm+(Xm-xo),xi_th=xa+a+2*gp+2*t/n;xi_th=xo+ (xi_th)+ (xa-xo)*0;var xImg=xa+(a+2*gp+2*t/n); // front face + apparent distance
+ if(cmp&&t>.05){arrowO(xg,oh,'#ffffff',.35,true);labW('cam yokken',xg,0,'#c8d6df',0,36)}
+ arrowO(xImg,oh,'#9dffb0',.95);labW('görüntü (sanal)',xImg,0,'#d9ffe2',0,16);
+ var dap=a+2*gp+2*t/n,dno=a+2*gp+2*t;
+ regSegs(segs,function(s){if(!s.main||s.q!==0||s.id%2)return null;return['gelen ışın','Işınlar cisimden ayna yönüne gider; cam/su levhaya girerken kırılır.','#ffe28a']});
+ hnd('o',xo,0,function(x,y){setV(3,xa-x)},'✥');
+ RS={t:t,g:gp,m:m,n:n,a:a,dap:dap,dno:dno,shift:2*t*(1-1/n),pi:pi,xImg:xImg,xg:xg,Xm:Xm,xa:xa,xo:xo};
+ neonT(t>.05?'Görüntü '+fm(2*t*(1-1/n),2)+' birim yaklaştı (Δ = 2t(1 − 1/n))':'Levha yok: görüntü aynanın o kadar arkasında');
+ IP.role='Cam ya da su, aynadan gelen ışığı da kırar. Levhanın içinde ışın dikleşir; gözün gördüğü görüntü aynanın o kadar uzağında değil, daha yakında oluşur: görünür derinlik, gerçek derinlik / n.'}
+// ---------- DENEY 9: serbest laboratuvar ----------
+function labShape(sh,rot,m,sur){var out={};SC.pcs=[];var c=[0,0];
+ if(sh===0){out.pts=rotAll([[-2,-1.2],[2,-1.2],[2,1.2],[-2,1.2]],rot);polyPcs(out.pts,m,sur)}
+ else if(sh===1){var s=3.4,h=s*Math.sqrt(3)/2;out.pts=rotAll([[-s/2,-h/3],[s/2,-h/3],[0,2*h/3]],rot);polyPcs(out.pts,m,sur)}
+ else if(sh===2){var R=1.8;out.arc=[0,0,R,0,2*PI];PA(0,0,R,0,2*PI,sur,m)}
+ else if(sh===3){var R=1.8,cc=rotP([-.9,0],c,rot);out.arc=[cc[0],cc[1],R,rot-PI/2,rot+PI/2,true];PA(cc[0],cc[1],R,rot-PI/2,rot+PI/2,sur,m);var p0=rotP([-.9,-R],c,rot),p1=rotP([-.9,R],c,rot);PL(p0[0],p0[1],p1[0],p1[1],sur,m)}
+ else{var a=3.4;out.pts=rotAll([[-a/3,-a/3],[2*a/3,-a/3],[-a/3,2*a/3]],rot);polyPcs(out.pts,m,sur)}
+ return out}
+function sE9(){var sh=Math.round(V(0)),mi=Math.round(V(1)),m=mi===4?{k:'ozel',ad:'Özel ortam',n0:V(2)}:MED[mi+1],sur=MED[Math.round(V(3))],bt=Math.round(V(4)),dir=V(5)*D2R,rot=V(6)*D2R;
+ if(mi===4)RAW.ozel=function(l){return V(2)+.0045/(l*l)-.0045/(.5893*.5893)};DXG=bt===2?5:1;
+ var o=labShape(sh,rot,m,sur);if(sur.k!=='hava'){g.fillStyle=medFill(sur);g.fillRect(0,0,W,SH)}
+ if(o.pts)bodyFill(pathPoly(o.pts),m);else if(sh===2)bodyFill(pathArc(0,0,1.8,0,2*PI,false),m);else bodyFill(pathArc(o.arc[0],o.arc[1],o.arc[2],o.arc[3],o.arc[4],true),m);
+ var dx=Math.cos(dir),dy=Math.sin(dir),px=-dy,py=dx,T=LABT,segs=[],ev=[],offs=bt===1?[-.8,-.4,0,.4,.8]:[0];
+ offs.forEach(function(h,q){if(bt===2)C7.forEach(function(c,ci){trace({x:T.x-dx*10+px*h,y:T.y-dy*10+py*h,dx:dx,dy:dy,l:c.l,I:.6,id:ci,k:'c',depth:0},segs,ev)});else trace({x:T.x-dx*10+px*h,y:T.y-dy*10+py*h,dx:dx,dy:dy,l:LY,I:1,id:q,k:'r',depth:0},segs,ev)});
+ if(bt===2){g.save();g.globalCompositeOperation='lighter';segs.forEach(function(s){glowSeg(s,2.3)});g.restore()}else drawSegs(segs,2.8);
+ var ce=ev.filter(function(e){return e.main&&(bt===2?e.id===3:e.id===(bt===1?2:0))});ce.slice(0,4).forEach(function(e,q){hitMarks(e,{rad:22+q*2,li:'i',lt:'r',lr:'i′',nl:1.2})});
+ regSegs(segs,function(s){if(!s.main)return null;var c=bt===2?colOf(s.l):null;return qname(s,[[(c?c.ad.toLowerCase()+' ':'')+'gelen ışın','Gelen ışın. Normalle yaptığı açıya gelme açısı denir.','#ffe28a'],['cisim içindeki ışın','Yoğun ortamda ışın normale yaklaşır, seyrek ortama geçerken uzaklaşır.','#7be6ff'],['çıkan ışın','Cisimden çıkan ışın. Çıkış yüzeyi dik değilse yön yine değişir.','#9dffb0'],['ikinci çıkış','Sonraki kırılma ya da yansımadan sonraki ışın.','#ffd84d']])});
+ dotW(T.x,T.y,5,'#ffd24a','#7a5a00');hnd('T',T.x,T.y,function(x,y){T.x=clampi(x,-3,3);T.y=clampi(y,-3,3)},'✥');rotHandle('rot',sh===1?90:0,6,2.9);
+ var tirs=ce.filter(function(e){return e.tir}).length;
+ RS={sh:sh,m:m,sur:sur,ev:ce,tirs:tirs,bt:bt};
+ neonT(tirs?'Bu düzende tam yansıma var ('+tirs+' kez)':(ce.length?'Kırılma sayısı: '+ce.length:'Işın cisme çarpmıyor'));
+ IP.role='Burada hangi ortamda, hangi şekle ve hangi açıyla ışık gönderirsen sonucu kendin görürsün. Her yüzeyde Snell yasası geçerlidir: n₁·sinθ₁ = n₂·sinθ₂.'}
+var SCN=[sE0,sE1,sE2,sE3,sE4,sE5,sE6,sE7,sE8,sE9];
+// ---------- ayarlar / ipuçları / açıklamalar ----------
+var HINT=['🌊 Işık kaynağını ✥ ile döndür. Işığa dokun: hangi ortamda olduğunu, hızını öğren. Her katmanda n·sinθ aynı kalır.',
+ '🎯 Gelme açısını artır. Işın yüzeye yatık gelince kırılan ışın yüzeyi sıyırır: bu, sınır açısıdır. Aşınca TAM YANSIMA başlar.',
+ '🌈 Beyaz ışık yedi renge ayrılır. Renk farkı çok küçük olduğu için varsayılan olarak büyütüldü (×8). Işınlara dokun.',
+ '🎯 Gelme açısını yavaş yavaş artır: önce mor, en son kırmızı tam yansımaya geçer. Tabloya bak.',
+ '🔺 Prizmayı ↻ ile döndür. Pembe nokta δ–i grafiğinde konumunu gösterir. Yeşil kesik çizgi en küçük sapmadır.',
+ '🪞 Prizmayı döndür: ışın hipotenüse sınır açısından küçük açıyla gelirse dışarı çıkar. Gizli ortam seçeneğiyle n değerini kendin bul.',
+ '⚪ Küre ya da yarım küreyi seç. Kenar ışınlar odaktan önce toplanır (küresel sapma). Beyaz ışıkta renkler ayrı noktada toplanır.',
+ '💧 Sıvının derinliğini artır. Sarı karo sıvısız f noktasıdır; yeşil karo sıvıyla gerçek odaktır. Eğimi veya noktasal kaynağı dene.',
+ '🪞 Levhanın kalınlığını değiştir. Yeşil ok, görüntünün yeni yeridir; kesik beyaz ok levha yokken görüntüdür.',
+ '🧪 Şekil, madde ve açıyı sen seç. ✥ ile ışının geçtiği noktayı, ↻ ile şekli döndür.'];
+var INFO=[
+ ['<b>Işık ortam değiştirince neden yön değiştirir?</b> Işığın hızı ortama göre değişir: boşlukta c = 3×10⁸ m/s, suda yaklaşık c/1,33, camda c/1,5. Yüzeye eğik gelen ışının bir ucu önce yavaşlayınca ışın kıvrılır.','<b>Snell yasası:</b> n₁·sinθ₁ = n₂·sinθ₂. Katmanlı ortamlarda bu çarpım hiç değişmez; ara katmanın kalınlığı yalnız ışının yanal kaymasını değiştirir. Seyrekten yoğuna geçen ışın normale yaklaşır.'],
+ ['<b>Sınır açısı nedir?</b> Yoğun ortamdan seyreğe giden ışın normalden uzaklaşır. Kırılma açısı 90° olduğunda gelme açısına sınır açısı denir: sinθc = n₂/n₁.','<b>Tam yansıma:</b> Gelme açısı sınır açısından büyükse ışık seyrek ortama hiç geçemez, tamamı yansır. Fiber optik kablolar, elmasın parlaması ve mirajlar bu olaydan yararlanır. Şart: ışın yoğun ortamda olmalı.'],
+ ['<b>Renkler neden farklı kırılır?</b> Kırılma indisi dalga boyuna bağlıdır. Mor ışığın (≈ 410 nm) n değeri en büyük, kırmızının (≈ 700 nm) en küçüktür. Bu yüzden Snell yasasına göre mor en çok kırılır.','<b>Gerçekte fark çok küçük:</b> camda mor ile kırmızının indisi yalnız yüzde birkaç farklıdır. Gözle görünsün diye farkı büyüttük; ×1 yaparsan gerçek durumu görürsün. Madde ne kadar yoğunsa renk ayrımı da o kadar belirgindir.'],
+ ['<b>Sınır açısı renge bağlıdır.</b> sinθc = n₂/n₁ olduğundan n₁ büyüdükçe θc küçülür. Mor ışığın n değeri en büyük olduğundan sınır açısı en küçüktür: önce mor tam yansır.','<b>İki ortam arasında:</b> θc yalnız ortam çiftine ve ışığın rengine bağlıdır; ışığın şiddetine, yüzeyin büyüklüğüne bağlı değildir. Aynı gelme açısında bazı renkler geçerken bazıları yansıyabilir.'],
+ ['<b>Prizmada sapma:</b> Işık prizmaya girerken ve çıkarken kırılır; iki kırılma da ışını tabana doğru çevirir. Toplam sapma δ = i + e − A. Beyaz ışıkta her renk farklı sapar, bu yüzden tayf oluşur.','<b>En küçük sapma:</b> Işın prizma içinde tabana paralel giderse (simetrik geçiş) sapma en küçüktür. O hâlde n = sin((A + δmin)/2) / sin(A/2). Prizma bir ortamda su altındaysa bağıl indis n/n_ortam kullanılır.'],
+ ['<b>Dik üçgen prizma ayna gibi çalışır.</b> Camın sınır açısı yaklaşık 42°’dir. 45° ile hipotenüse gelen ışın bu açıyı aştığından tam yansır. Işık yön değiştirir, hiç kayıp olmaz. Dürbün ve periskoplarda kullanılır.','<b>Sınır açısıyla n bulmak:</b> Prizmayı çevirip ışının tam yansımayı bıraktığı ana bak. Hipotenüse gelme açısı sınır açısıdır: n = 1 / sinθc. Su içindeki aynı prizmada (n/n_su daha küçük) tam yansıma çok daha zor olur.'],
+ ['<b>Küresel yüzeyde kırılma:</b> Işın yüzeye çarptığı noktadaki yarıçap doğrultusuna (normale) göre kırılır. Cam küre paralel ışığı toplar: f = nR / (2(n−1)), merkezden ölçülür. n = 2 ise odak tam yüzeyde olur.','<b>Sapmalar:</b> Kenardan gelen ışınlar yüzeye daha eğik çarptığı için daha fazla kırılır, odaktan önce toplanır: küresel sapma. Beyaz ışıkta mor daha çok kırıldığından daha yakında toplanır: renk sapması. Yarım kürede düz yüzün önde ya da arkada olması odağı değiştirir.'],
+ ['<b>Sıvı odağı neden kaydırır?</b> Ayna ışığı ortamdan bağımsız yansıtır. Fakat yansıyan ışın sıvının yüzeyinden havaya çıkarken kırılır. Paraksiyal ışınlar için ayna f′ = d + (f − d)/n noktasında toplar (d: sıvı derinliği). f > d iken odak aynaya yaklaşır.','<b>Sıvı yüzeyi de sanal odak yapabilir:</b> Odak, sıvının içinde kalırsa (d > f) ışınlar odaktan sonra ıraksar; sıvıdan çıkan demet sanal bir noktadan gelmiş gibi görünür. Tilt verirsen odak noktası yana kayar. Noktasal kaynakta görüntünün yeri aynı mantıkla bulunur.'],
+ ['<b>Görünür derinlik:</b> Cam ya da su içindeki bir noktaya, havadan bakınca gerçek derinliğinin 1/n katı kadar yakın görünür. Işın levhadan girip aynada yansıyıp levhadan tekrar çıktığı için bu etki iki kez olur.','<b>Sonuç:</b> Görüntü, levhanın ön yüzünden a + 2g + 2t/n kadar uzakta görünür (a cisim, g boşluk, t kalınlık). Levhasız durumdan fark Δ = 2t(1 − 1/n). Yani görüntü gözlemciye yaklaşır; yeri değişir, boyu değişmez.'],
+ ['<b>Serbest laboratuvar:</b> Her yüzeyde n₁·sinθ₁ = n₂·sinθ₂ geçerlidir. Şekli döndürerek aynı ışının farklı yollar izlediğini gör. Dikdörtgen blokta çıkan ışın gelen ışına paralel kalır, yalnız yana kayar.','<b>Dene:</b> Elmasla kırılma çok güçlüdür (n = 2,42, θc ≈ 24°). Bu yüzden elmasın içinde ışık sık tam yansır ve parlak görünür. Kendi n değerini seçerek Özel ortam oluşturabilirsin.']];
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var Q=null,sc=0,tot=0,done=false;
+function mk(q,ans,wr){var seen={};seen[ans]=1;var w=[];wr.forEach(function(x){if(!seen[x]){seen[x]=1;w.push(x)}});var k=2;while(w.length<3){var x=fm(parseFloat(String(ans).replace(',','.'))*(k++),1)+ans.slice(ans.search(/ [^ ]+$/));if(!seen[x]){seen[x]=1;w.push(x)}}return{q:q,ans:ans,opts:shuf([ans].concat(w.slice(0,3)))}}
+
+
+
+// ---------- okuma metni (altta) ----------
+function fF(x){return fm(x,1)}
+function readout(){var o=RS,m=mode,l1,l2,l3;
+ if(m===0){var th=o.th||[];l1='Üstten alta: <b>'+o.mT.ad+' ('+nTxt(o.mT)+') → '+o.mM.ad+' ('+nTxt(o.mM)+') → '+o.mB.ad+' ('+nTxt(o.mB)+')</b>';
+  l2=o.tir?'Bir yüzeyde <b>tam yansıma</b> oldu: ışın o yüzeyi geçemiyor.':'Açılar: <b>'+th.map(function(x){return fF(x)+'°'}).join(' → ')+'</b>';l3='Her katmanda <b>n·sinθ = '+fm(o.inv,3)+'</b> (sabit). Yoğun ortamda ışın normale yaklaşır.'}
+ else if(m===1){l1='Yoğun: <b>'+o.mD.ad+' (n = '+nTxt(o.mD)+')</b> · seyrek: <b>'+o.mR.ad+' (n = '+nTxt(o.mR)+')</b>';l2=o.hasC?'Sınır açısı <b>θc = asin('+fm(o.n2,2)+'/'+fm(o.n1,2)+') = '+fm(o.tc,2)+'°</b> · gelme açısı i = <b>'+fF(o.i)+'°</b>':'Seyrek ortam yoğun değil: <b>sınır açısı yoktur</b>, tam yansıma olmaz.';
+  l3=o.st==='tam'?'<b>i > θc</b> → tam yansıma: ışığın tamamı yansır.':(o.r!==null&&o.st!=='yok'?'Kırılma açısı <b>r = '+fF(o.r)+'°</b> (> i) → ışın normalden uzaklaşıyor.':'')}
+ else if(m===2){var r=o.rows;l1='Ortam: <b>'+o.m.ad+'</b> · gelme açısı <b>'+fF(o.i)+'°</b> · renk farkı <b>×'+o.k+'</b>';
+  var a=r[0],b=r[r.length-1];l2=r.length>1?'<b>Kırmızı</b> n = '+fm(a.n,4)+' · r = '+fm(a.r,2)+'°   |   <b>Mor</b> n = '+fm(b.n,4)+' · r = '+fm(b.r,2)+'°':'<b>'+r[0].c.ad+'</b>: n = '+fm(r[0].n,4)+' · r = '+fm(r[0].r,2)+'°';
+  l3=r.length>1?'Mor ışık daha çok kırılır: n büyük → r küçük. Yedi renk arasındaki açı farkı yalnız '+fm(Math.abs(a.r-b.r)/(o.k),2)+'° (büyütmeden önce).':'Tek renk seçildi: ışığın hızı v = c/n = <b>'+vTxt(r[0].n)+'</b>.'}
+ else if(m===3){var rr_=o.rows,nt=rr_.filter(function(z){return z.tc!==null}),lo=nt.length?nt[nt.length-1]:null,hi=nt.length?nt[0]:null;l1='<b>'+o.mD.ad+'</b> → <b>'+o.mR.ad+'</b> · gelme açısı <b>'+fm(o.i,1)+'°</b>';
+  l2=lo?'Sınır açıları: <b>mor '+fm(lo.tc,2)+'°</b> … <b>kırmızı '+fm(hi.tc,2)+'°</b>':'Seyrek ortam yoğun değil: sınır açısı yok.';l3='Mor ışığın n değeri büyük → sinθc küçük → <b>önce mor tam yansır</b>. Tabloda <b>TAM YANS.</b> yazan renkler yüzeyden geçemez.'}
+ else if(m===4){l1='Prizma: <b>'+o.m.ad+'</b> · tepe açısı <b>A = '+fF(o.A)+'°</b> · çevre: <b>'+o.sur.ad+'</b>';
+  l2=o.tir?'Prizma içinde <b>tam yansıma</b> oldu. Prizmayı çevir ya da A açısını küçült.':(o.dl===null?'Işın prizmaya çarpmıyor. Işının yüksekliğini değiştir.':'Sapma <b>δ = '+fm(o.dl,2)+'°</b> · en küçük sapma <b>δmin = '+(o.dmin===null?'–':fm(o.dmin,2)+'°')+'</b>');
+  l3=o.white?'Mor ile kırmızı arasındaki açı: <b>'+fm(o.spread/o.k,2)+'°</b> (gerçek) → büyütülmüş: '+fm(o.spread,1)+'°':(o.nmeas===null?'δmin’e getirince <b>n = sin((A+δmin)/2) / sin(A/2)</b> ile indisi bul.':'δmin’den bulunan <b>n = '+fm(o.nmeas,3)+'</b> (sarı ışık için gerçek '+fm(o.nrel,3)+')')}
+ else if(m===5){l1=o.typ===0?'<b>90° saptıran</b> prizma · ışın dik gelirse hipotenüste tam yansır':'<b>180° döndüren</b> prizma · ışın iki kez tam yansır';
+  var nn=o.hid===1?'n = ?':(o.hid===2?'n = '+fm(o.m.n0,2)+' (gizliydi)':'n = '+fm(o.m.n0,2));l2='Madde: <b>'+(o.hid===1?'Gizli ortam':o.m.ad)+' ('+nn+')</b>'+(o.thc!==null&&o.hid!==1?' · sınır açısı <b>θc = '+fm(o.thc,2)+'°</b>':'');
+  l3=o.hyp?'Hipotenüse gelme açısı <b>'+fm(o.hyp.i,1)+'°</b> → '+(o.hyp.tir?'<b>tam yansıma</b>':'<b>dışarı çıkıyor</b>')+(o.hid===1?' · tam yansımanın bittiği açıyı bul: n = 1/sinθc':''):'Işın hipotenüse ulaşmıyor.'}
+ else if(m===6){l1='<b>'+['Cam küre','Yarım küre (eğri yüz önde)','Yarım küre (düz yüz önde)'][o.sh]+'</b> · madde: <b>'+o.m.ad+'</b> (n = '+nTxt(o.m)+') · çevre: '+o.sur.ad;
+  l2='Paraksiyal odak <b>x = '+fm(o.xf,2)+'</b>'+(o.fc!==null?' (merkezden <b>'+fm(o.fc,2)+'</b> birim; R = 2)':'')+(o.xE!==null?' · kenar ışın <b>x = '+fm(o.xE,2)+'</b> (fark '+fm(o.xE-o.xf,2)+')':'');
+  l3=o.chrom?'Renk sapması: kırmızı <b>x = '+fm(o.chrom[0],2)+'</b>, mor <b>x = '+fm(o.chrom[1],2)+'</b> ('+fm(Math.abs(o.chrom[0]-o.chrom[1])/o.k,3)+' birim gerçek).':'Kenar ışınlar odaktan önce toplanır: <b>küresel sapma</b>. Beyaz ışığı açarak renk sapmasını gör.'}
+ else if(m===7){l1='Çukur ayna R = <b>'+fF(o.R)+'</b>, f = <b>'+fF(o.f)+'</b> · '+(o.d>.05?'sıvı: <b>'+o.m.ad+'</b>, derinlik d = <b>'+fF(o.d)+'</b>':'<b>sıvı yok</b>');
+  if(o.src===0)l2=o.fp!==null?'Teorik: f′ = d + (f−d)/n = <b>'+fm(o.fp,2)+'</b> birim'+(o.d>.05?' (sıvısız f = '+fF(o.f)+')':''):'Eğik demet: odak noktası eksenden yana kayar'+(o.fpNum?' (ölçülen: aynadan '+fm(o.fpNum,2)+' birim)':'');
+  else l2=o.xi!==undefined?'Görüntü aynanın önünde <b>'+fm(o.xi,2)+'</b> birim'+(o.d>.05?' ('+(o.di<o.d?'sanal':'gerçek')+')':''):'Cisim odakta: görüntü uzak';
+  l3=o.d>.05?(o.d<o.f?'d < f olduğundan odak aynaya <b>yaklaştı</b> (f′ < f).':'d ≥ f: ışınlar odaktan sonra sıvıdan çıkar; <b>sanal</b> odak oluşur.'):'Sıvı ekleyip derinliği artır: odak kayar.'}
+ else if(m===8){l1='Levha: <b>'+o.m.ad+'</b> (n = '+fm(o.n,2)+'), t = <b>'+fF(o.t)+'</b>, boşluk g = <b>'+fF(o.g)+'</b>, cisim a = <b>'+fF(o.a)+'</b>';
+  l2='Görüntü, levhanın önünden <b>'+fm(o.dap,2)+'</b> birim uzakta (levhasız: '+fm(o.dno,2)+').';l3='Yaklaşma <b>Δ = 2t(1 − 1/n) = '+fm(o.shift,2)+'</b> birim. Görüntünün boyu değişmez, yalnız yeri kayar.'}
+ else{var e0=o.ev[0];l1='Şekil: <b>'+['Dikdörtgen blok','Eşkenar prizma','Cam küre','Yarım küre','Dik prizma'][o.sh]+'</b> · madde: <b>'+o.m.ad+' (n = '+nTxt(o.m)+')</b> · çevre: '+o.sur.ad;
+  l2=e0?'İlk yüzeyde: <b>'+fF(e0.i*R2D)+'°</b> '+(e0.tir?'→ tam yansıma':'→ <b>'+fF(e0.r*R2D)+'°</b>')+' · '+fm(e0.n1,2)+'·sin'+fF(e0.i*R2D)+'° '+(e0.tir?'':'= '+fm(e0.n2,2)+'·sin'+fF(e0.r*R2D)+'°'):'Işın cisme çarpmıyor. ✥ ile ışının geçtiği noktayı kaydır.';
+  l3=o.tirs?'<b>Tam yansıma</b> oluştu: gelme açısı sınır açısından büyük.':'Ortamı elmasa çevir ve şekli döndür: tam yansıma bulmaya çalış.'}
+ $('out').innerHTML=l1+'<br>'+l2+'<br>'+l3}
+var lastFx='';
+function updFx(){var role=FO&&FO.role?FO.role:'',sel=null;if(FO&&FO.hit)FO.hit.forEach(function(h){if(h.k===SELF)sel=h});
+ var h=sel?'<b>👉 '+sel.name+': '+sel.desc+'</b>':(role?'⭐ '+role+'<br><small>👆 Bir ışına dokun: ne olduğunu öğren</small>':'');if(h!==lastFx){lastFx=h;$('fexp').innerHTML=h}}
+// ---------- sorular ----------
+function newQ(){var q;
+ var Qs=[
+ [function(){return mk('Işık havadan camın içine eğik girerse ne olur?','Normale yaklaşarak kırılır',['Normalden uzaklaşarak kırılır','Hiç sapmadan geçer','Tamamen yansır'])},
+  function(){return mk('Havadan (n = 1) camda (n = 1,5) 30° ile gelen ışının kırılma açısı yaklaşık kaçtır?','19,5°',['30°','45°','48,6°'])},
+  function(){return mk('Katmanlı ortamlarda her katmanda hangi çarpım değişmez?','n·sinθ',['n·cosθ','n/θ','θ/n'])}],
+ [function(){return mk('Camın (n = 1,5) havaya göre sınır açısı yaklaşık kaçtır?','41,8°',['30°','48,8°','60°'])},
+  function(){return mk('Tam yansımanın olması için hangi şart gerekir?','Yoğun ortamdan seyreğe, gelme açısı sınır açısından büyük',['Seyrek ortamdan yoğuna, her açıda','Yoğun ortamdan seyreğe, gelme açısı 0°','Aynı ortamda, 90° ile'])},
+  function(){return mk('Suyun (n = 1,33) havaya göre sınır açısı yaklaşık kaçtır?','48,8°',['41,8°','37°','60°'])}],
+ [function(){return mk('Beyaz ışık camda en çok hangi rengi kırar?','Mor',['Kırmızı','Sarı','Yeşil'])},
+  function(){return mk('Mor ışığın camdaki hızı kırmızıdan nasıldır?','Daha küçük',['Daha büyük','Aynı','Sıfır'])},
+  function(){return mk('Kırılma indisi hangi niceliğe bağlıdır?','Ortama ve ışığın dalga boyuna',['Yalnız ışığın şiddetine','Yalnız gelme açısına','Yüzeyin boyuna'])}],
+ [function(){return mk('Aynı yüzeye gelen renkli ışıklardan hangisi önce tam yansıma yapar?','Mor',['Kırmızı','Sarı','Hepsi aynı anda'])},
+  function(){return mk('Hangi renk için sınır açısı en büyüktür?','Kırmızı',['Mor','Lacivert','Mavi'])},
+  function(){return mk('Sınır açısı n₁ büyüdükçe nasıl değişir?','Küçülür',['Büyür','Değişmez','Önce büyür sonra küçülür'])}],
+ [function(){return mk('Işık prizmada hangi yöne sapar?','Prizmanın tabanına doğru',['Tepe noktasına doğru','Hiç sapmaz','Yalnız yansır'])},
+  function(){return mk('En küçük sapma durumunda prizma içindeki ışın nasıl gider?','Tabana paralel',['Tepe noktasına doğru','Tabana dik','Yüzeye dik'])},
+  function(){return mk('Tepe açısı 60°, δmin = 37,2° ise prizmanın indisi yaklaşık kaçtır?','1,50',['1,33','1,80','2,42'])}],
+ [function(){return mk('Camdan yapılmış dik üçgen prizmada 45° ile hipotenüse gelen ışına ne olur?','Tam yansır',['Dışarı çıkar','Hiç sapmaz','Emilir'])},
+  function(){return mk('Su içindeki (n = 1,33) hava boşluklu yüzeyde sınır açısı 48,8° ise 45° ile gelen ışın ne yapar?','Dışarı çıkar',['Tam yansır','Emilir','Hız kazanır'])},
+  function(){return mk('Sınır açısı biliniyorsa kırılma indisi nasıl bulunur?','n = 1 / sinθc',['n = sinθc','n = cosθc','n = θc'])}],
+ [function(){return mk('Cam kürede eksene paralel ışınlar nerede toplanır?','Küre dışında bir odakta',['Merkezde','Tam yüzeyde, her zaman','Hiç toplanmaz'])},
+  function(){return mk('Kenardan gelen ışınlar neden odaktan önce toplanır?','Yüzeye daha eğik çarptığı için daha çok kırılırlar',['Daha hızlı gittikleri için','Işık yansıdığı için','Kırılmadıkları için'])},
+  function(){return mk('Beyaz ışıkta cam kürede hangi renk aynaya en yakın toplanır?','Mor',['Kırmızı','Sarı','Hepsi aynı yerde'])}],
+ [function(){return mk('Çukur aynanın önüne su konulursa odak noktası nasıl değişir?','Aynaya yaklaşır (f′ < f)',['Aynadan uzaklaşır','Hiç değişmez','Ayna arkasına geçer'])},
+  function(){return mk('Işık ortamdan bağımsız olarak nerede kırılır?','Sıvının yüzeyinde',['Aynanın yüzeyinde','Hiçbir yerde','Yalnız odakta'])},
+  function(){return mk('Sıvı derinliği odak uzaklığından büyükse ne olur?','Işınlar odaktan sonra ıraksar',['Işınlar paralel gider','Işık geri dönmez','Odak iki katına çıkar'])}],
+ [function(){return mk('Düzlem aynanın önüne cam levha konunca görüntü nasıl değişir?','Gözlemciye yaklaşır',['Uzaklaşır','Büyür','Ters döner'])},
+  function(){return mk('t = 1,5 birim, n = 1,5 olan levha için görüntü kaç birim yaklaşır? Δ = 2t(1 − 1/n)','1,0',['0,5','1,5','3,0'])},
+  function(){return mk('Görünür derinlik gerçek derinliğin kaç katıdır?','1/n',['n','n²','Değişmez'])}],
+ [function(){return mk('Dikdörtgen cam bloktan çıkan ışın, gelen ışına göre nasıldır?','Paralel, yana kaymış',['Dik','Tamamen aynı doğru','Zıt yönde'])},
+  function(){return mk('Elmasın çok parladığının nedeni nedir?','Sınır açısı küçük, çok tam yansıma olur',['Kırılma indisi küçük','Işığı yutar','Işığı hiç kırmaz'])},
+  function(){return mk('Ortam yoğunlaştıkça ışığın hızı nasıl değişir?','Azalır',['Artar','Değişmez','Sıfır olur'])}]];
+ q=rnd(Qs[mode])();Q=q;done=false;$('qq').textContent=q.q;$('fb').textContent='';var o=$('opts');o.innerHTML='';
+ q.opts.forEach(function(t){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(b,t)};o.appendChild(b)})}
+// ---------- çizim döngüsü ----------
+function ipInit(){IP={t:0,role:''}}
+function modeHook(){ipInit();LABT={x:0,y:.3};HN=Math.round((1.46+Math.random()*.5)*100)/100;DXG=1;paintBg()}
+function stepE(dt){IP.t+=dt}
+function selHi(){if(SELF===null||!showF)return;var h=null;REGS.forEach(function(r){if(r.k===SELF)h=r});if(!h)return;g.save();g.strokeStyle='#fff';g.globalAlpha=.35;g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(h.p[0],h.p[1]);g.lineTo(h.q[0],h.q[1]);g.stroke();g.globalAlpha=1;g.fillStyle=h.col||'#fff';g.beginPath();g.arc(h.p[0],h.p[1],6,0,7);g.fill();g.restore();tag(h.name,clampi((h.p[0]+h.q[0])/2,70,W-70),clampi((h.p[1]+h.q[1])/2-18,40,SH-20),h.col||'#fff')}
+function drawKnobs(){if(!HND.length)return;var pu=.5+.5*Math.sin(Date.now()/260);HND.forEach(function(h){var X=sx(h.x),Y=sy(h.y),on=DRAG&&DRAG.h.k===h.k;g.save();g.shadowColor='#ffd24a';g.shadowBlur=on?22:10+10*pu;g.fillStyle=on?'#fff3b0':'#ffd24a';g.strokeStyle='#7a5a00';g.lineWidth=2;g.beginPath();g.arc(X,Y,15,0,7);g.fill();g.stroke();g.shadowBlur=0;g.fillStyle='#3a2a00';g.font='bold 16px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(h.gl,X,Y+1);g.restore()})}
+function strip(){var y0=SH;g.fillStyle='rgba(6,20,28,.96)';g.fillRect(0,y0,W,H-y0);g.strokeStyle='rgba(255,255,255,.12)';g.beginPath();g.moveTo(8,y0+.5);g.lineTo(W-8,y0+.5);g.stroke();
+ function wrap(t,x,y,w,col,sz,lh,maxl){g.font='bold '+sz+'px sans-serif';g.fillStyle=col;g.textAlign='left';g.textBaseline='alphabetic';var words=t.split(' '),line='',n=0;for(var i=0;i<words.length;i++){var tt=line?line+' '+words[i]:words[i];if(g.measureText(tt).width>w&&line){g.fillText(line,x,y+n*lh);n++;line=words[i];if(n>=maxl)return}else line=tt}g.fillText(line,x,y+n*lh)}
+ var role=FO&&FO.role?FO.role:'';var sel=null;if(FO&&FO.hit)FO.hit.forEach(function(h){if(h.k===SELF)sel=h});
+ if(sel)wrap('👉 '+sel.name+': '+sel.desc,12,y0+18,W-24,'#fff',12.5,16,3);else wrap('⭐ '+role,12,y0+18,W-24,'#ffe24a',12.5,16,3)}
+function neonPaused(){g.save();g.font='bold 13px sans-serif';var t='⏸ DURDU';var w=g.measureText(t).width+18;g.fillStyle='rgba(255,90,90,.9)';rr(10,10,w,26,13);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,10+w/2,24);g.restore()}
+function autoSweep(){var m=mode;if(m===1&&V(3)&&S.run){var T=16,tt=IP.t%(T+1.5),u=Math.min(1,tt/T);S.vals[0]=Math.round((2+86*u)*10)/10;var el=$('s0');if(el){el.value=S.vals[0];upd()}}
+ if(m===3&&V(4)&&S.run){var T=18,tt=IP.t%(T+1.5),u=Math.min(1,tt/T);S.vals[0]=Math.round((24+60*u)*10)/10;var el=$('s0');if(el){el.value=S.vals[0];upd()}}}
+function draw(){autoSweep();g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,W,H);g.drawImage(bgc,0,0,W,SH);HND=[];REGS=[];SC.pcs=[];DXG=1;g.save();g.beginPath();g.rect(0,0,W,SH);g.clip();
+ try{SCN[mode]()}catch(er){g.fillStyle='#f66';g.font='12px sans-serif';g.fillText('Hata: '+er.message,10,40);window.__err=er.stack}
+ FO={role:IP.role||'',hit:REGS.map(function(r){return{k:r.k,name:r.name,p:r.p,q:r.q,desc:r.desc}})};
+ if(showF)selHi();drawKnobs();g.restore();strip();if(!S.run)neonPaused()}
+var last=0,ro=0;
+function frame(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(S.run){S.t+=dt*S.slow;IP.t+=dt*S.slow}draw();if(ts-ro>120){ro=ts;readout();updFx()}requestAnimationFrame(frame)}
+// ---------- sürükleme ----------
+function cxy(e){var rc=cv.getBoundingClientRect();return[(e.clientX-rc.left)*W/rc.width,(e.clientY-rc.top)*H/rc.height]}
+cv.style.touchAction='none';
+cv.addEventListener('pointerdown',function(e){if(!HND.length)return;var q=cxy(e);if(q[1]>SH)return;var best=null,bd=46;HND.forEach(function(h){var d=Math.hypot(sx(h.x)-q[0],sy(h.y)-q[1]);if(d<bd){bd=d;best=h}});if(!best)return;DRAG={h:best};JD=false;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+cv.addEventListener('pointermove',function(e){if(!DRAG)return;var q=cxy(e);DRAG.h.f(wx(q[0]),wy(q[1]));JD=true;buildSliders();upd();e.preventDefault()});
+function endDrag(){DRAG=null}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+cv.addEventListener('click',function(e){if(JD){e.stopImmediatePropagation();JD=false}},true);
+window.__hp=function(k){var h=HND.filter(function(q){return q.k===k})[0];if(!h)return null;var r=cv.getBoundingClientRect();return[r.left+sx(h.x)*r.width/W,r.top+sy(h.y)*r.height/H]};
+// ---------- arayüz ----------
+function buildSliders(){var c=CFG[mode];for(var i=0;i<7;i++){var l=$('l'+i);if(i>=c.s.length){l.style.display='none';continue}l.style.display='';var d=c.s[i];$('t'+i).textContent=d[0];var s=$('s'+i);s.min=d[1];s.max=d[2];s.step=d[3];s.value=S.vals[i]}}
+function upd(){var c=CFG[mode];for(var i=0;i<c.s.length;i++){var d=c.s[i];$('v'+i).textContent=d[7]?d[7][Math.round(S.vals[i])]:fm(S.vals[i],d[6])+d[5]}}
+function setRun(v){S.run=v;$('go').textContent=S.run?'⏸ Durdur':'▶ Başlat'}
+function setMode(m){mode=m;var c=CFG[m];S.vals=c.s.map(function(d){return d[4]});buildSliders();upd();S.t=0;
+ [].forEach.call($('tabs').children,function(b){b.className=(+b.getAttribute('data-m')===m)?'on':''});
+ var ex=$('ex');ex.style.display=c.ex?'':'none';if(c.ex)ex.textContent=c.ex;$('jmp').style.display=c.ex?'flex':'none';
+ SELF=null;setRun(true);$('hint').textContent=HINT[m];$('info1').innerHTML=INFO[m][0];$('info2').innerHTML=INFO[m][1];ipInit();newQ();modeHook()}
+for(var i=0;i<7;i++)(function(i){$('s'+i).oninput=function(){S.vals[i]=+this.value;upd()}})(i);
+$('go').onclick=function(){setRun(!S.run)};
+$('reset').onclick=function(){var c=CFG[mode];S.vals=c.s.map(function(d){return d[4]});LABT={x:0,y:.3};buildSliders();upd();S.t=0;ipInit()};
+var PRE0=[[50,0,1,2,1.6],[45,0,2,1,1.6],[30,2,1,0,1.4],[60,0,4,2,1.0],[35,0,2,0,2.2]];
+$('ex').onclick=function(){var m=mode;
+ if(m===0){IP.pre=((IP.pre===undefined?-1:IP.pre)+1)%PRE0.length;var p=PRE0[IP.pre];for(var j=0;j<5;j++)S.vals[j]=p[j]}
+ else if(m===1){if(RS.hasC)setV(0,RS.tc)}
+ else if(m===2){var s=V(3);S.vals[3]=s===0?1:(s===1?7:0)}
+ else if(m===3){var r=RS.rows.filter(function(z){return z.tc!==null});if(r.length)setV(0,(r[0].tc+r[r.length-1].tc)/2)}
+ else if(m===4){var Ar=V(1)*D2R,sv=RS.nrel*Math.sin(Ar/2);if(sv<1)setV(0,Math.asin(sv)*R2D-V(1)/2)}
+ else if(m===5){var typ=Math.round(V(1)),m0=m4(V(2)),sur=MED[Math.round(V(3))],y=V(4);if(Math.round(V(5))>0)m0={k:'ozel',ad:'Gizli ortam',n0:HN};var f=function(p){var h=hypInfo(p,typ,m0,sur,y);return h?h.tir:false},st=f(0),found=null;for(var sgn=1;sgn>=-1&&found===null;sgn-=2){for(var p=0;p<=50;p+=.1){if(f(sgn*p)!==st){found=sgn*p;break}}}if(found!==null)setV(0,found);else setV(0,0)}
+ else if(m===6){S.vals[0]=(V(0)+1)%3}
+ else if(m===7){var P=[0,1.2,2.5,4,5.5];IP.pre=((IP.pre===undefined?-1:IP.pre)+1)%P.length;S.vals[0]=P[IP.pre]}
+ else if(m===8){S.vals[0]=V(0)>0?0:1.8}
+ else if(m===9){S.vals[0]=Math.floor(Math.random()*5);S.vals[1]=Math.floor(Math.random()*4);S.vals[5]=Math.round((Math.random()*50-25));S.vals[6]=Math.round(Math.random()*120-60)}
+ buildSliders();upd()};
+var SL=[1,.5,.25];$('slow').onclick=function(){var i=(SL.indexOf(S.slow)+1)%3;S.slow=SL[i];this.textContent='🐢 ×'+String(S.slow).replace('.',',')};
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setMode(+b.getAttribute('data-m'))});
+$('fcb').onclick=function(){showF=!showF;SELF=null;this.textContent=showF?'📐 Açılar':'📐 Kapalı';this.style.opacity=showF?1:.6};
+$('stp').onclick=function(){setRun(false);SELF=null;IP.t+=.3};
+cv.addEventListener('click',function(e){if(!FO||!FO.hit||!showF)return;var rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left)*W/rc.width,y=(e.clientY-rc.top)*H/rc.height;if(y>SH){SELF=null;return}
+ var best=null,bd=26;FO.hit.forEach(function(h){var dx=h.q[0]-h.p[0],dy=h.q[1]-h.p[1],L2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-h.p[0])*dx+(y-h.p[1])*dy)/L2)),px=h.p[0]+t*dx,py=h.p[1]+t*dy,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;best=h}});SELF=best?best.k:null;updFx()});
+var au=null,sndT=0;function sndMsg(t){var b=$('snd');b.textContent=t;clearTimeout(sndT);sndT=setTimeout(function(){b.textContent='🔊 Dinle'},2200)}
+$('snd').onclick=function(){try{if(au){au.pause();au=null}var src=(window.__SND&&window.__SND[mode])||('kirilma-ses-'+(mode+1)+'.m4a');var a=new Audio(src);au=a;a.onerror=function(){sndMsg('🔇 Ses yok');$('hint').textContent='🔊 Bu deneyin ses kaydı henüz yüklenmedi (kirilma-ses-'+(mode+1)+'.m4a).'};a.onplaying=function(){sndMsg('🔊 Çalıyor…')};var pr=a.play();if(pr&&pr.catch)pr.catch(function(){sndMsg('🔇 Ses yok')})}catch(e){sndMsg('🔇 Ses yok')}};
+$('qNew').onclick=newQ;
+$('qShow').onclick=function(){if(done)return;done=true;[].forEach.call($('opts').children,function(x){if(x.textContent===Q.ans)x.classList.add('ok')});$('fb').textContent='Cevap: '+Q.ans};
+
+function pick(b,t){if(done)return;done=true;tot++;if(t===Q.ans){sc++;b.classList.add('ok');$('fb').textContent='✅ Doğru!'}else{b.classList.add('bad');[].forEach.call($('opts').children,function(x){if(x.textContent===Q.ans)x.classList.add('ok')});$('fb').textContent='❌ Doğru cevap: '+Q.ans}$('score').textContent='⭐ '+sc+'/'+tot}
+// ---------- tam ekran ----------
+var FSV=false,FSM=[];
+function fsMove(el,to){if(!el)return;var ph=document.createComment('ph');el.parentNode.insertBefore(ph,el);FSM.push([el,ph]);to.appendChild(el)}
+function fsBtn(txt,id,fn){var b=document.createElement('button');b.className='big alt fsb';b.id=id;b.textContent=txt;b.onclick=fn;return b}
+function fsToggleDrawer(id){['fsSet','fsTabs','fsQ','fsN'].forEach(function(d){var e=$(d);if(d===id)e.classList.toggle('open');else e.classList.remove('open')})}
+function enterFS(){if(FSV)return;FSV=true;document.body.classList.add('fs');FSM=[];
+ fsMove($('bar'),$('fsL'));fsMove($('jmp'),$('fsR'));fsMove(document.querySelector('.yg-seg'),$('fsR'));
+ var gb=fsBtn('🎚 Ayar','fsGb',function(){fsToggleDrawer('fsSet')}),tb=fsBtn('🧪 Deney','fsTb',function(){fsToggleDrawer('fsTabs')});var qb=fsBtn('❓ Soru','fsQb',function(){fsToggleDrawer('fsQ')}),nb=fsBtn('📖 Neden?','fsNb',function(){fsToggleDrawer('fsN')});$('fsR').insertBefore(nb,$('fsR').firstChild);$('fsR').insertBefore(qb,$('fsR').firstChild);$('fsR').insertBefore(tb,$('fsR').firstChild);$('fsR').insertBefore(gb,$('fsR').firstChild);
+ fsMove(document.querySelector('.grid'),$('fsSet'));fsMove($('pSoru'),$('fsQ'));fsMove($('pNeden'),$('fsN'));fsMove($('tabs'),$('fsTabs'));
+ $('fsBtn').textContent='✕';$('fsBtn').title='Kapat';
+ try{var e=document.documentElement;if(e.requestFullscreen){e.requestFullscreen().then(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(x){}}).catch(function(){})}}catch(x){}
+ setTimeout(function(){window.scrollTo(0,0)},0)}
+function exitFS(){if(!FSV)return;FSV=false;document.body.classList.remove('fs');['fsSet','fsTabs','fsQ','fsN'].forEach(function(d){$(d).classList.remove('open')});
+ ['fsGb','fsTb','fsQb','fsNb'].forEach(function(i){var e=$(i);if(e)e.remove()});
+ FSM.reverse().forEach(function(p){p[1].parentNode.insertBefore(p[0],p[1]);p[1].remove()});FSM=[];
+ $('fsBtn').textContent='⛶';$('fsBtn').title='Tam ekran';
+ try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(x){}}
+$('fsBtn').onclick=function(){FSV?exitFS():enterFS()};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&FSV)exitFS()});
+// tabs click inside drawer closes it
+$('tabs').addEventListener('click',function(){if(FSV)$('fsTabs').classList.remove('open')});
+
+
+window.__t={FO:function(){return FO},IP:function(){return IP},RS:function(){return RS},S:S,setMode:setMode,Q:function(){return Q},hp:window.__hp};
+setMode(0);requestAnimationFrame(frame);
+})();
+
+</script>
+<script>
+/* Arıza Fizik · Yeni Görünüm katmanı: koyu 3B tema + Dokun/Çiz/Kaydır modları (hiçbir simülasyon koduna dokunmaz) */
+(function(){
+if(window.__yg)return;window.__yg=1;
+var css='html:root{--bg:#0d1f26;--card:#16303a;--text:#eaf6f8;--muted:#9fc2cb;--line:#2c5663;--accent:#19b5a5;--red:#ff5a4f}'+
+'html body{background:#0d1f26;color:#eaf6f8}'+
+'html .card{background:#16303a;border-color:#2c5663;border-radius:14px}'+
+'html .stick{background:#16303a}'+
+'html .back,html .hub a.back{color:#ffd84d}'+
+'html h1{color:#fff}html .score{color:#ffd84d}'+
+'html .hint,html #out,html .info,html .qq{color:#eaf6f8}html .hint{background:#1d3d49}'+
+'html #out{background:#1d3d49;border-left-color:#ffd84d;border-radius:0 10px 10px 0}'+
+'html canvas{border:2px solid #0b2a32;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 40px rgba(0,0,0,.25)}'+
+'html .tabs button,html #snd{background:linear-gradient(#3b6b79,#27505c);color:#fff;border:0;border-radius:12px;box-shadow:0 3px 0 #173a44;padding:10px 2px}'+
+'html .tabs button.on{background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a}'+
+'html #snd{background:linear-gradient(#6ea8ff,#3e78d6);box-shadow:0 3px 0 #264f94}'+
+'html button.b{background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a;border:0;border-radius:10px;padding:10px 14px;color:#fff}'+
+'html button.b.alt{background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44;color:#fff;border:0}'+
+'html .opt{background:#1d3d49;color:#eaf6f8;border-color:#2c5663;border-radius:12px}'+
+'html .opt.ok{background:#2a9d4a;border-color:#2a9d4a}html .opt.bad{background:#a33;border-color:#a33}'+
+'html label,html label b{color:#9fc2cb}html label b{color:#fff}'+
+'html input[type=range]{height:30px;accent-color:#19b5a5}'+
+'button:active{transform:scale(.95);filter:brightness(.85)}'+
+'button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(25,181,165,.35)}'+
+'.yg-seg{display:flex;gap:6px;margin-top:6px}.yg-seg button{flex:1;font:inherit;font-weight:bold;font-size:.85rem;border:0;border-radius:10px;padding:8px 4px;color:#fff;background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44;cursor:pointer}'+
+'.yg-seg button.on{background:linear-gradient(#ffe066,#f2b705);color:#222;box-shadow:0 3px 0 #9b7a00}'+
+'.yg-wrap{position:relative;line-height:0}.yg-wrap canvas.fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;border:0!important;box-shadow:none!important;background:none!important;border-radius:12px}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var cv=document.querySelector('canvas');if(!cv)return;
+// sarmalayıcı + derinlik (zemin ızgarası) + çizim katmanı
+var wrap=document.createElement('div');wrap.className='yg-wrap';cv.parentNode.insertBefore(wrap,cv);wrap.appendChild(cv);
+var fx=document.createElement('canvas');fx.className='fx';wrap.appendChild(fx);
+var dr=document.createElement('canvas');dr.className='fx';dr.style.pointerEvents='none';dr.style.touchAction='none';wrap.appendChild(dr);
+var arrows=[],mode='tap',cur=null,COL=['#7bf0ff','#ffe066','#ff9ecb','#9dff8a'];
+function fit(c){var r=wrap.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function paintFx(){var d=fit(fx),g=fx.getContext('2d'),w=fx.width,h=fx.height;g.clearRect(0,0,w,h);if(window.__ygNoFx)return;
+ var hz=h*.58;g.strokeStyle='rgba(130,255,230,.13)';g.lineWidth=1*d;
+ for(var i=-12;i<=12;i++){g.beginPath();g.moveTo(w/2+i*w*.02,hz);g.lineTo(w/2+i*w*.17,h);g.stroke()}
+ for(var k=1;k<=9;k++){var y=hz+(h-hz)*Math.pow(k/9,1.7);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ var rg=g.createRadialGradient(w*.5,h*.12,h*.05,w*.5,h*.5,h*.95);rg.addColorStop(0,'rgba(255,255,255,.10)');rg.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=rg;g.fillRect(0,0,w,h)}
+function paintDr(){var d=fit(dr),g=dr.getContext('2d');g.clearRect(0,0,dr.width,dr.height);arrows.concat(cur?[cur]:[]).forEach(function(a,i){var x0=a.x0*d,y0=a.y0*d,x1=a.x1*d,y1=a.y1*d,L=Math.hypot(x1-x0,y1-y0);if(L<6)return;var c=COL[a.c%COL.length];g.save();g.lineCap='round';g.strokeStyle=c;g.fillStyle=c;g.lineWidth=5*d;g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=6*d;
+ var ux=(x1-x0)/L,uy=(y1-y0)/L,h=Math.min(22*d,L*.45);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-ux*h*.6,y1-uy*h*.6);g.stroke();g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*h-uy*h*.5,y1-uy*h+ux*h*.5);g.lineTo(x1-ux*h+uy*h*.5,y1-uy*h-ux*h*.5);g.closePath();g.fill();
+ g.beginPath();g.arc(x0,y0,6*d,0,7);g.fill();
+ var ang=Math.round((Math.atan2(-(y1-y0),x1-x0)*180/Math.PI+360)%360),t='θ = '+ang+'°';g.font='bold '+(15*d)+'px sans-serif';var tw=g.measureText(t).width+14*d,tx=Math.min(Math.max((x0+x1)/2,tw/2+4),dr.width-tw/2-4),ty=Math.min(Math.max((y0+y1)/2-16*d,14*d),dr.height-14*d);
+ g.shadowBlur=0;g.fillStyle='rgba(8,30,40,.88)';g.beginPath();g.roundRect?g.roundRect(tx-tw/2,ty-12*d,tw,24*d,12*d):g.rect(tx-tw/2,ty-12*d,tw,24*d);g.fill();g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(t,tx,ty+1);g.restore()})}
+function pos(e){var r=wrap.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+dr.addEventListener('pointerdown',function(e){if(mode!=='draw')return;var p=pos(e);cur={x0:p[0],y0:p[1],x1:p[0],y1:p[1],c:arrows.length};try{dr.setPointerCapture(e.pointerId)}catch(x){}paintDr()});
+dr.addEventListener('pointermove',function(e){if(!cur)return;var p=pos(e);cur.x1=p[0];cur.y1=p[1];paintDr()});
+function end(){if(cur){if(Math.hypot(cur.x1-cur.x0,cur.y1-cur.y0)>=10)arrows.push(cur);if(arrows.length>4)arrows.shift();cur=null;paintDr()}}
+dr.addEventListener('pointerup',end);dr.addEventListener('pointercancel',end);
+// mod çubuğu
+var seg=document.createElement('div');seg.className='yg-seg';
+seg.innerHTML='<button data-m="tap" class="on">👆 Dokun</button><button data-m="draw">✏ Çiz</button><button data-m="scroll">✋ Kaydır</button><button data-m="clear" style="flex:.55">🧹</button>';
+var host=document.querySelector('.stick')||wrap.parentNode;host.appendChild(seg);
+function setMode(m){mode=m;[].forEach.call(seg.querySelectorAll('button'),function(b){b.className=b.getAttribute('data-m')===m?'on':''});
+ dr.style.pointerEvents=m==='tap'?'none':'auto';dr.style.touchAction=m==='draw'?'none':'pan-y';dr.style.cursor=m==='draw'?'crosshair':'default'}
+seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.getAttribute('data-m');if(m==='clear'){arrows=[];cur=null;paintDr();return}setMode(m)});
+window.addEventListener('resize',function(){paintFx();paintDr()});
+if(window.ResizeObserver)new ResizeObserver(function(){paintFx();paintDr()}).observe(wrap);
+paintFx();paintDr();setMode('tap');
+window.__yg_api={setMode:setMode,arrows:function(){return arrows.length}};
+})();
+
+</script>
+<script>(function(){function mv(){var seg=document.querySelector('.yg-seg'),st=document.querySelector('.stick');if(seg&&st&&seg.parentNode===st){st.parentNode.insertBefore(seg,st.nextSibling);seg.style.margin='8px 0 0'}}mv();setTimeout(mv,0);setTimeout(mv,300);window.addEventListener('load',mv)})()</script>
+</body>
+</html>
