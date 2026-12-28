@@ -1,0 +1,19 @@
+{
+  "name": "ARIZA SAAT · Arıza Fizik",
+  "short_name": "ARIZA SAAT",
+  "description": "Öğrenciler için ders çalışma saati: derse göre kronometre ve geri sayım, mola sayacı, soru sayacı, alarm, günlük karne ve yıllık çalışma takibi. Arıza Fizik'ten.",
+  "id": "./",
+  "start_url": "./index.html#saat",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07071a",
+  "theme_color": "#07071a",
+  "lang": "tr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
