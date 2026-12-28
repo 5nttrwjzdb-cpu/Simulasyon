@@ -118,7 +118,7 @@ body.fs .bar4 button,body.fs .jmp button,body.fs #fsR .fsb{white-space:normal;wo
 <div class="seg3" id="seg3"><button data-p="pAyar" class="on">⚙ Ayar</button><button data-p="pSoru">❓ Soru</button><button data-p="pNeden">📖 Neden?</button><button class="alt" id="slow">🐢 ×1</button></div>
 </div>
 <h2 class="mh">Deney seç</h2>
-<div class="tabs" id="tabs"><button data-m="0" class="on">🥄 Çukur: özel ışınlar</button><button data-m="1">🔎 Çukur: görüntü özellikleri</button><button data-m="2">🔸 Tümsek: özel ışınlar</button><button data-m="3">📉 Tümsek: görüntü özellikleri</button><button data-m="4">⚖ Çukur ve tümsek yan yana</button><button data-m="5">🧭 Herhangi bir ışın</button><button data-m="6">✂ Yarım ayna</button><button data-m="7">🔗 İki aynalı sistemler</button><button data-m="8">🧪 Serbest laboratuvar</button></div>
+<div class="tabs" id="tabs"><button data-m="0" class="on">🥄 Çukur: özel ışınlar</button><button data-m="1">🔎 Çukur: görüntü özellikleri</button><button data-m="2">🔸 Tümsek: özel ışınlar</button><button data-m="3">📉 Tümsek: görüntü özellikleri</button><button data-m="4">⚖ Çukur ve tümsek yan yana</button><button data-m="5">🧭 Herhangi bir ışın</button><button data-m="6">✂ Yarım ayna</button><button data-m="7">🔗 İki aynalı sistemler</button><button data-m="8">🧪 Serbest laboratuvar</button><button data-m="9">💄 Makyaj aynası (kamera)</button><button data-m="10">🚗 Tümsek ayna: görüş alanı (kamera)</button></div>
 <div class="pn on" id="pAyar">
 <div id="out"></div>
 <p class="hint" id="hint"></p>
@@ -267,7 +267,9 @@ var CFG=[
  {n:'Herhangi ışın',s:[['Ayna türü (1 çukur, −1 tümsek)',-1,1,2,1,'',0],['Odak uzaklığı f',.8,1.6,.1,1.1,' birim',1],['Kaynağın uzaklığı',1.2,5,.1,3.6,' F',1],['Kaynağın yüksekliği',-1.5,1.5,.1,.9,' birim',1],['Işının çarptığı yer',-2,2,.05,1.2,' birim',2],['Paralel demet (1 = ekle)',0,1,1,1,'',0]],ex:'🔁 Çukur ↔ tümsek değiştir'},
  {n:'Yarım ayna',s:[['Odak uzaklığı f',.8,1.6,.1,1.1,' birim',1],['Cisim uzaklığı d',.2,5,.1,3,' F',1],['Cisim boyu h',.6,1.8,.1,1.4,' birim',1],['Ayna (0 tam, 1 üst kalsın, 2 alt kalsın)',0,2,1,1,'',0],['Işın sayısı',3,9,2,7,'',0]],ex:'✂ Aynanın üst yarısı kalsın'},
  {n:'Sistem',s:[['1. ayna (−1 tümsek, 0 düzlem, 1 çukur)',-1,1,1,0,'',0],['2. ayna (−1 tümsek, 0 düzlem, 1 çukur)',-1,1,1,1,'',0],['Aynalar arası D',4,10,.5,7,' birim',1],['Odak uzaklığı f',.8,2,.1,1.2,' birim',1],['Cismin yeri',10,90,5,55,' %',0],['Cisim boyu h',.6,1.5,.1,1.1,' birim',1],['İzlenen görüntü no',1,6,1,1,'',0]],ex:'🔄 Sıradaki hazır düzeneği kur'},
- {n:'Lab',s:[['Ayna türü (1 çukur, 0 düzlem, −1 tümsek)',-1,1,1,1,'',0],['Odak uzaklığı f',.8,1.6,.1,1.1,' birim',1],['Cisim uzaklığı d',.2,5,.1,3,' F',1],['Cisim boyu h',.6,1.9,.1,1.5,' birim',1],['Ek ışın demeti',0,9,1,5,' ışın',0],['Ayna (0 tam, 1 üst kalsın, 2 alt kalsın)',0,2,1,0,'',0],['Kendi ışınlarım',1,3,1,2,' ışın',0]],ex:'🎲 Rastgele bir düzen kur'}];
+ {n:'Lab',s:[['Ayna türü (1 çukur, 0 düzlem, −1 tümsek)',-1,1,1,1,'',0],['Odak uzaklığı f',.8,1.6,.1,1.1,' birim',1],['Cisim uzaklığı d',.2,5,.1,3,' F',1],['Cisim boyu h',.6,1.9,.1,1.5,' birim',1],['Ek ışın demeti',0,9,1,5,' ışın',0],['Ayna (0 tam, 1 üst kalsın, 2 alt kalsın)',0,2,1,0,'',0],['Kendi ışınlarım',1,3,1,2,' ışın',0]],ex:'🎲 Rastgele bir düzen kur'},
+ {n:'Makyaj aynası',s:[['Ayna türü (0 çukur makyaj, 1 düzlem, 2 tümsek)',0,2,1,0,'',0],['Odak uzaklığı f',15,60,1,30,' cm',0],['Yüzünün aynaya uzaklığı d',5,150,1,80,' cm',0]],ex:'📷 Kamerayı aç'},
+ {n:'Tümsek görüş',s:[['Ayna genişliği',8,40,1,20,' cm',0],['Gözünün aynaya uzaklığı L',30,120,1,60,' cm',0],['Tümsek aynanın odağı f',20,100,1,40,' cm',0],['Kameranın görüş açısı',50,110,1,75,'°',0]],ex:'📷 Kamerayı aç'}];
 var mode=0,S={run:true,slow:1,t:0,vals:[]},IP={};
 function V(i){return S.vals[i]}
 var XM=1.6,Z0=0,HA=2.2,SG=.16,XL=-8.3;
@@ -375,7 +377,129 @@ function drawSingle(o,opt){opt=opt||{};var s=o.s,f=o.f,H=opt.H||HA,k=o.k,S=o.S;v
   else{var q=pp(4.9,0);tag('Görüntü çok uzakta →',q[0]-30,q[1]-34,'#cfe6ff')}}
  else{var q=pp(-3,2.7);tag('Cisim F′de: yansıyan ışınlar paralel, görüntü sonsuzda',q[0]+60,q[1],'#ffb0b0')}
  return rays}
-function scene(o){var L=[],m=mode;g.save();g.beginPath();g.rect(0,0,W,SH);g.clip();
+var D2R=Math.PI/180,R2D=180/Math.PI;
+// ===== KAMERA MODLARI: 9 = makyaj aynası, 10 = tümsek ayna görüş alanı =====
+var CAMV=null,CAMS=null,CAMON=false,CAMFAC='user',CAMERR='',CAMW=false;
+var ARZ=new Image();ARZ.src='data:image/webp;base64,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';
+var FBF=null,FBR=null,SBUF=null,RWC=null;
+function mkBuf(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function buildFallbacks(){if(FBF||!ARZ.complete||!ARZ.naturalWidth)return;
+ FBF=mkBuf(320,240);var c=FBF.getContext('2d'),gr=c.createLinearGradient(0,0,0,240);gr.addColorStop(0,'#3a4a66');gr.addColorStop(1,'#1c2536');c.fillStyle=gr;c.fillRect(0,0,320,240);
+ c.fillStyle='rgba(255,255,255,.06)';for(var i=0;i<8;i++)c.fillRect(i*45,0,2,240);
+ c.drawImage(ARZ,28,0,130,98,50,10,240,181);
+ FBR=mkBuf(320,240);c=FBR.getContext('2d');gr=c.createLinearGradient(0,0,0,130);gr.addColorStop(0,'#7fb8ff');gr.addColorStop(1,'#cfe6ff');c.fillStyle=gr;c.fillRect(0,0,320,130);
+ c.fillStyle='#7a8a96';c.fillRect(0,130,320,110);c.fillStyle='#4d5a64';c.beginPath();c.moveTo(110,130);c.lineTo(210,130);c.lineTo(320,240);c.lineTo(0,240);c.closePath();c.fill();
+ c.fillStyle='#ffe28a';for(var k=0;k<5;k++){var y=136+k*22,w=3+k*3;c.fillRect(160-w/2,y,w,10+k*2)}
+ c.fillStyle='#2f9e44';[[20,100],[60,108],[255,98],[295,106]].forEach(function(t){c.fillRect(t[0]-3,t[1],6,30);c.beginPath();c.arc(t[0],t[1],16,0,7);c.fill()});
+ function car(x,y,w,col){c.fillStyle=col;c.fillRect(x,y,w,w*.35);c.fillRect(x+w*.2,y-w*.2,w*.6,w*.22);c.fillStyle='#bfe3ff';c.fillRect(x+w*.27,y-w*.15,w*.46,w*.14);c.fillStyle='#111';c.beginPath();c.arc(x+w*.22,y+w*.35,w*.09,0,7);c.arc(x+w*.78,y+w*.35,w*.09,0,7);c.fill()}
+ car(120,150,50,'#e63946');car(200,172,70,'#f4a261');car(30,185,80,'#457b9d');car(235,132,30,'#8338ec');
+ c.drawImage(ARZ,0,0,188,347,276,96,34,62);
+ }
+function camStop(){if(CAMS){CAMS.getTracks().forEach(function(t){t.stop()});CAMS=null}CAMON=false}
+function camStart(face){camStop();CAMERR='';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){CAMERR='Bu tarayıcıda kamera kullanılamıyor';exLabel();return}
+ CAMW=true;exLabel();
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:640},height:{ideal:480}},audio:false}).then(function(st){CAMW=false;if(mode<9){st.getTracks().forEach(function(t){t.stop()});return}CAMS=st;if(!CAMV){CAMV=document.createElement('video');CAMV.setAttribute('playsinline','');CAMV.setAttribute('muted','');CAMV.muted=true;CAMV.style.cssText='position:fixed;left:-9999px;width:2px;height:2px';document.body.appendChild(CAMV)}CAMV.srcObject=st;var p=CAMV.play();if(p&&p.catch)p.catch(function(){});CAMON=true;CAMFAC=face;exLabel()}).catch(function(e){CAMW=false;CAMON=false;CAMERR='Kamera izni verilmedi';exLabel()})}
+function exLabel(){if(mode<9)return;var ex=$('ex');ex.textContent=CAMON?'🔄 Ön / arka kamera':(CAMW?'⏳ Kamera açılıyor…':'📷 Kamerayı aç')}
+function camSrc(m){buildFallbacks();if(CAMON&&CAMV&&CAMV.readyState>=2&&CAMV.videoWidth)return{el:CAMV,w:CAMV.videoWidth,h:CAMV.videoHeight,live:true};var f=m===9?FBF:FBR;return f?{el:f,w:320,h:240,live:false}:null}
+function camToggle(){if(!CAMON&&!CAMW)camStart(mode===9?'user':'environment');else if(CAMON)camStart(CAMFAC==='user'?'environment':'user')}
+// ---------- mod 9: makyaj aynası ----------
+function reg9(t,f,d){var M;if(t===1)return{k:'plane',M:1,up:true,blur:0};if(t===2){M=f/(f+d);return{k:'convex',M:M,up:true,blur:0}}
+ if(Math.abs(d-f)<=.05*f)return{k:'focus',M:Infinity,up:true,blur:1};
+ if(d<f){M=f/(f-d);return{k:'near',M:M,up:true,blur:0}}
+ var v=d*f/(d-f);M=-f/(d-f);
+ if(Math.abs(d-2*f)<=.06*f)return{k:'center',M:-1,up:false,blur:.55,v:v};
+ if(d<2*f)return{k:'mid',M:M,up:false,blur:Math.min(.9,.35+(2*f-d)/f*.5),v:v};
+ return{k:'far',M:M,up:false,blur:0,v:v}}
+var MIRC={cx:226,cy:196,R:152};
+function drawCamDisc(src,cx,cy,R,mag,flipY,blur,bright){var sw=src.w,sh=src.h;g.save();g.beginPath();g.arc(cx,cy,R-3,0,7);g.clip();g.fillStyle='#0b141c';g.fillRect(cx-R,cy-R,2*R,2*R);
+ var k=(2*R/sh)*.78*mag,dw=sw*k,dh=sh*k;
+ var el=src.el;if(blur>.02){var q=Math.max(.02,.22*(1-blur)+.025);if(!SBUF)SBUF=mkBuf(160,120);var bw=Math.max(4,Math.round(160*q*2)),bh=Math.max(3,Math.round(bw*sh/sw));SBUF.width=bw;SBUF.height=bh;SBUF.getContext('2d').drawImage(src.el,0,0,bw,bh);el=SBUF}
+ g.translate(cx,cy);g.scale(-1,flipY?-1:1);g.imageSmoothingEnabled=true;try{g.drawImage(el,-dw/2,-dh/2,dw,dh)}catch(e){}
+ g.restore();if(bright>0){g.save();g.beginPath();g.arc(cx,cy,R-3,0,7);g.clip();g.fillStyle='rgba(255,255,255,'+bright+')';g.fillRect(cx-R,cy-R,2*R,2*R);g.restore()}}
+function mirrorFrame(cx,cy,R,col){g.save();g.lineWidth=11;g.strokeStyle=col;g.shadowColor=col;g.shadowBlur=14;g.beginPath();g.arc(cx,cy,R+2,0,7);g.stroke();g.shadowBlur=0;g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.45)';g.beginPath();g.arc(cx,cy,R-6,0,7);g.stroke();
+ var gr=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(.35,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R-4,0,7);g.fill();g.restore()}
+function camScene9(){var t=Math.round(V(0)),f=V(1),d=V(2),r=reg9(t,f,d),src=camSrc(9),C=MIRC;
+ g.fillStyle='rgba(255,255,255,.05)';rr(8,8,424,368,16);g.fill();
+ var mag=r.k==='focus'?3:Math.min(5,Math.max(.25,Math.abs(r.M)));
+ if(r.k==='mid'||r.k==='center')mag=Math.min(3.5,Math.max(1.2,Math.abs(r.M)));
+ if(src)drawCamDisc(src,C.cx,C.cy,C.R,mag,!r.up,r.blur,r.k==='focus'?.55:(r.k==='center'?.18:0));
+ mirrorFrame(C.cx,C.cy,C.R,t===0?'#ff9ec6':(t===1?'#9fd2ff':'#bfffd0'));
+ // sap
+ g.fillStyle=t===0?'#ff9ec6':(t===1?'#9fd2ff':'#bfffd0');rr(C.cx-14,C.cy+C.R+8,28,40,8);g.fill();
+ var msg,col,ok;
+ if(t===1){msg='Düzlem ayna: görüntü düz, boyu cisim kadar (M = 1)';col='#9fd2ff';ok=true}
+ else if(t===2){msg='Tümsek ayna: düz ama KÜÇÜK görüntü (M = '+fm(r.M,2)+') · geniş alan';col='#bfffd0';ok=true}
+ else if(r.k==='near'){msg='d < f : yüzün DÜZ ve '+fm(r.M,1)+' KAT BÜYÜK. Makyaj aynası böyle kullanılır ✓';col='#7cff9a';ok=true}
+ else if(r.k==='focus'){msg='d = f : ışınlar paralel gider, görüntü oluşmaz, ayna sadece parlar ✗';col='#ffb0b0';ok=false}
+ else if(r.k==='mid'){msg='f < d < 2f : görüntü gözünün ARKASINDA oluşur → TERS ve BULANIK, yüzünü göremezsin ✗';col='#ffb0b0';ok=false}
+ else if(r.k==='center'){msg='d = 2f : görüntü tam gözünün üzerinde → bulanık, ters ✗';col='#ffb0b0';ok=false}
+ else{msg='d > 2f : yüzün TERS ve KÜÇÜK ama net görünür (M = '+fm(r.M,2)+')';col='#ffd24a';ok=true}
+ g.save();g.font='bold 13px sans-serif';var lines=[],w=400,words=msg.split(' '),ln='';words.forEach(function(wd){var tt=ln?ln+' '+wd:wd;if(g.measureText(tt).width>w&&ln){lines.push(ln);ln=wd}else ln=tt});lines.push(ln);
+ var bh=12+lines.length*18,by=372-bh-4;g.fillStyle='rgba(6,18,30,.9)';rr(14,by-6,412,bh,12);g.fill();g.strokeStyle=col;g.lineWidth=2;g.stroke();g.fillStyle=col;g.textAlign='center';lines.forEach(function(l,i){g.fillText(l,220,by+14+i*18)});g.restore();
+ // sağ: yan görünüm
+ var px=446,py=46,pw=266,ph=328;g.save();g.fillStyle='rgba(6,16,26,.88)';rr(px,py,pw,ph,14);g.fill();g.strokeStyle='rgba(255,255,255,.18)';g.stroke();g.restore();
+ g.save();g.font='bold 11px sans-serif';g.fillStyle='#9fc2cb';g.textAlign='left';g.fillText('YANDAN GÖRÜNÜM (cm)',px+10,py+16);g.restore();
+ var ay=py+140,ax=px+30,pp_=1.45;
+ g.save();g.strokeStyle='rgba(220,235,245,.5)';g.setLineDash([6,5]);g.beginPath();g.moveTo(px+8,ay);g.lineTo(px+pw-8,ay);g.stroke();g.restore();
+ // ayna yayı
+ g.save();g.lineWidth=4;g.strokeStyle=t===0?'#ff9ec6':(t===1?'#9fd2ff':'#bfffd0');g.beginPath();var hh=70;
+ if(t===0){g.moveTo(ax+10,ay-hh);g.quadraticCurveTo(ax-10,ay,ax+10,ay+hh)}else if(t===2){g.moveTo(ax-10,ay-hh);g.quadraticCurveTo(ax+10,ay,ax-10,ay+hh)}else{g.moveTo(ax,ay-hh);g.lineTo(ax,ay+hh)}g.stroke();g.restore();
+ if(t===0){[[f,'F'],[2*f,'M (2F)']].forEach(function(z){var X=ax+z[0]*pp_;if(X<px+pw-8){g.fillStyle='#fff';g.beginPath();g.arc(X,ay,3.5,0,7);g.fill();tag(z[1],X,ay+16,'#ffe9a0')}})}
+ else if(t===2){var X=ax-f*pp_;if(X>px+6){g.fillStyle='#fff';g.beginPath();g.arc(X,ay,3.5,0,7);g.fill();tag('F′',X,ay+16,'#bfffd0')}}
+ // kişi
+ var X=ax+Math.min(d,170)*pp_;var hgt=96;
+ if(ARZ.complete&&ARZ.naturalWidth){var w2=hgt*188/347;g.save();g.translate(X+w2*.55,ay-hgt*.17);g.scale(-1,1);g.drawImage(ARZ,0,0,w2,hgt);g.restore()}
+ g.save();g.strokeStyle='#ffd24a';g.lineWidth=1.5;g.beginPath();g.moveTo(ax,ay+34);g.lineTo(X,ay+34);g.stroke();g.restore();tag('d = '+fm(d,0)+' cm',(ax+X)/2,ay+50,'#ffd24a');
+ // görüntü oku
+ var vi=null;if(t===0&&r.k!=='focus'){vi=d<f?-(d*f/(f-d)):r.v}else if(t===1){vi=-d}else if(t===2){vi=-(d*f/(d+f))}
+ if(vi!==null){var Xi=ax+vi*pp_,M_=(t===0)?r.M:(t===1?1:r.M);var top=ay-Math.max(-60,Math.min(60,M_*34));
+  if(Xi>px+8&&Xi<px+pw-8){g.save();g.strokeStyle=vi<0?'#c9a7ff':'#7cff9a';g.fillStyle=g.strokeStyle;g.lineWidth=3;if(vi<0)g.setLineDash([5,4]);g.beginPath();g.moveTo(Xi,ay);g.lineTo(Xi,top);g.stroke();g.restore();tag(vi<0?'sanal görüntü':'gerçek görüntü',Xi,top+(top<ay?-14:16),vi<0?'#c9a7ff':'#7cff9a')}
+  else if(vi<0&&Xi<=px+8){tag('◄ sanal görüntü ayna arkasında',px+pw/2,ay-hh-16,'#c9a7ff')}}
+ g.save();g.font='bold 11px sans-serif';g.fillStyle='#cfe';g.textAlign='left';g.fillText('f = '+fm(f,0)+' cm  ·  1/v = 1/f − 1/d',px+10,py+ph-26);if(t===0&&isFinite(r.M))g.fillText('M = f / (f − d) = '+fm(r.M,2),px+10,py+ph-10);g.restore();
+ if(!(CAMON&&src&&src.live)){tag(CAMERR||(CAMW?'Kamera izni bekleniyor…':'👆 Dokun: kamerayla yüzünü gör'),C.cx,C.cy-C.R*.55,'#ffe28a')}
+ FO={role:'Yüzünü aynaya yaklaştır ya da uzaklaştır (ekranda yana sürükle). Yüzünü ne zaman net ve büyük gördüğünü bul.',hit:[]};IP.res=r;RS9={r:r,t:t,f:f,d:d};
+ neon(t===0?('Çukur makyaj aynası · d = '+fm(d,0)+' cm'):(t===1?'Düzlem ayna':'Tümsek ayna'),360,24,'#ffe28a','#ffc83d')}
+var RS9={};
+// ---------- mod 10: tümsek ayna / görüş alanı ----------
+function renderWin(src,cx,cy,R,tanTh,fovDeg,barrel){var N=132;if(!RWC)RWC=mkBuf(N,N);if(!SBUF)SBUF=mkBuf(160,120);var sb=SBUF;sb.width=160;sb.height=Math.max(60,Math.round(160*src.h/src.w));var sc=sb.getContext('2d');try{sc.drawImage(src.el,0,0,sb.width,sb.height)}catch(e){return}
+ var id=sc.getImageData(0,0,sb.width,sb.height).data,sw=sb.width,sh=sb.height,oc=RWC.getContext('2d'),od=oc.createImageData(N,N),o=od.data,tanH=Math.tan(fovDeg*D2R/2),pxPerTan=(sw/2)/tanH;
+ for(var j=0;j<N;j++)for(var i=0;i<N;i++){var u=(i+.5)/N*2-1,v=(j+.5)/N*2-1,rr2=u*u+v*v,p=(j*N+i)*4;if(rr2>1){o[p+3]=0;continue}
+  var sxp=sw/2-u*tanTh*pxPerTan*(1+barrel*rr2),syp=sh/2+v*tanTh*pxPerTan*(1+barrel*rr2),xi=sxp|0,yi=syp|0;if(xi<0||yi<0||xi>=sw||yi>=sh){o[p]=12;o[p+1]=20;o[p+2]=28;o[p+3]=255;continue}
+  var q=(yi*sw+xi)*4;o[p]=id[q];o[p+1]=id[q+1];o[p+2]=id[q+2];o[p+3]=255}
+ oc.putImageData(od,0,0);g.save();g.beginPath();g.arc(cx,cy,R-3,0,7);g.clip();g.imageSmoothingEnabled=true;g.drawImage(RWC,cx-R,cy-R,2*R,2*R);g.restore()}
+function camScene10(){var w=V(0),L=V(1),F=V(2),fov=V(3),src=camSrc(10);
+ var tp=(w/2)/L,tc=tp*(1+L/F),fp=Math.atan(tp)*R2D,fc=Math.atan(tc)*R2D,tanH=Math.tan(fov*D2R/2);
+ var Rr=108,cy=134,cxp=184,cxc=536;
+ g.fillStyle='rgba(255,255,255,.05)';rr(8,8,704,262,16);g.fill();
+ if(src){renderWin(src,cxp,cy,Rr,Math.min(tp,tanH*.98),fov,0);renderWin(src,cxc,cy,Rr,Math.min(tc,tanH*.98),fov,.55)}
+ mirrorFrame(cxp,cy,Rr,'#9fd2ff');mirrorFrame(cxc,cy,Rr,'#bfffd0');
+ tag('DÜZ AYNA',cxp,cy+Rr+22,'#9fd2ff');tag('TÜMSEK AYNA',cxc,cy+Rr+22,'#bfffd0');
+ if(tc>tanH){g.save();g.font='bold 11px sans-serif';g.fillStyle='#ffd24a';g.textAlign='center';g.fillText('görüş alanı kameranın alanını aştı',cxc,cy-Rr-6);g.restore()}
+ // orta ok
+ g.save();g.fillStyle='#ffe28a';g.font='bold 22px sans-serif';g.textAlign='center';g.fillText('→',360,cy+8);g.font='bold 12px sans-serif';g.fillText('×'+fm(tc/tp,1)+' geniş',360,cy+28);g.restore();
+ // üstten görünüm: iki koni
+ var by=480,ex_=360,Lpx=Math.min(120,L*1.3),Wpx=w*3.2;g.save();g.fillStyle='rgba(6,16,26,.88)';rr(8,278,704,222,14);g.fill();g.strokeStyle='rgba(255,255,255,.15)';g.stroke();
+ g.font='bold 11px sans-serif';g.fillStyle='#9fc2cb';g.textAlign='left';g.fillText('ÜSTTEN GÖRÜNÜM: aynadan görünen alan (açı)',18,296);
+ var my=by-40,mx0=ex_-Wpx/2,mx1=ex_+Wpx/2;
+ [[tc,'rgba(120,255,170,.28)','#bfffd0','Tümsek'],[tp,'rgba(120,190,255,.35)','#9fd2ff','Düz']].forEach(function(z,i){var ang=Math.atan(z[0]),len=110,dx=Math.min(300,Math.tan(Math.min(ang,1.45))*len);g.fillStyle=z[1];g.beginPath();g.moveTo(ex_-Wpx/2*.0,my);g.lineTo(ex_-dx,my-len);g.lineTo(ex_+dx,my-len);g.closePath();g.fill();g.strokeStyle=z[2];g.lineWidth=1.5;g.stroke()});
+ g.fillStyle='#ffd24a';g.fillRect(mx0,my-3,mx1-mx0,6);g.fillStyle='#fff';g.fillText('ayna (genişlik '+fm(w,0)+' cm)',ex_+Wpx/2+8,my+4);
+ g.fillStyle='#ffe28a';g.beginPath();g.arc(ex_,by+4,9,0,7);g.fill();g.fillStyle='#cfe';g.fillText('göz (aynaya '+fm(L,0)+' cm)',ex_+16,by+8);
+ g.strokeStyle='rgba(255,226,138,.5)';g.setLineDash([4,4]);g.beginPath();g.moveTo(ex_,by-4);g.lineTo(ex_,my+3);g.stroke();
+ g.textAlign='left';g.fillStyle='#9fd2ff';g.fillText('Düz ayna: ± '+fm(fp,1)+'°',18,316);g.fillStyle='#bfffd0';g.fillText('Tümsek ayna: ± '+fm(fc,1)+'°',18,334);
+ g.restore();
+ if(!(CAMON&&src&&src.live)){tag(CAMERR||(CAMW?'İzin bekleniyor…':'👆 Dokun: arka kamera'),360,cy+56,'#ffe28a')}
+ FO={role:'Kamerayı arkana (sahneye) çevir. Aynı sahneyi düz aynada ve tümsek aynada karşılaştır: tümsek ayna çok daha geniş alan gösterir.',hit:[]};RS9={m:10,w:w,L:L,F:F,fp:fp,fc:fc};
+ neon('Tümsek ayna ×'+fm(tc/tp,1)+' daha geniş alan gösteriyor',360,24,'#bfffd0','#4dd',0)}
+function camScene(){FO0=[];if(mode===9)camScene9();else camScene10()}
+// mesafe sürükleme (mod 9) ve kamera başlatma
+(function(){var dx0=null,d0=0,moved=false;
+ cv.addEventListener('pointerdown',function(e){if(mode<9)return;moved=false;dx0=e.clientX;d0=mode===9?V(2):V(1)});
+ cv.addEventListener('pointermove',function(e){if(mode<9||dx0===null)return;var dx=e.clientX-dx0;if(Math.abs(dx)>6)moved=true;if(moved){var rc=cv.getBoundingClientRect(),k=W/rc.width;if(mode===9){var d=Math.max(5,Math.min(150,d0+dx*k*.35));S.vals[2]=Math.round(d);buildSliders();upd()}else{var L=Math.max(30,Math.min(120,d0+dx*k*.25));S.vals[1]=Math.round(L);buildSliders();upd()}}});
+ cv.addEventListener('pointerup',function(e){if(mode<9||dx0===null)return;if(!moved&&!CAMON&&!CAMW){camStart(mode===9?'user':'environment')}dx0=null});
+ document.addEventListener('visibilitychange',function(){if(document.hidden&&CAMON)camStop()})})();
+
+function scene(o){var L=[],m=mode;g.save();g.beginPath();g.rect(0,0,W,SH);g.clip();if(m>=9){camScene();g.restore();return L}
  if(m===0||m===2){L=drawSingle(o,{nr:V(3)});var tt=o.im.inf?'Cisim odakta → görüntü yok':o.p.t;neonT((o.s>0?'Çukur ayna · ':'Tümsek ayna · ')+tt)}
  else if(m===1||m===3){IP.act=o.s>0?actRow(o.df):4;L=drawSingle(o,{nr:2,bands:true});if(o.s>0)bandTable(IP.act);neonT((o.s>0?'Çukur · ':'Tümsek · ')+'d = '+fm(o.df,1)+' F  →  '+o.p.t)}
  else if(m===4){var o2=o.cv;Z0=1.72;var Hh=1.3;L=drawSingle(o,{nr:3,H:Hh});Z0=-1.72;L=L.concat(drawSingle(o2,{nr:3,H:Hh}).map(function(r){r.k='v'+r.k;r.at[2]+=0;return r}));Z0=0;
@@ -502,7 +626,7 @@ function strip(o){
  function wrap(t,x,y,w,col,sz,lh,maxl){g.font='bold '+sz+'px sans-serif';g.fillStyle=col;g.textAlign='left';var words=t.split(' '),line='',n=0;for(var i=0;i<words.length;i++){var tt=line?line+' '+words[i]:words[i];if(g.measureText(tt).width>w&&line){g.fillText(line,x,y+n*lh);n++;line=words[i];if(n>=maxl)return}else line=tt}g.fillText(line,x,y+n*lh)}
  var role=FO&&FO.role?FO.role:'';wrap('⭐ '+role,12,y0+20,W-24,'#ffe24a',13,17,2);
  var sel=null;if(FO&&FO.hit)FO.hit.forEach(function(h){if(h.k===SELF)sel=h});
- if(sel)wrap('👉 '+sel.desc,12,y0+H-y0-24,W-24,'#fff',12.5,16,2);else wrap(showF?'👆 Bir oka dokun: adını ve görevini göster.':'Kuvvetleri görmek için 📌 düğmesine bas.',12,y0+H-y0-14,W-24,'#9fc2cb',12.5,16,1)}
+ if(sel)wrap('👉 '+sel.desc,12,y0+H-y0-24,W-24,'#fff',12.5,16,2);else wrap(mode>=9?'👆 Ekranda yana sürükle: uzaklığı değiştir · dokun: kamerayı aç. Görüntü kaydedilmez.':showF?'👆 Bir oka dokun: adını ve görevini göster.':'Kuvvetleri görmek için 📌 düğmesine bas.',12,y0+H-y0-14,W-24,'#9fc2cb',12.5,16,1)}
 
 
 function neonPaused(){g.save();g.font='bold 13px sans-serif';var t='⏸ DURDU';var w=g.measureText(t).width+18;g.fillStyle='rgba(255,90,90,.9)';rr(10,10,w,26,13);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,10+w/2,24);g.restore()}
@@ -528,6 +652,10 @@ function readout(){var o=calc(),l1,l2,l3,m=mode;
  else if(m===5){l1='Gelen ışın <b>'+(o.s>0?'çukur':'tümsek')+'</b> aynaya <b>'+fm(o.zh,2)+'</b> yükseklikte çarpıyor. Ona paralel, M′den geçen yardımcı doğru çizildi.';l2='Yardımcı doğru, odak düzlemini <b>K</b> noktasında keser; yansıyan ışın '+(o.s>0?'<b>K′dan geçer</b>':'ya da uzantısı <b>K′dan geçer</b>')+'.';l3='Paralel bir ışın demeti hep <b>aynı K noktasında</b> toplanır (çukur) ya da K′dan geliyormuş gibi dağılır (tümsek). Demeti aç/kapat.'}
  else if(m===6){l1='Ayna: <b>'+(o.cut===0?'tam':(o.cut===1?'üst yarısı kaldı':'alt yarısı kaldı'))+'</b> · aynaya çarpan ışın <b>'+(IP.cnt===undefined?'-':IP.cnt)+' / '+(IP.tot||'-')+'</b>';l2=o.cut?'Görüntü <b>yine tam</b> oluşur: yeri, boyu, türü aynı. Yalnız ışık yarıya indiği için görüntü <b>sönük</b>.':img1(o);l3='Görüntüyü kuran sonsuz ışın vardır; yarım ayna da yeterince ışın yansıtır. (Sanal görüntüde gözün kalan yarıya bakması gerekir.)'}
  else if(m===7){var q=o.imgs[o.sel];var nm=['tümsek','düzlem','çukur'];l1='1. ayna: <b>'+nm[o.t1+1]+'</b> · 2. ayna: <b>'+nm[o.t2+1]+'</b> · aralarında D = '+fF(o.D)+' birim';l2=q?('İzlenen <b>'+(o.sel+1)+'. görüntü</b>: <b>'+(q.real?'gerçek':'sanal')+'</b>, <b>'+(q.up?'düz':'ters')+'</b>, boyu cismin <b>'+fm(q.size,2)+'</b> katı · '+(q.ch==='R'?'önce 2. aynada':'önce 1. aynada')+' oluşur'):'Bu görüntü oluşmaz (ışınlar paralel).';l3='Görüntülerin sırası: önce bir aynada oluşan görüntü, <b>öteki aynanın cismi</b> olur. Işık renkleri her yansımada değişir.'}
+ else if(m===9){var r=RS9.r,t=RS9.t;if(!r){l1='Kamerayı aç ve yüzünü aynaya yaklaştır.';l2='';l3=''}else{l1=(t===0?'Çukur makyaj aynası':(t===1?'Düzlem ayna':'Tümsek ayna'))+' · f = <b>'+fm(RS9.f,0)+' cm</b> · yüzün <b>d = '+fm(RS9.d,0)+' cm</b> uzakta';
+  l2=t===0?(r.k==='near'?'d &lt; f → görüntü <b>sanal, düz, '+fm(r.M,1)+' kat büyük</b>. Makyaj için doğru kullanım ✓':(r.k==='focus'?'d = f → görüntü <b>oluşmaz</b>.':(r.k==='far'?'d &gt; 2f → görüntü <b>gerçek, ters, küçük</b> ve gözünün önünde oluşur.':'f &lt; d &lt; 2f → görüntü <b>gerçek ve ters</b>, gözünün arkasında oluşur: <b>bulanık</b>.'))):(t===1?'Düzlem ayna: görüntü <b>sanal, düz, aynı boy</b>.':'Tümsek ayna: görüntü <b>sanal, düz, küçük</b>.');
+  l3=t===0?'Makyaj aynasını <b>yüzüne yaklaştır</b> (d &lt; f). Uzaklaştıkça yüz önce kaybolur, sonra ters görünür.':'Çukur aynayla karşılaştır: büyük ve net yüzü yalnızca çukur ayna verir.'}}
+ else if(m===10){l1='Ayna genişliği <b>'+fm(RS9.w,0)+' cm</b> · gözün aynaya <b>'+fm(RS9.L,0)+' cm</b> uzakta';l2='Düz ayna: görüş açısı <b>± '+fm(RS9.fp,1)+'°</b> · Tümsek ayna: <b>± '+fm(RS9.fc,1)+'°</b> (<b>'+fm(RS9.fc/RS9.fp,1)+' kat</b> geniş).';l3='Tümsek ayna daha geniş alan gösterir ama görüntü küçüktür; araç dikiz aynalarında bu yüzden kullanılır.'}
  else{var nm=o.s>0?'Çukur':(o.s<0?'Tümsek':'Düzlem');l1=nm+' ayna · cisim <b>d = '+fF(o.df)+' F</b>';l2=o.im.inf?'Cisim odakta: görüntü <b>oluşmaz</b> (yansıyan ışınlar paralel).':('Görüntü: <b>'+o.p.kind+'</b>, <b>'+o.p.ori+'</b>, <b>'+o.p.size+'</b> · '+o.p.where);l3='Cismin ucundan aynaya giden ışınları ✥ topuyla sen seç (1, 2, 3). Yansıyan ışınların <b>kesiştiği</b> (ya da uzantılarının kesiştiği) nokta görüntüdür.'}
  $('out').innerHTML=l1+'<br>'+l2+'<br>'+l3}
 var lastFx='';
@@ -542,7 +670,9 @@ var HINT=['🥄 Çukur ayna: cismi ✥ ile sürükle. Özel ışınları izle; y
  '🧭 Herhangi bir ışın için: ona paralel, M′den geçen yardımcı doğru çiz; yansıyan ışın odak düzleminde K noktasından geçer. ✥ ve ⇅ ile sürükle.',
  '✂ Aynanın yarısını kes: görüntü tam kalır ama sönük olur. Kesilen yarıya gelen ışınlar (kırmızı) yansımaz. Kesimi değiştir.',
  '🔗 İki ayna karşılıklı. Türlerini seç (düzlem, çukur, tümsek). Işınlar aynalar arasında yansır; numaralı görüntüleri izle.',
- '🧪 Serbest laboratuvar: ayna türünü ve cismi seç; ✥ ile cismi, 1-2-3 topuyla kendi ışınlarını sürükle. Görüntüyü kendin bul.'];
+ '🧪 Serbest laboratuvar: ayna türünü ve cismi seç; ✥ ile cismi, 1-2-3 topuyla kendi ışınlarını sürükle. Görüntüyü kendin bul.',
+ '💄 Telefonun aynan! 📷 Kamerayı aç, ekranda yana sürükleyerek yüzünün aynaya uzaklığını (d) değiştir. Yüzünü ne zaman düz ve büyük gördüğünü bul.',
+ '🚗 Kamerayı arkana çevir: aynı sahneyi düz aynadan ve tümsek aynadan karşılaştır. Ekranda yana sürükleyerek aynaya uzaklığı değiştir.'];
 var INFO=[['Çukur aynada üç özel ışın çizilir: <b>asal eksene paralel</b> ışın yansıyınca odaktan (F) geçer; <b>odaktan gelen</b> ışın yansıyınca asal eksene paralel gider; <b>merkezden (M)</b> gelen ışın geldiği yoldan geri döner.','Yansıyan ışınların <b>kesiştiği</b> nokta görüntünün ucudur. Görüntünün tamamı için en az iki ışın yeter.'],
  ['<b>d &gt; 2F:</b> gerçek, ters, küçük (F–M arası). <b>d = 2F:</b> gerçek, ters, eşit (M′de). <b>F &lt; d &lt; 2F:</b> gerçek, ters, büyük (M′nin ötesi).','<b>d = F:</b> görüntü oluşmaz. <b>d &lt; F:</b> sanal, düz, büyük (ayna arkasında). Gerçek görüntü perdeye düşer, sanal görüntü düşmez.'],
  ['Tümsek aynada odak aynanın <b>arkasındadır</b> (sanal odak F′). Asal eksene paralel ışın yansıyınca uzantısı F′den geçecek şekilde <b>dağılır</b>.','Yansıyan ışınlar dağıldığı için <b>uzantıları</b> (kesikli) kesişir: görüntü <b>sanal</b>, düz ve küçüktür; ayna arkasında T ile F′ arasındadır.'],
@@ -551,18 +681,20 @@ var INFO=[['Çukur aynada üç özel ışın çizilir: <b>asal eksene paralel</b
  ['Özel olmayan herhangi bir ışın için: ışına <b>paralel</b> ve <b>merkezden</b> geçen bir yardımcı doğru çizilir. Bu doğru aynaya dik gelir, geri yansır.','Yansıyan ışın, yardımcı doğruyu <b>odak düzleminde</b> (K) keser. Çukur ayna: K ayna önünde. Tümsek ayna: K′ aynanın arkasında, ışının uzantısı oradan geçer.'],
  ['Aynanın yarısı kesilse de görüntüyü oluşturan ışınlar yeniden kesişir: görüntü <b>aynı yerde, aynı boyda, tam</b> oluşur.','Fark: aynaya çarpan ışık yarıya iner, görüntü <b>sönük</b> olur. Sanal görüntüde göz yalnız kalan yarıdan yansıyan ışınları görür.'],
  ['İki ayna karşılıklı durunca bir aynada oluşan <b>görüntü, öteki aynanın cismi</b> olur. Böylece art arda görüntüler oluşur.','Düzlem + çukur, çukur + tümsek gibi sistemlerde ışınlar defalarca yansır; görüntülerin yerini ve türünü zincir hâlinde bulursun. Gerçek teleskoplar çukur + tümsek aynayı birlikte kullanır.'],
- ['Cismin ucundan aynaya giden ışınları kendin seç: ışının çarptığı yeri ⇅ ile değiştir. İki yansıyan ışının (ya da uzantılarının) kesiştiği nokta görüntünün ucudur.','Ayna türünü, odak uzaklığını, cismi ve aynanın kesilen yarısını değiştirip kendi deneyini kur.']];
+ ['Cismin ucundan aynaya giden ışınları kendin seç: ışının çarptığı yeri ⇅ ile değiştir. İki yansıyan ışının (ya da uzantılarının) kesiştiği nokta görüntünün ucudur.','Ayna türünü, odak uzaklığını, cismi ve aynanın kesilen yarısını değiştirip kendi deneyini kur.'],
+ ['<b>Makyaj aynası çukur aynadır.</b> Yüzün odak noktasının (f) <b>içindeyken</b> (d &lt; f) görüntü <b>sanal, düz ve büyük</b> olur: cildini ayrıntılı görürsün. Yüz f ile 2f arasındaysa görüntü gözünün arkasında oluşur, <b>ters ve bulanık</b> görünür. d = f ise görüntü hiç oluşmaz. d &gt; 2f ise ters ve küçük ama net görürsün.','Büyütme <b>M = f / (f − d)</b>. Örneğin f = 30 cm, d = 10 cm ise M = 30/20 = 1,5 kat büyük. Düzlem aynada M = 1, tümsek aynada M &lt; 1 (küçük) olur. Bu yüzden makyaj aynasında yüzü <b>aynaya yakın</b> tutarız.'],
+ ['<b>Tümsek ayna</b> ışınları dağıttığı için <b>görüş alanını genişletir</b>: araç dikiz aynaları, market ve otopark güvenlik aynaları böyledir. Düz aynadan göz, ayna kenarına tanθ = (genişlik/2)/L ile bakar. Tümsek aynada bu açı büyür.','Yaklaşık hesap: <b>tanθ′ = tanθ · (1 + L / f)</b>. L küçüldükçe ve f küçüldükçe (ayna daha çok eğri) görüş alanı büyür. Karşılığında görüntüler <b>küçük</b> olur ve uzaklık yanlış tahmin edilir: "Cisimler göründüğünden yakındır".']];
 function buildSliders(){var c=CFG[mode];for(var i=0;i<7;i++){var l=$('l'+i);if(i>=c.s.length){l.style.display='none';continue}l.style.display='';var d=c.s[i];$('t'+i).textContent=d[0];var s=$('s'+i);s.min=d[1];s.max=d[2];s.step=d[3];s.value=S.vals[i]}}
 function upd(){var c=CFG[mode];for(var i=0;i<c.s.length;i++)$('v'+i).textContent=fm(S.vals[i],c.s[i][6])+c.s[i][5]}
 function setRun(v){S.run=v;$('go').textContent=S.run?'⏸ Durdur':'▶ Başlat'}
-function setMode(m){mode=m;var c=CFG[m];S.vals=c.s.map(function(d){return d[4]});buildSliders();upd();S.t=0;
+function setMode(m){mode=m;camStop();RS9={};cv.style.touchAction=m>=9?'none':'';var c=CFG[m];S.vals=c.s.map(function(d){return d[4]});buildSliders();upd();S.t=0;
  [].forEach.call($('tabs').children,function(b){b.className=(+b.getAttribute('data-m')===m)?'on':''});
  var ex=$('ex');ex.style.display=c.ex?'':'none';if(c.ex)ex.textContent=c.ex;$('jmp').style.display=c.ex?'flex':'none';
- SELF=null;setRun(true);$('hint').textContent=HINT[m];$('info1').innerHTML=INFO[m][0];$('info2').innerHTML=INFO[m][1];ipInit();newQ();modeHook()}
+ SELF=null;setRun(true);$('hint').textContent=HINT[m];$('info1').innerHTML=INFO[m][0];$('info2').innerHTML=INFO[m][1];ipInit();newQ();modeHook();if(m>=9)exLabel()}
 for(var i=0;i<7;i++)(function(i){$('s'+i).oninput=function(){S.vals[i]=+this.value;upd();ipInit()}})(i);
 $('go').onclick=function(){setRun(!S.run)};
 $('reset').onclick=function(){var c=CFG[mode];S.vals=c.s.map(function(d){return d[4]});buildSliders();upd();S.t=0;ipInit()};
-$('ex').onclick=function(){var m=mode;
+$('ex').onclick=function(){var m=mode;if(m>=9){camToggle();return}
  if(m===0)S.vals[1]=2;
  else if(m===1||m===3){S.vals[2]=V(2)?0:1;IP.t=0}
  else if(m===2)S.vals[1]=1;
@@ -608,7 +740,15 @@ function newQ(){var q;
   function(){return mk('Gerçek teleskoplar hangi aynaları kullanır?','Çukur ve tümsek ayna',['Yalnız düzlem ayna','Yalnız tümsek ayna','Hiç ayna kullanmaz'])}],
  [function(){return mk('Görüntünün ucu nasıl bulunur?','İki yansıyan ışının (ya da uzantılarının) kesiştiği noktada',['İki gelen ışının kesiştiği noktada','Odak noktasında','Tepe noktasında'])},
   function(){return mk('Düzlem aynada görüntü cismin ayna önündeki uzaklığı kadar nerede olur?','Aynanın arkasında aynı uzaklıkta',['Aynanın önünde','Odakta','Merkezde'])},
-  function(){return mk('Gerçek görüntü hangi özelliğe sahiptir?','Perdeye düşer',['Perdeye düşmez','Aynanın arkasında olur','Her zaman düzdür'])}]];
+  function(){return mk('Gerçek görüntü hangi özelliğe sahiptir?','Perdeye düşer',['Perdeye düşmez','Aynanın arkasında olur','Her zaman düzdür'])}],
+ [function(){return mk('Makyaj aynası hangi tür aynadır?','Çukur ayna',['Tümsek ayna','Düzlem ayna','Hepsi'])},
+  function(){return mk('Makyaj aynasında yüzün düz ve büyük görünmesi için yüz nerede olmalı?','Odak noktasının (f) içinde',['2f noktasının ötesinde','Tam 2f noktasında','f ile 2f arasında'])},
+  function(){return mk('f = 30 cm olan makyaj aynasında yüz 10 cm uzaktadır. Büyütme kaç kattır?','1,5',['0,5','3','2'])},
+  function(){return mk('Yüzün f ile 2f arasındayken görüntü neden bulanık ve ters görünür?','Görüntü gözünün arkasında oluşur',['Işık yetersiz kalır','Ayna kirlenir','Görüntü sanal olur'])}],
+ [function(){return mk('Dikiz aynalarında neden tümsek ayna kullanılır?','Görüş alanını genişletir',['Görüntüyü büyütür','Işığı toplar','Görüntüyü ters yapar'])},
+  function(){return mk('Tümsek aynada görüntü nasıl olur?','Sanal, düz, küçük',['Gerçek, ters, küçük','Sanal, düz, büyük','Gerçek, düz, büyük'])},
+  function(){return mk('Aynaya yaklaştıkça tümsek aynanın gösterdiği alan nasıl değişir?','Genişler',['Daralır','Değişmez','Ters döner'])},
+  function(){return mk('"Cisimler göründüğünden daha yakındır" uyarısı hangi aynada bulunur?','Tümsek ayna',['Çukur ayna','Düzlem ayna','Hepsinde'])}]];
  q=rnd(Qs[mode])();Q=q;done=false;$('qq').textContent=q.q;$('fb').textContent='';var o=$('opts');o.innerHTML='';
  q.opts.forEach(function(t){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(b,t)};o.appendChild(b)})}
 $('qNew').onclick=newQ;

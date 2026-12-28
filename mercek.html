@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercekler | Arıza Fizik</title>
+<style>
+:root{--bg:#0d1f26;--card:#16303a;--card2:#1d3d49;--text:#eaf6f8;--muted:#9fc2cb;--line:#2c5663;--accent:#19b5a5;--gold:#ffd84d;--red:#ff5a4f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(25,181,165,.35)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:10px}
+.back{display:inline-block;margin:0 0 6px;font-size:.9rem;font-weight:bold;color:var(--gold);text-decoration:none}
+header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+h1{font-size:1.2rem;line-height:1.2;margin:0}
+.tag{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.score{margin-left:auto;font-weight:bold;font-size:.95rem;white-space:nowrap;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:12px}
+.stick{position:sticky;top:0;z-index:20;background:var(--card);padding:4px 0 8px;margin:-4px 0 8px;box-shadow:0 8px 10px -8px rgba(0,0,0,.6)}
+canvas{width:100%;height:auto;display:block;border-radius:12px;background:#0b2630;touch-action:none;cursor:grab;border:2px solid #0b2a32}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0 10px}
+.bar2{display:flex;gap:5px;margin-top:6px}.bar2 button{flex:1;font-size:.85rem;padding:8px 4px;min-height:40px}
+.jmp{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}.jmp button{flex:1 1 0;min-width:0;font-size:.78rem;padding:8px 3px;min-height:38px}
+
+/* ===== TAM EKRAN ===== */
+#fsBtn{position:absolute;top:10px;right:10px;z-index:40;width:44px;height:44px;border:0;border-radius:12px;background:rgba(10,28,36,.78);color:#fff;font-size:1.3rem;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#fsL,#fsR,#fsSet,#fsTabs,#fsQ,#fsN{display:none}
+body.fs{overflow:hidden;touch-action:none}
+body.fs .stick{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;background:#050d11!important;padding:0!important;margin:0!important;box-shadow:none}
+body.fs .yg-wrap{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*720/570),calc(100dvh*720/570));aspect-ratio:720/570}
+body.fs .yg-wrap canvas{border-radius:0;border:0}
+body.fs #fsBtn{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));background:rgba(200,50,50,.9)}
+body.fs #fsL{display:flex;flex-direction:column;gap:6px;position:absolute;left:max(6px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:30;width:84px}
+body.fs #fsR{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:absolute;right:max(6px,env(safe-area-inset-right));top:62px;z-index:30;width:172px;max-height:calc(100dvh - 70px);overflow:auto;align-content:start}
+body.fs #fsL .bar4{display:flex;flex-direction:column;gap:6px;margin:0}
+body.fs #fsR .jmp{display:contents!important}
+body.fs #fsR .jmp span{display:contents}
+body.fs .bar4 button,body.fs .jmp button,body.fs #fsR .fsb,body.fs .yg-seg button{width:100%;min-height:38px;font-size:.8rem;padding:6px 2px;opacity:.92;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+body.fs #fsR .yg-seg{display:contents}
+body.fs .yg-seg button{font-size:.78rem;padding:8px 2px}
+body.fs #fsSet.open,body.fs #fsTabs.open,body.fs #fsQ.open,body.fs #fsN.open{display:block;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(calc(100vw - 190px),560px);max-height:62dvh;overflow:auto;background:rgba(8,22,30,.94);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px;z-index:35}
+body.fs #fsTabs.open .tabs{margin:0}
+body.fs #fsSet .grid{margin:0}
+.fsHint{display:none}
+@media (orientation:portrait){body.fs .fsHint{display:block;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);z-index:31;background:rgba(0,0,0,.65);color:#ffe24a;border-radius:10px;padding:6px 12px;font-size:.8rem;white-space:nowrap}
+ body.fs #fsL{top:auto;bottom:58px;transform:none;flex-direction:row;width:auto;left:6px;right:6px}body.fs #fsL .bar4{flex-direction:row;width:100%}
+ body.fs #fsR{top:auto;bottom:122px;right:6px;width:calc(100vw - 12px);grid-template-columns:repeat(4,1fr)}
+ body.fs #fsR .jmp,body.fs #fsR .yg-seg{display:contents!important}
+ body.fs .bar4 button,body.fs .jmp button,body.fs #fsR .fsb{width:auto;flex:1;min-width:58px}
+ body.fs #fsSet.open,body.fs #fsTabs.open,body.fs #fsQ.open,body.fs #fsN.open{width:calc(100vw - 16px);bottom:250px;max-height:42dvh}}
+.mh{margin:10px 0 0;font-size:.95rem}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font-size:.9rem;min-height:46px;line-height:1.15;white-space:normal;padding:8px 6px!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips button{flex:1 1 auto;font-size:.82rem;padding:9px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text)}.chips button.on{background:var(--gold);color:#222;border-color:var(--gold)}
+.bar4{display:grid;grid-template-columns:1.25fr 1fr 1.05fr 1fr 1.05fr;gap:5px;margin-top:8px}
+.bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+button{font:inherit;font-weight:bold;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.95);filter:brightness(.85)}
+.big{font-size:.78rem;line-height:1.1;white-space:nowrap;border:0;border-radius:12px;padding:12px 2px;color:#fff;background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a}
+.big.alt{background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44}
+.big.snd{background:linear-gradient(#6ea8ff,#3e78d6);box-shadow:0 3px 0 #264f94}
+#out{margin-top:8px;padding:8px 10px;border-left:4px solid var(--gold);background:var(--card2);border-radius:0 10px 10px 0;font-size:.88rem;min-height:5.2em}
+#out b{color:var(--gold)}
+.hint{margin:8px 0 0;font-size:.86rem;background:var(--card2);border-radius:10px;padding:7px 10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:10px}
+label{display:block;font-size:.82rem;color:var(--muted)}
+label b{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b{font-size:.9rem;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:10px 14px}
+.b.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+h2{font-size:1rem;margin:14px 0 4px;color:var(--gold)}
+.qq{font-size:.95rem;font-weight:bold;margin:6px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.opt{font-size:1rem;padding:13px 6px;border:2px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px}
+.opt.ok{background:#2a9d4a;border-color:#2a9d4a}
+.opt.bad{background:#a33;border-color:#a33;opacity:.6}
+.fb{font-size:.9rem;margin:6px 0 0;min-height:1.4em}
+.info{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.info b{color:var(--text)}
+.fl{border:2px solid var(--red)}
+.fl p{margin:0 0 8px;font-weight:bold}
+.fl a{display:inline-block;text-decoration:none;color:#fff;font-weight:bold;font-size:.88rem;border-radius:10px;padding:9px 13px;margin:0 6px 6px 0}
+.yt{background:#d62828}.ig{background:#7b3fb0}
+body:not(.fs) .yg-wrap{aspect-ratio:720/508;overflow:hidden}
+.top{display:flex;gap:7px;align-items:stretch;margin-top:6px}
+.top .snd{flex:0 0 108px;font-size:.95rem;white-space:normal;line-height:1.15;padding:8px 4px;min-height:54px}
+#fexp{flex:1;font-size:.8rem;line-height:1.3;background:var(--card2);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:5px 8px;min-height:54px;max-height:5.4em;overflow:auto;color:#fff}
+#fexp small{color:var(--muted)}
+.bar4{grid-template-columns:1.25fr 1fr 1.05fr 1fr!important}
+body.fs #fexp{display:none}
+body.fs .top{position:absolute;top:8px;left:8px;z-index:35;margin:0;display:block}
+body.fs .top .snd{width:92px;min-height:40px;font-size:.8rem}
+.tabs{margin:4px 0 8px!important}.tabs button{min-height:40px!important;font-size:.85rem!important}
+.seg3{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin:6px 0 8px}
+.seg3 button{border:2px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:10px 4px;font-size:.88rem;min-height:44px}
+.seg3 button.on{background:var(--accent);border-color:var(--accent);color:#06241f}
+.seg3 #slow{border:2px solid var(--line);padding:10px 8px;font-size:.82rem}
+.pn{display:none}.pn.on{display:block}
+.pn .info{font-size:.95rem;color:var(--text)}
+body.fs #seg3{display:none}body.fs #fsQ .pn,body.fs #fsN .pn{display:block}body.fs #fsQ .opt{padding:9px 6px;font-size:.9rem}body.fs #fsN .info{font-size:.9rem}
+.stick .seg3{margin:6px 0 0}
+body.fs .bar4 button,body.fs .jmp button,body.fs #fsR .fsb{white-space:normal;word-break:break-word;overflow:hidden;line-height:1.1;font-size:.72rem;display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px}#fexp{position:relative;padding-left:52px}#fexp:before{content:'';position:absolute;left:7px;top:7px;width:36px;height:36px;border-radius:50%;background:url(data:image/jpeg;base64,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) center/cover;border:2px solid var(--gold)}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← Tüm simülasyonlar</a>
+<header><div><h1>Mercekler</h1><p class="tag">ARIZA FİZİK · Dokun, dene, çöz!</p></div><div class="score" id="score">⭐ 0/0</div></header>
+<div class="card">
+<div class="stick">
+<canvas id="c" width="1440" height="1140" aria-label="Mercekler simülasyonu"></canvas>
+<button id="fsBtn" aria-label="Tam ekran" title="Tam ekran">⛶</button>
+<div id="fsL"></div><div id="fsR"></div><div id="fsSet"></div><div id="fsTabs"></div><div id="fsQ"></div><div id="fsN"></div><div class="fsHint">↻ Telefonu yan çevirirsen daha büyük görünür</div>
+<div class="top" id="topline"><button class="big snd" id="snd">🔊 Dinle</button><div id="fexp"></div></div>
+<div class="bar4" id="bar"><button class="big" id="go">⏸ Durdur</button><button class="big alt" id="reset">↺ Sıfırla</button><button class="big alt" id="fcb">🏷 Etiketler</button><button class="big alt" id="stp">⏭ Adım</button></div>
+
+<div class="jmp" id="jmp"><button class="big alt" id="ex">🔨 Sıradaki hazır mercek</button><span id="jbtns" style="display:contents"></span></div>
+<div class="seg3" id="seg3"><button data-p="pAyar" class="on">⚙ Ayar</button><button data-p="pSoru">❓ Soru</button><button data-p="pNeden">📖 Neden?</button><button class="alt" id="slow">🐢 ×1</button></div>
+</div>
+<h2 class="mh">Deney seç</h2>
+<div class="tabs" id="tabs"><button data-m="0" class="on">🔨 Mercek yap</button><button data-m="1">💧 Ortam değişince</button><button data-m="2">✂ Kes · kapat</button><button data-m="3">👓 Göz ve gözlük</button><button data-m="4">🔎 Görüntü türleri</button><button data-m="5">✏ Herhangi bir ışın</button><button data-m="6">🌈 Renkler</button><button data-m="7">📷 Uygulamalar</button><button data-m="8">🪞 Mercek + ayna</button><button data-m="9">🧪 Serbest laboratuvar</button><button data-m="10">📷 Gözlük numaramı bul (kamera)</button></div>
+<div class="pn on" id="pAyar">
+<div id="out"></div>
+<p class="hint" id="hint"></p>
+<div class="grid">
+<label id="l0"><span id="t0"></span>: <b id="v0"></b><input id="s0" type="range"></label>
+<label id="l1"><span id="t1"></span>: <b id="v1"></b><input id="s1" type="range"></label>
+<label id="l2"><span id="t2"></span>: <b id="v2"></b><input id="s2" type="range"></label>
+<label id="l3"><span id="t3"></span>: <b id="v3"></b><input id="s3" type="range"></label>
+<label id="l4"><span id="t4"></span>: <b id="v4"></b><input id="s4" type="range"></label>
+<label id="l5"><span id="t5"></span>: <b id="v5"></b><input id="s5" type="range"></label>
+<label id="l6"><span id="t6"></span>: <b id="v6"></b><input id="s6" type="range"></label>
+<label id="l7"><span id="t7"></span>: <b id="v7"></b><input id="s7" type="range"></label>
+<label id="l8"><span id="t8"></span>: <b id="v8"></b><input id="s8" type="range"></label>
+<label id="l9"><span id="t9"></span>: <b id="v9"></b><input id="s9" type="range"></label>
+
+</div>
+</div>
+<div class="pn" id="pSoru">
+<div class="qq" id="qq"></div>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="row"><button class="b" id="qNew">Yeni soru ➜</button><button class="b alt" id="qShow">Cevabı göster</button></div>
+</div>
+<div class="pn" id="pNeden"><p class="info" id="info1"></p><p class="info" id="info2"></p></div>
+</div>
+<div class="card fl"><p>Arıza Fizik’i takip et!</p><a class="yt" href="https://www.youtube.com/@arizafizik">YouTube: @arizafizik</a><a class="ig" href="https://www.instagram.com/gokhanokkaya">Instagram: @gokhanokkaya</a></div>
+</div>
+<script>
+(function(){
+window.__ygNoFx=true;
+var cv=document.getElementById('c'),g=cv.getContext('2d'),W=720,H=570,SH=508;
+g.setTransform(2,0,0,2,0,0);
+var $=function(i){return document.getElementById(i)};
+var PI=Math.PI,D2R=PI/180,R2D=180/PI;
+var U=40,OX=360,OY=252;
+function sx(x){return OX+x*U}function sy(y){return OY-y*U}
+function wx(px){return (px-OX)/U}function wy(py){return (OY-py)/U}
+function fm(n,d){return n.toFixed(d).replace('.',',').replace('-','−')}
+function clampi(x,a,b){return Math.max(a,Math.min(b,x))}
+function cl2(v,a,b){return Math.max(a,Math.min(b,v))}
+function rr(x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)}
+function tag(t,x,y,col){g.font='bold 12px sans-serif';var w=g.measureText(t).width+14;g.fillStyle='rgba(8,22,30,.86)';rr(x-w/2,y-11,w,22,11);g.fill();g.fillStyle=col||'#d8ecff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1);g.textBaseline='alphabetic'}
+function neon(t,x,y,col,glow){g.save();g.font='bold 14px sans-serif';var w=Math.min(W-16,g.measureText(t).width+26);g.shadowColor=glow;g.shadowBlur=14;g.fillStyle='rgba(6,18,30,.88)';rr(x-w/2,y-15,w,30,15);g.fill();g.strokeStyle=col;g.lineWidth=2.2;g.stroke();g.shadowBlur=0;g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1);g.restore()}
+function neonT(t){neon(t,360,24,'#ffe28a','#ffc83d')}
+// ===== MERCEK · ortak yardımcılar =====
+var SC={pcs:[]},DXG=1,LABT={x:0,y:.3},HN=1.6;
+var CAX='rgba(220,235,245,.55)',COLA='#ffd24a',COLB='#ff7bd5',COLC='#6fe3ff',COLD='#9dffb0';
+function lnW(x0,y0,x1,y1,col,w,dash,al){g.save();g.strokeStyle=col;g.lineWidth=w||1.5;if(dash)g.setLineDash(dash);if(al!=null)g.globalAlpha=al;g.beginPath();g.moveTo(sx(x0),sy(y0));g.lineTo(sx(x1),sy(y1));g.stroke();g.restore()}
+function lnP(x0,y0,x1,y1,col,w,dash,al){g.save();g.strokeStyle=col;g.lineWidth=w||1.5;if(dash)g.setLineDash(dash);if(al!=null)g.globalAlpha=al;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.restore()}
+function dotW(x,y,r,col,stroke){g.save();g.fillStyle=col;g.beginPath();g.arc(sx(x),sy(y),r,0,7);g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1.5;g.stroke()}g.restore()}
+function labW(t,x,y,col,dx,dy){tag(t,sx(x)+(dx||0),sy(y)+(dy||0),col)}
+function regP(k,x0,y0,x1,y1,name,desc,col){REGS.push({k:k,name:name,p:[x0,y0],q:[x1,y1],desc:desc,col:col})}
+function axis(){lnW(-9.8,0,9.8,0,CAX,1.3,[8,6])}
+function arrowW(x,y0,y1,col,w,al){g.save();g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||3;if(al!=null)g.globalAlpha=al;var X=sx(x),A=sy(y0),B=sy(y1),d=B<A?-1:1;g.beginPath();g.moveTo(X,A);g.lineTo(X,B-d*8);g.stroke();g.beginPath();g.moveTo(X,B);g.lineTo(X-6,B-d*11);g.lineTo(X+6,B-d*11);g.closePath();g.fill();g.restore()}
+// ---- şekiller
+function lensGlyph(x,f,h,al,col){g.save();var X=sx(x),T=sy(h),B=sy(-h),Y0=sy(0),w=7;g.globalAlpha=al==null?1:al;col=col||'#9ff5e6';g.beginPath();
+ if(f>0){g.moveTo(X,T);g.quadraticCurveTo(X+w*2.4,Y0,X,B);g.quadraticCurveTo(X-w*2.4,Y0,X,T)}
+ else{g.moveTo(X-w,T);g.lineTo(X+w,T);g.quadraticCurveTo(X+1,Y0,X+w,B);g.lineTo(X-w,B);g.quadraticCurveTo(X-1,Y0,X-w,T)}
+ g.fillStyle='rgba(150,230,215,.22)';g.fill();g.strokeStyle=col;g.lineWidth=2.4;g.stroke();
+ g.fillStyle=col;g.beginPath();
+ if(f>0){g.moveTo(X,T-3);g.lineTo(X-6,T+8);g.lineTo(X+6,T+8);g.moveTo(X,B+3);g.lineTo(X-6,B-8);g.lineTo(X+6,B-8)}
+ else{g.moveTo(X,T+9);g.lineTo(X-6,T-2);g.lineTo(X+6,T-2);g.moveTo(X,B-9);g.lineTo(X-6,B+2);g.lineTo(X+6,B+2)}
+ g.fill();g.restore()}
+function mirrorGlyph(x,f,h,al,col){g.save();var X=sx(x),T=sy(h),B=sy(-h),Y0=sy(0),c=12,hh=(B-T)/2;g.globalAlpha=al==null?1:al;col=col||'#ffe9a0';g.strokeStyle=col;g.lineWidth=3;g.beginPath();
+ var fin=isFinite(f)&&Math.abs(f)<900;
+ function xAt(yy){var u=(yy-Y0)/hh;return !fin?X:(f>0?X-c*u*u:X+c*u*u)}
+ g.moveTo(xAt(T),T);for(var yy=T;yy<=B;yy+=4)g.lineTo(xAt(yy),yy);g.stroke();
+ g.lineWidth=1.4;g.strokeStyle='rgba(255,233,160,.55)';for(var y2=T+6;y2<B;y2+=11){var xx=xAt(y2);g.beginPath();g.moveTo(xx,y2);g.lineTo(xx+9,y2+7);g.stroke()}g.restore()}
+function elGlyph(e,al){if(e.t==='L')lensGlyph(e.x,e.f,e.h||5.6,al);else mirrorGlyph(e.x,e.f,e.h||5.6,al)}
+// ---- ışın zinciri (ince mercek / ayna, paraksiyal)
+function chain(els,x0,y0,k0,dir0){var pts=[[x0,y0]],x=x0,y=y0,k=k0,dir=dir0||1,last=-1,steps=0,blocked=false,ev=[];
+ while(steps++<9){var nx=null,ni=-1;for(var i=0;i<els.length;i++){if(i===last)continue;var d=(els[i].x-x)*dir;if(d>1e-7&&(nx===null||d<nx)){nx=d;ni=i}}
+  if(ni<0)break;var e=els[ni];y+=k*nx;x=e.x;pts.push([x,y]);
+  var H=e.h||5.6;if(Math.abs(y)>H){blocked=true;break}
+  if(e.open&&!e.open(y)){if(e.cut){last=ni;continue}blocked=true;break}
+  var fin=isFinite(e.f)&&Math.abs(e.f)<900;if(fin)k-=y/e.f;if(e.t==='M')dir=-dir;ev.push({i:ni,y:y,k:k});last=ni}
+ var xe=dir>0?9.9:-9.9;if(!blocked&&dir*(xe-x)>0){pts.push([xe,y+k*Math.abs(xe-x)])}
+ return{pts:pts,blocked:blocked,fin:{x:x,y:y,dydx:k*dir,dir:dir},ev:ev}}
+function inter(a,b){var d=a.dydx-b.dydx;if(Math.abs(d)<1e-9)return null;var xi=(b.y-a.y+a.dydx*a.x-b.dydx*b.x)/d;return{x:xi,y:a.y+a.dydx*(xi-a.x)}}
+function rayDefs(els,xo,ho){var e1=null;els.forEach(function(e){if(e.x>xo+1e-6&&(!e1||e.x<e1.x))e1=e});if(!e1)return[];var f1=e1.f,L=e1.x-xo,r=[];
+ r.push({k:0,c:COLA,nm:'Eksene paralel ışın',ds:e1.t==='L'?(f1>0?'Eksene paralel gelen ışın, mercekten sonra odak noktasından geçer.':'Eksene paralel gelen ışın, mercekten sonra ıraşır; uzantısı (kesikli) cisim tarafındaki odaktan gelmiş gibidir.'):'Eksene paralel gelen ışın aynadan yansıyınca odaktan geçer (çukur) ya da uzantısı odaktan geçer (tümsek).'});
+ r.push({k:-ho/L,c:COLB,nm:e1.t==='L'?'Merkezden geçen ışın':'Tepe noktasına giden ışın',ds:e1.t==='L'?'Optik merkezden geçen ışın ince mercekte kırılmadan, doğru gider.':'Aynanın tepe noktasına gelen ışın, asal eksenle aynı açıyla simetrik yansır.'});
+ if(isFinite(f1)&&Math.abs(f1)<900){var den=(e1.x-f1)-xo;if(Math.abs(den)>.08)r.push({k:-ho/den,c:COLC,nm:'Odaktan geçen ışın',ds:'Odak noktasına doğru giden (ya da odaktan çıkmış gibi) ışın, '+(e1.t==='L'?'mercekten':'aynadan')+' sonra eksene paralel gider.'})}
+ else{r.push({k:-ho/L*.45,c:COLC,nm:'Ek ışın',ds:'Düzlem aynada yansıyan ışınların uzantıları tek noktada, ayna arkasında kesişir: sanal görüntü.'})}
+ return r}
+// cisim + elemanlar + ışınlar çizer; görüntü bilgisi döndürür
+function drawSys(els,xo,ho,o){o=o||{};axis();els.forEach(function(e){elGlyph(e,o.dim?.5:1)});
+ els.forEach(function(e,i){if(!(isFinite(e.f)&&Math.abs(e.f)<900))return;var f=Math.abs(e.f),sg=[-1,1];sg.forEach(function(s){var xx=e.x+s*f;dotW(xx,0,3.6,'#fff');if(!o.noF)labW('F',xx,0,'#fff',0,16);if(o.f2){var x2=e.x+s*2*f;if(Math.abs(x2)<9.3){dotW(x2,0,3,'#cde');if(!o.noF)labW('2F',x2,0,'#cde',0,16)}}})});
+ if(o.obj!==false){arrowW(xo,0,ho,'#ff8e5a',4);labW('cisim',xo,ho,'#ffb089',-26,-12)}
+ var defs=o.defs||rayDefs(els,xo,ho),res=[],info={real:null};
+ defs.forEach(function(d,j){var r=chain(els,xo,ho,d.k,1);res.push(r);var col=d.c;
+  for(var i=0;i<r.pts.length-1;i++){var a=r.pts[i],b=r.pts[i+1];lnW(a[0],a[1],b[0],b[1],col,2.6,null,1);lnW(a[0],a[1],b[0],b[1],col,7,null,.18);
+   if(showF){var tr=i===0&&o.reg!==false;if(tr)reg('r'+j+'_'+i,a[0],a[1],a[0]+(b[0]-a[0])*.5,a[1]+(b[1]-a[1])*.5,d.nm,d.ds,col)}}
+  if(r.blocked){var q=r.pts[r.pts.length-1];dotW(q[0],q[1],5,'#f55')}
+  if(!r.blocked&&o.virt!==false){var fl=r.fin;/* sanal uzantı çizimi aşağıda */}});
+ var ok=res.filter(function(r){return!r.blocked});
+ if(ok.length>=2){var im=inter(ok[0].fin,ok[1].fin);if(im&&Math.abs(im.x)<400){var real=(im.x-ok[0].fin.x)*ok[0].fin.dir>0;
+  // sanal ışın uzantıları
+  if(!real)ok.forEach(function(r,j){var f=r.fin;lnW(f.x,f.y,im.x,im.y,defs[res.indexOf(r)].c,1.8,[5,5],.8)});
+  info={real:real,x:im.x,y:im.y,M:im.y/ho,xo:xo,ho:ho,dir:ok[0].fin.dir};
+  if(Math.abs(im.x)<=9.6&&Math.abs(im.y)<6.2&&o.img!==false){var col=real?'#7cff9a':'#c9a7ff';if(real)arrowW(im.x,0,im.y,col,4);else{g.save();g.setLineDash([6,5]);arrowW(im.x,0,im.y,col,3.4,.85);g.restore()}labW(real?'görüntü (gerçek)':'görüntü (sanal)',im.x,im.y,col,0,im.y>=0?-16:20);
+   reg('img',im.x,0,im.x,im.y,real?'gerçek görüntü':'sanal görüntü',real?'Işınların kendisi görüntü noktasında kesişir: gerçek görüntü. Perdede görülür.':'Işınların kendisi değil, uzantıları kesişir: sanal görüntü. Perdede görülmez, mercek/aynaya bakınca görülür.',col)}}}
+ info.res=res;info.defs=defs;return info}
+function imgWords(inf,ho){if(!inf||inf.real===null||inf.x===undefined)return'Görüntü oluşmaz (ışınlar paralel)';var a=Math.abs(inf.M),b=a>1.04?'büyük':(a<.96?'küçük':'eşit boyda');var up=(inf.M>0)?'düz':'ters';return(inf.real?'gerçek':'sanal')+', '+up+', '+b}
+// ---- şeffaf kapak/kesik gösterimi vb. için
+function clampK(v,a,b){return Math.max(a,Math.min(b,v))}
+
+// ===== DENEY 0-1: mercek yapma / ortam =====
+function sgf(c,h){return Math.abs(c)<1e-6?0:(1-Math.sqrt(Math.max(0,1-c*c*h*h)))/c}
+function lensShape(c1,c2,t,h){var te=t-sgf(c1,h)-sgf(c2,h);if(te<.14)t+=.14-te;return{c1:c1,c2:c2,t:t,v1:-t/2,v2:t/2,h:h,te:t-sgf(c1,h)-sgf(c2,h)}}
+function xl(L,y){return L.v1+sgf(L.c1,y)}
+function xr(L,y){return L.v2-sgf(L.c2,y)}
+function refr(dx,dy,nx,ny,n1,n2){var ci=-(nx*dx+ny*dy);if(ci<0){nx=-nx;ny=-ny;ci=-ci}var eta=n1/n2,k=1-eta*eta*(1-ci*ci);if(k<0)return null;var s=eta*ci-Math.sqrt(k);return[eta*dx+s*nx,eta*dy+s*ny]}
+function surfHit(x,y,dx,dy,v,c,side){if(Math.abs(c)<1e-6){if(Math.abs(dx)<1e-9)return null;var t=(v-x)/dx;if(t<1e-7)return null;return{t:t,x:v,y:y+dy*t,nx:-1,ny:0}}
+ var R=1/c,cx=side>0?v+R:v-R,ox=x-cx,b=ox*dx+y*dy,cc=ox*ox+y*y-R*R,disc=b*b-cc;if(disc<0)return null;var sq=Math.sqrt(disc),best=null,Ra=Math.abs(R);
+ [-b-sq,-b+sq].forEach(function(t){if(t<1e-7)return;var px=x+dx*t,py=y+dy*t,d=Math.abs(px-v);if(best===null||d<best.d)best={t:t,x:px,y:py,d:d}});
+ if(!best)return null;return{t:best.t,x:best.x,y:best.y,nx:(best.x-cx)/Ra,ny:best.y/Ra}}
+function traceLens(L,nL,n0,y0,xs){var pts=[[xs,y0]],x=xs,y=y0,dx=1,dy=0,ok=true,seq=[[L.v1,L.c1,1,n0,nL],[L.v2,L.c2,-1,nL,n0]];
+ for(var s=0;s<2;s++){var q=seq[s],h=surfHit(x,y,dx,dy,q[0],q[1],q[2]);if(!h||Math.abs(h.y)>L.h*1.03){pts.push([x+dx*3,y+dy*3]);ok=false;break}
+  pts.push([h.x,h.y]);var r=refr(dx,dy,h.nx,h.ny,q[3],q[4]);if(!r){ok='tir';break}var Ln=Math.hypot(r[0],r[1]);dx=r[0]/Ln;dy=r[1]/Ln;x=h.x;y=h.y}
+ if(ok===true&&dx>1e-6){var tt=(9.9-x)/dx;pts.push([9.9,y+dy*tt])}
+ return{pts:pts,ok:ok,fin:{x:x,y:y,dx:dx,dy:dy}}}
+function focusX(r){var f=r.fin;if(Math.abs(f.dy)<1e-7)return null;return f.x-f.y*f.dx/f.dy}
+function lensBody(L,nL,n0){var a=Math.min(.55,.06+Math.abs(nL-n0)*.9);g.save();g.beginPath();var h=L.h,y;
+ for(y=h;y>=-h-1e-6;y-=.1)g.lineTo(sx(xl(L,y)),sy(y));for(y=-h;y<=h+1e-6;y+=.1)g.lineTo(sx(xr(L,y)),sy(y));g.closePath();
+ var gr=g.createLinearGradient(sx(L.v1),0,sx(L.v2),0);gr.addColorStop(0,'rgba(190,255,240,'+a+')');gr.addColorStop(1,'rgba(120,210,255,'+a*.8+')');g.fillStyle=gr;g.fill();g.strokeStyle='rgba(200,255,245,.95)';g.lineWidth=2.2;g.stroke();g.restore()}
+function lensName(c1,c2){var s=c1+c2,e=1e-3;
+ if(Math.abs(c1)<e&&Math.abs(c2)<e)return['Düz cam levha','toplamaz, dağıtmaz'];
+ if(c1>e&&c2>e)return['Çift tümsek','ince kenarlı → toplar (yakınsak)'];
+ if(c1<-e&&c2<-e)return['Çift çukur','kalın kenarlı → dağıtır (ıraksak)'];
+ if(Math.abs(c1)<e)return c2>0?['Düz–tümsek','ince kenarlı → toplar (yakınsak)']:['Düz–çukur','kalın kenarlı → dağıtır (ıraksak)'];
+ if(Math.abs(c2)<e)return c1>0?['Tümsek–düz','ince kenarlı → toplar (yakınsak)']:['Çukur–düz','kalın kenarlı → dağıtır (ıraksak)'];
+ if(Math.abs(s)<.012)return['Eş eğrilikli tümsek–çukur','ne toplar ne dağıtır (f → ∞)'];
+ return s>0?['Tümsek–çukur (menisküs)','ince kenarlı → toplar (yakınsak)']:['Çukur–tümsek (menisküs)','kalın kenarlı → dağıtır (ıraksak)']}
+function rayBundle(L,nL,n0,N,bw,col0){var out=[],i;for(i=0;i<N;i++){var y0=N===1?0:-bw+2*bw*i/(N-1);var r=traceLens(L,nL,n0,y0,-9.8);out.push(r)}return out}
+function drawBundle(rs,regPrefix,wd){rs.forEach(function(r,i){for(var j=0;j<r.pts.length-1;j++){var a=r.pts[j],b=r.pts[j+1];lnW(a[0],a[1],b[0],b[1],'#ffe28a',wd||2.6);lnW(a[0],a[1],b[0],b[1],'#ffc83d',7,null,.15)}
+  if(r.ok==='tir'){var q=r.pts[r.pts.length-1];dotW(q[0],q[1],5,'#f55')}
+  if(showF&&r.pts.length>3){var a=r.pts[1],b=r.pts[2];reg(regPrefix+'in'+i,r.pts[0][0],r.pts[0][1],r.pts[1][0],r.pts[1][1],'gelen ışın','Eksene paralel ışın. Mercekten önce doğru gider.','#ffe28a');
+   var c=r.pts[Math.min(3,r.pts.length-1)];reg(regPrefix+'out'+i,r.pts[2][0],r.pts[2][1],c[0],c[1],'çıkan ışın',r.fin.dy*r.fin.y<0?'Mercekten sonra eksene doğru yöneldi: ışık toplanıyor.':'Mercekten sonra eksenden uzaklaşıyor: ışık dağılıyor.','#ffc83d')}})}
+function measureF(L,nL,n0){var r=traceLens(L,nL,n0,.07,-9.8);if(r.ok!==true)return{f:null};var xc=focusX(r);return{f:xc,fin:r.fin}}
+function thickMarks(L){var h=L.h;
+ lnW(L.v1,0,L.v2,0,'#ffd24a',2);lnW(L.v1,-.22,L.v1,.22,'#ffd24a',2);lnW(L.v2,-.22,L.v2,.22,'#ffd24a',2);
+ labW('orta: '+fm(L.t,2),0,0,'#ffd24a',0,-18);
+ lnW(xl(L,h),h+.15,xl(L,h),h-.15,'#ff9e6b',2);lnW(xr(L,h),h+.15,xr(L,h),h-.15,'#ff9e6b',2);lnW(xl(L,h),h,xr(L,h),h,'#ff9e6b',2.6);
+ labW('kenar: '+fm(L.te,2),0,h,'#ff9e6b',0,-16);
+ reg('mid',L.v1,0,L.v2,0,'orta kalınlık','Merceğin tam ortasındaki kalınlık: '+fm(L.t,2)+' birim.','#ffd24a');reg('edge',xl(L,h),h,xr(L,h),h,'kenar kalınlığı','Merceğin kenarındaki kalınlık: '+fm(L.te,2)+' birim. Kenar ortadan '+(L.te>L.t+.02?'kalınsa ıraksak':(L.te<L.t-.02?'inceyse yakınsak':'aynıysa'))+' (n_mercek > n_ortam iken).','#ff9e6b')}
+function faceHandles(L,k1,k2,h){var yh=h*.72;hnd('c1',xl(L,yh),yh,function(x,y){var s=clampK(x-L.v1,-1.3,1.3);setV(0,2*s/(s*s+yh*yh))},'↔');hnd('c2',xr(L,-yh),-yh,function(x,y){var s=clampK(L.v2-x,-1.3,1.3);setV(1,2*s/(s*s+yh*yh))},'↔')}
+function sE0(){var c1=V(0),c2=V(1),nL=V(2),t=V(3),N=Math.round(V(4)),bw=V(5),h=2.1,n0=1,L=lensShape(c1,c2,t,h);
+ axis();lensBody(L,nL,n0);var rs=rayBundle(L,nL,n0,N,bw);drawBundle(rs,'b');thickMarks(L);
+ var m=measureF(L,nL,n0),sum=c1+c2,fth=Math.abs(sum)<1e-4?Infinity:1/((nL-1)*sum),nm=lensName(c1,c2);
+ if(m.f!==null&&Math.abs(m.f)<30&&Math.abs(sum)>.012){if(sum>0){dotW(m.f,0,6,'#fff','#c80');labW('F ≈ '+fm(m.f,1),m.f,0,'#ffe9a0',0,18);reg('F',m.f,0,m.f,.01,'odak noktası','Işınların toplandığı nokta: odak. Merceğe uzaklığı odak uzaklığı f.','#ffe9a0')}
+  else{rs.forEach(function(r){if(r.ok!==true)return;var f=r.fin;lnW(f.x,f.y,m.f,0,'#ffc83d',1.6,[5,5],.7)});dotW(m.f,0,6,'#fff','#c80');labW('sanal F',m.f,0,'#ffe9a0',0,18)}}
+ faceHandles(L,0,0,h);
+ neonT(nm[0]+' · '+nm[1]);
+ RS={m:0,c1:c1,c2:c2,L:L,nL:nL,fth:fth,fm:m.f,nm:nm,sum:sum};
+ IP.role='Yüzleri ↔ tutamaklarla ya da ayarlarla şekillendir: orta ve kenar kalınlığını karşılaştır, ışınların toplanıp dağıldığına bak.'}
+var MN=[['Hava',1],['Su',1.33],['Gliserin',1.47],['Ağır sıvı',1.55],['Karbon disülfür',1.63]];
+var SHP=[[.22,.22,'Çift tümsek'],[-.22,-.22,'Çift çukur'],[0,.26,'Düz–tümsek'],[0,-.26,'Düz–çukur']];
+function sE1(){var nL=V(0),mi=Math.round(V(1)),sh=SHP[Math.round(V(2))],N=Math.round(V(3)),n0=MN[mi][1],h=2.1,L=lensShape(sh[0],sh[1],.5,h);
+ if(n0>1.001){var gr=g.createLinearGradient(0,0,0,SH);gr.addColorStop(0,'rgba(60,140,255,.20)');gr.addColorStop(1,'rgba(40,110,230,.32)');g.fillStyle=gr;g.fillRect(0,0,W,SH);tag(MN[mi][0]+' · n₀ = '+fm(n0,2),130,SH-22,'#9fd2ff')}
+ axis();lensBody(L,nL,n0);var rs=rayBundle(L,nL,n0,N,1.6);drawBundle(rs,'b');
+ var m=measureF(L,nL,n0),sum=sh[0]+sh[1],fair=1/((nL-1)*sum),fmed=Math.abs(nL-n0)<.004?Infinity:1/(((nL/n0)-1)*sum);
+ var rel=nL/n0,beh=Math.abs(rel-1)<.012?'yok':((rel>1)===(sum>0)?'topla':'dagit');
+ if(beh==='topla'&&m.f!==null&&m.f<30){dotW(m.f,0,6,'#fff','#c80');labW('F ≈ '+fm(m.f,1),m.f,0,'#ffe9a0',0,18)}
+ else if(beh==='dagit'&&m.f!==null){rs.forEach(function(r){if(r.ok!==true)return;var f=r.fin;lnW(f.x,f.y,m.f,0,'#ffc83d',1.6,[5,5],.7)});dotW(m.f,0,6,'#fff','#c80');labW('sanal F',m.f,0,'#ffe9a0',0,18)}
+ tag('mercek n = '+fm(nL,2),sx(L.v2)+70,sy(2.9),'#9ff5e6');
+ neonT(beh==='yok'?'n_mercek = n_ortam : ışık hiç sapmaz, mercek görünmez!':(beh==='topla'?'Işınları TOPLUYOR (yakınsak gibi)':'Işınları DAĞITIYOR (ıraksak gibi)'));
+ RS={m:1,nL:nL,n0:n0,mn:MN[mi][0],sh:sh[2],beh:beh,fair:fair,fmed:fmed,fm:m.f,rel:rel,sum:sum};
+ IP.role='Aynı şekilli mercek, ortamı değişince tersine davranabilir: kural n_mercek ile n_ortam kıyasıdır.'}
+// ===== DENEY 2: kes / kapat =====
+var CVN=['Hiç kapatma','Üst kısmı kapat','Alt kısmı kapat','Ortadan şerit kapat','Kenarları kapat (orta açık)'];
+function openFn(sh,p,h){if(sh===1)return function(y){return y<=h*(1-2*p)};if(sh===2)return function(y){return y>=-h*(1-2*p)};if(sh===3)return function(y){return Math.abs(y)>=h*p};if(sh===4)return function(y){return Math.abs(y)<=h*(1-p)};return function(){return true}}
+function sE2(){var f=V(0),u=V(1),sh=Math.round(V(2)),p=V(3),cut=Math.round(V(4)),dsc=V(5),h=2.4,ho=1,xo=-u;
+ var op=openFn(sh,p,h);if(sh===0)p=0;
+ var frac=0,K=240;for(var i=0;i<K;i++){var yy=-h+2*h*(i+.5)/K;if(op(yy))frac++}frac/=K;
+ axis();lensGlyph(0,f,h,sh===0?1:.9);
+ // kapak / kesik gösterimi
+ for(var i=0;i<60;i++){var y0=-h+2*h*i/60,y1=y0+2*h/60;if(!op((y0+y1)/2)){if(cut){g.save();g.strokeStyle='rgba(255,255,255,.28)';g.setLineDash([3,4]);g.strokeRect(sx(0)-8,sy(y1),16,sy(y0)-sy(y1));g.restore()}else{g.fillStyle='rgba(30,30,40,.93)';g.fillRect(sx(0)-8,sy(y1)-.5,16,sy(y0)-sy(y1)+1)}}}
+ if(sh>0)reg('cov',0,-h*.2,0,h*.8,cut?'kesilmiş bölüm':'kapatılmış bölüm',cut?'Merceğin bu parçası yok: buradan geçen ışık kırılmadan düz gider (görüntüye katkısı yok).':'Bu bölüm kapalı: buraya gelen ışık geçemez.','#aaa');
+ arrowW(xo,0,ho,'#ff8e5a',4);labW('cisim',xo,ho,'#ffb089',-26,-12);
+ var el=[{t:'L',x:0,f:f,h:h,open:op,cut:!!cut}],N=13,rays=[],pass=0;
+ for(i=0;i<N;i++){var yi=-h+2*h*(i+.5)/N,k0=(yi-ho)/u,r=chain(el,xo,ho,k0,1),isOpen=op(yi);rays.push({r:r,y:yi,open:isOpen});if(isOpen)pass++}
+ var v=Math.abs(u-f)<1e-6?Infinity:u*f/(u-f),real=u>f,xi=v;var M=-v/u;if(!real)M=f/(f-u);var yi_=M*ho;
+ rays.forEach(function(q){var r=q.r,col=q.open?'#ffe28a':(cut?'#9aa':'#f77');
+  for(var j=0;j<r.pts.length-1;j++){var a=r.pts[j],b=r.pts[j+1];var al=q.open||cut?1:.8;lnW(a[0],a[1],b[0],b[1],col,q.open?2.2:1.6,(!q.open&&cut)?[6,4]:null,al);if(q.open)lnW(a[0],a[1],b[0],b[1],'#ffc83d',6,null,.12)}
+  if(r.blocked){var qq=r.pts[r.pts.length-1];dotW(qq[0],qq[1],3.6,'#f55')}
+  if(q.open&&!real&&u<f){var fn=r.fin;lnW(fn.x,fn.y,xi,yi_,'#c9a7ff',1.3,[5,5],.6)}});
+ if(Math.abs(xi)<9.4&&Math.abs(yi_)<6.2){var al=.28+.72*frac;g.save();if(!real)g.setLineDash([6,5]);arrowW(xi,0,yi_,real?'#7cff9a':'#c9a7ff',4,al);g.restore();labW('görüntü '+Math.round(frac*100)+'% parlak',xi,yi_,real?'#7cff9a':'#c9a7ff',0,yi_>=0?-16:20);reg('img',xi,0,xi,yi_,'görüntü','Görüntü tam oluşur; yalnız mercekten geçen ışık azaldığı için sönük görünür (parlaklık ≈ açık alan oranı).','#7cff9a')}
+ var scr=null;if(real&&xi+dsc<9.2){var sxp=xi+dsc;lnW(sxp,-3,sxp,3,'rgba(255,255,255,.65)',3);labW('perde',sxp,3,'#ddd',0,-14);hnd('scr',sxp,-3,function(x){setV(5,x-xi)},'↔');
+  var ys=[];rays.forEach(function(q){if(q.open&&!q.r.blocked){var fn=q.r.fin;ys.push(fn.y+fn.dydx*(sxp-fn.x))}});if(ys.length){var a=Math.min.apply(null,ys),b=Math.max.apply(null,ys);scr=b-a;lnW(sxp,a,sxp,b,'#ffd24a',6,null,.8);if(Math.abs(dsc)>.05)labW('leke '+fm(b-a,2),sxp,b,'#ffe28a',46,0)}}
+ hnd('obj',xo,ho,function(x){setV(1,clampK(-x,1.2,9))},'↔');
+ neonT(sh===0?'Tam mercek · görüntü tam parlak':(cut?'Mercek KESİLDİ: ':'Mercek KAPATILDI: ')+'görüntü TAM çıkar, '+Math.round(frac*100)+'% parlak');
+ RS={m:2,f:f,u:u,sh:sh,frac:frac,v:v,real:real,M:M,cut:cut,scr:scr,pass:pass,N:N,dsc:dsc};
+ IP.role='Merceğin bir kısmı kapatılsa ya da kesilse bile tam görüntü oluşur; yalnız ışık azaldığı için sönük olur. Odak uzaklığı değişmez.'}
+// ===== DENEY 3: göz ve gözlük =====
+function eyeCalc(N,P,A,dcm){var q=100/dcm,qlo=P-N,qhi=qlo+A,e=0,st='net';if(q<qlo-1e-9){e=qlo-q;st='onde'}else if(q>qhi+1e-9){e=qhi-q;st='arka'}
+ var dmin=qhi>1e-6?100/qhi:null,dmax=qlo>1e-6?100/qlo:Infinity;if(qhi<=1e-6){dmin=null;dmax=null}
+ var dv=(q-P)>1e-6?100/(q-P):null;return{q:q,qlo:qlo,qhi:qhi,e:e,st:st,dmin:dmin,dmax:dmax,dv:dv}}
+function dPos(d){if(d===Infinity)return 690;return 40+Math.log(clampK(d,10,1000)/10)/Math.log(100)*620}
+function blurText(t,cx,cy,size,b,col){g.save();g.font='bold '+size+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;
+ if(b<.4){g.fillText(t,cx,cy)}else{var n=14;g.globalAlpha=Math.max(.07,.9/(n*.55));for(var i=0;i<n;i++){var a=i/n*2*PI;g.fillText(t,cx+Math.cos(a)*b,cy+Math.sin(a)*b*.7)}for(i=0;i<n/2;i++){a=i/(n/2)*2*PI+.4;g.fillText(t,cx+Math.cos(a)*b*.5,cy+Math.sin(a)*b*.35)}g.globalAlpha=Math.max(.08,.5/(1+b*.6));g.fillText(t,cx,cy)}g.restore()}
+function dFromS(s){return 10*Math.pow(100,s/100)}
+function fmD(d){return d>=100?fm(d/100,d>=300?0:1)+' m':fm(d,0)+' cm'}
+function glassTxt(P){return Math.abs(P)<.01?'gözlük yok':(P>0?'+':'−')+fm(Math.abs(P),2)+' dpt'}
+function eyeFig(xE,yE){ /* Arıza veya sade yüz; yer tutucu */ }
+function sE3(){var N=V(0),P=V(1),dcm=dFromS(V(2)),A=V(3);var c0=eyeCalc(N,0,A,dcm),c1=eyeCalc(N,P,A,dcm);
+ // --- A bölümü: ışık yolu (Arıza solda, sağa bakar; tahta sağda)
+ var yE=122,X=function(x){return 720-x},xG=288,xC=346,xR=440,xO=84,pw=16,gw=28;
+ g.save();g.fillStyle='rgba(255,255,255,.06)';rr(8,8,704,236,12);g.fill();g.restore();
+ // Arıza karakteri
+ var ah=228,aw=ah*314/578,ax=10,ay=12;if(ARZ.complete&&ARZ.naturalWidth){g.drawImage(ARZ,ax,ay,aw,ah)}
+ var ex_=ax+aw*(188/314),ey_=ay+ah*(60/578);
+ if(Math.abs(P)>.01){g.save();g.strokeStyle='#9ff5e6';g.fillStyle='rgba(150,230,215,.35)';g.lineWidth=2;g.beginPath();g.ellipse(ex_+7,ey_,6,8,0,0,7);g.fill();g.stroke();g.restore()}
+ g.save();g.setLineDash([3,4]);g.strokeStyle='rgba(255,226,138,.55)';g.beginPath();g.moveTo(ex_+8,ey_);g.lineTo(X(xR)-60,yE-46);g.moveTo(ex_+8,ey_);g.lineTo(X(xR)-60,yE+46);g.stroke();g.restore();
+ // nesne tahtası (sağda)
+ g.save();g.fillStyle='#eaf6f8';rr(X(14)-92,yE-34,92,68,8);g.fill();g.fillStyle='#0d1f26';g.font='bold 22px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('FİZİK',X(60),yE-6);g.font='bold 10px sans-serif';g.fillText('Arıza Fizik',X(60),yE+16);g.restore();
+ tag('d = '+fmD(dcm),X(60),yE+52,'#ffe28a');
+ var col='#ffe28a';lnP(X(xO+24),yE,X(xG),yE-gw,col,2);lnP(X(xO+24),yE,X(xG),yE+gw,col,2);
+ if(Math.abs(P)>.01){lensGlyph2(X(xG),P>0?1:-1,34);tag(glassTxt(P),X(xG),yE+56,'#9ff5e6');regP('gl',X(xG)-8,yE-30,X(xG)+8,yE+30,'gözlük camı',P>0?'Artı (+) numara: yakınsak (ince kenarlı) mercek. Işığı toplar, uzağı göremeyen değil, YAKINI göremeyen (hipermetrop) göze yardım eder.':'Eksi (−) numara: ıraksak (kalın kenarlı) mercek. Işığı dağıtır, uzağı net göremeyen (miyop) göze yardım eder.','#9ff5e6')}
+ else{g.save();g.setLineDash([4,4]);g.strokeStyle='rgba(255,255,255,.35)';g.beginPath();g.moveTo(X(xG),yE-34);g.lineTo(X(xG),yE+34);g.stroke();g.restore();tag('gözlüksüz',X(xG),yE+56,'#aab')}
+ lnP(X(xG),yE-gw,X(xC),yE-pw,col,2);lnP(X(xG),yE+gw,X(xC),yE+pw,col,2);
+ g.save();g.beginPath();g.ellipse(X(xC+52),yE,62,50,0,0,7);var gr=g.createRadialGradient(X(xC+40),yE-10,6,X(xC+52),yE,62);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(220,232,240,.9)');g.fillStyle=gr;g.fill();g.strokeStyle='#7fa5b5';g.lineWidth=2;g.stroke();
+ g.fillStyle='rgba(120,200,255,.55)';g.beginPath();g.ellipse(X(xC+2),yE,6,pw+4,0,0,7);g.fill();g.strokeStyle='#cfefff';g.stroke();
+ g.strokeStyle='#e88';g.lineWidth=3;g.beginPath();g.arc(X(xR-52),yE,56,PI-.95,PI+.95);g.stroke();g.restore();
+ regP('ret',X(xR)-8,yE-36,X(xR)+8,yE+36,'retina (ağ tabaka)','Net görme için ışınların tam retina üzerinde toplanması gerekir.','#e88');
+ regP('cor',X(xC)-8,yE-12,X(xC)+8,yE+12,'göz merceği','Gözün kendi mercek sistemi. Kasları ile odak uzaklığını ayarlar (uyum / akomodasyon).','#9cf');
+ var xF=clampK(xR-c1.e*11,xC+34,xR+46);
+ g.save();lnP(X(xC),yE-pw,X(xF),yE,col,2);lnP(X(xC),yE+pw,X(xF),yE,col,2);var m=(xF<xR)?(xR-xF)/(xF-xC)*pw:(xF>xR?(xF-xR)/(xF-xC)*pw:0);
+ if(xF<xR){lnP(X(xF),yE,X(xR),yE-m,col,2);lnP(X(xF),yE,X(xR),yE+m,col,2)}
+ var net=c1.st==='net';var bcol=net?'#7cff9a':'#ff8080';g.fillStyle=bcol;g.globalAlpha=net?1:.55;g.beginPath();g.arc(X(xR),yE,net?4.5:Math.max(5,Math.min(30,Math.abs(c1.e)*7)),0,7);g.fill();g.restore();
+ if(xF!==xR){dotW2(X(xF),yE,4,'#fff')}
+ tag(net?'NET ✓ (ışınlar retinada toplandı)':(c1.st==='onde'?'FLU: odak retinanın ÖNÜNDE':'FLU: odak retinanın ARKASINDA'),X(xC+48),yE+78,net?'#7cff9a':'#ff9a9a');
+ g.save();g.font='bold 11px sans-serif';g.fillStyle='#cfe';g.textAlign='left';g.textBaseline='alphabetic';
+ g.fillText('Gözün: '+(N<-.01?'miyop −'+fm(-N,2):(N>.01?'hipermetrop +'+fm(N,2):'normal'))+' dpt  ·  Gözlük: '+glassTxt(P)+'  ·  Gözlükle görünüş yeri: '+(c1.dv?fmD(c1.dv):'sonsuzdan öte'),150,236);g.restore();
+ // --- B bölümü: iki panel
+ var py=252,ph=124;
+ [[c0,'GÖZLÜKSÜZ',16],[c1,'GÖZLÜKLE ('+glassTxt(P)+')',364]].forEach(function(z){var cc=z[0],x0=z[2],ok=cc.st==='net';g.save();g.fillStyle='rgba(8,24,34,.9)';rr(x0,py,340,ph,12);g.fill();g.lineWidth=3;g.strokeStyle=ok?'#33dd77':'#ff6a6a';g.stroke();g.font='bold 12px sans-serif';g.fillStyle=ok?'#7cff9a':'#ff9a9a';g.textAlign='left';g.fillText(z[1]+(ok?'  ✓ NET':'  ✗ FLU'),x0+10,py+18);g.restore();
+  blurText('FİZİK 7A',x0+170,py+66,40,Math.min(13,Math.abs(cc.e)*3.2),'#eaf6f8');blurText('Arıza Fizik · yazı okuma testi',x0+170,py+104,13,Math.min(9,Math.abs(cc.e)*2.4),'#9fc2cb')});
+ reg('p0',16,py,356,py+ph,'gözlüksüz görüntü','Gözlük takmadan yazının nasıl göründüğü.','#ff9a9a');reg('p1',364,py,704,py+ph,'gözlüklü görüntü','Gözlük takınca yazının nasıl göründüğü.','#9ff5e6');
+ // --- C bölümü: net görme aralığı cetveli
+ var ry=388;g.save();g.fillStyle='rgba(8,24,34,.9)';rr(8,ry-14,704,118,12);g.fill();g.font='bold 11px sans-serif';g.fillStyle='#9fc2cb';g.textAlign='left';g.fillText('NET GÖRME ARALIĞI (nesne uzaklığı, ölçek logaritmik)',16,ry+2);
+ var ticks=[[10,'10 cm'],[25,'25'],[50,'50'],[100,'1 m'],[200,'2'],[500,'5 m'],[1000,'10 m']];g.textAlign='center';ticks.forEach(function(t){var X=dPos(t[0]);g.fillStyle='#7fa';g.fillRect(X,ry+22,1,60);g.fillStyle='#9fc2cb';g.fillText(t[1],X,ry+96)});g.fillText('∞',690,ry+96);
+ function bar(c,y,col,lab){if(c.dmin===null){g.fillStyle='rgba(255,100,100,.35)';rr(40,y,660,16,8);g.fill();g.fillStyle='#fff';g.textAlign='left';g.fillText(lab+': hiçbir uzaklıkta net göremez',46,y+12);return}
+  var a=dPos(c.dmin),b=dPos(c.dmax);g.fillStyle='rgba(255,255,255,.08)';rr(40,y,660,16,8);g.fill();var gr2=g.createLinearGradient(a,0,b,0);gr2.addColorStop(0,col[0]);gr2.addColorStop(1,col[1]);g.fillStyle=gr2;rr(a,y,Math.max(8,b-a),16,8);g.fill();g.fillStyle='#fff';g.textAlign='left';g.fillText(lab+': '+fmD(c.dmin)+' → '+(c.dmax===Infinity?'sonsuz':fmD(c.dmax)),Math.min(a+8,430),y+12)}
+ bar(c0,ry+26,['#ff9a5a','#ffd24a'],'Gözlüksüz');bar(c1,ry+50,['#27d3be','#6ea8ff'],'Gözlükle');
+ var mx=dPos(dcm);g.fillStyle='#fff';g.beginPath();g.moveTo(mx,ry+20);g.lineTo(mx-7,ry+8);g.lineTo(mx+7,ry+8);g.closePath();g.fill();g.fillStyle='#ffe28a';g.fillText('nesne',mx,ry+4);g.restore();
+ hnd('d',0,0,function(){},'');HND.pop();HND.push({k:'d3',x:wx(mx),y:wy(ry+8),f:function(x){var X=sx(x);setV(2,clampK(Math.log(clampK(10*Math.pow(100,(X-40)/620),10,1000)/10)/Math.log(100)*100,0,100))},gl:'↔'});
+ neonT(c1.st==='net'?(c0.st==='net'?'Zaten net görüyorsun':'Gözlükle NET görüyorsun!'):(c0.st==='net'?'Gözlük bu uzaklıkta SENİ BOZUYOR':'Bu numarayla da net değil'));
+ RS={m:3,N:N,P:P,A:A,d:dcm,c0:c0,c1:c1};
+ IP.role='Kendi numaranı gir: gözlüksüz ve gözlükle yazıyı karşılaştır. Cetvelde mavi çubuk, gözlükle net gördüğün uzaklıkları gösterir.'}
+var ARZ=new Image();ARZ.src='data:image/webp;base64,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';
+function lensGlyph2(X,s,hh){var yE=122;g.save();g.beginPath();var w=6;if(s>0){g.moveTo(X,yE-hh);g.quadraticCurveTo(X+w*2.4,yE,X,yE+hh);g.quadraticCurveTo(X-w*2.4,yE,X,yE-hh)}else{g.moveTo(X-w,yE-hh);g.lineTo(X+w,yE-hh);g.quadraticCurveTo(X+1,yE,X+w,yE+hh);g.lineTo(X-w,yE+hh);g.quadraticCurveTo(X-1,yE,X-w,yE-hh)}g.fillStyle='rgba(150,230,215,.25)';g.fill();g.strokeStyle='#9ff5e6';g.lineWidth=2.4;g.stroke();g.restore()}
+function dotW2(X,Y,r,col){g.save();g.fillStyle=col;g.beginPath();g.arc(X,Y,r,0,7);g.fill();g.restore()}
+
+// ===== DENEY 4: görüntü türleri (özel ışınlar) =====
+function zoneOf(u,f,conv){if(!conv)return{k:'d',t:'Iraksak mercek: görüntü her zaman SANAL, DÜZ, KÜÇÜK (mercekle odak arasında)'};var e=.06*f;
+ if(Math.abs(u-2*f)<e)return{k:'2F',t:'Cisim 2F’de → görüntü 2F’de, GERÇEK, TERS, EŞİT boyda'};if(Math.abs(u-f)<e)return{k:'F',t:'Cisim F’de → ışınlar paralel çıkar, görüntü SONSUZDA (oluşmaz)'};
+ if(u>2*f)return{k:'a',t:'Cisim 2F ötesinde → görüntü F–2F arasında, GERÇEK, TERS, KÜÇÜK'};if(u>f)return{k:'b',t:'Cisim F–2F arasında → görüntü 2F ötesinde, GERÇEK, TERS, BÜYÜK'};return{k:'c',t:'Cisim F’den içerde → görüntü cisim tarafında, SANAL, DÜZ, BÜYÜK (büyüteç)'}}
+function sE4(){var conv=Math.round(V(0))===0,f=V(1),u=V(2),ho=V(3),F=conv?f:-f,xo=-u;
+ var el=[{t:'L',x:0,f:F,h:5.6}];
+ // bölge şeridi
+ var yb=-5.55;if(conv){var bands=[[-9.8,-2*f,'rgba(255,120,120,.18)','2F ötesi'],[-2*f,-f,'rgba(255,200,80,.2)','F – 2F'],[-f,0,'rgba(120,255,160,.2)','F içi']];bands.forEach(function(b){g.fillStyle=b[2];g.fillRect(sx(b[0]),sy(-5.2),sx(b[1])-sx(b[0]),sy(-6.1)-sy(-5.2));g.fillStyle='#cfe';g.font='11px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(b[3],(sx(b[0])+sx(b[1]))/2,sy(-5.65))})}
+ var inf=drawSys(el,xo,ho,{f2:conv});
+ hnd('obj',xo,ho,function(x){setV(2,clampK(-x,.4,9))},'↔');
+ var z=zoneOf(u,f,conv);var near=conv&&Math.abs(u-f)<.07*f;
+ if(near){neonT('Cisim odakta: ışınlar paralel çıkar → görüntü sonsuzda')}else neonT(z.t.length>62?z.t.slice(0,60)+'…':z.t);
+ RS={m:4,conv:conv,f:f,u:u,z:z,inf:inf,ho:ho,near:near};
+ IP.role='Cismi ↔ ile sürükle: üç özel ışın nerede kesişiyorsa görüntü orada. Işınlara dokun, hangisi olduğunu öğren.'}
+// ===== DENEY 5: herhangi bir ışın =====
+function sE5(){var conv=Math.round(V(0))===0,f=V(1),F=conv?f:-f,two=Math.round(V(2)),aux=Math.round(V(3));
+ if(!IP.s){IP.s={x:-6,y:1.7};IP.h1=1.9;IP.h2=-1.1}
+ axis();lensGlyph(0,F,5.6);dotW(F,0,3.6,'#fff');dotW(-F,0,3.6,'#fff');labW('F',F,0,'#fff',0,16);labW('F′',-F,0,'#fff',0,16);
+ if(aux){lnW(F,-5.6,F,5.6,'rgba(255,255,255,.35)',1.4,[4,5]);labW('odak düzlemi',F,5.2,'#cde',0,0)}
+ var S=IP.s,hs=[IP.h1];if(two)hs.push(IP.h2);var cols=[COLA,COLC],resR=[];
+ dotW(S.x,S.y,6,'#ff8e5a','#7a3a00');labW('nokta kaynak',S.x,S.y,'#ffb089',0,-16);
+ hs.forEach(function(hy,i){var col=cols[i],k=(hy-S.y)/(0-S.x),kp=k-hy/F;
+  lnW(S.x,S.y,0,hy,col,2.6);lnW(S.x,S.y,0,hy,col,7,null,.15);
+  lnW(0,hy,9.8,hy+kp*9.8,col,2.6);lnW(0,hy,9.8,hy+kp*9.8,col,7,null,.15);
+  if(!conv||kp*0>1){}
+  if(aux){var Qy=k*F;lnW(Math.min(0,F)-1.5,k*(Math.min(0,F)-1.5),Math.max(0,F)+.2,k*(Math.max(0,F)+.2),'#fff',1.4,[6,4],.75);dotW(F,Qy,4.6,col,'#fff');labW('Q'+(i+1),F,Qy,col,16,-6);
+   if(!conv||true){var xe=conv?F:F;lnW(0,hy,F,Qy,col,1.4,[4,4],.9)}}
+  reg('in'+i,S.x,S.y,S.x*.5,(S.y+hy)/2,(i+1)+'. gelen ışın','Merceğin '+fm(hy,1)+' yüksekliğindeki noktasına gelen ışın.',col);
+  reg('out'+i,0,hy,3,hy+kp*3,(i+1)+'. kırılan ışın','Q'+(i+1)+' noktasından (odak düzleminde) geçer: merceğin H noktasındaki çıkış doğrusu H–Q doğrusudur.',col);
+  resR.push({y:hy,k:kp,x:0})});
+ if(aux)reg('aux',-1,-1*((IP.h1-S.y)/(-S.x)),F,F*((IP.h1-S.y)/(-S.x)),'yardımcı ışın','Gelen ışına paralel, mercek merkezinden geçen ışın kırılmaz. Odak düzlemini Q noktasında keser; kırılan ışın da Q’dan geçer.','#fff');
+ hnd('src',S.x,S.y,function(x,y){IP.s={x:clampK(x,-9,-.6),y:clampK(y,-4.5,4.5)}},'✥');
+ hnd('h1',0,IP.h1,function(x,y){IP.h1=clampK(y,-4.8,4.8)},'↕');if(two)hnd('h2',0,IP.h2,function(x,y){IP.h2=clampK(y,-4.8,4.8)},'↕');
+ var im=null;if(two){var a={x:0,y:IP.h1,dydx:resR[0].k},b={x:0,y:IP.h2,dydx:resR[1].k};im=inter(a,b);
+  if(im&&Math.abs(im.x)<9.6&&Math.abs(im.y)<6.1){var real=im.x>0;if(!real){lnW(0,IP.h1,im.x,im.y,COLA,1.6,[5,5],.8);lnW(0,IP.h2,im.x,im.y,COLC,1.6,[5,5],.8)}dotW(im.x,im.y,7,real?'#7cff9a':'#c9a7ff','#fff');labW(real?'görüntü (gerçek)':'görüntü (sanal)',im.x,im.y,real?'#7cff9a':'#c9a7ff',0,-16);reg('ni',im.x,im.y,im.x,im.y+.01,'görüntü noktası','İki ışının (ya da uzantılarının) kesiştiği nokta kaynağın görüntüsüdür.','#7cff9a')}}
+ neonT(two?'İki ışının kesiştiği yer = kaynağın görüntüsü':'Kırılan ışın: H ile Q noktasından geçer');
+ RS={m:5,conv:conv,f:f,F:F,k:(IP.h1-S.y)/(-S.x),hy:IP.h1,two:two,im:im,S:S};
+ IP.role='Kaynağı ✥, merceğe geliş noktasını ↕ ile oynat. Gelen ışına paralel bir yardımcı ışın çiz; odak düzlemini kestiği Q noktasından geçen çizgi kırılan ışındır.'}
+// ===== DENEY 6: renkler (renk sapması) =====
+var C7=[{ad:'Kırmızı',l:700,c:'#ff3030'},{ad:'Turuncu',l:620,c:'#ff8c1a'},{ad:'Sarı',l:580,c:'#ffe41a'},{ad:'Yeşil',l:530,c:'#33ff55'},{ad:'Mavi',l:470,c:'#2fa8ff'},{ad:'Lacivert',l:445,c:'#4a55ff'},{ad:'Mor',l:410,c:'#c040ff'}];
+var V1C=60,V2C=36;
+function cOf(l){return(587-l)/170}
+function PofL(type,Pd,l,b){var c=cOf(l);function one(P,V,K){return P*(1+b*(c/V+K*c*c/V))}
+ if(type===0||type===2)return one(Pd,V1C,.06);if(type===1)return one(Pd,V2C,.10);return one(Pd*V1C/(V1C-V2C),V1C,.06)+one(-Pd*V2C/(V1C-V2C),V2C,.10)}
+function sE6(){var type=Math.round(V(0)),b=V(1),sel=Math.round(V(2)),fd=V(3);if(IP.scrx===undefined)IP.scrx=4.4;
+ var Pd=(type===2?-1:1)/fd,ys=1.9,ft=[];
+ axis();lensGlyph(0,type===2?-1:1,2.4);
+ if(type===3){lensGlyph(.35,-1,2.4,.7,'#c9b8ff')}
+ [ys,-ys].forEach(function(y){lnW(-9.8,y,0,y,'#fff',2.4);lnW(-9.8,y,0,y,'#fff',7,null,.12)});
+ g.save();g.globalCompositeOperation='lighter';
+ C7.forEach(function(c,i){if(sel!==0&&sel!==i+1)return;var P=PofL(type,Pd,c.l,b),f=1/P;ft.push({c:c,f:f,P:P});
+  [ys,-ys].forEach(function(y,jj){var k=-y*P,x1=9.8,y1=y+k*x1;lnW(0,y,x1,y1,c.c,2.2);if(P<0)lnW(0,y,-4*0,y,c.c,0)})});
+ g.restore();
+ // sanal uzantı (ıraksak)
+ if(type===2){ft.forEach(function(q){lnW(0,ys,q.f,0,q.c.c,1.2,[4,5],.7)})}
+ ft.forEach(function(q,i){if(q.f>0&&q.f<9.6){dotW(q.f,0,4.4,q.c.c,'#fff')}else if(q.f<0&&q.f>-9.6){dotW(q.f,0,3.6,q.c.c,'#fff')}});
+ var fr=ft[0],fm_=ft[ft.length-1];
+ if(fr&&fm_&&ft.length>1){labW('F kırmızı',fr.f,0,'#ff8080',0,22);labW('F mor',fm_.f,0,'#d79bff',0,40)}
+ var scx=IP.scrx;lnW(scx,-3,scx,3,'rgba(255,255,255,.7)',3);labW('perde',scx,3,'#ddd',0,-14);hnd('scr',scx,-3,function(x){IP.scrx=clampK(x,.8,9)},'↔');
+ // halka paneli
+ g.save();g.fillStyle='rgba(6,16,26,.88)';rr(560,14,148,148,12);g.fill();g.strokeStyle='rgba(255,255,255,.2)';g.stroke();g.fillStyle='#9fc2cb';g.font='bold 11px sans-serif';g.textAlign='center';g.fillText('perdedeki ışık lekesi',634,30);
+ var rings=[];ft.forEach(function(q){var yv=ys+(-ys*q.P)*scx;rings.push({r:Math.abs(yv),c:q.c.c})});rings.sort(function(a,b){return b.r-a.r});
+ var sc=34/Math.max(.35,rings.length?rings[0].r:1);sc=Math.min(sc,60);rings.forEach(function(q){g.beginPath();g.arc(634,98,Math.max(2,Math.min(52,q.r*sc)),0,7);g.fillStyle=q.c;g.globalAlpha=.88;g.fill();g.globalAlpha=1});g.restore();
+ var spread=ft.length>1?Math.abs(fr.f-fm_.f)/b:0;
+ neonT(type===3?'Akromat çift: renkler yaklaşık aynı noktada toplanır':(type===2?'Iraksak mercek: mor daha çok dağılır':'Yakınsak mercek: mor kırmızıdan önce toplanır'));
+ RS={m:6,type:type,b:b,fr:fr,fm_:fm_,spread:spread,scx:scx,n:ft.length,fd:fd};
+ IP.role='Beyaz ışık mercekte renklere ayrılır: mor daha çok kırıldığı için daha kısa odak verir. Farkı büyüttük; ×1 yaparsan gerçeğini görürsün.'}
+// ===== DENEY 7: uygulamalar =====
+var DEVS=[
+ {ad:'Büyüteç',s:[['Odak uzaklığı f',1.5,4,.1,2.5,' birim',1],['Cisim – mercek uzaklığı',.4,5.5,.1,1.6,' birim',1]]},
+ {ad:'Fotoğraf makinesi',s:[['Odak uzaklığı f',1.2,2.6,.1,1.8,' birim',1],['Cismin uzaklığı',3,9,.1,6,' birim',1],['Netleme (sensörü kaydır)',-.8,.8,.05,0,' birim',2]]},
+ {ad:'Projeksiyon (slayt)',s:[['Odak uzaklığı f',1,2.5,.1,1.6,' birim',1],['Slayt – mercek uzaklığı',1.1,4,.05,2.1,' birim',2]]},
+ {ad:'Teleskop (Kepler)',s:[['Objektif f₁',3,6,.1,5,' birim',1],['Göz merceği f₂',.8,2,.1,1.2,' birim',1],['Mercekler arası hata',-.8,.8,.05,0,' birim',2]]},
+ {ad:'Mikroskop',s:[['Objektif f₁',.7,1.4,.05,1,' birim',2],['Göz merceği f₂',1.6,3,.1,2.2,' birim',1],['Cisim – objektif uzaklığı',1.05,2,.05,1.2,' birim',2]]}];
+var DEVNAMES=DEVS.map(function(d){return d.ad});
+function devApply(dv){dv=Math.max(0,Math.min(DEVS.length-1,Math.round(dv)));IP.dev=dv;CFG[7].s=[['Aygıt',0,DEVS.length-1,1,dv,'',0,DEVNAMES]].concat(DEVS[dv].s);S.vals=CFG[7].s.map(function(d){return d[4]});buildSliders()}
+function arizaLook(xw,yw,h){if(!(ARZ.complete&&ARZ.naturalWidth))return;var w=h*314/578,xf=w*188/314,top=sy(yw)-h*60/578,Xr=sx(xw)+xf;g.save();g.translate(Xr,0);g.scale(-1,1);g.drawImage(ARZ,0,top,w,h);g.restore()}
+function eyeIcon(x,y,col){var X=sx(x),Y=sy(y);g.save();g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.ellipse(X,Y,17,12,0,0,7);g.fill();g.fillStyle='#4aa3ff';g.beginPath();g.arc(X-4,Y,7,0,7);g.fill();g.fillStyle='#000';g.beginPath();g.arc(X-4,Y,3.4,0,7);g.fill();g.restore();tag('göz',X,Y-24,col||'#cde')}
+function sE7(){var dv=IP.dev===undefined?0:IP.dev;if(CFG[7].s.length<2||CFG[7].s[0][4]!==dv)devApply(dv);var d=Math.round(V(0));var info;
+ if(d===0){var f=V(1),u=V(2),el=[{t:'L',x:0,f:f}];info=drawSys(el,-u,1,{f2:false});arizaLook(7.1,0,215);
+  neonT(u<f?'BÜYÜTEÇ: cisim F içinde → sanal, düz, büyük görüntü':'Cisim F ötesinde: büyüteç olarak çalışmaz (gerçek, ters görüntü)');RS={m:7,d:0,f:f,u:u,inf:info};IP.role='Cismi odak içine getir (u < f): sanal, düz, büyük görüntü gözün gördüğü şeydir.'}
+ else if(d===1){var f=V(1),u=V(2),dl=V(3),el=[{t:'L',x:0,f:f}];info=drawSys(el,-u,1.2,{f2:false});
+  var v=u*f/(u-f),sxp=v+dl;lnW(sxp,-1.9,sxp,1.9,'#fff',4);labW('sensör',sxp,-1.9,'#fff',0,16);hnd('sen',sxp,1.9,function(x){setV(3,clampK(x-v,-.8,.8))},'↔');
+  var sp=0;if(info.res){var ys=[];info.res.forEach(function(r){if(!r.blocked)ys.push(r.fin.y+r.fin.dydx*(sxp-r.fin.x))});if(ys.length>1)sp=Math.max.apply(null,ys)-Math.min.apply(null,ys)}
+  var ok=Math.abs(dl)<.07;neonT(ok?'NET: sensör görüntü düzleminde → keskin fotoğraf':'FLU: sensör görüntü düzleminde değil → bulanık');
+  RS={m:7,d:1,f:f,u:u,v:v,dl:dl,inf:info,ok:ok};IP.role='Fotoğraf makinesi: cisim 2F ötesinde → sensörde gerçek, ters, küçük görüntü. Netlemek = sensörü görüntünün olduğu yere getirmek.'}
+ else if(d===2){var f=V(1),u=V(2),el=[{t:'L',x:0,f:f}];info=drawSys(el,-u,1,{f2:false});
+  if(info.real&&info.x<9.4){lnW(info.x,-3,info.x,3,'rgba(255,255,255,.55)',4);labW('perde',info.x,3,'#ddd',0,-12)}
+  neonT(u>f?(u<2*f?'PROJEKSİYON: F–2F arası → gerçek, ters, BÜYÜK görüntü':'Cisim 2F ötesinde: küçük görüntü (projeksiyon istemez)'):'Slayt F içinde: görüntü perdeye düşmez');
+  RS={m:7,d:2,f:f,u:u,inf:info};IP.role='Projeksiyon: slayt F ile 2F arasına konur. Perdede büyük ama ters görüntü olur, bu yüzden slayt ters takılır.'}
+ else if(d===3){var f1=V(1),f2=V(2),dd=V(3),x1=-4.8,x2=x1+f1+f2+dd;var els=[{t:'L',x:x1,f:f1,h:5.6},{t:'L',x:x2,f:f2,h:3.4}];axis();els.forEach(function(e){elGlyph(e)});
+  var th=.1,out=null,cols=['rgba(150,170,255,.7)','#ffd24a'];
+  [0,-th].forEach(function(sl,j){[-1.4,0,1.4].forEach(function(y0){var r=chain(els,x1-4.2,y0-sl*4.2,sl,1);
+    for(var i=0;i<r.pts.length-1;i++){var a=r.pts[i],b=r.pts[i+1];lnW(a[0],a[1],b[0],b[1],cols[j],j?2.4:1.8,null,j?1:.8)}
+    if(j===1&&y0===0)out=r})});
+  lnW(x1+f1,-3.4,x1+f1,3.4,'rgba(255,255,255,.3)',1.4,[4,5]);labW('ara görüntü düzlemi',x1+f1,-3.4,'#cde',0,14);arrowW(x1+f1,0,th*f1,'#7cff9a',3);
+  var Mg=out?out.fin.dydx/(-th):0;neonT('TELESKOP: açısal büyütme ≈ f₁ / f₂ = '+fm(f1/f2,1)+(Math.abs(dd)>.07?'  (mercekler arası bozuk: ışınlar paralel çıkmıyor)':''));
+  RS={m:7,d:3,f1:f1,f2:f2,dd:dd,Mg:Mg,out:out};IP.role='Teleskop: uzak yıldızdan paralel gelen ışınlar objektifle ara görüntü verir; göz merceği bunu paralele çevirir. Açısal büyütme f₁/f₂.'}
+ else{var f1=V(1),f2=V(2),u1=V(3),x1=-4.5,x2=3.5,els=[{t:'L',x:x1,f:f1,h:3},{t:'L',x:x2,f:f2,h:3.6}];info=drawSys(els,x1-u1,.35,{f2:false,noF:true});
+  var v1=u1*f1/(u1-f1),M1=-v1/u1;var u2=x2-(x1+v1),virt=u2<f2;var M2=virt?f2/(f2-u2):-u2*f2/(u2-f2)/u2;
+  neonT(u2<f2?'MİKROSKOP: ara görüntü göz merceği odağı içinde → büyük, sanal son görüntü':'Ara görüntü göz merceği odağının dışında');
+  RS={m:7,d:4,f1:f1,f2:f2,u1:u1,v1:v1,M1:M1,u2:u2,virt:virt,M2:M2,inf:info};IP.role='Mikroskop: objektif cismin gerçek, büyük ara görüntüsünü verir; göz merceği büyüteç gibi onu bir daha büyütür. Toplam büyütme: M₁ · M₂.'}
+ }
+// ===== DENEY 8: mercek + ayna =====
+function mirrorSpec(i,f){return i===0?{f:Infinity}:(i===1?{f:f}:{f:-f})}
+function sE8(){var arr=Math.round(V(0)),mt=Math.round(V(1)),fl=V(2)*(Math.round(V(3))?-1:1),fmr=V(4),D=V(5),u=V(6),lx,mx,xo;
+ if(arr===0){lx=-3;mx=lx+D;xo=lx-u}else{mx=3;lx=mx-D;xo=lx+Math.min(u,D-.5)}
+ var ms=mirrorSpec(mt,fmr),els=[{t:'L',x:lx,f:fl,h:5.6},{t:'M',x:mx,f:ms.f,h:5.6}];
+ var info=drawSys(els,xo,1,{f2:false});
+ hnd('obj',xo,1,function(x){var v=arr===0?lx-x:x-lx;setV(6,clampK(v,1,6))},'↔');
+ labW('mercek',lx,5.5,'#9ff5e6',0,-4);labW(['düzlem ayna','çukur ayna','tümsek ayna'][mt],mx,5.5,'#ffe9a0',0,-4);
+ var txt=info.x!==undefined?(Math.abs(info.x)<9.6?'Son görüntü: '+imgWords(info,1):'Son görüntü ekranın dışında ('+imgWords(info,1)+')'):'Görüntü yok / ışınlar paralel';
+ neonT(txt);RS={m:8,arr:arr,mt:mt,fl:fl,fmr:fmr,D:D,u:u,inf:info,lx:lx,mx:mx,xo:xo};
+ IP.role='Işık mercekten geçip aynadan dönünce mercekten bir daha geçer. Önce mercekle, sonra aynayla, sonra yine mercekle görüntü ara.'}
+// ===== DENEY 9: serbest laboratuvar =====
+var ETN=['Yok','Yakınsak mercek','Iraksak mercek','Düzlem ayna','Çukur ayna','Tümsek ayna'];
+function etSpec(i,f,x){if(i===0)return null;if(i===1)return{t:'L',x:x,f:f,h:5.6};if(i===2)return{t:'L',x:x,f:-f,h:5.6};if(i===3)return{t:'M',x:x,f:Infinity,h:5.6};if(i===4)return{t:'M',x:x,f:f,h:5.6};return{t:'M',x:x,f:-f,h:5.6}}
+function sE9(){var t1=Math.round(V(0)),f1=V(1),t2=Math.round(V(2)),f2=V(3),d2=V(4),t3=Math.round(V(5)),f3=V(6),d3=V(7),u=V(8);var x1=-3,x2=x1+d2,x3=Math.min(9,x2+d3);
+ var els=[etSpec(t1===0?1:t1,f1,x1),etSpec(t2,f2,x2),etSpec(t3,f3,x3)].filter(function(e){return e});
+ var xo=x1-u,info=drawSys(els,xo,1,{f2:false});
+ hnd('obj',xo,1,function(x){setV(8,clampK(x1-x,1,7))},'↔');
+ var txt=info.x!==undefined?(Math.abs(info.x)<9.6?'Son görüntü: '+imgWords(info,1):'Son görüntü ekranın dışında'):'Görüntü yok (ışınlar paralel)';neonT(txt);
+ RS={m:9,els:els,inf:info,xo:xo};IP.role='İstediğin sıraya mercek ve ayna dizip ışının yolunu izle. Her ışına dokun, ne olduğunu öğren.'}
+var SCN=[sE0,sE1,sE2,sE3,sE4,sE5,sE6,sE7,sE8,sE9,sE10];
+
+// ===== DENEY 10: kamerayla gözlük numaramı bul =====
+var C10={v:null,st:null,on:false,w:false,err:'',fb:null,buf:null,buf2:null};
+function c10mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function c10fb(){if(C10.fb)return;var c=C10.fb=c10mk(480,360),x=c.getContext('2d');x.fillStyle='#f4f1e8';x.fillRect(0,0,480,360);x.fillStyle='#14202a';x.textAlign='center';x.textBaseline='middle';
+ x.font='bold 60px sans-serif';x.fillText('FİZİK',240,50);x.font='bold 34px sans-serif';x.fillText('E F P T O Z',240,118);x.font='bold 24px sans-serif';x.fillText('L P E D   T E C F D',240,166);x.font='bold 17px sans-serif';x.fillText('PEC FD  EDFCZP  FELOPZD  DEFPOTEC',240,204);x.font='13px sans-serif';x.fillText('Işık bir merceğin içinden geçerken kırılır ve yön değiştirir.',240,240);x.font='10px sans-serif';x.fillText('Gözlük camı ışınları retinaya doğru toplar ya da dağıtır; böylece flu yazı netleşir.',240,266);x.font='bold 15px sans-serif';x.fillStyle='#b4232a';x.fillText('Arıza Fizik',240,318)}
+function c10stop(){if(C10.st){C10.st.getTracks().forEach(function(t){t.stop()});C10.st=null}C10.on=false}
+function c10start(face){c10stop();C10.err='';if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){C10.err='Bu tarayıcıda kamera yok';return}
+ C10.w=true;navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){C10.w=false;if(mode!==10){st.getTracks().forEach(function(t){t.stop()});return}C10.st=st;if(!C10.v){C10.v=document.createElement('video');C10.v.setAttribute('playsinline','');C10.v.muted=true;C10.v.style.cssText='position:fixed;left:-9999px;width:2px;height:2px';document.body.appendChild(C10.v)}C10.v.srcObject=st;var p=C10.v.play();if(p&&p.catch)p.catch(function(){});C10.on=true;C10.face=face}).catch(function(){C10.w=false;C10.on=false;C10.err='Kamera izni verilmedi'})}
+function c10src(){c10fb();if(C10.on&&C10.v&&C10.v.readyState>=2&&C10.v.videoWidth)return{el:C10.v,w:C10.v.videoWidth,h:C10.v.videoHeight,live:true};return{el:C10.fb,w:480,h:360,live:false}}
+function c10blur(s,x,y,w,h,e){g.save();g.beginPath();rr(x,y,w,h,12);g.clip();g.fillStyle='#0b141c';g.fillRect(x,y,w,h);
+ var sc=Math.max(w/s.w,h/s.h),dw=s.w*sc,dh=s.h*sc,el=s.el,b=Math.abs(e);
+ if(b>.12){var f=1/(1+b*3.2),bw=Math.max(6,Math.round(w*f)),bh=Math.max(5,Math.round(h*f));if(!C10.buf)C10.buf=c10mk(8,8);if(!C10.buf2)C10.buf2=c10mk(8,8);
+  C10.buf.width=bw;C10.buf.height=bh;var c=C10.buf.getContext('2d');c.imageSmoothingEnabled=true;try{c.drawImage(s.el,(s.w-w/sc)/2,(s.h-h/sc)/2,w/sc,h/sc,0,0,bw,bh)}catch(er){}
+  var bw2=Math.max(4,Math.round(bw*.6)),bh2=Math.max(4,Math.round(bh*.6));C10.buf2.width=bw2;C10.buf2.height=bh2;C10.buf2.getContext('2d').drawImage(C10.buf,0,0,bw2,bh2);
+  g.imageSmoothingEnabled=true;g.drawImage(C10.buf2,x,y,w,h);g.globalAlpha=.55;g.drawImage(C10.buf,x,y,w,h)}
+ else{try{g.drawImage(s.el,(s.w-w/sc)/2,(s.h-h/sc)/2,w/sc,h/sc,x,y,w,h)}catch(er){}}
+ g.restore()}
+function c10bar(y,ec,dcm,lab,col){g.save();g.fillStyle='rgba(255,255,255,.08)';rr(40,y-6,650,10,5);g.fill();
+ if(ec.dmin!==null&&ec.dmax!==null){var a=dPos(ec.dmin),b=ec.dmax===Infinity?690:dPos(ec.dmax);g.fillStyle=col;g.globalAlpha=.75;rr(a,y-6,Math.max(6,b-a),12,6);g.fill();g.globalAlpha=1}
+ var m=dPos(dcm);g.fillStyle='#ffd24a';g.beginPath();g.moveTo(m,y-9);g.lineTo(m-6,y-19);g.lineTo(m+6,y-19);g.closePath();g.fill();
+ g.font='bold 11px sans-serif';g.fillStyle='#cfe';g.textAlign='left';g.fillText(lab+': '+(ec.dmin===null?'hiçbir uzaklıkta net göremez':(fmD(ec.dmin)+' – '+(ec.dmax===Infinity?'sonsuz':fmD(ec.dmax))+' arası net')),40,y+22);g.restore()}
+function sE10(){var N=V(0),P=V(1),dcm=V(2),A=V(3),df=V(4);var c0=eyeCalc(N,0,A,dcm),c1=eyeCalc(N,P,A,dcm),s=c10src();
+ g.fillStyle='rgba(255,255,255,.05)';rr(6,6,708,490,14);g.fill();
+ var pw=346,ph=250,y0=46;
+ c10blur(s,10,y0,pw,ph,c0.e);c10blur(s,364,y0,pw,ph,c1.e);
+ [[10,c0,'GÖZLÜKSÜZ'],[364,c1,'GÖZLÜKLE '+glassTxt(P)]].forEach(function(z){var ok=z[1].st==='net';g.save();g.lineWidth=3;g.strokeStyle=ok?'#7cff9a':'#ff8080';rr(z[0],y0,pw,ph,12);g.stroke();g.restore();
+  tag(z[2],z[0]+pw/2,y0+ph-16,'#ffe28a');tag(ok?'NET ✓':'FLU ✗',z[0]+pw/2,y0+16,ok?'#7cff9a':'#ff9a9a')});
+ if(!s.live){tag(C10.err||(C10.w?'Kamera izni bekleniyor…':'👆 Dokun: kamerayı aç, okuyamadığın yazıya tut'),360,y0+ph/2,'#ffe28a')}
+ c10bar(334,c0,dcm,'Gözlüksüz',  '#7cff9a');c10bar(380,c1,dcm,'Gözlükle '+glassTxt(P),'#6fe3ff');
+ g.save();g.font='10px sans-serif';g.fillStyle='#7f98a8';g.textAlign='center';[10,30,100,300,1000].forEach(function(d){g.fillText(fmD(d),dPos(d),420)});g.restore();
+ var best=null;if(c0.st!=='net'){var q=c0.q,lo=q+N-A,hi=q+N;best=Math.abs(lo)<Math.abs(hi)?lo:hi;if(lo<=0&&hi>=0)best=0;best=Math.round(best*4)/4}
+ var ef=-100/df;
+ g.save();g.fillStyle='rgba(6,16,26,.9)';rr(14,436,692,52,10);g.fill();g.strokeStyle='rgba(255,226,138,.5)';g.stroke();g.font='bold 13px sans-serif';g.textAlign='center';g.fillStyle='#ffe28a';
+ g.fillText(best===null?'Bu mesafede gözlüksüz de net görüyorsun (aralığın içindesin).':('Bu mesafede net görmek için gözlük ≈ '+glassTxt(best)+'  (±0,25)'),360,456);
+ g.font='12px sans-serif';g.fillStyle='#cfe';g.fillText('Yazıyı gözlüksüz en uzak '+fmD(df)+'de okuyorsan miyop numaran ≈ '+glassTxt(ef)+' (N = −100 / d)',360,476);g.restore();
+ neonT(c1.st==='net'?'Gözlükle yazı NET: numara uygun':'Gözlük numarasını değiştir: yazıyı netleştir');
+ try{$('ex').textContent=C10.on?'🔄 Ön / arka kamera':(C10.w?'⏳ Kamera açılıyor…':'📷 Kamerayı aç')}catch(e){}
+ RS={m:10,N:N,P:P,d:dcm,c0:c0,c1:c1,best:best,ef:ef,live:s.live};
+ IP.role='Okuyamadığın bir yazıya (ya da kitaba) kamerayı tut. Gözlük numarasını değiştir: yazı ne zaman netleşiyorsa o numara gözüne uygundur. Bu bir tahmindir, doktor muayenesinin yerini tutmaz.'}
+(function(){cv.addEventListener('pointerup',function(){if(mode===10&&!C10.on&&!C10.w)c10start('environment')});document.addEventListener('visibilitychange',function(){if(document.hidden)c10stop()})})();
+
+// ===== ayarlar / metinler =====
+var PRE0=[[.22,.22],[-.22,-.22],[0,.26],[0,-.26],[.28,-.12],[-.28,.12],[.2,-.2]];
+var PRE1=[[1.5,0,0],[1.5,1,0],[1.5,4,0],[1,1,0],[1.6,1,1],[1.33,1,0]];
+var PRE8=[[0,0,2,0,2.5,2,6],[0,1,2,0,2.5,4,5],[0,2,2,0,2.5,4,4],[1,0,2,0,2.5,4,2],[0,0,2.5,1,2.5,3,3]];
+var PRE9=[[1,2,3,2.5,2,0,2.5,2.5,6],[1,2,1,2,4,0,2.5,2.5,3],[1,2,4,2.5,4,0,2.5,2.5,5],[1,2,1,3,5,0,2.5,2.5,5],[2,2.5,1,3,3,3,2.5,3,5]];
+var DFN=function(s){return fmD(dFromS(s))};
+var CFG=[
+ {n:'Yap',s:[['Sol yüz: çukur ◄ düz ► tümsek',-.28,.28,.02,.2,'',2],['Sağ yüz: çukur ◄ düz ► tümsek',-.28,.28,.02,.2,'',2],['Mercek maddesi (n)',1.3,2,.05,1.5,'',2],['Orta kalınlık',.3,1.6,.1,.6,' birim',1],['Işın sayısı',3,13,2,7,'',0],['Demet genişliği',.4,2,.1,1.5,' birim',1]],ex:'🔨 Sıradaki hazır mercek'},
+ {n:'Ortam',s:[['Mercek maddesi n',1,2,.05,1.5,'',2],['Ortam',0,4,1,0,'',0,MN.map(function(m){return m[0]+' (n='+fm(m[1],2)+')'})],['Şekil',0,3,1,0,'',0,SHP.map(function(s){return s[2]})],['Işın sayısı',3,13,2,7,'',0]],ex:'💧 Sıradaki ortam denemesi'},
+ {n:'Kes',s:[['Odak uzaklığı f',1.5,5,.5,3,' birim',1],['Cisim uzaklığı u',1.2,9,.1,6,' birim',1],['Mercek parçası',0,4,1,1,'',0,CVN],['Kapatılan oran',0,.9,.1,.5,'',1],['Kapat / Kes',0,1,1,0,'',0,['Kapat (ışık geçmez)','Kes (parça yok)']],['Perdeyi kaydır',-2,2,.1,0,' birim',1]],ex:'✂ Sıradaki durum'},
+ {n:'Göz',s:[['Göz numaran (− miyop, + hipermetrop)',-8,6,.25,-2.5,' dpt',2],['Gözlük numarası',-8,8,.25,0,' dpt',2],['Baktığın şeyin uzaklığı',0,100,1,60,'',0,null,DFN],['Gözün odak ayarı (uyum gücü)',1,10,.5,5,' dpt',1]],ex:'👓 Sıradaki gözlük durumu'},
+ {n:'Görüntü',s:[['Mercek türü',0,1,1,0,'',0,['Yakınsak (ince kenarlı)','Iraksak (kalın kenarlı)']],['Odak uzaklığı |f|',1.5,4.5,.5,3,' birim',1],['Cisim uzaklığı u',.4,9,.1,7,' birim',1],['Cisim boyu',.5,2,.1,1.2,' birim',1]],ex:'🔎 Sıradaki bölge'},
+ {n:'Işın',s:[['Mercek türü',0,1,1,0,'',0,['Yakınsak','Iraksak']],['Odak uzaklığı |f|',1.5,5,.5,3,' birim',1],['İkinci ışın (1 = ekle)',0,1,1,0,'',0],['Yardımcı çizim (1 = açık)',0,1,1,1,'',0]],ex:'✏ İkinci ışını ekle / çıkar'},
+ {n:'Renk',s:[['Mercek',0,3,1,0,'',0,['Yakınsak (crown cam)','Yakınsak (flint cam)','Iraksak (crown cam)','Akromat çift (crown + flint)']],['Renk farkını büyüt',1,30,1,10,'×',0],['Gösterilen renk',0,7,1,0,'',0,['Hepsi','Kırmızı','Turuncu','Sarı','Yeşil','Mavi','Lacivert','Mor']],['Odak uzaklığı (sarı için)',2,6,.5,4,' birim',1]],ex:'🌈 Sıradaki mercek türü'},
+ {n:'Uygulama',s:[['Aygıt',0,4,1,0,'',0,DEVNAMES]].concat(DEVS[0].s),ex:'📷 Sıradaki aygıt'},
+ {n:'Karma',s:[['Düzen',0,1,1,0,'',0,['Cisim | Mercek | Ayna','Mercek | Cisim | Ayna']],['Ayna türü',0,2,1,0,'',0,['Düzlem','Çukur','Tümsek']],['Mercek |f|',1.5,4,.5,2,' birim',1],['Mercek türü',0,1,1,0,'',0,['Yakınsak','Iraksak']],['Ayna f',1.5,4,.5,2.5,' birim',1],['Mercek–ayna uzaklığı',1.5,8,.5,2,' birim',1],['Cisim uzaklığı',1,6,.5,6,' birim',1]],ex:'🪞 Sıradaki hazır düzen'},
+ {n:'Lab',s:[['1. eleman',1,5,1,1,'',0,ETN],['1. eleman f',1,5,.5,2,' birim',1],['2. eleman',0,5,1,3,'',0,ETN],['2. eleman f',1,5,.5,2.5,' birim',1],['1.→2. uzaklık',1,8,.5,2,' birim',1],['3. eleman',0,5,1,0,'',0,ETN],['3. eleman f',1,5,.5,2.5,' birim',1],['2.→3. uzaklık',1,6,.5,2.5,' birim',1],['Cisim uzaklığı',1,7,.5,6,' birim',1]],ex:'🎲 Sıradaki hazır düzen'},
+ {n:'Numara bul',s:[['Göz numaran (tahmin: − miyop, + hipermetrop)',-8,6,.25,-2.5,' dpt',2],['Gözlük numarası',-8,8,.25,0,' dpt',2],['Yazının gözünden uzaklığı',20,300,5,60,' cm',0],['Gözünün odak ayarı (uyum)',1,6,.5,2,' dpt',1],['Gözlüksüz yazıyı okuyabildiğim en uzak mesafe',20,500,5,40,' cm',0]],ex:'📷 Kamerayı aç'}];
+var mode=0,S={run:true,slow:1,t:0,vals:[]},IP={};
+function V(i){return S.vals[i]}
+var HND=[],DRAG=null,JD=false,SELF=null,FO=null,showF=true,REGS=[],RS={};
+function setV(i,v){var d=CFG[mode].s[i];v=Math.max(d[1],Math.min(d[2],Math.round(v/d[3])*d[3]));S.vals[i]=+v.toFixed(3)}
+function hnd(k,x,y,f,gl){HND.push({k:k,x:x,y:y,f:f,gl:gl})}
+function reg(k,x0,y0,x1,y1,name,desc,col){REGS.push({k:k,name:name,p:[sx(x0),sy(y0)],q:[sx(x1),sy(y1)],desc:desc,col:col})}
+function paintBg(){var c=bgc.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,SH);
+ var gr=c.createLinearGradient(0,0,0,SH);gr.addColorStop(0,'#0e1c27');gr.addColorStop(1,'#060f17');c.fillStyle=gr;c.fillRect(0,0,W,SH);
+ c.fillStyle='rgba(120,175,215,.17)';for(var x=-9;x<=9;x++)for(var y=-6;y<=6;y++){c.beginPath();c.arc(sx(x),sy(y),1.3,0,7);c.fill()}
+ var vg=c.createRadialGradient(360,250,140,360,250,440);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');c.fillStyle=vg;c.fillRect(0,0,W,SH)}
+var bgc=document.createElement('canvas');bgc.width=1440;bgc.height=Math.round(SH*2);
+var HINT=['🔨 Yüzleri ayarlarla ya da ↔ tutamaklarla şekillendir. Orta ve kenar kalınlığına bak: ışınlar toplanıyor mu, dağılıyor mu? Kuralı kendin bul.',
+ '💧 Mercek maddesi ile ortam n’sini karşılaştır. n_mercek > n_ortam ise tümsek mercek toplar; n_mercek < n_ortam ise aynı mercek DAĞITIR. Hava kabarcığını su içinde dene.',
+ '✂ Merceğin bir bölümünü kapat ya da kes. Görüntüyü izle: kaybolmaz, yalnız sönükleşir. Perdeyi kaydırarak bulanıklığı gör.',
+ '👓 Kendi göz numaranı gir (− miyop, + hipermetrop). Gözlük numarasını değiştir: alttaki mavi çubuk gözlükle net gördüğün uzaklıkları gösterir. Sağ üstteki panelde yazıyı gözlüksüz / gözlükle karşılaştır.',
+ '🔎 Cismi ↔ ile sürükle. Üç özel ışının kesiştiği yer görüntüdür. Cisim 2F, F ve F içinde olunca görüntü nasıl değişiyor, bak.',
+ '✏ Kaynağı ✥, merceğe geliş noktasını ↕ ile oynat. Yardımcı çizim açıkken Q noktasını gör: kırılan ışın H ve Q’dan geçer. İkinci ışınla görüntü noktasını bul.',
+ '🌈 Beyaz ışık mercekte renklere ayrılır: mor daha kısa odak verir. “Akromat çift”le renk sapmasının düzeltildiğini gör. Perdeyi ↔ ile kaydır, halkalara bak.',
+ '📷 Aygıtı seç: büyüteç, fotoğraf makinesi, projeksiyon, teleskop, mikroskop. Kaydırıcılarla ayarla; ışınları izle.',
+ '🪞 Işık mercekten geçer, aynadan döner, mercekten yine geçer. Ayna türünü ve uzaklığı değiştir; son görüntünün türünü bul.',
+ '🧪 En fazla üç elemanı (mercek ya da ayna) istediğin sırayla diz. Cismi ↔ ile oynat. Her ışına dokunarak ne olduğunu öğren.',
+ '📷 Kamerayı aç ve okuyamadığın yazıya tut. Gözlük numarasını (+ ya da −) değiştir: yazı hangi numarada netleşiyor? O numara gözüne yakındır.'];
+var INFO=[
+ ['<b>Mercek nasıl yapılır?</b> Camın iki yüzünü kürenin parçası gibi eğersen mercek elde edersin. Ortası kenarından kalınsa (tümsek yüzler) ışığı toplar: <b>yakınsak</b> mercek. Kenarı ortasından kalınsa (çukur yüzler) ışığı dağıtır: <b>ıraksak</b> mercek (mercek havadayken).','<b>Mercek yapıcılar formülü:</b> 1/f = (n − 1)·(1/R₁ + 1/R₂). Yüz ne kadar eğri ise (R küçük) f o kadar kısa olur. Mercek numarası (güç) D = 1/f dioptridir (f metre). Toplanan mercek +, dağıtan − işaretlidir. İki yüz eşit eğrilikte tümsek–çukur olursa (R₁ = R₂) toplam 0 olur.'],
+ ['<b>Mercek kendinden yoğun ortamda ters davranır.</b> Işığı kıran şey, mercek maddesi ile ortam arasındaki n farkıdır. Formül: 1/f = (n_m / n_o − 1)·(1/R₁ + 1/R₂). Hava kabarcığı (n = 1) suyun (n = 1,33) içinde tümsek şekilli olsa da ıraksak gibi çalışır.','<b>Eşitlik:</b> n_mercek = n_ortam ise ışın hiç sapmaz, mercek görünmez olur. Camı cam benzeri sıvıya batırınca neredeyse kaybolması bundandır. Işın düz geçtiği sıvıdan, mercek maddesinin n’sini bulabiliriz.'],
+ ['<b>Merceğin bir kısmı kapatılırsa:</b> Cismin her noktasından mercekün her yerine ışık gelir. Mercekten geçen her ışın aynı görüntü noktasında kesişir. Bu yüzden bir kısım kapansa da görüntü TAM oluşur; yalnız mercekten geçen ışık azaldığı için sönük görünür. Odak uzaklığı mercek maddesine ve yüzlerine bağlıdır, kapatmayla değişmez.','<b>Kesilirse:</b> Mercek ortadan kesilip yarısı alınırsa kalan yarım mercek de aynı f ve aynı görüntü yerini verir. Yalnız merkezden geçen özel ışın artık mercekten geçmeyebilir; yine de görüntü yerinde oluşur. Perdeyi kaydırırsan görüntü bulanık, lekelenmiş görünür.'],
+ ['<b>Göz kusuru ve gözlük:</b> Miyop gözde ışınlar retinanın önünde toplanır; uzaktaki cisim flu görünür. Miyopu ıraksak (−) mercek düzeltir: uzaktaki cismin sanal görüntüsünü gözün net görebildiği uzak noktaya getirir. Hipermetrop gözde odak retinanın arkasındadır; yakını net göremez. + (yakınsak) mercek düzeltir.','<b>Numara ve uzaklık:</b> Gözlük gücü P = 1/f (dioptri, f metre). Miyop için P = −1/uzak nokta: uzak noktası 50 cm olan göz −2 dpt gözlük takar. Gözlüğün oluşturduğu görüntü uzaklığı: 1/s = 1/d − P. Net görme için bu görüntü, gözün yakın ve uzak noktası arasında olmalıdır. Okuma gözlüğü + numaralıdır; 25 cm’deki yazıyı gözün net görebileceği uzağa taşır.'],
+ ['<b>Üç özel ışın:</b> (1) Asal eksene paralel gelen ışın, mercekten sonra odaktan geçer. (2) Optik merkezden geçen ışın sapmadan gider. (3) Odaktan geçen ışın, mercekten sonra eksene paralel gider. Bu ışınlardan ikisi görüntü noktasını verir.','<b>Görüntü türleri (yakınsak mercek):</b> Cisim 2F ötesi → gerçek, ters, küçük. Cisim 2F → gerçek, ters, eşit. F–2F arası → gerçek, ters, büyük. F’de → görüntü sonsuzda. F içinde → sanal, düz, büyük. Iraksak mercek her zaman sanal, düz, küçük görüntü verir. Büyütme M = −v/u. İnce mercek denklemi: 1/f = 1/u + 1/v.'],
+ ['<b>Herhangi bir ışının çizimi:</b> Merceğe H noktasında gelen bir ışın için (1) Gelen ışına paralel, merceğin merkezinden geçen yardımcı ışın çiz (kırılmaz). (2) Odak düzlemini kestiği Q noktasını işaretle. (3) Gelen ışın H’den sonra Q noktasından geçecek şekilde kırılır.','<b>Neden böyle?</b> Aynı yönden gelen paralel ışınlar mercekten sonra odak düzleminde tek noktada toplanır. Yardımcı ışın bu demetin kırılmayan üyesidir; o noktadan diğerleri de geçer. İki ışını çizersen kesişim görüntüyü verir.'],
+ ['<b>Renk sapması:</b> Cam, mor ışığı kırmızıdan daha çok kırar (n_mor > n_kırmızı). Bu yüzden tümsek mercek moru kırmızıdan daha yakın odaklar; görüntü renkli kenarlar kazanır. Iraksak merceklerde sıra tersine döner.','<b>Akromat çift:</b> Yakınsak bir crown cam merceğe, ıraksak bir flint cam mercek yapıştırılır. Dağılım gücü farklı olduğu için renkler birbirini götürür; yine de toplam güç + kalır. Fotoğraf makineleri ve teleskop objektifleri böyle yapılır.'],
+ ['<b>Büyüteç:</b> Cisim odak içinde (u < f): sanal, düz, büyük görüntü. <b>Fotoğraf makinesi:</b> cisim 2F ötesi: sensörde gerçek, ters, küçük görüntü; netleme sensörü ya da merceği kaydırmaktır. <b>Projeksiyon:</b> slayt F–2F arası; perdede gerçek, ters, büyük görüntü.','<b>Teleskop:</b> objektifin f’si uzun, göz merceğinin f’si kısa; açısal büyütme f₁/f₂. <b>Mikroskop:</b> objektif küçük cismin gerçek büyük görüntüsünü verir, göz merceği bunu büyüteç gibi büyütür; M = M₁·M₂. Göz de bir kamera gibi çalışır: retina sensördür.'],
+ ['<b>Birleşik sistemler:</b> Bir ışın önce mercekte kırılır, aynada yansır, geri dönerken mercekten yine geçer. Her aşamanın görüntüsü bir sonrakinin cismi olur. Mercek + ayna sistemi, mercek–ayna arası uzaklığa göre farklı görüntüler verir.','<b>İpucu:</b> Düzlem ayna ışını geri gönderir; mercekten ikinci geçişte güç iki katına çıkmış gibi davranır. Çukur ayna odağı merceğin odağıyla çakışırsa çıkan demet paralel olur.'],
+ ['<b>Serbest laboratuvar:</b> Elemanları sırayla yerleştirdiğinde ışık soldan sağa gider; aynaya çarpınca geri döner. Işının izlediği yoldaki her eleman için 1/f formülü ve yansıma kuralı geçerlidir.','<b>Dene:</b> Yakınsak mercek + düzlem ayna ile ışığı geri gönder. İki yakınsak mercekle teleskop ya da mikroskop kur. Çukur aynayla mercek odaklarını çakıştır.'],
+ ['<b>Kameranla kendi numaranı keşfet.</b> Kamerayı okuyamadığın yazıya tut. Solda yazıyı gözlüksüz hâliyle, sağda seçtiğin gözlükle görürsün. Miyop gözde (−) uzak cisimler flu olur; − numaralı (ıraksak) gözlük görüntüyü gözün net görebileceği yakınlığa getirir. Hipermetrop gözde (+) yakın cisimler flu olur; + numaralı (yakınsak) gözlük yardım eder.','Gözlüksüz en uzak net görme mesafen d ise miyop numaran yaklaşık <b>−100 / d</b> dioptridir (d cm). Örneğin 40 cm ötesini göremiyorsan ≈ −2,5. Bu bir <b>tahmindir</b>: gerçek numarayı göz doktoru ölçer.']];
+var Q=null,sc=0,tot=0,done=false;
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(q,ans,wr){var seen={};seen[ans]=1;var w=[];wr.forEach(function(x){if(!seen[x]){seen[x]=1;w.push(x)}});return{q:q,ans:ans,opts:shuf([ans].concat(w.slice(0,3)))}}
+function newQ(){var Qs=[
+ [function(){return mk('Ortası kenarından kalın olan, havadaki cam mercek ışığa ne yapar?','Toplar (yakınsak)',['Dağıtır (ıraksak)','Hiçbir şey yapmaz','Yalnız yansıtır'])},
+  function(){return mk('Kenarı ortasından kalın olan mercek nasıl davranır?','Işığı dağıtır',['Işığı toplar','Işığı yansıtır','Işığı yutar'])},
+  function(){return mk('f = 0,5 m olan mercekin numarası kaç dioptridir?','+2 dpt',['+0,5 dpt','−2 dpt','+5 dpt'])}],
+ [function(){return mk('Su içindeki hava kabarcığı (tümsek şekilli) nasıl davranır?','Işığı dağıtır',['Işığı toplar','Işığa karışmaz','Işığı yutar'])},
+  function(){return mk('n_mercek = n_ortam olursa ne olur?','Işık sapmaz, mercek görünmez',['Mercek en güçlü toplar','Mercek dağıtır','Işık yansır'])},
+  function(){return mk('Camdan yapılmış tümsek mercek, kendinden yoğun bir sıvıya konursa ne yapar?','Işığı dağıtır',['Işığı toplar','Aynı davranır','Işığı geri yansıtır'])}],
+ [function(){return mk('Merceğin üst yarısı kapatılırsa görüntüye ne olur?','Tam görüntü oluşur, sönük olur',['Görüntünün üst yarısı kaybolur','Görüntü kaybolur','Görüntü ters döner'])},
+  function(){return mk('Merceğin yarısı kesilip alınırsa odak uzaklığı ne olur?','Değişmez',['İki katına çıkar','Yarıya iner','Sıfır olur'])},
+  function(){return mk('Merceğin yarısı kapatıldığında görüntü neden sönükleşir?','Mercekten geçen ışık azalır',['Odak uzaklığı değişir','Görüntü küçülür','Işık yansır'])}],
+ [function(){return mk('Miyop göz hangi gözlükle düzeltilir?','Eksi (ıraksak) mercek',['Artı (yakınsak) mercek','Düz cam','Prizma'])},
+  function(){return mk('Uzak noktası 50 cm olan miyop göz kaç numara gözlük takar?','−2 dpt',['−0,5 dpt','+2 dpt','−5 dpt'])},
+  function(){return mk('Yakını göremeyen (hipermetrop) göze hangi mercek gerekir?','Yakınsak, + numaralı',['Iraksak, − numaralı','Düzlem','Küresel ayna'])}],
+ [function(){return mk('Cisim, yakınsak merceğin 2F’sinin ötesindeyse görüntü nasıldır?','Gerçek, ters, küçük',['Sanal, düz, büyük','Gerçek, düz, büyük','Sanal, ters, küçük'])},
+  function(){return mk('Cisim F ile merceğin arasındaysa görüntü nasıldır?','Sanal, düz, büyük',['Gerçek, ters, büyük','Gerçek, ters, küçük','Oluşmaz'])},
+  function(){return mk('Iraksak merceğin verdiği görüntü hep nasıldır?','Sanal, düz, küçük',['Gerçek, ters, küçük','Sanal, düz, büyük','Gerçek, düz, büyük'])}],
+ [function(){return mk('Mercek merkezinden geçen ışın ne yapar?','Sapmadan gider',['Odaktan geçer','Eksene paralel olur','Yansır'])},
+  function(){return mk('Gelen ışın için yardımcı ışın nasıl çizilir?','Gelen ışına paralel, merkezden geçecek şekilde',['Odaktan geçecek şekilde','Eksene dik','Merceğin kenarından'])},
+  function(){return mk('Kırılan ışın hangi noktadan geçer?','Odak düzleminde yardımcı ışının kestiği noktadan',['Optik merkezden','2F noktasından','Sonsuzdan'])}],
+ [function(){return mk('Tümsek mercekte hangi renk daha yakında toplanır?','Mor',['Kırmızı','Sarı','Hepsi aynı yerde'])},
+  function(){return mk('Renk sapmasını azaltmak için ne yapılır?','Yakınsak ve ıraksak farklı camdan mercek yapıştırılır',['Mercek kalınlaştırılır','Mercek renklendirilir','Mercek kesilir'])},
+  function(){return mk('Iraksak merceğin renk odak sırası tümsek merceğe göre nasıldır?','Ters',['Aynı','Hiç renk ayrışmaz','Hepsi sonsuza gider'])}],
+ [function(){return mk('Büyüteçte cisim nerede olmalıdır?','Odak uzaklığından içeride',['2F ötesinde','Tam 2F’de','Fark etmez'])},
+  function(){return mk('Projeksiyon cihazında slayt nereye konur?','F ile 2F arasına',['2F ötesine','F içine','Merceğin üstüne'])},
+  function(){return mk('Teleskopta açısal büyütme neye eşittir?','f₁ / f₂',['f₁ · f₂','f₂ / f₁','f₁ + f₂'])}],
+ [function(){return mk('Işık mercekten geçip düzlem aynadan dönerse ne olur?','Mercekten bir kez daha geçer',['Aynada yok olur','Mercek ışığı hiç etkilemez','Yalnız yansır, geri gelmez'])},
+  function(){return mk('Çukur aynanın odağı merceğin odağıyla çakışırsa çıkan demet nasıldır?','Paralel',['Odaklanmış','Iraksayan','Hiç çıkmaz'])},
+  function(){return mk('Birleşik sistemde ilk elemanın verdiği görüntü, sonrakine ne olur?','Cisim olur',['Engel olur','Perde olur','Işık kaynağı olmaz'])}],
+ [function(){return mk('İki yakınsak mercekle ne yapılabilir?','Teleskop ya da mikroskop',['Yalnız büyüteç','Hiçbir şey','Yalnız ayna'])},
+  function(){return mk('Mercekten sonra ayna konursa ışık nasıl hareket eder?','Geri döner',['Duraklar','Yok olur','Hızlanır'])},
+  function(){return mk('İnce mercek denklemi hangisidir?','1/f = 1/u + 1/v',['f = u + v','f = u · v','1/f = u + v'])}],
+ [function(){return mk('Gözlüksüz yazıyı en fazla 50 cm uzaktan net okuyan miyop kişinin numarası yaklaşık kaçtır?','−2 dioptri',['+2 dioptri','−0,5 dioptri','+0,5 dioptri'])},
+  function(){return mk('Miyop gözün düzeltilmesinde hangi mercek kullanılır?','Iraksak (−) mercek',['Yakınsak (+) mercek','Düz cam','Prizma'])},
+  function(){return mk('Yakını net göremeyen hipermetrop göze hangi gözlük yardım eder?','Yakınsak (+) mercek',['Iraksak (−) mercek','Düz cam','Hiçbiri'])},
+  function(){return mk('Gözlük numarası doğruysa yazı nasıl görünür?','Net',['Flu','Ters','Küçük'])}]];
+ var q=rnd(Qs[mode])();Q=q;done=false;$('qq').textContent=q.q;$('fb').textContent='';var o=$('opts');o.innerHTML='';
+ q.opts.forEach(function(t){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(b,t)};o.appendChild(b)})}
+// ---------- okuma metni ----------
+function fF(x){return fm(x,1)}
+function readout(){var o=RS,m=mode,l1='',l2='',l3='';
+ if(m===0){l1='Mercek: <b>'+o.nm[0]+'</b> · orta kalınlık <b>'+fm(o.L.t,2)+'</b>, kenar kalınlığı <b>'+fm(o.L.te,2)+'</b> → '+(o.L.te>o.L.t+.02?'<b>kenarı kalın</b>':(o.L.te<o.L.t-.02?'<b>kenarı ince</b>':'her yer eşit'));
+  l2=Math.abs(o.sum)<.012?'Bu merceğin odak uzaklığı sonsuz: <b>ışığı ne toplar ne dağıtır</b>.':'Ölçülen odak: <b>f ≈ '+(o.fm===null?'–':fm(o.fm,2))+'</b> · formülden: <b>f = '+fm(o.fth,2)+'</b> · güç D = 1/f = <b>'+(o.fth===Infinity?'0':fm(1/o.fth,2))+'</b>';
+  l3='<b>'+o.nm[1]+'</b>'}
+ else if(m===1){l1='Mercek: <b>'+o.sh+'</b> · n_mercek = <b>'+fm(o.nL,2)+'</b> · ortam: <b>'+o.mn+'</b> (n = '+fm(o.n0,2)+')';
+  l2=o.beh==='yok'?'n’ler eşit: <b>ışın hiç sapmaz</b>.':'Havada f = <b>'+fm(o.fair,2)+'</b> · bu ortamda f = <b>'+(o.fmed===Infinity?'∞':fm(o.fmed,2))+'</b> (ölçülen: '+(o.fm===null?'–':fm(o.fm,2))+')';
+  var ab=o.sum>0?'topla':'dagit',ters=(o.beh!=='yok'&&o.beh!==ab);l3=o.beh==='topla'?'Bu ortamda mercek <b>TOPLAR</b> (n_m/n_o = '+fm(o.rel,2)+').'+(ters?' Havada dağıtıyordu: <b>ters davranış!</b>':''):(o.beh==='dagit'?'Bu ortamda mercek <b>DAĞITIR</b> (n_m/n_o = '+fm(o.rel,2)+').'+(ters?' Havada topluyordu: <b>ters davranış!</b>':''):'Mercek ortamda yok olmuş gibidir.')}
+ else if(m===2){l1='Odak f = <b>'+fF(o.f)+'</b> · cisim u = <b>'+fF(o.u)+'</b> · '+CVN[o.sh]+(o.sh>0?' ('+Math.round((o.sh===0?0:o.frac)*100)+'% ışık geçiyor)':'');
+  l2=o.real?'Görüntü mercekten <b>'+fF(o.v)+'</b> uzakta, <b>gerçek ve ters</b> (M = '+fm(o.M,2)+').':'Görüntü cisim tarafında, <b>sanal ve düz</b> (M = '+fm(o.M,2)+').';
+  l3='Görüntü <b>TAM</b> oluşur; parlaklık ≈ <b>%'+Math.round(o.frac*100)+'</b>. f değişmedi.'+(o.scr!==null&&Math.abs(o.dsc)>.05?' Perde yer değiştirdi: leke <b>'+fm(o.scr,2)+'</b> → bulanık.':'')}
+ else if(m===3){var a=o.c0,b=o.c1;l1='Göz: <b>'+(o.N<-.01?'miyop '+fm(-o.N,2):(o.N>.01?'hipermetrop +'+fm(o.N,2):'normal'))+' dpt</b> · gözlük <b>'+glassTxt(o.P)+'</b> · baktığın: <b>'+fmD(o.d)+'</b>';
+  l2='Gözlüksüz net aralık: <b>'+(a.dmin===null?'yok':fmD(a.dmin)+' → '+(a.dmax===Infinity?'∞':fmD(a.dmax)))+'</b> · gözlükle: <b>'+(b.dmin===null?'yok':fmD(b.dmin)+' → '+(b.dmax===Infinity?'∞':fmD(b.dmax)))+'</b>';
+  l3='Gözlük cismi gözün gördüğü yere <b>'+(b.dv?fmD(b.dv):'sonsuzdan ötede')+'</b> taşıyor: 1/s = 1/d − P. '+(o.N<-.01?'Miyopta doğru numara = −1/uzak nokta ('+fm(-1/(-o.N),2)+' m uzak nokta → '+fm(o.N,2)+' dpt).':'')}
+ else if(m===4){var z=o.z;l1=(o.conv?'Yakınsak':'Iraksak')+' mercek · f = <b>'+(o.conv?'+':'−')+fF(o.f)+'</b> · cisim u = <b>'+fF(o.u)+'</b>';
+  if(o.near){l2='Cisim tam odakta: ışınlar <b>paralel</b> çıkar, görüntü oluşmaz (sonsuzda).';l3='Cismi biraz içeri ya da dışarı çekip görüntüyü yeniden gör.'}
+  else{var i=o.inf;l2='Görüntü: <b>'+imgWords(i,o.ho)+'</b>'+(i.x!==undefined?' · mercekten <b>'+fF(Math.abs(i.x))+'</b> uzakta':'');
+   l3=o.conv&&i.x!==undefined?'Denklem: 1/f = 1/u + 1/v → v = <b>'+fm(i.x,2)+'</b> · büyütme M = <b>'+fm(i.M,2)+'</b>':(i.x!==undefined?'v = <b>'+fm(i.x,2)+'</b> · M = <b>'+fm(i.M,2)+'</b>':'')}}
+ else if(m===5){l1=(o.conv?'Yakınsak':'Iraksak')+' mercek · f = <b>'+(o.conv?'+':'−')+fF(o.f)+'</b>';
+  l2='Gelen ışının eğimi <b>'+fm(o.k,2)+'</b>; H noktasında yükseklik <b>'+fm(o.hy,2)+'</b> → çıkış eğimi <b>'+fm(o.k-o.hy/o.F,2)+'</b> (k′ = k − h/f).';
+  l3=o.two?(o.im?'İki ışın <b>'+(o.im.x>0?'gerçek':'sanal')+'</b> görüntü noktasında kesişti: <b>x = '+fm(o.im.x,2)+'</b>, y = '+fm(o.im.y,2)+'.':'Işınlar paralel çıktı: kaynak odakta.'):'Q noktası odak düzleminde, yükseklik <b>k·f = '+fm(o.k*o.F,2)+'</b>.'}
+ else if(m===6){var tn=['Yakınsak crown','Yakınsak flint','Iraksak crown','Akromat çift'][o.type];l1='<b>'+tn+'</b> · renk farkı <b>×'+o.b+'</b>';
+  if(o.n>1){l2='Odak: <b>kırmızı f = '+fm(o.fr.f,2)+'</b> · <b>mor f = '+fm(o.fm_.f,2)+'</b> · fark <b>'+fm(Math.abs(o.fr.f-o.fm_.f),2)+'</b>';l3='Gerçek fark (×1): <b>'+fm(o.spread,3)+'</b> birim. '+(o.type===3?'Akromat: kırmızı ile mor aynı noktaya çok yakın toplanır.':(o.type===2?'Iraksakta mor daha çok dağılır.':'Mor daha çok kırıldığı için daha yakın toplanır.'))}
+  else{l2='Seçilen renk için f = <b>'+fm(o.fr.f,2)+'</b>';l3='Hepsini seçip karşılaştır.'}}
+ else if(m===7){var i=o.inf||{};
+  if(o.d===0){l1='Büyüteç f = <b>'+fF(o.f)+'</b> · cisim u = <b>'+fF(o.u)+'</b>';l2=o.u<o.f?'Görüntü: <b>'+imgWords(i,1)+'</b> · M = <b>'+fm(i.M,2)+'</b> (= f/(f−u))':'Cisim odaktan dışarıda: <b>'+imgWords(i,1)+'</b>';l3='Sanal görüntü perdeye düşmez; gözle bakılır.'}
+  else if(o.d===1){l1='Fotoğraf makinesi f = <b>'+fF(o.f)+'</b> · cisim <b>'+fF(o.u)+'</b>';l2='Görüntü mercekten <b>'+fm(o.v,2)+'</b> uzakta: <b>gerçek, ters, küçük</b> (M = '+fm(i.M,2)+')';l3=o.ok?'Sensör görüntü düzleminde: <b>NET</b>.':'Sensör <b>'+fm(o.dl,2)+'</b> kaymış: bulanık. Netleme = sensörü '+fm(o.v,2)+' uzaklığa getirmek.'}
+  else if(o.d===2){l1='Projeksiyon f = <b>'+fF(o.f)+'</b> · slayt <b>'+fm(o.u,2)+'</b>';l2=o.u>o.f?'Görüntü mercekten <b>'+(i.x!==undefined?fm(i.x,1):'–')+'</b> uzakta: <b>'+imgWords(i,1)+'</b>':'Slayt F içinde: gerçek görüntü yok';l3='Büyütme M = <b>'+(i.M!==undefined?fm(i.M,2):'–')+'</b>. Slayt ters takılır çünkü görüntü ters.'}
+  else if(o.d===3){l1='Teleskop f₁ = <b>'+fF(o.f1)+'</b> · f₂ = <b>'+fF(o.f2)+'</b> · mercekler arası f₁ + f₂ '+(Math.abs(o.dd)>.01?'+ ('+fm(o.dd,2)+')':'')+' ';l2='Açısal büyütme M = <b>f₁/f₂ = '+fm(o.f1/o.f2,2)+'</b>'+(o.out?' (ölçülen: <b>'+fm(Math.abs(o.Mg),2)+'</b>)':'');l3=Math.abs(o.dd)<.05?'Işınlar göz merceğinden paralel çıkar: göz gevşek bakar.':'Mercekler arası f₁+f₂ değil: çıkan ışınlar paralel değil.'}
+  else{l1='Mikroskop f₁ = <b>'+fm(o.f1,2)+'</b> · f₂ = <b>'+fm(o.f2,2)+'</b> · cisim <b>'+fm(o.u1,2)+'</b>';l2='Objektif: v₁ = <b>'+fm(o.v1,2)+'</b> · M₁ = <b>'+fm(o.M1,2)+'</b> · ara görüntü göz merceğinden <b>'+fm(o.u2,2)+'</b> uzakta';l3=o.virt?'Ara görüntü göz merceği odağında içeride: M₂ = <b>'+fm(o.M2,2)+'</b> · toplam M ≈ <b>'+fm(Math.abs(o.M1*o.M2),1)+'</b>':'Ara görüntüyü göz merceği odağının içine getir.'}}
+ else if(m===8){var i=o.inf||{};l1=['Cisim | Mercek | Ayna','Mercek | Cisim | Ayna'][o.arr]+' · mercek f = <b>'+fm(o.fl,1)+'</b> · '+['düzlem ayna','çukur ayna f = '+fm(o.fmr,1),'tümsek ayna f = −'+fm(o.fmr,1)][o.mt];
+  l2='Mercek–ayna uzaklığı <b>'+fF(o.D)+'</b> · cisim–mercek <b>'+fF(Math.abs(o.xo-o.lx))+'</b>';
+  l3=i.x!==undefined?'Son görüntü: <b>'+imgWords(i,1)+'</b> · konum x = <b>'+fm(i.x,2)+'</b> · büyütme <b>'+fm(i.M,2)+'</b>':'Işınlar paralel: görüntü sonsuzda'}
+ else if(m===10){var c0=o.c0,c1=o.c1;l1='Yazı <b>'+fmD(o.d)+'</b> uzakta · göz numaran (tahmin) <b>'+glassTxt(o.N)+'</b> · gözlük <b>'+glassTxt(o.P)+'</b>';
+  l2='Gözlüksüz: <b>'+(c0.st==='net'?'net':'flu')+'</b> · gözlükle: <b>'+(c1.st==='net'?'net':'flu')+'</b>'+(c1.dv?' · yazı sana <b>'+fmD(c1.dv)+'</b> uzakta görünür':'');
+  l3=o.best===null?'Gözlüksüz de net görüyorsun. Mesafeyi uzaklaştır (miyop) ya da yaklaştır (hipermetrop) ve dene.':'Bu mesafede net görmek için gerekli gözlük ≈ <b>'+glassTxt(o.best)+'</b>. Miyopta uzağı net görmek için <b>−100 / d</b>.'}
+ else{var i=o.inf||{};l1='Elemanlar: <b>'+o.els.map(function(e){return e.t==='L'?(e.f>0?'yakınsak mercek':'ıraksak mercek'):(!isFinite(e.f)?'düzlem ayna':(e.f>0?'çukur ayna':'tümsek ayna'))}).join(' → ')+'</b>';
+  l2=i.x!==undefined?'Son görüntü: <b>'+imgWords(i,1)+'</b>':'Görüntü oluşmadı (paralel ışınlar ya da engel).';l3=i.x!==undefined?'Konum x = <b>'+fm(i.x,2)+'</b> · M = <b>'+fm(i.M,2)+'</b>':'Cismi ya da elemanları oynat.'}
+ $('out').innerHTML=l1+'<br>'+l2+'<br>'+l3}
+var lastFx='';
+function updFx(){var role=FO&&FO.role?FO.role:'',sel=null;if(FO&&FO.hit)FO.hit.forEach(function(h){if(h.k===SELF)sel=h});
+ var h=sel?'<b>👉 '+sel.name+': '+sel.desc+'</b>':(role?'⭐ '+role+'<br><small>👆 Bir ışına dokun: ne olduğunu öğren</small>':'');if(h!==lastFx){lastFx=h;$('fexp').innerHTML=h}}
+function ipInit(){IP={t:0,role:''}}
+function modeHook(){ipInit();paintBg()}
+function exClick(){var m=mode;if(m===10){if(!C10.on&&!C10.w)c10start('environment');else if(C10.on)c10start(C10.face==='user'?'environment':'user');return}
+ if(m===0){IP.pre=((IP.pre===undefined?-1:IP.pre)+1)%PRE0.length;S.vals[0]=PRE0[IP.pre][0];S.vals[1]=PRE0[IP.pre][1]}
+ else if(m===1){IP.pre=((IP.pre===undefined?-1:IP.pre)+1)%PRE1.length;var p=PRE1[IP.pre];S.vals[0]=p[0];S.vals[1]=p[1];S.vals[2]=p[2]}
+ else if(m===2){S.vals[2]=(V(2)+1)%5;if(V(2)===0)S.vals[3]=.5}
+ else if(m===3){IP.es=((IP.es===undefined?-1:IP.es)+1)%4;var N=V(0),A=V(3),P=0;
+  if(IP.es===0){P=0;S.vals[2]=60}else if(IP.es===1){P=N;S.vals[2]=80}else if(IP.es===2){P=Math.max(0,Math.ceil((N+4-A)*4)/4);S.vals[2]=20}else{P=-N;S.vals[2]=60}
+  S.vals[1]=Math.max(-8,Math.min(8,P))}
+ else if(m===4){var f=V(1);if(V(0)!==0){S.vals[0]=0}IP.zi=((IP.zi===undefined?-1:IP.zi)+1)%5;var mult=[3,2,1.5,1,.5][IP.zi];S.vals[2]=Math.max(.4,Math.min(9,Math.round(mult*f*10)/10))}
+ else if(m===5){S.vals[2]=V(2)?0:1}
+ else if(m===6){S.vals[0]=(V(0)+1)%4}
+ else if(m===7){devApply(((IP.dev||0)+1)%DEVS.length)}
+ else if(m===8){IP.pre=((IP.pre===undefined?-1:IP.pre)+1)%PRE8.length;PRE8[IP.pre].forEach(function(v,i){S.vals[i]=v})}
+ else{IP.pre=((IP.pre===undefined?-1:IP.pre)+1)%PRE9.length;PRE9[IP.pre].forEach(function(v,i){S.vals[i]=v})}
+ buildSliders();upd()}
+
+// ---------- çizim döngüsü ----------
+function stepE(dt){IP.t+=dt}
+function selHi(){if(SELF===null||!showF)return;var h=null;REGS.forEach(function(r){if(r.k===SELF)h=r});if(!h)return;g.save();g.strokeStyle='#fff';g.globalAlpha=.35;g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(h.p[0],h.p[1]);g.lineTo(h.q[0],h.q[1]);g.stroke();g.globalAlpha=1;g.fillStyle=h.col||'#fff';g.beginPath();g.arc(h.p[0],h.p[1],6,0,7);g.fill();g.restore();tag(h.name,clampi((h.p[0]+h.q[0])/2,70,W-70),clampi((h.p[1]+h.q[1])/2-18,40,SH-20),h.col||'#fff')}
+function drawKnobs(){if(!HND.length)return;var pu=.5+.5*Math.sin(Date.now()/260);HND.forEach(function(h){var X=sx(h.x),Y=sy(h.y),on=DRAG&&DRAG.h.k===h.k;g.save();g.shadowColor='#ffd24a';g.shadowBlur=on?22:10+10*pu;g.fillStyle=on?'#fff3b0':'#ffd24a';g.strokeStyle='#7a5a00';g.lineWidth=2;g.beginPath();g.arc(X,Y,15,0,7);g.fill();g.stroke();g.shadowBlur=0;g.fillStyle='#3a2a00';g.font='bold 16px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(h.gl,X,Y+1);g.restore()})}
+function strip(){var y0=SH;g.fillStyle='rgba(6,20,28,.96)';g.fillRect(0,y0,W,H-y0);g.strokeStyle='rgba(255,255,255,.12)';g.beginPath();g.moveTo(8,y0+.5);g.lineTo(W-8,y0+.5);g.stroke();
+ function wrap(t,x,y,w,col,sz,lh,maxl){g.font='bold '+sz+'px sans-serif';g.fillStyle=col;g.textAlign='left';g.textBaseline='alphabetic';var words=t.split(' '),line='',n=0;for(var i=0;i<words.length;i++){var tt=line?line+' '+words[i]:words[i];if(g.measureText(tt).width>w&&line){g.fillText(line,x,y+n*lh);n++;line=words[i];if(n>=maxl)return}else line=tt}g.fillText(line,x,y+n*lh)}
+ var role=FO&&FO.role?FO.role:'';var sel=null;if(FO&&FO.hit)FO.hit.forEach(function(h){if(h.k===SELF)sel=h});
+ if(sel)wrap('👉 '+sel.name+': '+sel.desc,12,y0+18,W-24,'#fff',12.5,16,3);else wrap('⭐ '+role,12,y0+18,W-24,'#ffe24a',12.5,16,3)}
+function neonPaused(){g.save();g.font='bold 13px sans-serif';var t='⏸ DURDU';var w=g.measureText(t).width+18;g.fillStyle='rgba(255,90,90,.9)';rr(10,10,w,26,13);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,10+w/2,24);g.restore()}
+function autoSweep(){}
+function draw(){autoSweep();g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,W,H);g.drawImage(bgc,0,0,W,SH);HND=[];REGS=[];SC.pcs=[];DXG=1;g.save();g.beginPath();g.rect(0,0,W,SH);g.clip();
+ try{SCN[mode]()}catch(er){g.fillStyle='#f66';g.font='12px sans-serif';g.fillText('Hata: '+er.message,10,40);window.__err=er.stack}
+ FO={role:IP.role||'',hit:REGS.map(function(r){return{k:r.k,name:r.name,p:r.p,q:r.q,desc:r.desc}})};
+ if(showF)selHi();drawKnobs();g.restore();strip();if(!S.run)neonPaused()}
+var last=0,ro=0;
+function frame(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(S.run){S.t+=dt*S.slow;IP.t+=dt*S.slow}draw();if(ts-ro>120){ro=ts;readout();updFx()}requestAnimationFrame(frame)}
+// ---------- sürükleme ----------
+function cxy(e){var rc=cv.getBoundingClientRect();return[(e.clientX-rc.left)*W/rc.width,(e.clientY-rc.top)*H/rc.height]}
+cv.style.touchAction='none';
+cv.addEventListener('pointerdown',function(e){if(!HND.length)return;var q=cxy(e);if(q[1]>SH)return;var best=null,bd=46;HND.forEach(function(h){var d=Math.hypot(sx(h.x)-q[0],sy(h.y)-q[1]);if(d<bd){bd=d;best=h}});if(!best)return;DRAG={h:best};JD=false;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+cv.addEventListener('pointermove',function(e){if(!DRAG)return;var q=cxy(e);DRAG.h.f(wx(q[0]),wy(q[1]));JD=true;buildSliders();upd();e.preventDefault()});
+function endDrag(){DRAG=null}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+cv.addEventListener('click',function(e){if(JD){e.stopImmediatePropagation();JD=false}},true);
+window.__hp=function(k){var h=HND.filter(function(q){return q.k===k})[0];if(!h)return null;var r=cv.getBoundingClientRect();return[r.left+sx(h.x)*r.width/W,r.top+sy(h.y)*r.height/H]};
+// ---------- arayüz ----------
+function buildSliders(){var c=CFG[mode];for(var i=0;i<10;i++){var l=$('l'+i);if(i>=c.s.length){l.style.display='none';continue}l.style.display='';var d=c.s[i];$('t'+i).textContent=d[0];var s=$('s'+i);s.min=d[1];s.max=d[2];s.step=d[3];s.value=S.vals[i]}}
+function upd(){if(mode===7&&Math.round(S.vals[0])!==(IP.dev||0))devApply(S.vals[0]);var c=CFG[mode];for(var i=0;i<c.s.length;i++){var d=c.s[i];$('v'+i).textContent=d[8]?d[8](S.vals[i]):(d[7]?d[7][Math.round(S.vals[i])]:fm(S.vals[i],d[6])+d[5])}}
+function setRun(v){S.run=v;$('go').textContent=S.run?'⏸ Durdur':'▶ Başlat'}
+function setMode(m){mode=m;c10stop();ipInit();if(m===7)devApply(0);var c=CFG[m];S.vals=c.s.map(function(d){return d[4]});buildSliders();upd();S.t=0;
+ [].forEach.call($('tabs').children,function(b){b.className=(+b.getAttribute('data-m')===m)?'on':''});
+ var ex=$('ex');ex.style.display=c.ex?'':'none';if(c.ex)ex.textContent=c.ex;$('jmp').style.display=c.ex?'flex':'none';
+ SELF=null;setRun(true);$('hint').textContent=HINT[m];$('info1').innerHTML=INFO[m][0];$('info2').innerHTML=INFO[m][1];ipInit();newQ();modeHook()}
+for(var i=0;i<10;i++)(function(i){$('s'+i).oninput=function(){S.vals[i]=+this.value;upd()}})(i);
+$('go').onclick=function(){setRun(!S.run)};
+$('reset').onclick=function(){var c=CFG[mode];S.vals=c.s.map(function(d){return d[4]});LABT={x:0,y:.3};buildSliders();upd();S.t=0;ipInit()};
+$('ex').onclick=exClick;
+var SL=[1,.5,.25];$('slow').onclick=function(){var i=(SL.indexOf(S.slow)+1)%3;S.slow=SL[i];this.textContent='🐢 ×'+String(S.slow).replace('.',',')};
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setMode(+b.getAttribute('data-m'))});
+$('fcb').onclick=function(){showF=!showF;SELF=null;this.textContent=showF?'🏷 Etiketler':'🏷 Kapalı';this.style.opacity=showF?1:.6};
+$('stp').onclick=function(){setRun(false);SELF=null;IP.t+=.3};
+cv.addEventListener('click',function(e){if(!FO||!FO.hit||!showF)return;var rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left)*W/rc.width,y=(e.clientY-rc.top)*H/rc.height;if(y>SH){SELF=null;return}
+ var best=null,bd=26;FO.hit.forEach(function(h){var dx=h.q[0]-h.p[0],dy=h.q[1]-h.p[1],L2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-h.p[0])*dx+(y-h.p[1])*dy)/L2)),px=h.p[0]+t*dx,py=h.p[1]+t*dy,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;best=h}});SELF=best?best.k:null;updFx()});
+var au=null,sndT=0;function sndMsg(t){var b=$('snd');b.textContent=t;clearTimeout(sndT);sndT=setTimeout(function(){b.textContent='🔊 Dinle'},2200)}
+$('snd').onclick=function(){try{if(au){au.pause();au=null}var src=(window.__SND&&window.__SND[mode])||('mercek-ses-'+(mode+1)+'.m4a');var a=new Audio(src);au=a;a.onerror=function(){sndMsg('🔇 Ses yok');$('hint').textContent='🔊 Bu deneyin ses kaydı henüz yüklenmedi (mercek-ses-'+(mode+1)+'.m4a).'};a.onplaying=function(){sndMsg('🔊 Çalıyor…')};var pr=a.play();if(pr&&pr.catch)pr.catch(function(){sndMsg('🔇 Ses yok')})}catch(e){sndMsg('🔇 Ses yok')}};
+$('qNew').onclick=newQ;
+$('qShow').onclick=function(){if(done)return;done=true;[].forEach.call($('opts').children,function(x){if(x.textContent===Q.ans)x.classList.add('ok')});$('fb').textContent='Cevap: '+Q.ans};
+
+function pick(b,t){if(done)return;done=true;tot++;if(t===Q.ans){sc++;b.classList.add('ok');$('fb').textContent='✅ Doğru!'}else{b.classList.add('bad');[].forEach.call($('opts').children,function(x){if(x.textContent===Q.ans)x.classList.add('ok')});$('fb').textContent='❌ Doğru cevap: '+Q.ans}$('score').textContent='⭐ '+sc+'/'+tot}
+// ---------- tam ekran ----------
+var FSV=false,FSM=[];
+function fsMove(el,to){if(!el)return;var ph=document.createComment('ph');el.parentNode.insertBefore(ph,el);FSM.push([el,ph]);to.appendChild(el)}
+function fsBtn(txt,id,fn){var b=document.createElement('button');b.className='big alt fsb';b.id=id;b.textContent=txt;b.onclick=fn;return b}
+function fsToggleDrawer(id){['fsSet','fsTabs','fsQ','fsN'].forEach(function(d){var e=$(d);if(d===id)e.classList.toggle('open');else e.classList.remove('open')})}
+function enterFS(){if(FSV)return;FSV=true;document.body.classList.add('fs');FSM=[];
+ fsMove($('bar'),$('fsL'));fsMove($('jmp'),$('fsR'));fsMove(document.querySelector('.yg-seg'),$('fsR'));
+ var gb=fsBtn('🎚 Ayar','fsGb',function(){fsToggleDrawer('fsSet')}),tb=fsBtn('🧪 Deney','fsTb',function(){fsToggleDrawer('fsTabs')});var qb=fsBtn('❓ Soru','fsQb',function(){fsToggleDrawer('fsQ')}),nb=fsBtn('📖 Neden?','fsNb',function(){fsToggleDrawer('fsN')});$('fsR').insertBefore(nb,$('fsR').firstChild);$('fsR').insertBefore(qb,$('fsR').firstChild);$('fsR').insertBefore(tb,$('fsR').firstChild);$('fsR').insertBefore(gb,$('fsR').firstChild);
+ fsMove(document.querySelector('.grid'),$('fsSet'));fsMove($('pSoru'),$('fsQ'));fsMove($('pNeden'),$('fsN'));fsMove($('tabs'),$('fsTabs'));
+ $('fsBtn').textContent='✕';$('fsBtn').title='Kapat';
+ try{var e=document.documentElement;if(e.requestFullscreen){e.requestFullscreen().then(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(x){}}).catch(function(){})}}catch(x){}
+ setTimeout(function(){window.scrollTo(0,0)},0)}
+function exitFS(){if(!FSV)return;FSV=false;document.body.classList.remove('fs');['fsSet','fsTabs','fsQ','fsN'].forEach(function(d){$(d).classList.remove('open')});
+ ['fsGb','fsTb','fsQb','fsNb'].forEach(function(i){var e=$(i);if(e)e.remove()});
+ FSM.reverse().forEach(function(p){p[1].parentNode.insertBefore(p[0],p[1]);p[1].remove()});FSM=[];
+ $('fsBtn').textContent='⛶';$('fsBtn').title='Tam ekran';
+ try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(x){}}
+$('fsBtn').onclick=function(){FSV?exitFS():enterFS()};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&FSV)exitFS()});
+// tabs click inside drawer closes it
+$('tabs').addEventListener('click',function(){if(FSV)$('fsTabs').classList.remove('open')});
+
+
+window.__t={FO:function(){return FO},IP:function(){return IP},RS:function(){return RS},S:S,setMode:setMode,Q:function(){return Q},hp:window.__hp};
+setMode(0);requestAnimationFrame(frame);
+})();
+
+</script>
+<script>
+/* Arıza Fizik · Yeni Görünüm katmanı: koyu 3B tema + Dokun/Çiz/Kaydır modları (hiçbir simülasyon koduna dokunmaz) */
+(function(){
+if(window.__yg)return;window.__yg=1;
+var css='html:root{--bg:#0d1f26;--card:#16303a;--text:#eaf6f8;--muted:#9fc2cb;--line:#2c5663;--accent:#19b5a5;--red:#ff5a4f}'+
+'html body{background:#0d1f26;color:#eaf6f8}'+
+'html .card{background:#16303a;border-color:#2c5663;border-radius:14px}'+
+'html .stick{background:#16303a}'+
+'html .back,html .hub a.back{color:#ffd84d}'+
+'html h1{color:#fff}html .score{color:#ffd84d}'+
+'html .hint,html #out,html .info,html .qq{color:#eaf6f8}html .hint{background:#1d3d49}'+
+'html #out{background:#1d3d49;border-left-color:#ffd84d;border-radius:0 10px 10px 0}'+
+'html canvas{border:2px solid #0b2a32;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 40px rgba(0,0,0,.25)}'+
+'html .tabs button,html #snd{background:linear-gradient(#3b6b79,#27505c);color:#fff;border:0;border-radius:12px;box-shadow:0 3px 0 #173a44;padding:10px 2px}'+
+'html .tabs button.on{background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a}'+
+'html #snd{background:linear-gradient(#6ea8ff,#3e78d6);box-shadow:0 3px 0 #264f94}'+
+'html button.b{background:linear-gradient(#27d3be,#12968a);box-shadow:0 3px 0 #0b625a;border:0;border-radius:10px;padding:10px 14px;color:#fff}'+
+'html button.b.alt{background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44;color:#fff;border:0}'+
+'html .opt{background:#1d3d49;color:#eaf6f8;border-color:#2c5663;border-radius:12px}'+
+'html .opt.ok{background:#2a9d4a;border-color:#2a9d4a}html .opt.bad{background:#a33;border-color:#a33}'+
+'html label,html label b{color:#9fc2cb}html label b{color:#fff}'+
+'html input[type=range]{height:30px;accent-color:#19b5a5}'+
+'button:active{transform:scale(.95);filter:brightness(.85)}'+
+'button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(25,181,165,.35)}'+
+'.yg-seg{display:flex;gap:6px;margin-top:6px}.yg-seg button{flex:1;font:inherit;font-weight:bold;font-size:.85rem;border:0;border-radius:10px;padding:8px 4px;color:#fff;background:linear-gradient(#3b6b79,#27505c);box-shadow:0 3px 0 #173a44;cursor:pointer}'+
+'.yg-seg button.on{background:linear-gradient(#ffe066,#f2b705);color:#222;box-shadow:0 3px 0 #9b7a00}'+
+'.yg-wrap{position:relative;line-height:0}.yg-wrap canvas.fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;border:0!important;box-shadow:none!important;background:none!important;border-radius:12px}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var cv=document.querySelector('canvas');if(!cv)return;
+// sarmalayıcı + derinlik (zemin ızgarası) + çizim katmanı
+var wrap=document.createElement('div');wrap.className='yg-wrap';cv.parentNode.insertBefore(wrap,cv);wrap.appendChild(cv);
+var fx=document.createElement('canvas');fx.className='fx';wrap.appendChild(fx);
+var dr=document.createElement('canvas');dr.className='fx';dr.style.pointerEvents='none';dr.style.touchAction='none';wrap.appendChild(dr);
+var arrows=[],mode='tap',cur=null,COL=['#7bf0ff','#ffe066','#ff9ecb','#9dff8a'];
+function fit(c){var r=wrap.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function paintFx(){var d=fit(fx),g=fx.getContext('2d'),w=fx.width,h=fx.height;g.clearRect(0,0,w,h);if(window.__ygNoFx)return;
+ var hz=h*.58;g.strokeStyle='rgba(130,255,230,.13)';g.lineWidth=1*d;
+ for(var i=-12;i<=12;i++){g.beginPath();g.moveTo(w/2+i*w*.02,hz);g.lineTo(w/2+i*w*.17,h);g.stroke()}
+ for(var k=1;k<=9;k++){var y=hz+(h-hz)*Math.pow(k/9,1.7);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ var rg=g.createRadialGradient(w*.5,h*.12,h*.05,w*.5,h*.5,h*.95);rg.addColorStop(0,'rgba(255,255,255,.10)');rg.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=rg;g.fillRect(0,0,w,h)}
+function paintDr(){var d=fit(dr),g=dr.getContext('2d');g.clearRect(0,0,dr.width,dr.height);arrows.concat(cur?[cur]:[]).forEach(function(a,i){var x0=a.x0*d,y0=a.y0*d,x1=a.x1*d,y1=a.y1*d,L=Math.hypot(x1-x0,y1-y0);if(L<6)return;var c=COL[a.c%COL.length];g.save();g.lineCap='round';g.strokeStyle=c;g.fillStyle=c;g.lineWidth=5*d;g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=6*d;
+ var ux=(x1-x0)/L,uy=(y1-y0)/L,h=Math.min(22*d,L*.45);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-ux*h*.6,y1-uy*h*.6);g.stroke();g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*h-uy*h*.5,y1-uy*h+ux*h*.5);g.lineTo(x1-ux*h+uy*h*.5,y1-uy*h-ux*h*.5);g.closePath();g.fill();
+ g.beginPath();g.arc(x0,y0,6*d,0,7);g.fill();
+ var ang=Math.round((Math.atan2(-(y1-y0),x1-x0)*180/Math.PI+360)%360),t='θ = '+ang+'°';g.font='bold '+(15*d)+'px sans-serif';var tw=g.measureText(t).width+14*d,tx=Math.min(Math.max((x0+x1)/2,tw/2+4),dr.width-tw/2-4),ty=Math.min(Math.max((y0+y1)/2-16*d,14*d),dr.height-14*d);
+ g.shadowBlur=0;g.fillStyle='rgba(8,30,40,.88)';g.beginPath();g.roundRect?g.roundRect(tx-tw/2,ty-12*d,tw,24*d,12*d):g.rect(tx-tw/2,ty-12*d,tw,24*d);g.fill();g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(t,tx,ty+1);g.restore()})}
+function pos(e){var r=wrap.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+dr.addEventListener('pointerdown',function(e){if(mode!=='draw')return;var p=pos(e);cur={x0:p[0],y0:p[1],x1:p[0],y1:p[1],c:arrows.length};try{dr.setPointerCapture(e.pointerId)}catch(x){}paintDr()});
+dr.addEventListener('pointermove',function(e){if(!cur)return;var p=pos(e);cur.x1=p[0];cur.y1=p[1];paintDr()});
+function end(){if(cur){if(Math.hypot(cur.x1-cur.x0,cur.y1-cur.y0)>=10)arrows.push(cur);if(arrows.length>4)arrows.shift();cur=null;paintDr()}}
+dr.addEventListener('pointerup',end);dr.addEventListener('pointercancel',end);
+// mod çubuğu
+var seg=document.createElement('div');seg.className='yg-seg';
+seg.innerHTML='<button data-m="tap" class="on">👆 Dokun</button><button data-m="draw">✏ Çiz</button><button data-m="scroll">✋ Kaydır</button><button data-m="clear" style="flex:.55">🧹</button>';
+var host=document.querySelector('.stick')||wrap.parentNode;host.appendChild(seg);
+function setMode(m){mode=m;[].forEach.call(seg.querySelectorAll('button'),function(b){b.className=b.getAttribute('data-m')===m?'on':''});
+ dr.style.pointerEvents=m==='tap'?'none':'auto';dr.style.touchAction=m==='draw'?'none':'pan-y';dr.style.cursor=m==='draw'?'crosshair':'default'}
+seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.getAttribute('data-m');if(m==='clear'){arrows=[];cur=null;paintDr();return}setMode(m)});
+window.addEventListener('resize',function(){paintFx();paintDr()});
+if(window.ResizeObserver)new ResizeObserver(function(){paintFx();paintDr()}).observe(wrap);
+paintFx();paintDr();setMode('tap');
+window.__yg_api={setMode:setMode,arrows:function(){return arrows.length}};
+})();
+
+</script>
+<script>(function(){function mv(){var seg=document.querySelector('.yg-seg'),st=document.querySelector('.stick');if(seg&&st&&seg.parentNode===st){st.parentNode.insertBefore(seg,st.nextSibling);seg.style.margin='8px 0 0'}}mv();setTimeout(mv,0);setTimeout(mv,300);window.addEventListener('load',mv)})()</script>
+</body>
+</html>
