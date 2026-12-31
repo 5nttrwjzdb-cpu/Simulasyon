@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DC &amp; AC · Enerji İletimi, Transformatör ve Akım Savaşları (3B) — Arıza Fizik</title>
+<meta name="description" content="11. Sınıf Maarif Modeli ve 12. Sınıf AYT Fizik: DC vs AC günlük aletler, Baraj/Nükleer/Termik santraller, Yüksek Gerilim & I²R kayıp azaltma, Türkiye şebekesi (380 kV → 380 V / 220 V), Transformatör, Edison vs Tesla, RLC Rezonans ve 32 soru!">
+<style>
+  :root{
+    --bg:#060e18; --panel:#0d1b2a; --card:#122438; --line:#213a54;
+    --ink:#edf5ff; --mut:#9ab3cb; --acc:#38bdf8; --gold:#facc15;
+    --pink:#f472b6; --ok:#34d399; --bad:#fb7185; --purp:#a78bfa; --org:#fb923c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%;background:radial-gradient(circle at 18% 8%,#142847 0%,#060e18 58%,#040911 100%);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45;overflow-x:hidden}
+  .wrap{max-width:1380px;margin:0 auto;padding:10px 12px calc(28px + env(safe-area-inset-bottom))}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .back{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;background:#122438;border:1px solid #284664;color:#bae6fd;text-decoration:none;font-weight:700;font-size:.86rem}
+  .back:hover{border-color:var(--acc);color:#fff}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{padding:5px 10px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.2px;border:1px solid}
+  .badge.meb{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.5);color:#6ee7b7}
+  .badge.ayt{background:rgba(250,204,21,.15);border-color:rgba(250,204,21,.55);color:#fde047}
+  .badge.s3d{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.5);color:#7dd3fc}
+
+  .hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .hdr h1{font-size:clamp(1.25rem,2.4vw,1.72rem);font-weight:900;letter-spacing:-.3px;background:linear-gradient(90deg,#fff 0%,#fde047 50%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hdr p{font-size:.85rem;color:var(--mut);margin-top:2px}
+  .score-pill{padding:7px 13px;border-radius:12px;background:linear-gradient(135deg,#1d2444,#102338);border:1.5px solid rgba(250,204,21,.55);font-weight:900;font-size:.86rem;color:#fde047;white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(350px,455px);gap:12px;align-items:start}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}}
+
+  .stage-col{display:flex;flex-direction:column;gap:9px}
+  .stage-box{position:relative;border-radius:18px;overflow:hidden;border:2px solid #244361;background:#07121e;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+  #cv{display:block;width:100%;height:500px;touch-action:none;cursor:grab}
+  #cv:active{cursor:grabbing}
+  #cv.drawmode{cursor:crosshair}
+  @media(max-width:680px){#cv{height:370px}}
+
+  .hud-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+  .hud-top>*{pointer-events:auto}
+  .kaz-pill{max-width:56%;padding:6px 11px;border-radius:10px;background:rgba(8,19,31,.86);border:1px solid rgba(250,204,21,.45);font-size:.76rem;font-weight:800;color:#fde047;backdrop-filter:blur(6px)}
+  @media(max-width:640px){.kaz-pill{display:none}}
+  .cam-bar{display:flex;gap:4px;flex-wrap:wrap;background:rgba(8,19,31,.84);padding:4px;border-radius:11px;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+  .cam-btn{border:1px solid transparent;background:transparent;color:#cbd5e1;padding:5px 8px;border-radius:7px;font-size:.75rem;font-weight:800;cursor:pointer}
+  .cam-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .cam-btn.on{background:rgba(56,189,248,.22);border-color:var(--acc);color:#fff}
+
+  .hud-legend{position:absolute;left:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:10px;background:rgba(6,14,24,.88);border:1px solid rgba(250,204,21,.35);font-size:.74rem;font-weight:800;color:#e2e8f0;pointer-events:none;backdrop-filter:blur(6px);max-width:calc(100% - 20px)}
+  .hud-legend.hide{display:none}
+  .hl-it{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  .callout-row{display:flex;gap:8px;align-items:stretch}
+  .btn-listen{flex:none;display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;border:2px solid #60a5fa;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:900;font-size:.88rem;cursor:pointer;box-shadow:0 4px 16px rgba(37,99,235,.4);white-space:nowrap}
+  .btn-listen.playing{background:linear-gradient(135deg,#db2777,#be185d);border-color:#f9a8d4}
+  .callout{flex:1;padding:9px 13px;border-radius:12px;background:linear-gradient(135deg,rgba(16,35,56,.96),rgba(13,26,42,.96));border:1.5px solid #264869;border-left:4px solid var(--gold);font-size:.86rem}
+  .callout b{color:#fde047}
+  .callout small{display:block;color:var(--mut);font-size:.78rem;margin-top:2px}
+
+  .toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  @media(max-width:560px){.toolbar{grid-template-columns:repeat(2,1fr)}}
+  .act-btn{padding:9px 8px;border-radius:11px;border:1.5px solid #274460;background:#102235;color:#e2e8f0;font-weight:800;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.14s}
+  .act-btn:hover{border-color:var(--acc);color:#fff}
+  .act-btn.pri{background:linear-gradient(135deg,#0ea5e9,#0284c7);border-color:#7dd3fc;color:#fff}
+  .act-btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fde047;color:#09131e}
+  .act-btn.ok{background:linear-gradient(135deg,#059669,#047857);border-color:#6ee7b7;color:#fff}
+  .act-btn.on{background:rgba(250,204,21,.22);border-color:var(--gold);color:#fef08a}
+
+  .panel{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+  .sec-hd{display:flex;align-items:center;justify-content:space-between;font-size:.9rem;font-weight:900;color:#fde047}
+  .mod-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .tab{padding:8px 9px;border-radius:11px;border:1.5px solid #213a54;background:#102133;color:#cbd5e1;font-weight:800;font-size:.77rem;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px;transition:.15s}
+  .tab:hover{border-color:var(--acc);color:#fff}
+  .tab.on{background:linear-gradient(135deg,#1d4ed8,#7c3aed);border-color:#7dd3fc;color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.35)}
+  .tab .ti{font-size:1.1rem;flex:none}
+  .tab small{display:block;font-weight:600;font-size:.66rem;opacity:.85}
+
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#081320;padding:4px;border-radius:12px;border:1px solid #1e354d}
+  .seg-btn{padding:8px 6px;border-radius:9px;border:none;background:transparent;color:var(--mut);font-weight:800;font-size:.8rem;cursor:pointer}
+  .seg-btn.on{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff}
+
+  .readout{background:#081320;border:1.5px solid #1f3954;border-radius:13px;padding:9px 11px;font-size:.81rem;display:flex;flex-direction:column;gap:4px}
+  .readout .rl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .readout b{color:#fde047}
+  .readout .ok{color:#6ee7b7;font-weight:800}
+  .readout .warn{color:#fda4af;font-weight:800}
+
+  .presets{display:flex;gap:5px;flex-wrap:wrap}
+  .pre-btn{padding:6px 10px;border-radius:9px;border:1px solid #2b4a68;background:#102235;color:#bae6fd;font-size:.75rem;font-weight:800;cursor:pointer}
+  .pre-btn:hover{border-color:var(--gold);color:#fff}
+  .pre-btn.on{background:rgba(56,189,248,.24);border-color:var(--acc);color:#fff}
+
+  .dir-card{background:#081320;border:1.5px solid #244564;border-radius:12px;padding:9px 10px}
+  .dir-lbl{font-size:.76rem;font-weight:900;color:#fde047;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  .dir-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+  .dir-btn{padding:7px 6px;border-radius:8px;border:1px solid #2a4968;background:#112337;color:#dbeafe;font-size:.74rem;font-weight:800;cursor:pointer;text-align:center}
+  .dir-btn:hover{border-color:#fde047;color:#fff}
+  .dir-btn.on{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fef08a;color:#09131e}
+  .dir-btn.on-b{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#7dd3fc;color:#fff}
+  .dir-btn.on-ok{background:linear-gradient(135deg,#059669,#047857);border-color:#6ee7b7;color:#fff}
+  .dir-btn.on-bad{background:linear-gradient(135deg,#e11d48,#be123c);border-color:#fda4af;color:#fff}
+
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:460px){.sliders{grid-template-columns:1fr}}
+  .sl{background:#0a1726;border:1px solid #1e354d;border-radius:11px;padding:7px 9px}
+  .sl.full{grid-column:1 / -1}
+  .sl-top{display:flex;justify-content:space-between;font-size:.76rem;font-weight:800;color:#cbd5e1;margin-bottom:3px}
+  .sl-top b{color:#7dd3fc}
+  .sl input[type=range]{width:100%;accent-color:#38bdf8;cursor:pointer}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .stat-box{background:#0a1726;border:1px solid #223d58;border-radius:10px;padding:7px 9px;display:flex;flex-direction:column;gap:2px}
+  .stat-box .sk{font-size:.7rem;color:var(--mut);font-weight:700}
+  .stat-box .sv{font-size:.94rem;color:#fff;font-weight:900}
+  .stat-box .sd{font-size:.72rem;font-weight:800;color:#6ee7b7}
+
+  .info-card{background:#0a1726;border:1.5px solid #23415e;border-radius:12px;padding:10px 11px;font-size:.8rem;color:#dbeafe}
+  .info-card h4{font-size:.88rem;color:#fde047;margin-bottom:5px}
+  .info-card p{margin-bottom:5px}
+  .info-card .chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:900;margin-right:5px}
+  .chip.dc{background:rgba(251,113,133,.2);border:1px solid #fb7185;color:#fda4af}
+  .chip.ac{background:rgba(56,189,248,.2);border:1px solid #38bdf8;color:#7dd3fc}
+  .chip.both{background:rgba(52,211,153,.2);border:1px solid #34d399;color:#6ee7b7}
+
+  .cmp-tbl{width:100%;border-collapse:collapse;font-size:.74rem;margin-top:4px}
+  .cmp-tbl th,.cmp-tbl td{padding:5px 6px;border:1px solid #223d58;text-align:left;vertical-align:top}
+  .cmp-tbl th{background:#102236;color:#fde047;font-weight:900}
+  .cmp-tbl td.ed{background:rgba(225,29,72,.08);color:#fecdd3}
+  .cmp-tbl td.ts{background:rgba(14,165,233,.08);color:#bae6fd}
+
+  .q-card{background:#081320;border:1.5px solid #234260;border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}
+  .q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:800;color:#7dd3fc}
+  .q-text{font-size:.87rem;font-weight:700;color:#fff}
+  .q-opts{display:flex;flex-direction:column;gap:6px}
+  .q-opt{padding:8px 10px;border-radius:10px;border:1.5px solid #24405c;background:#102235;color:#e2e8f0;text-align:left;font-size:.81rem;font-weight:700;cursor:pointer}
+  .q-opt:hover{border-color:var(--acc)}
+  .q-opt.good{background:rgba(16,185,129,.22);border-color:var(--ok);color:#a7f3d0}
+  .q-opt.bad{background:rgba(244,63,94,.22);border-color:var(--bad);color:#fecdd3}
+  .q-exp{padding:8px 10px;border-radius:10px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.45);font-size:.79rem;color:#fef08a;display:none}
+  .q-exp.show{display:block}
+  .q-nav{display:flex;justify-content:space-between;gap:6px}
+
+  .why-box{background:#081320;border:1.5px solid #223f5c;border-radius:13px;padding:11px;font-size:.82rem;display:flex;flex-direction:column;gap:8px}
+  .why-box h3{font-size:.92rem;color:#fde047}
+  .why-box ul{padding-left:18px;display:flex;flex-direction:column;gap:5px;color:#dbeafe}
+  .why-trap{padding:8px 10px;border-radius:10px;background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.45);color:#fecdd3;font-weight:700}
+  .why-life{padding:8px 10px;border-radius:10px;background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.42);color:#a7f3d0}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Tüm Simülasyonlar</a>
+    <div class="badges">
+      <span class="badge meb">🇹🇷 11. Sınıf Maarif Modeli</span>
+      <span class="badge ayt">🎯 12. Sınıf AYT Fizik</span>
+      <span class="badge s3d">⚡ 360° 3B ŞEBEKE &amp; AKIM SAVAŞLARI</span>
+    </div>
+  </div>
+
+  <div class="hdr">
+    <div>
+      <h1>⚡ DC &amp; AC · Enerji İletimi ve Akım Savaşları (3B)</h1>
+      <p>ARIZA FİZİK · Gökhan Ökkaya — Günlük Aletler, Baraj/Nükleer/Termik Santraller, Yüksek Gerilim (I²R), Şebeke (380 kV → 380 V / 220 V), Transformatör, Edison vs Tesla &amp; AYT RLC Rezonans</p>
+    </div>
+    <div class="score-pill" id="scoreBox">⭐ 0 / 32</div>
+  </div>
+
+  <div class="grid">
+    <div class="stage-col">
+      <div class="stage-box" id="stageBox">
+        <canvas id="cv"></canvas>
+        <div class="hud-top">
+          <div class="kaz-pill" id="kazPill">DC vs AC · Günlük Aletler</div>
+          <div class="cam-bar">
+            <button class="cam-btn on" id="cam3d" title="3B Perspektif">🎥 3B</button>
+            <button class="cam-btn" id="camTop" title="Üstten Görünüm">⬇ Üst</button>
+            <button class="cam-btn" id="camSide" title="Yandan Görünüm">↔ Yan</button>
+            <button class="cam-btn" id="camAuto" title="360° Otomatik Döndür">🔄 Oto</button>
+            <button class="cam-btn" id="camFs" title="Tam Ekran">⛶</button>
+          </div>
+        </div>
+        <div class="hud-legend" id="hudLegend"></div>
+      </div>
+
+      <div class="callout-row">
+        <button class="btn-listen" id="btnListen">🔊 Dinle</button>
+        <div class="callout" id="callout">
+          <div><b>⚡ DC &amp; AC 3B Laboratuvarı:</b> Alet seç, santral çalıştır, gerilimi 380 kV'a çıkarıp kaybı sıfırla, Edison ile Tesla'yı yarıştır!</div>
+          <small>360° sürükleyip her açıdan inceleyin — tüm deneyler 11. Sınıf Maarif Modeli &amp; 12. Sınıf AYT'ye %100 uyumludur.</small>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="act-btn pri" id="btnRun">⏸ Durdur</button>
+        <button class="act-btn" id="btnReset">↺ Sıfırla</button>
+        <button class="act-btn gold" id="btnAction">⚡ Hızlı Deney</button>
+        <button class="act-btn on" data-tool="tap">👆 Dokun / Sürükle</button>
+        <button class="act-btn" data-tool="orbit">🎥 360° Döndür</button>
+        <button class="act-btn" data-tool="draw">✏️ Tahta Çizimi</button>
+        <button class="act-btn" data-tool="clear">🧹 Çizimi Sil</button>
+        <button class="act-btn" id="btnVec">📌 Akış &amp; Etiket: Açık</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-hd"><span>⚡ Deney Seç (8 İnteraktif 3B Modül)</span><span id="modNum" style="font-size:.78rem;color:#7dd3fc">1 / 8</span></div>
+      <div class="mod-tabs" id="modTabs">
+        <button class="tab on" data-m="0"><span class="ti">🔌</span><span><b>1. DC vs AC Aletler</b><small>Hangi Alet? Neden?</small></span></button>
+        <button class="tab" data-m="1"><span class="ti">🏭</span><span><b>2. AC Santralleri</b><small>Baraj · Nükleer · Termik</small></span></button>
+        <button class="tab" data-m="2"><span class="ti">⚡</span><span><b>3. Yüksek Gerilim</b><small>P=VI Sabit · I²R Kayıp!</small></span></button>
+        <button class="tab" data-m="3"><span class="ti">🏙️</span><span><b>4. Türkiye Şebekesi</b><small>380 kV → 380 V / 220 V</small></span></button>
+        <button class="tab" data-m="4"><span class="ti">🧲</span><span><b>5. Transformatör</b><small>Np/Ns · Verim η · DC=0</small></span></button>
+        <button class="tab" data-m="5"><span class="ti">⚔️</span><span><b>6. Edison vs Tesla</b><small>Akım Savaşları Arena!</small></span></button>
+        <button class="tab" data-m="6"><span class="ti">🎛️</span><span><b>7. AYT RLC &amp; Etkin</b><small>XL · XC · Z · Rezonans</small></span></button>
+        <button class="tab" data-m="7"><span class="ti">🧪</span><span><b>8. Şebeke Mühendisi</b><small>Görev Lab · 32 Soru</small></span></button>
+      </div>
+
+      <div class="seg" id="panelSeg">
+        <button class="seg-btn on" data-p="pAyar">⚙️ Ayar &amp; Deney</button>
+        <button class="seg-btn" data-p="pSoru">❓ Maarif / AYT</button>
+        <button class="seg-btn" data-p="pNeden">📖 Neden &amp; Tuzak</button>
+      </div>
+
+      <div id="pAyar" style="display:flex;flex-direction:column;gap:9px">
+        <div class="readout" id="readoutBox"></div>
+        <div class="presets" id="presetBox"></div>
+        <div id="extraWidget" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="sliders" id="sliderBox"></div>
+      </div>
+
+      <div id="pSoru" class="hide">
+        <div class="q-card">
+          <div class="q-meta"><span id="qBadge">Soru 1 / 4</span><span id="qType">Maarif &amp; AYT</span></div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-opts" id="qOpts"></div>
+          <div class="q-exp" id="qExp"></div>
+          <div class="q-nav">
+            <button class="act-btn" id="qPrev">◀ Önceki</button>
+            <button class="act-btn gold" id="qShow">💡 Çözümü Gör</button>
+            <button class="act-btn pri" id="qNext">Sonraki ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pNeden" class="hide">
+        <div class="why-box" id="whyBox"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PI = Math.PI, TAU = PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fm = (v, d = 1) => Number(v).toFixed(d).replace('.', ',');
+
+  /* ==================== AUDIO NARRATION ==================== */
+  const SFX = {
+    audio: null, playing: false,
+    stop() {
+      if (this.audio) { try { this.audio.pause(); this.audio.currentTime = 0; } catch (e) {} }
+      this.playing = false;
+      $('btnListen').classList.remove('playing');
+      $('btnListen').textContent = '🔊 Dinle';
+    },
+    toggle(mIdx) {
+      if (this.playing) { this.stop(); return; }
+      const src = `dc-ac-enerji-ses-${mIdx + 1}.m4a`;
+      this.audio = new Audio(src);
+      this.playing = true;
+      $('btnListen').classList.add('playing');
+      $('btnListen').textContent = '⏹ Durdur';
+      this.audio.onended = () => this.stop();
+      this.audio.onerror = () => this.stop();
+      this.audio.play().catch(() => this.stop());
+    }
+  };
+  $('btnListen').onclick = () => SFX.toggle(S.mode);
+
+  /* ==================== 3D CAMERA & PROJECTION ==================== */
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let CW = 860, CH = 500, DPR = Math.min(2, window.devicePixelRatio || 1);
+  function resize() {
+    const r = cv.getBoundingClientRect();
+    CW = Math.max(300, Math.round(r.width));
+    CH = Math.max(260, Math.round(r.height));
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = CW * DPR; cv.height = CH * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const CAM = {
+    yaw: 0.44, pitch: 0.34, dist: 8.6,
+    tyaw: 0.44, tpitch: 0.34, tdist: 8.6,
+    cx: 0, cy: 1.15, cz: 0, auto: false,
+    update(dt) {
+      if (this.auto) this.tyaw += dt * 0.38;
+      const k = Math.min(1, dt * 8);
+      this.yaw += (this.tyaw - this.yaw) * k;
+      this.pitch += (this.tpitch - this.pitch) * k;
+      this.dist += (this.tdist - this.dist) * k;
+    },
+    proj(x, y, z) {
+      const dx = x - this.cx, dy = y - this.cy, dz = z - this.cz;
+      const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
+      const x1 = dx * cy - dz * sy, z1 = dx * sy + dz * cy;
+      const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+      const y2 = dy * cp - z1 * sp, z2 = dy * sp + z1 * cp + this.dist;
+      if (z2 < 0.35) return null;
+      const f = Math.min(CW, CH) * 1.12;
+      const s = f / z2;
+      return { x: CW * 0.5 + x1 * s, y: CH * 0.53 - y2 * s, z: z2, s };
+    }
+  };
+
+  function setCam(v) {
+    CAM.auto = false; $('camAuto').classList.remove('on');
+    ['cam3d','camTop','camSide'].forEach(id => $(id).classList.remove('on'));
+    if (v === '3d') { CAM.tyaw = 0.44; CAM.tpitch = 0.34; CAM.tdist = 8.6; $('cam3d').classList.add('on'); }
+    else if (v === 'top') { CAM.tyaw = 0.0; CAM.tpitch = 1.42; CAM.tdist = 9.0; $('camTop').classList.add('on'); }
+    else if (v === 'side') { CAM.tyaw = 0.0; CAM.tpitch = 0.12; CAM.tdist = 8.4; $('camSide').classList.add('on'); }
+  }
+  $('cam3d').onclick = () => setCam('3d');
+  $('camTop').onclick = () => setCam('top');
+  $('camSide').onclick = () => setCam('side');
+  $('camAuto').onclick = () => { CAM.auto = !CAM.auto; $('camAuto').classList.toggle('on', CAM.auto); };
+  $('camFs').onclick = () => {
+    const el = $('stageBox');
+    if (!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.();
+  };
+
+  /* ==================== 3D PRIMITIVES & COLLISION-FREE LABELS ==================== */
+  let drawQueue = [], deferredPills = [], labelBoxes = [], drawings = [], activeStroke = null;
+  const qPush = (z, fn) => drawQueue.push({ z, fn });
+
+  function placePillDeferred(sx, sy, text, bg, bdr, txtCol = '#fff', fontSz = 11) {
+    deferredPills.push(() => placePillNow(sx, sy, text, bg, bdr, txtCol, fontSz));
+  }
+  function placePillNow(sx, sy, text, bg, bdr, txtCol = '#fff', fontSz = 11) {
+    ctx.save();
+    ctx.font = `800 ${fontSz}px "Trebuchet MS",system-ui,sans-serif`;
+    const pw = ctx.measureText(text).width + 14, ph = fontSz + 8;
+    const minY = 48, maxY = CH - ph - 48;
+    let x = clamp(sx - pw * 0.5, 8, CW - pw - 8);
+    let y = clamp(sy - ph * 0.5, minY, maxY);
+    for (let tries = 0; tries < 10; tries++) {
+      let hit = false;
+      for (const b of labelBoxes) {
+        if (x < b.x + b.w + 4 && x + pw + 4 > b.x && y < b.y + b.h + 4 && y + ph + 4 > b.y) {
+          y = clamp((y < b.y) ? b.y - ph - 4 : b.y + b.h + 4, minY, maxY);
+          hit = true;
+        }
+      }
+      if (!hit) break;
+    }
+    labelBoxes.push({ x, y, w: pw, h: ph });
+    ctx.beginPath(); ctx.roundRect(x, y, pw, ph, 8);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = bdr; ctx.stroke();
+    ctx.fillStyle = txtCol; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + pw * 0.5, y + ph * 0.5 + 0.5);
+    ctx.restore();
+  }
+
+  function flushQueue() {
+    drawQueue.sort((a, b) => b.z - a.z);
+    for (let i = 0; i < drawQueue.length; i++) drawQueue[i].fn();
+    drawQueue = [];
+    for (const dp of deferredPills) dp();
+    deferredPills = [];
+  }
+
+  function drawLabBench() {
+    const g = ctx.createRadialGradient(CW * 0.5, CH * 0.22, 20, CW * 0.5, CH * 0.45, CW * 0.88);
+    g.addColorStop(0, '#162949'); g.addColorStop(0.55, '#091523'); g.addColorStop(1, '#040911');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+    const tx = 4.6, tz = 2.6;
+    const pts = [CAM.proj(-tx, 0, -tz), CAM.proj(tx, 0, -tz), CAM.proj(tx, 0, tz), CAM.proj(-tx, 0, tz)];
+    if (!pts.every(Boolean)) return;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    const tg = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
+    tg.addColorStop(0, '#12243a'); tg.addColorStop(0.5, '#19304a'); tg.addColorStop(1, '#0d1b2d');
+    ctx.fillStyle = tg; ctx.fill();
+    ctx.strokeStyle = 'rgba(56,189,248,0.12)'; ctx.lineWidth = 1;
+    for (let gx = -4; gx <= 4; gx++) {
+      const a = CAM.proj(gx, 0.002, -tz), b = CAM.proj(gx, 0.002, tz);
+      if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (let gz = -2; gz <= 2; gz++) {
+      const a = CAM.proj(-tx, 0.002, gz), b = CAM.proj(tx, 0.002, gz);
+      if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function queueLine3D(x0, y0, z0, x1, y1, z1, col, lw = 2.4, dash = null) {
+    const a = CAM.proj(x0, y0, z0), b = CAM.proj(x1, y1, z1);
+    if (!a || !b) return;
+    qPush((a.z + b.z) * 0.5, () => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function queueArrow3D(x0, y0, z0, x1, y1, z1, col, label = '', lw = 3.2) {
+    const a = CAM.proj(x0, y0, z0), b = CAM.proj(x1, y1, z1);
+    if (!a || !b) return;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 4) return;
+    qPush((a.z + b.z) * 0.5 - 0.1, () => {
+      ctx.save();
+      const ang = Math.atan2(b.y - a.y, b.x - a.x), hl = clamp(len * 0.25, 7, 13);
+      ctx.shadowColor = col; ctx.shadowBlur = 8;
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x - Math.cos(ang)*hl*0.6, b.y - Math.sin(ang)*hl*0.6); ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x - Math.cos(ang - 0.42)*hl, b.y - Math.sin(ang - 0.42)*hl);
+      ctx.lineTo(b.x - Math.cos(ang + 0.42)*hl, b.y - Math.sin(ang + 0.42)*hl);
+      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+      if (label && S.showVec) placePillDeferred(b.x, b.y - 16, label, 'rgba(8,18,30,0.92)', col, '#fff', 11);
+      ctx.restore();
+    });
+  }
+
+  function queueBox3D(cx, cy, cz, sx, sy, sz, fillCol, strokeCol, label = '', labelCol = '#fff', topCol = null) {
+    const hx = sx*0.5, hy = sy*0.5, hz = sz*0.5;
+    const verts = [
+      [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz],
+      [cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
+    ];
+    const p = verts.map(v => CAM.proj(v[0], v[1], v[2]));
+    if (p.some(v => !v)) return;
+    const faces = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]];
+    faces.forEach((f, fi) => {
+      const zm = (p[f[0]].z + p[f[1]].z + p[f[2]].z + p[f[3]].z) * 0.25;
+      qPush(zm, () => {
+        ctx.save(); ctx.beginPath(); ctx.moveTo(p[f[0]].x, p[f[0]].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(p[f[i]].x, p[f[i]].y);
+        ctx.closePath(); ctx.fillStyle = (fi === 3 && topCol) ? topCol : fillCol; ctx.fill();
+        ctx.strokeStyle = strokeCol; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
+      });
+    });
+    if (label) {
+      const mid = CAM.proj(cx, cy, cz);
+      if (mid) qPush(mid.z - 0.35, () => {
+        ctx.save(); ctx.fillStyle = labelCol; ctx.font = '900 12px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, mid.x, mid.y); ctx.restore();
+      });
+    }
+  }
+
+  function queueOrb3D(x, y, z, rPx, col, glow = 10, txt = '') {
+    const p = CAM.proj(x, y, z);
+    if (!p) return;
+    qPush(p.z - 0.14, () => {
+      ctx.save();
+      if (glow > 0) { ctx.shadowColor = col; ctx.shadowBlur = glow; }
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rPx, 0, TAU); ctx.fill();
+      if (txt) {
+        ctx.shadowBlur = 0; ctx.fillStyle = '#07121e'; ctx.font = '900 11px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, p.x, p.y);
+      }
+      ctx.restore();
+    });
+  }
+
+  function queuePylon3D(x, z, h = 2.0, col = '#94a3b8') {
+    const bw = 0.28, tw = 0.08;
+    // 4 slanted steel legs
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      queueLine3D(x + sx*bw, 0, z + sz*bw, x + sx*tw, h, z + sz*tw, col, 2.2);
+    }
+    // Cross braces & crossarms
+    queueLine3D(x - bw, 0.55, z, x + bw, 0.55, z, col, 1.5);
+    queueLine3D(x - 0.18, 1.15, z, x + 0.18, 1.15, z, col, 1.5);
+    queueLine3D(x - 0.55, h - 0.15, z, x + 0.55, h - 0.15, z, '#cbd5e1', 2.6);
+    queueLine3D(x - 0.42, h - 0.55, z, x + 0.42, h - 0.55, z, '#cbd5e1', 2.2);
+    // Ceramic insulators
+    queueOrb3D(x - 0.50, h - 0.20, z, 3.5, '#38bdf8', 5);
+    queueOrb3D(x + 0.50, h - 0.20, z, 3.5, '#38bdf8', 5);
+  }
+
+  function queueHouse3D(x, z, bright = 1.0, lbl = 'Ev (220 V)') {
+    queueBox3D(x, 0.45, z, 0.92, 0.90, 0.84, 'rgba(30,41,59,0.92)', '#64748b', '', '#fff', 'rgba(180,83,9,0.92)');
+    // Roof ridge
+    queueLine3D(x - 0.50, 0.92, z - 0.45, x, 1.32, z - 0.45, '#f97316', 2.5);
+    queueLine3D(x + 0.50, 0.92, z - 0.45, x, 1.32, z - 0.45, '#f97316', 2.5);
+    queueLine3D(x - 0.50, 0.92, z + 0.45, x, 1.32, z + 0.45, '#f97316', 2.5);
+    queueLine3D(x + 0.50, 0.92, z + 0.45, x, 1.32, z + 0.45, '#f97316', 2.5);
+    queueLine3D(x, 1.32, z - 0.45, x, 1.32, z + 0.45, '#fb923c', 3.0);
+    // Glowing windows based on brightness!
+    const wCol = bright > 0.12 ? `rgba(254,240,138,${clamp(bright, 0.15, 1)})` : '#1e293b';
+    queueBox3D(x - 0.22, 0.52, z + 0.43, 0.22, 0.24, 0.04, wCol, '#94a3b8');
+    queueBox3D(x + 0.22, 0.52, z + 0.43, 0.22, 0.24, 0.04, wCol, '#94a3b8');
+    if (bright > 0.45) queueOrb3D(x, 0.56, z + 0.48, 8 * bright, 'rgba(250,204,21,0.55)', 18 * bright);
+    if (lbl && S.showVec) {
+      const pr = CAM.proj(x, 1.56, z);
+      if (pr) placePillDeferred(pr.x, pr.y, lbl, 'rgba(8,18,30,0.92)', bright > 0.4 ? '#fde047' : '#fb7185', '#fff', 10.5);
+    }
+  }
+
+  function queueFactory3D(x, z, bright = 1.0, lbl = 'Sanayi (380 V)') {
+    queueBox3D(x, 0.50, z, 1.15, 1.00, 0.92, 'rgba(30,41,59,0.94)', '#94a3b8', '', '#fff', 'rgba(51,65,85,0.94)');
+    queueBox3D(x + 0.35, 1.28, z - 0.22, 0.22, 0.62, 0.22, 'rgba(100,116,139,0.92)', '#cbd5e1');
+    const wCol = bright > 0.12 ? `rgba(56,189,248,${clamp(bright, 0.2, 1)})` : '#1e293b';
+    for (const dx of [-0.32, 0, 0.32]) queueBox3D(x + dx, 0.54, z + 0.47, 0.20, 0.28, 0.04, wCol, '#7dd3fc');
+    if (bright > 0.35) {
+      const puff = (S.t * 0.6) % 1;
+      queueOrb3D(x + 0.35 + puff*0.2, 1.68 + puff*0.55, z - 0.22, 7 + puff*5, `rgba(203,213,225,${0.45*(1-puff)})`, 4);
+    }
+    if (lbl && S.showVec) {
+      const pr = CAM.proj(x, 1.82, z);
+      if (pr) placePillDeferred(pr.x, pr.y, lbl, 'rgba(8,18,30,0.92)', '#38bdf8', '#fff', 10.5);
+    }
+  }
+
+  function queueTransformerMini3D(x, z, scale = 1.0, lbl = '', bdr = '#facc15') {
+    const s = scale;
+    queueBox3D(x, 0.48*s, z, 0.72*s, 0.88*s, 0.42*s, 'rgba(71,85,105,0.88)', '#cbd5e1');
+    queueBox3D(x - 0.22*s, 0.48*s, z, 0.20*s, 0.64*s, 0.52*s, 'rgba(245,158,11,0.9)', '#fef08a');
+    queueBox3D(x + 0.22*s, 0.48*s, z, 0.20*s, 0.64*s, 0.52*s, 'rgba(56,189,248,0.9)', '#bae6fd');
+    if (lbl && S.showVec) {
+      const pr = CAM.proj(x, 1.15*s, z);
+      if (pr) placePillDeferred(pr.x, pr.y, lbl, 'rgba(8,18,30,0.92)', bdr, '#fff', 10);
+    }
+  }
+
+  function drawOscilloscope2D(x, y, w, h, title, waveFn, col, subTxt = '') {
+    qPush(-999, () => {
+      ctx.save();
+      ctx.fillStyle = 'rgba(7,16,28,0.92)'; ctx.strokeStyle = 'rgba(56,189,248,0.58)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(x, y, w, h, 11); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = '800 11px "Trebuchet MS",sans-serif';
+      ctx.fillText(title, x + 10, y + 16);
+      const midY = y + h * 0.56, amp = h * 0.29;
+      ctx.strokeStyle = 'rgba(148,163,184,0.32)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x + 10, midY); ctx.lineTo(x + w - 10, midY); ctx.stroke();
+      ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 90; i++) {
+        const u = i / 90, px = x + 10 + u * (w - 20), val = clamp(waveFn(u), -1, 1);
+        const py = midY - val * amp;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      if (subTxt) {
+        ctx.fillStyle = '#bae6fd'; ctx.font = '700 10.5px sans-serif';
+        ctx.fillText(subTxt, x + 10, y + h - 8);
+      }
+      ctx.restore();
+    });
+  }
+
+  /* ==================== DEVICE CATALOG (MOD 0) ==================== */
+  const DEVICES = [
+    { id: 0, icon: '📱', name: 'Telefon & Laptop', kind: 'dc', tag: 'DC (Adaptörle AC→DC)', v: '5 V – 20 V DC',
+      why: 'Prizden gelen 220 V AC, şarj adaptöründeki diyot köprüsü (doğrultucu) ile sabit yönlü DC\'ye çevrilir. Lityum bataryalar ve mikroçipler yalnızca sabit (+) ve (−) kutuplu DC ile şarj olur!' },
+    { id: 1, icon: '🔋', name: 'Elektrikli Araç / El Feneri', kind: 'dc', tag: 'Doğru Akım (DC)', v: '12 V – 400 V DC',
+      why: 'Pil ve aküler kimyasal enerjiyi doğrudan DC olarak depolar. Akımın yönü ve şiddeti zamanla değişmez; bu yüzden taşınabilir tüm bataryalı sistemler DC kullanır.' },
+    { id: 2, icon: '🧪', name: 'Elektroliz & Kaplama', kind: 'dc', tag: 'SADECE DC!', v: '6 V – 24 V DC',
+      why: 'Suyun ayrıştırılması veya metal kaplamada (+) anot ve (−) katot sabit kalmalıdır! AC bağlanırsa kutuplar saniyede 100 kez değişir, iyonlar birikemez — elektroliz OLMAZ!' },
+    { id: 3, icon: '🧺', name: 'Çamaşır Makinesi & Buzdolabı', kind: 'ac', tag: 'Alternatif Akım (AC)', v: '220 V · 50 Hz AC',
+      why: 'Evlerdeki motorlu beyaz eşyalar doğrudan 220 V / 50 Hz AC ile çalışır. AC asenkron motorları fırçasız, dayanıklı, ucuz ve yüksek torkludur.' },
+    { id: 4, icon: '🔥', name: 'Ütü, Fırın & Elektrikli Soba', kind: 'both', tag: 'Hem DC Hem AC!', v: '220 V Etkin',
+      why: 'Saf omik dirençte oluşan ısı enerjisi E = I_etkin²·R·t akımın yönüne bağlı değildir! İster DC ister AC olsun, aynı etkin değerde aynı ısıyı üretir.' },
+    { id: 5, icon: '🏭', name: 'Sanayi Motoru & Kaynak', kind: 'ac', tag: '3 Fazlı Trifaze AC', v: '380 V · 50 Hz AC',
+      why: 'Fabrikalardaki dev motorlar kesintisiz ve yüksek güç için 3 fazlı 380 V AC kullanır. Şehir şebekesinden transformatörle kolayca 380 V\'a indirilir.' }
+  ];
+
+  const GRID_STAGES = [
+    { name: '1. Santral Üretimi', v: '15 kV AC', role: 'Baraj / Nükleer / Termik türbinle 15 kV AC üretir.', x: -3.7 },
+    { name: '2. Yükseltici Trafo', v: '15 kV → 380 kV', role: 'N_s > N_p! Gerilim 25× büyür, akım 25× küçülür, kayıp 640× düşer!', x: -2.2 },
+    { name: '3. Yüksek Gerilim Hattı', v: '380 kV (TEİAŞ)', role: 'Yüzlerce km uzağa ince kablolarla %99 verimle enerji taşınır!', x: -0.4 },
+    { name: '4. Bölge İndirici Trafo', v: '380 kV → 34,5 kV', role: 'Şehir girişinde gerilim orta gerilim dağıtım kademesine indirilir.', x: 1.3 },
+    { name: '5. Sanayi Trafosu', v: '34,5 kV → 380 V', role: 'Fabrika ve OSB motorlarına 3 fazlı 380 V / 50 Hz aktarılır.', x: 2.9 },
+    { name: '6. Mahalle Trafosu & Ev', v: '34,5 kV → 220 V', role: 'Ev prizlerimize güvenli 220 V / 50 Hz AC ulaşır (Adaptörle 5 V DC!).', x: 3.5 }
+  ];
+
+  /* ==================== MODULE STATE ==================== */
+  const S = {
+    mode: 0, run: true, showVec: true, tool: 'tap', t: 0,
+    sub: [0, 0, 0, 0, 0, 0, 0, 0],
+    p: {
+      // Mod 0: DC vs AC Devices
+      devIdx: 0, acFreq: 50, vEtk: 220,
+      // Mod 1: Power Plants (0=Baraj/HES, 1=Nükleer, 2=Termik, 3=Rüzgar)
+      plantW: 1.4, plantB: 5, plantN: 8,
+      // Mod 2: High Voltage & I²R Loss
+      hvPower: 100, hvVolt: 380, hvR: 10,
+      // Mod 3: Turkey 3D Grid Journey
+      gridFocus: -1, gridTour: 1,
+      // Mod 4: Transformer Lab
+      trVp: 220, trNp: 400, trNs: 800, trEff: 100, trAc: 1,
+      // Mod 5: Edison vs Tesla War of Currents
+      warDist: 30, warPower: 10,
+      // Mod 6: AYT RLC & Resonance
+      rlcF: 50, rlcR: 30, rlcL: 160, rlcC: 60, rlcVm: 220,
+      // Mod 7: Free Energy Engineer Challenge
+      engPlant: 0, engAc: 1, engK1: 20, engK2: 1364, engR: 8
+    },
+    qIdx: [0,0,0,0,0,0,0,0], solved: {}
+  };
+
+  const MODS = [
+    {
+      kaz: 'FİZ.11.2.12 · Doğru Akım (DC) vs Alternatif Akım (AC) ve Aletler',
+      actionTxt: '🔄 Sonraki Aleti Dene',
+      legend: '<span class="hl-it"><span class="dot" style="background:#fb7185"></span>DC: Tek Yönlü Sabit Akım</span><span class="hl-it"><span class="dot" style="background:#38bdf8"></span>AC: Çift Yönlü Sinüs (50 Hz)</span><span class="hl-it"><span class="dot" style="background:#fde047"></span>V_maks = V_etk · √2</span>',
+      presets: ['📱 Telefon (DC)', '🔋 Batarya (DC)', '🧪 Elektroliz (DC)', '🧺 Beyaz Eşya (AC)', '🔥 Ütü/Soba (İkisi)', '🏭 Sanayi (380V AC)'],
+      why: {
+        title: '🔌 DC ve AC Arasındaki Farklar & Günlük Aletler',
+        pts: [
+          '<b>Doğru Akım (DC):</b> Yönü ve şiddeti zamanla değişmez. Pil, akü, güneş paneli, telefon/laptop, LED, elektrikli araç ve <b>elektroliz/kaplama</b> sistemlerinde kullanılır.',
+          '<b>Alternatif Akım (AC):</b> Yönü ve şiddeti sinüsoidal olarak sürekli değişir. Türkiye şebekesi <b>V_etkin = 220 V</b> (V_maks ≈ 311 V) ve <b>f = 50 Hz</b> (saniyede 100 yön değişimi!).',
+          '<b>Doğrultucu (Adaptör):</b> Prizdeki 220 V AC\'yi diyot köprüsüyle telefonun istediği 5 V DC\'ye çevirir.'
+        ],
+        trap: '⚠️ AYT Tuzağı: Elektroliz ve akü şarjı YALNIZCA doğru akımla (DC) yapılır; AC bağlanırsa kutuplar sürekli değişeceği için şarj/kaplama gerçekleşmez!',
+        life: '🌍 Günlük Hayat: Ev prizlerindeki AC, beyaz eşya motorlarını doğrudan çalıştırır; adaptörler ise hassas elektroniklere DC sağlar.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.12 · AC Üretimi: Baraj (HES), Nükleer, Termik & Rüzgar',
+      actionTxt: '⚡ Türbini Hızlandır',
+      legend: '<span class="hl-it"><span class="dot" style="background:#38bdf8"></span>Mekanik Enerji → Türbin</span><span class="hl-it"><span class="dot" style="background:#facc15"></span>Alternatör (N–S Bobin)</span><span class="hl-it"><span class="dot" style="background:#34d399"></span>ε(t) = ε_maks·sin(ωt)</span>',
+      presets: ['💧 Baraj (HES)', '☢️ Nükleer Santral', '🔥 Termik Santral', '🌬️ Rüzgar Türbini'],
+      why: {
+        title: '🏭 Santrallerde Alternatif Akım Nasıl Üretilir?',
+        pts: [
+          '<b>Ortak Fizik İlkesi:</b> Baraj, nükleer, termik ve rüzgar santrallerinin tamamı <b>Faraday İndüksiyon Yasası (ε = −N·ΔΦ/Δt)</b> ile elektrik üretir!',
+          '<b>Baraj (HES):</b> Yüksekteki suyun potansiyel enerjisi → kinetik enerji → türbini döndürür. <b>Nükleer &amp; Termik:</b> Fisyon veya kömür/gaz ısısı suyu yüksek basınçlı buhara çevirir, buhar türbini döndürür!',
+          'Dönen bobin manyetik akıyı sürekli değiştirir ve <b>ε(t) = N·B·A·ω·sin(ωt)</b> şeklinde sinüsoidal AC üretir.'
+        ],
+        trap: '⚠️ Sınav Tuzağı: Türbinin dönme hızı (frekans f) 2 katına çıkarsa hem AC frekansı 2 katına çıkar hem de maksimum gerilim ε_maks = N·B·A·(2πf) 2 katına çıkar!',
+        life: '🌍 Türkiye\'de Atatürk Barajı (HES), Akkuyu (Nükleer), termik ve rüzgar santralleri hep aynı 50 Hz şebeke frekansına senkron AC üretir.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.13 · Yüksek Gerilim & I²·R Isı Kaybının Azaltılması',
+      actionTxt: '🔥 10 kV vs 380 kV Karşılaştır',
+      legend: '<span class="hl-it"><span class="dot" style="background:#fde047"></span>P = V · I = SABİT</span><span class="hl-it"><span class="dot" style="background:#fb7185"></span>Kayıp: P_kayıp = I² · R</span><span class="hl-it"><span class="dot" style="background:#34d399"></span>V ↑ ⇒ I ↓ ⇒ Kayıp ↓↓↓</span>',
+      presets: ['🔴 10 kV (Kablo Yanar!)', '🟡 154 kV (Bölgesel)', '🟢 380 kV (TEİAŞ Ana Hat!)'],
+      why: {
+        title: '⚡ Enerji Neden Çok Yüksek Gerilimle Taşınır?',
+        pts: [
+          'Santralin gönderdiği güç <b>P = V · I</b> sabit tutulur. Gerilim <b>V</b> ne kadar büyütülürse hat akımı <b>I = P / V</b> o oranda küçülür!',
+          'İletim tellerindeki ısı kaybı <b>P_kayıp = I² · R</b> olduğu için akımın karesiyle orantılıdır!',
+          'Gerilim <b>10 kat</b> artırılırsa akım <b>10 kat</b> azalır, ısı kaybı tam <b>100 KAT</b> azalır! Gerilim <b>38 kat</b> artarsa kayıp <b>1444 kat</b> düşer!'
+        ],
+        trap: '⚠️ AYT Klasiği: "Yüksek gerilim kullanmanın amacı kabloyu daha kalın yapmak" YANLIŞTIR! Tam tersine akım küçüldüğü için daha İNCE, ucuz ve hafif kablolarla dev güç taşınır!',
+        life: '🌍 Türkiye\'de santralden çıkan ~15 kV elektrik, yükseltici trafolarla 154 kV veya 380 kV\'a çıkarılıp şehirlere taşınır.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.13 · Santralden Evlere & Sanayiye Türkiye 3B Şebekesi',
+      actionTxt: '▶ Enerji İstasyonlarını Gez',
+      legend: '<span class="hl-it"><span class="dot" style="background:#f59e0b"></span>🔺 Yükseltici Trafo</span><span class="hl-it"><span class="dot" style="background:#38bdf8"></span>🗼 380 kV İletim</span><span class="hl-it"><span class="dot" style="background:#34d399"></span>🏭 380 V Sanayi • 🏠 220 V Ev</span>',
+      presets: ['🌐 Tüm Şebeke', '🔺 Yükseltici (380 kV)', '🏭 Sanayi (380 V)', '🏠 Evimiz (220 V)'],
+      why: {
+        title: '🏙️ Santralden Prizinize 6 Aşamalı Gerilim Yolculuğu',
+        pts: [
+          '<b>1–2. Santral &amp; Yükseltici Trafo:</b> ~15 kV üretilen AC, <b>N_s &gt; N_p</b> yükseltici trafoyla <b>380 kV</b>\'a çıkarılır (kayıp en aza iner).',
+          '<b>3–4. Yüksek Gerilim Hattı &amp; Bölge Trafosu:</b> Şehirler arası 380 kV / 154 kV taşınır; şehir girişinde indirici trafoyla <b>34,5 kV</b>\'a düşürülür.',
+          '<b>5–6. Sanayi vs Ev Dağıtımı:</b> Fabrikalara 3 fazlı <b>380 V</b>, mahalle trafolarından evlerimize güvenli <b>220 V / 50 Hz</b> aktarılır!'
+        ],
+        trap: '⚠️ Sınav Sorusu: Şebeke boyunca transformatörler gerilimi ve akımı değiştirir ancak <b>FREKANSI (50 Hz) ASLA DEĞİŞTİRMEZ!</b>',
+        life: '🌍 Ev prizinden çıkan 220 V AC, telefon şarj cihazının içindeki mini trafo + doğrultucu ile 5 V DC\'ye düşürülür.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.13 · Transformatörler (Np/Ns, Verim η & DC Pil Tuzağı)',
+      actionTxt: '⚡ AC / DC Anahtarını Çevir',
+      legend: '<span class="hl-it"><span class="dot" style="background:#f59e0b"></span>Birincil (V_p, N_p, I_p)</span><span class="hl-it"><span class="dot" style="background:#38bdf8"></span>İkincil (V_s, N_s, I_s)</span><span class="hl-it"><span class="dot" style="background:#34d399"></span>Verim: η = (V_s·I_s)/(V_p·I_p)</span>',
+      presets: ['⬆️ Yükseltici (Ns>Np)', '⬇️ Alçaltıcı (Ns<Np)', '📉 Verim %80 (AYT)', '⚠️ DC Pil Tuzağı (0 V!)'],
+      why: {
+        title: '🧲 Transformatör Çalışma İlkesi & AYT Formülleri',
+        pts: [
+          '<b>Gerilim Oranı (Her Zaman!):</b> <b>V_p / V_s = N_p / N_s</b> (İdeal olsa da olmasa da sarım oranıyla belirlenir!).',
+          '<b>Güç ve Verim (η):</b> İdeal trafoda <b>P_giriş = P_çıkış ⇒ V_p·I_p = V_s·I_s</b>. Gerçek trafoda <b>η = (V_s·I_s) / (V_p·I_p)</b>!',
+          '<b>Sadece AC ile Çalışır:</b> İndüksiyon için demir çekirdekte <b>değişen manyetik akı (ΔΦ ≠ 0)</b> şarttır!'
+        ],
+        trap: '⚠️ MEŞHUR AYT TUZAĞI: Girişine DC pil bağlanan transformatörde akı sabit kalır (ΔΦ = 0) ⇒ İkincil çıkış gerilimi daima <b>SIFIR VOLT (0 V)</b> olur!',
+        life: '🌍 Transformatörler enerji ÜRETMEZ; yalnızca AC gerilimi yükseltip alçaltarak (gücü koruyarak) verimli iletim sağlar.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.12–13 · Edison (DC) vs Tesla (AC) — Akım Savaşları!',
+      actionTxt: '📏 Mesafeyi 5 km ↔ 80 km Değiştir',
+      legend: '<span class="hl-it"><span class="dot" style="background:#fb7185"></span>🔴 Edison (DC · 110 V · Trafo Yok!)</span><span class="hl-it"><span class="dot" style="background:#38bdf8"></span>🔵 Tesla (AC · 380 kV · Trafo Var!)</span>',
+      presets: ['🏘️ Kısa Mesafe (2 km)', '🌆 Orta Mesafe (25 km)', '🌃 Uzak Şehir (80 km — Tesla Zaferi!)'],
+      why: {
+        title: '⚔️ 1880\'ler Akım Savaşları: Neden Nikola Tesla Kazandı?',
+        pts: [
+          '<b>Thomas Edison (DC):</b> Düşük gerilimli (110 V) DC savundu. Transformatör DC ile çalışmadığı için her 1–2 km\'de bir enerji santrali kurmak gerekiyordu; uzun hatta kablolar ısınıp gerilim çöküyordu!',
+          '<b>Nikola Tesla &amp; Westinghouse (AC):</b> Transformatörle AC gerilimi yüzlerce kilovolta çıkarıp ince kablolarla yüzlerce km uzağa neredeyse sıfır kayıpla taşıdı, çok fazlı AC motorunu icat etti!',
+          '<b>Sonuç:</b> 1893 Chicago Dünya Fuarı ve Niagara Şelalesi Hidroelektrik Santrali Tesla\'nın AC sistemini seçti ve tüm dünya şebekesi AC oldu!'
+        ],
+        trap: '⚠️ Modern Sentez Notu: Bugün şebekeler Tesla\'nın AC\'siyle çalışır; ama telefonlarımız, güneş panellerimiz, elektrikli arabalarımız ve modern çok uzun denizaltı HVDC hatları Edison\'un DC\'sini de yaşatır!',
+        life: '🌍 İkisi de hayatımızın parçası: Taşımada ve prizde TESLA (AC), bataryada ve elektronikte EDİSON (DC)!'
+      }
+    },
+    {
+      kaz: '12. Sınıf AYT · Etkin Değer, Bobin (XL), Sığaç (XC) & Rezonans',
+      actionTxt: '🎯 Rezonansa Kilitle (XL = XC!)',
+      legend: '<span class="hl-it"><span class="dot" style="background:#facc15"></span>R (Omik Direnç)</span><span class="hl-it"><span class="dot" style="background:#38bdf8"></span>X_L = 2πfL</span><span class="hl-it"><span class="dot" style="background:#f472b6"></span>X_C = 1/(2πfC)</span><span class="hl-it"><span class="dot" style="background:#34d399"></span>Z = √(R²+(X_L−X_C)²)</span>',
+      presets: ['📊 50 Hz Şebeke (RLC)', '🌀 Yüksek Frekans (XL↑)', '🔌 Düşük Frekans (XC↑)', '🎯 REZONANS (XL = XC!)'],
+      why: {
+        title: '🎛️ AYT Alternatif Akım Devreleri & Rezonans',
+        pts: [
+          '<b>Etkin Değer:</b> AC ampermetre/voltmetre daima etkin değeri ölçer: <b>V_etk = V_maks / √2</b>, <b>I_etk = I_maks / √2</b>.',
+          '<b>Bobin (X_L = 2πfL) &amp; Sığaç (X_C = 1/(2πfC)):</b> Frekans artınca <b>X_L artar, X_C azalır</b>! Saf bobin ve saf sığaç ortalama <b>ısı/güç HARCAMAZ</b> (enerjiyi depolar ve geri verir).',
+          '<b>Rezonans (X_L = X_C):</b> Empedans <b>Z = R</b> (minimum) olur, etkin akım <b>I_etk = V_etk / R</b> (MAKSİMUM) değerine ulaşır!'
+        ],
+        trap: '⚠️ AYT Klasiği: Direnç (R) frekanstan BAĞIMSIZDIR! Frekans değişince sadece X_L ve X_C değişir!',
+        life: '🌍 Radyo ve TV alıcılarında kanal değiştirmek, devrenin sığasını C değiştirip istasyonun frekansıyla REZONANS kurmaktır!'
+      }
+    },
+    {
+      kaz: '5E Görev Lab · Kendi Türkiye Elektrik Şebekeni Tasarla!',
+      actionTxt: '🏆 Optimum TEİAŞ Ayarını Uygula',
+      legend: '<span class="hl-it"><span class="dot" style="background:#34d399"></span>Hedef 1: Verim ≥ %95</span><span class="hl-it"><span class="dot" style="background:#fde047"></span>Hedef 2: Ev = 220 V</span><span class="hl-it"><span class="dot" style="background:#38bdf8"></span>Hedef 3: Sanayi = 380 V</span>',
+      presets: ['💧 Baraj Görevi', '☢️ Nükleer Görevi', '⚠️ DC Hata Testi', '🏆 İdeal 380 kV Çözümü'],
+      why: {
+        title: '🧪 Enerji Mühendisi Görevi: Şebekeyi Kur & Test Et!',
+        pts: [
+          '15 kV üreten santralden 100 MW gücü 80 km ötedeki şehre <b>%95+ verimle</b> ulaştırmak için doğru yükseltici/indirici trafo oranlarını seçin!',
+          'Eğer <b>DC</b> seçerseniz transformatörler çalışmaz ve şehre <b>0 V</b> gider!',
+          'Yükseltici oranı çok küçük kalırsa hat akımı büyür, <b>I²·R</b> kaybı verimi çökertir!'
+        ],
+        trap: '⚠️ Mühendislik Dengesi: Önce yüksek oranda YÜKSELT (akımı küçült), şehre gelince evler için tam 220 V\'a İNDİR!',
+        life: '🌍 Türkiye\'de TEİAŞ ve dağıtım şirketleri her saniye bu dengeyi koruyarak milyonlarca eve kesintisiz 220 V / 50 Hz sağlar.'
+      }
+    }
+  ];
+
+  /* ==================== 32 MAARIF & AYT QUESTIONS ==================== */
+  const QUIZZES = [
+    [
+      { type: 'Maarif · DC/AC', q: 'Aşağıdaki işlemlerden hangisi YALNIZCA doğru akım (DC) ile yapılabilir?', opts: ['Elektrikli soba ile ısıtma', 'Çamaşır makinesi motoru', 'Elektroliz ve metal kaplama', 'Akkor flamanlı lamba'], ans: 2, exp: 'Elektroliz ve akü şarjında anot/katot kutbunun sabit kalması gerekir; bu nedenle yalnızca DC ile yapılır!' },
+      { type: 'Türkiye Şebekesi', q: 'Türkiye ev prizlerindeki alternatif akımın etkin gerilimi ve frekansı nedir?', opts: ['110 V · 60 Hz', '220 V · 50 Hz', '380 V · 50 Hz', '220 V · 100 Hz'], ans: 1, exp: 'Türkiye\'de ev prizleri V_etkin = 220 V (V_maks ≈ 311 V) ve f = 50 Hz\'dir (sanayide 3 faz 380 V).' },
+      { type: 'Doğrultucu', q: 'Telefon şarj adaptörünün temel görevi nedir?', opts: ['DC\'yi AC\'ye çevirmek', '220 V AC\'yi düşük gerilimli DC\'ye (5–20 V) dönüştürmek', 'Frekansı 500 Hz yapmak', 'Akımı kesmek'], ans: 1, exp: 'Adaptör önce trafoyla gerilimi düşürür, sonra diyot doğrultucuyla AC\'yi telefon bataryasının istediği DC\'ye çevirir.' },
+      { type: 'AYT · Isıtma', q: 'Etkin gerilimi 20 V olan AC kaynağı ile 20 V DC pil aynı R direncine eşit süre bağlanırsa oluşan ısılar nasıl olur?', opts: ['AC daha fazla ısıtır', 'DC daha fazla ısıtır', 'Eşit ısı enerjisi açığa çıkar', 'AC ısıtmaz'], ans: 2, exp: 'Etkin değerin tanımı budur: Aynı dirençte eşit sürede aynı ısıyı üreten DC değerine AC\'nin etkin değeri denir!' }
+    ],
+    [
+      { type: 'Maarif · Santral', q: 'Hidroelektrik (baraj), nükleer ve termik santrallerin elektrik üretimindeki ortak fizik ilkesi nedir?', opts: ['Fotoelektrik etki', 'Elektromanyetik indüksiyon (dönen türbin + jeneratör)', 'Kimyasal pil tepkimesi', 'Sürtünmeyle elektriklenme'], ans: 1, exp: 'Tüm bu santrallerde su veya buhar türbini döndürür; jeneratör Faraday indüksiyonuyla mekanik enerjiyi AC elektriğe çevirir.' },
+      { type: 'Nükleer & Termik', q: 'Nükleer ve termik santrallerde açığa çıkan ısı enerjisi türbini doğrudan nasıl döndürür?', opts: ['Suyu kaynatıp yüksek basınçlı buhar üreterek', 'Mıknatısları eriterek', 'Havayı soğutarak', 'Pilleri şarj ederek'], ans: 0, exp: 'Fisyon (nükleer) veya yanma (termik) ısısı suyu yüksek basınçlı buhara dönüştürür; buhar türbin kanatlarını döndürür.' },
+      { type: 'AYT · Jeneratör', q: 'Jeneratör bobininin dönme frekansı 2 katına çıkarılırsa üretilen AC geriliminin maksimum değeri (ε_maks) nasıl değişir?', opts: ['Değişmez', 'Yarıya iner', '2 katına çıkar', '4 katına çıkar'], ans: 2, exp: 'ε_maks = N·B·A·ω = N·B·A·(2πf) olduğundan frekans 2 katına çıkınca ε_maks de 2 katına çıkar!' },
+      { type: 'Yön Değişimi', q: '50 Hz frekanslı şebeke akımı 1 saniyede kaç kez yön değiştirir?', opts: ['25 kez', '50 kez', '100 kez', '200 kez'], ans: 2, exp: 'Her 1 tam periyotta akım 2 kez yön değiştirir. 50 Hz = saniyede 50 tam tur ⇒ 50 × 2 = 100 kez yön değiştirir!' }
+    ],
+    [
+      { type: 'AYT · I²R Kaybı', q: 'Sabit P gücü taşırken iletim gerilimi V, 5 kat artırılırsa kablodaki ısı kaybı (P_kayıp = I²·R) nasıl değişir?', opts: ['5 kat azalır', '10 kat azalır', '25 kat azalır', '5 kat artar'], ans: 2, exp: 'P = V·I sabit! V 5 kat artarsa I 5 kat azalır; P_kayıp = I²·R olduğundan kayıp 5² = 25 kat azalır!' },
+      { type: 'Neden Yüksek Gerilim?', q: 'Santrallerden şehirlere elektriğin 380 kV gibi çok yüksek gerilimle taşınmasının temel nedeni nedir?', opts: ['Evlerde 380 kV kullanmak', 'Akımı küçültüp I²·R ısı kaybını en aza indirmek', 'Frekansı yükseltmek', 'Kabloyu ısıtmak'], ans: 1, exp: 'Gerilim yükseltilerek akım düşürülür; böylece uzun kablolardaki I²·R ısı kaybı dramatik biçimde azaltılır.' },
+      { type: 'Kablo Kalınlığı', q: 'Yüksek gerilimle taşınan bir hatta akımın küçülmesi kablo tasarımına nasıl avantaj sağlar?', opts: ['Çok daha ince, hafif ve ekonomik iletken kablo kullanılabilir', 'Kablo 100 kat kalınlaşmalıdır', 'Kablo direnci sıfır olur', 'Direk gerekmez'], ans: 0, exp: 'Küçük akım taşıyan teller çok daha ince ve hafif yapılabilir; bu da dev maliyet tasarrufu sağlar.' },
+      { type: 'Sayısal AYT', q: '100 MW güç 200 kV ile taşınıyorsa iletim hattındaki akım kaç Amperdir?', opts: ['50 A', '200 A', '500 A', '2000 A'], ans: 2, exp: 'I = P / V = (100 × 10⁶ W) / (200 × 10³ V) = 500 A.' }
+    ],
+    [
+      { type: 'Şebeke Kademeleri', q: 'Santral çıkışındaki ilk transformatörün ve mahalle girişindeki son transformatörün türleri sırasıyla nedir?', opts: ['Alçaltıcı – Yükseltici', 'Yükseltici – Alçaltıcı', 'İkisi de Yükseltici', 'İkisi de Alçaltıcı'], ans: 1, exp: 'Santral çıkışında kaybı azaltmak için YÜKSELTİCİ, şehir/mahalle girişinde güvenli 220 V için ALÇALTICI trafo kullanılır!' },
+      { type: 'Frekans Tuzağı', q: 'Santralden 50 Hz ile çıkan AC elektrik, 3 farklı trafodan geçip evimize ulaştığında frekansı kaç Hz olur?', opts: ['10 Hz', '50 Hz (Değişmez!)', '150 Hz', '380 Hz'], ans: 1, exp: 'Transformatörler gerilim ve akımı değiştirir ancak AC frekansını ASLA değiştirmez (daima 50 Hz)!' },
+      { type: 'Ev vs Sanayi', q: 'Türkiye şebekesinde ev prizleri ve 3 fazlı sanayi makineleri sırasıyla hangi etkin gerilimle beslenir?', opts: ['110 V – 220 V', '220 V – 380 V', '380 V – 154 kV', '12 V – 220 V'], ans: 1, exp: 'Evlere monofaze 220 V, fabrikalara/sanayiye ise 3 fazlı 380 V AC aktarılır.' },
+      { type: 'TEİAŞ Ana Hat', q: 'Türkiye\'de şehirler arası ana enerji iletim hatlarında en yaygın kullanılan yüksek gerilim kademeleri hangileridir?', opts: ['12 V ve 24 V', '220 V ve 380 V', '154 kV ve 380 kV', '1 kV ve 5 kV'], ans: 2, exp: 'TEİAŞ ulusal iletim omurgası ağırlıklı olarak 154 kV ve 380 kV yüksek gerilim hatlarından oluşur.' }
+    ],
+    [
+      { type: 'AYT DC Tuzağı!', q: 'Birincil sarımı N_p = 200, ikincil sarımı N_s = 1000 olan ideal transformatörün girişine 24 V DC pil bağlanırsa V_s kaç Volt olur?', opts: ['120 V', '24 V', '4,8 V', '0 V (Çalışmaz!)'], ans: 3, exp: 'DC akım sabit manyetik akı oluşturur (ΔΦ = 0). Akı değişimi olmadığından çıkış gerilimi 0 V olur!' },
+      { type: 'AYT Verim', q: 'Verimi %80 olan bir transformatörün giriş gücü 500 W, çıkış gerilimi 100 V ise çıkış akımı I_s kaç Amperdir?', opts: ['2 A', '4 A', '5 A', '8 A'], ans: 1, exp: 'P_çıkış = η·P_giriş = 0,80 × 500 = 400 W ⇒ I_s = P_çıkış / V_s = 400 / 100 = 4 A!' },
+      { type: 'İdeal Trafo', q: 'İdeal bir yükseltici transformatörde gerilim 4 katına çıkarılırken çıkış akımı nasıl değişir?', opts: ['4 katına çıkar', 'Değişmez', '4\'te 1\'ine düşer', '16\'da 1\'ine düşer'], ans: 2, exp: 'İdeal trafoda P_p = P_s ⇒ V_p·I_p = V_s·I_s olduğundan gerilim 4 katına çıkarsa akım 4\'te 1\'ine düşer!' },
+      { type: 'Sarım Oranı', q: 'N_p = 600, N_s = 150, V_p = 240 V AC ise çıkış gerilimi V_s kaç Volttur?', opts: ['60 V', '120 V', '480 V', '960 V'], ans: 0, exp: 'V_p / V_s = N_p / N_s ⇒ 240 / V_s = 600 / 150 = 4 ⇒ V_s = 60 V (Alçaltıcı).' }
+    ],
+    [
+      { type: 'Akım Savaşları', q: '19. yüzyıl sonundaki Akım Savaşları\'nda Nikola Tesla\'nın AC sisteminin Thomas Edison\'un DC sistemine üstün gelmesinin temel fizik nedeni nedir?', opts: ['AC\'nin pillerde depolanabilmesi', 'AC geriliminin transformatörlerle kolayca yükseltilip uzak mesafelere düşük kayıpla taşınabilmesi', 'DC\'nin ampul yakamaması', 'AC\'nin hiç dirençle karşılaşmaması'], ans: 1, exp: 'Transformatör sadece AC ile çalışır! Tesla bu sayede gerilimi yükseltip uzak şehirlere çok düşük I²R kaybıyla elektrik taşıdı.' },
+      { type: 'Edison DC Sınırı', q: 'Edison\'un 110 V DC şebekesinde uzak mahallelere elektrik taşırken karşılaşılan en büyük sorun neydi?', opts: ['Frekansın sıfır olmaması', 'Yüksek akım nedeniyle kablolarda çok büyük I²·R ısı kaybı ve gerilim düşümü yaşanması', 'Ampullerin patlaması', 'Mıknatısların bozulması'], ans: 1, exp: 'Gerilim 110 V\'ta sabit kalınca yüksek güç için dev akımlar gerekti ve kablolarda aşırı I²·R kaybı oluştu.' },
+      { type: 'Tarihsel Dönüm', q: 'Tesla\'nın çok fazlı AC sisteminin tüm dünyada standart haline gelmesinde en büyük paya sahip olan 1890\'lar projesi hangisidir?', opts: ['Niagara Şelalesi Hidroelektrik Santrali & 1893 Chicago Fuarı', 'Süveyş Kanalı', 'Eyfel Kulesi', 'Panama Kanalı'], ans: 0, exp: '1893 Chicago Dünya Fuarı ve Niagara Şelalesi HES\'ten Buffalo şehrine AC iletimi, Tesla\'nın zaferini kesinleştirdi!' },
+      { type: 'Günümüz Sentezi', q: 'Günümüzde DC ve AC kullanımı için hangi ifade DOĞRUDUR?', opts: ['DC tamamen terk edilmiştir', 'Şebeke iletimi AC, elektronik cihazlar ve bataryalar DC kullanır', 'Prizlerimizden DC gelir', 'Güneş panelleri doğrudan AC üretir'], ans: 1, exp: 'Şehir şebekesi AC ile taşınır; telefon, bilgisayar, güneş paneli ve elektrikli araç bataryaları DC kullanır.' }
+    ],
+    [
+      { type: 'AYT · Etkin Değer', q: 'Denklemi V(t) = 200√2 · sin(100π·t) Volt olan AC kaynağının etkin gerilimi ve frekansı nedir?', opts: ['200 V · 50 Hz', '200√2 V · 100 Hz', '100 V · 50 Hz', '200 V · 100 Hz'], ans: 0, exp: 'V_etk = V_maks/√2 = 200 V; ω = 2πf = 100π ⇒ f = 50 Hz!' },
+      { type: 'AYT · Bobin & Sığaç', q: 'Seri bir RLC devresinde AC kaynağının frekansı artırılırsa R, X_L ve X_C nasıl değişir?', opts: ['Hepsi artar', 'R değişmez, X_L artar, X_C azalır', 'R artar, X_L azalır, X_C artar', 'R değişmez, X_L azalır, X_C artar'], ans: 1, exp: 'R frekanstan bağımsızdır; X_L = 2πfL artar, X_C = 1/(2πfC) azalır!' },
+      { type: 'AYT · Rezonans', q: 'Seri RLC devresi rezonans durumundayken (X_L = X_C) aşağıdakilerden hangisi DOĞRUDUR?', opts: ['Empedans Z maksimum, akım sıfır olur', 'Empedans Z = R (minimum), etkin akım maksimum olur', 'Devrede hiç güç harcanmaz', 'Frekans sıfır olur'], ans: 1, exp: 'X_L = X_C olduğunda Z = √(R² + 0) = R (en küçük değer) ve I_etk = V_etk / R (en büyük değer) olur!' },
+      { type: 'AYT · Güç Harcama', q: 'İdeal (omik direnci sıfır) bir bobin ve sığaç, alternatif akım devresinde ortalama ne kadar ısı gücü harcar?', opts: ['I²·X_L kadar', 'I²·X_C kadar', 'Sıfır (enerjiyi depolayıp geri verir)', 'Sonsuz'], ans: 2, exp: 'Saf bobin manyetik alanda, saf sığaç elektrik alanda enerji depolar ve her yarım periyotta kaynağa geri verir — ortalama güç harcamazlar!' }
+    ],
+    [
+      { type: 'Mühendislik', q: '15 kV üreten bir santralin gerilimini 380 kV iletim hattına çıkarmak için yaklaşık kaç kat yükseltici trafo gerekir?', opts: ['2 kat', '5 kat', 'Yaklaşık 25 kat', '250 kat'], ans: 2, exp: '380 kV / 15 kV ≈ 25,3 kat yükseltici (N_s / N_p ≈ 25) gerekir!' },
+      { type: 'Verim Analizi', q: 'İletim hattında verimi %70\'ten %99\'a çıkarmak için aşağıdakilerden hangisi en etkilidir?', opts: ['Gerilimi yükseltici trafoyla artırmak', 'AC yerine DC bağlamak', 'Frekansı 200 Hz yapmak', 'Daha ince ve yüksek dirençli tel kullanmak'], ans: 0, exp: 'Gerilimi artırmak akımı küçültür ve I²·R kaybını karesel olarak düşürerek verimi %99\'a taşır!' },
+      { type: 'İndirici Kademe', q: '34,5 kV orta gerilimi ev prizi için 220 V\'a düşüren mahalle trafosunun sarım oranı N_p / N_s yaklaşık kaçtır?', opts: ['10', '50', 'Yaklaşık 157', '1000'], ans: 2, exp: '34.500 V / 220 V ≈ 156,8 ⇒ Birincil sarım, ikincil sarımın yaklaşık 157 katıdır!' },
+      { type: 'Büyük Özet', q: 'Santral → Yükseltici Trafo → İletim Hattı → İndirici Trafo → Ev zincirinde sabit kalan fiziksel nicelik hangisidir?', opts: ['Gerilim (V)', 'Akım (I)', 'Alternatif akım frekansı (50 Hz)', 'Kablo sıcaklığı'], ans: 2, exp: 'Gerilim ve akım her trafoda değişir ancak alternatif akımın frekansı (50 Hz) tüm şebekede sabit kalır!' }
+    ]
+  ];
+
+  /* ==================== UI BUILDERS ==================== */
+  function setCallout(title, desc) {
+    $('callout').innerHTML = `<div><b>${title}</b> ${desc}</div><small>360° sürükleyip her açıdan inceleyin — tüm deneyler 11. Sınıf Maarif Modeli &amp; 12. Sınıf AYT'ye %100 uyumludur.</small>`;
+  }
+
+  function mkSlider(id, label, min, max, step, val, unit, onCh, full = false) {
+    const div = document.createElement('div');
+    div.className = 'sl' + (full ? ' full' : '');
+    const dec = step < 1 ? (step < 0.1 ? 2 : 1) : 0;
+    div.innerHTML = `<div class="sl-top"><span>${label}</span><b id="v_${id}">${fm(val, dec)} ${unit}</b></div>
+      <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
+    const inp = div.querySelector('input');
+    inp.addEventListener('input', () => {
+      const v = parseFloat(inp.value);
+      div.querySelector(`#v_${id}`).textContent = `${fm(v, dec)} ${unit}`;
+      onCh(v); updateReadout();
+    });
+    return div;
+  }
+
+  function mkRowButtons(title, items, activeVal, activeClass, onSelect, cols = 2) {
+    const box = document.createElement('div');
+    box.className = 'dir-card';
+    box.innerHTML = `<div class="dir-lbl"><span>${title}</span></div><div class="dir-grid" style="grid-template-columns:repeat(${cols},1fr)"></div>`;
+    const g = box.querySelector('.dir-grid');
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.className = 'dir-btn' + (it.v === activeVal ? (' ' + activeClass) : '');
+      b.textContent = it.lbl;
+      b.onclick = () => onSelect(it.v);
+      g.appendChild(b);
+    });
+    return box;
+  }
+
+  function calcRLC() {
+    const p = S.p;
+    const w = TAU * p.rlcF;
+    const xl = w * (p.rlcL * 1e-3);
+    const xc = 1 / Math.max(1e-6, w * (p.rlcC * 1e-6));
+    const z = Math.hypot(p.rlcR, xl - xc);
+    const vEtk = p.rlcVm / Math.SQRT2;
+    const iEtk = vEtk / Math.max(0.1, z);
+    const f0 = 1 / (TAU * Math.sqrt((p.rlcL * 1e-3) * (p.rlcC * 1e-6)));
+    return { xl, xc, z, vEtk, iEtk, f0, isRes: Math.abs(xl - xc) < 3.5 };
+  }
+
+  function calcEngineer() {
+    const p = S.p;
+    const P_MW = 100, V_gen = 15; // 15 kV plant
+    if (!p.engAc) {
+      return { vLine: 0, iLine: 0, lossMW: 0, eff: 0, vHome: 0, vInd: 0, ok: false, dcFail: true };
+    }
+    const vLine = V_gen * p.engK1; // kV
+    const iLine = (P_MW * 1000) / Math.max(1, vLine); // A
+    const lossMW = (iLine * iLine * p.engR) / 1e6;
+    const eff = clamp((1 - lossMW / P_MW) * 100, 0, 100);
+    const vHome = (vLine * 1000) / Math.max(1, p.engK2);
+    const vInd = vHome * 1.732; // √3 three-phase!
+    const ok = eff >= 95 && vHome >= 200 && vHome <= 240;
+    return { vLine, iLine, lossMW, eff, vHome, vInd, ok, dcFail: false };
+  }
+
+  function buildControls() {
+    const m = S.mode, sub = S.sub[m], p = S.p;
+    $('kazPill').textContent = MODS[m].kaz;
+    $('modNum').textContent = `${m + 1} / ${MODS.length}`;
+    $('btnAction').textContent = MODS[m].actionTxt;
+
+    const hl = $('hudLegend');
+    if (MODS[m].legend) { hl.innerHTML = MODS[m].legend; hl.classList.remove('hide'); }
+    else hl.classList.add('hide');
+
+    const pb = $('presetBox'); pb.innerHTML = '';
+    MODS[m].presets.forEach((lbl, idx) => {
+      const b = document.createElement('button');
+      b.className = 'pre-btn' + (idx === sub ? ' on' : '');
+      b.textContent = lbl;
+      b.onclick = () => applyPreset(m, idx);
+      pb.appendChild(b);
+    });
+
+    const sb = $('sliderBox'), ew = $('extraWidget');
+    sb.innerHTML = ''; ew.innerHTML = '';
+
+    if (m === 0) {
+      const dv = DEVICES[p.devIdx];
+      const chipCls = dv.kind === 'dc' ? 'dc' : (dv.kind === 'ac' ? 'ac' : 'both');
+      ew.innerHTML = `<div class="info-card">
+        <h4>${dv.icon} ${dv.name}</h4>
+        <p><span class="chip ${chipCls}">${dv.tag}</span><b style="color:#fde047">${dv.v}</b></p>
+        <p>${dv.why}</p>
+      </div>`;
+      sb.appendChild(mkSlider('s_acF', 'Şebeke Frekansı f', 10, 100, 10, p.acFreq, 'Hz', v => { p.acFreq = v; }));
+      sb.appendChild(mkSlider('s_vEtk', 'Etkin Gerilim V_etk', 50, 380, 10, p.vEtk, 'V', v => { p.vEtk = v; }));
+    } else if (m === 1) {
+      const pInfo = [
+        ['💧 Hidroelektrik Santral (Baraj)', 'Baraj gölündeki suyun potansiyel enerjisi → düşüşte kinetik enerji → türbin kanatlarını döndürür → jeneratör AC elektrik üretir!'],
+        ['☢️ Nükleer Santral (Fisyon)', 'Uranyum-235 çekirdeklerinin parçalanması dev ısı üretir → su yüksek basınçlı buhara dönüşür → buhar türbini + alternatör AC üretir!'],
+        ['🔥 Termik Santral (Kömür / Doğalgaz)', 'Fosil yakıtın yanmasıyla kazan içindeki su kızgın buhara dönüşür → buhar türbini döndürür → jeneratör AC elektrik üretir!'],
+        ['🌬️ Rüzgar Türbini (RES)', 'Rüzgarın kinetik enerjisi doğrudan dev kanatları döndürür → dişli kutusu + jeneratör temiz ve yenilenebilir AC üretir!']
+      ][sub];
+      ew.innerHTML = `<div class="info-card"><h4>${pInfo[0]}</h4><p>${pInfo[1]}</p></div>`;
+      sb.appendChild(mkSlider('s_pw', 'Türbin Hızı (ω / f)', 0.5, 2.8, 0.1, p.plantW, '×', v => { p.plantW = v; }));
+      sb.appendChild(mkSlider('s_pb', 'Manyetik Alan B', 1, 10, 1, p.plantB, 'T', v => { p.plantB = v; }));
+      sb.appendChild(mkSlider('s_pn', 'Bobin Sarım Sayısı N', 4, 16, 2, p.plantN, 'sarım', v => { p.plantN = v; }, true));
+    } else if (m === 2) {
+      ew.innerHTML = `<div class="stat-grid" id="hvGrid"></div>`;
+      sb.appendChild(mkSlider('s_hvV', '⚡ İletim Gerilimi V_hat', 10, 380, 10, p.hvVolt, 'kV', v => { p.hvVolt = v; }, true));
+      sb.appendChild(mkSlider('s_hvP', 'Santral Gücü P (Sabit)', 20, 200, 10, p.hvPower, 'MW', v => { p.hvPower = v; }));
+      sb.appendChild(mkSlider('s_hvR', 'Hat Direnci R_hat', 2, 20, 1, p.hvR, 'Ω', v => { p.hvR = v; }));
+    } else if (m === 3) {
+      ew.appendChild(mkRowButtons('📍 Şebeke İstasyonuna Odaklan (6 Kademe!)', [
+        { v: 0, lbl: '1. Santral (15 kV)' }, { v: 1, lbl: '2. Yükseltici (380 kV)' },
+        { v: 2, lbl: '3. TEİAŞ Hattı' }, { v: 3, lbl: '4. Bölge (34,5 kV)' },
+        { v: 4, lbl: '5. Sanayi (380 V)' }, { v: 5, lbl: '6. Evimiz (220 V)' }
+      ], p.gridFocus, 'on', v => { p.gridFocus = v; p.gridTour = 0; buildControls(); }, 2));
+      const st = GRID_STAGES[p.gridFocus >= 0 ? p.gridFocus : 0];
+      const info = document.createElement('div');
+      info.className = 'info-card';
+      info.innerHTML = `<h4>${p.gridFocus >= 0 ? st.name + ' · ' + st.v : '🌐 Türkiye 6 Kademeli 3B Şebekesi (50 Hz)'}</h4>
+        <p>${p.gridFocus >= 0 ? st.role : 'Santralden 15 kV çıkan elektrik, 380 kV ile taşınıp sanayiye 380 V, evlere 220 V olarak ulaşır — frekans (50 Hz) hiç değişmez!'}</p>`;
+      ew.appendChild(info);
+    } else if (m === 4) {
+      ew.appendChild(mkRowButtons('🔌 Kaynak Türü (AC vs DC Pil Tuzağı!)', [
+        { v: 1, lbl: '〰️ Alternatif Akım (AC)' }, { v: 0, lbl: '🔋 Doğru Akım (DC Pil)' }
+      ], p.trAc, p.trAc ? 'on-ok' : 'on-bad', v => { p.trAc = v; S.sub[4] = v ? (p.trNs >= p.trNp ? 0 : 1) : 3; buildControls(); }, 2));
+      const sg = document.createElement('div'); sg.className = 'stat-grid'; sg.id = 'trGrid'; ew.appendChild(sg);
+      sb.appendChild(mkSlider('s_tvp', 'Giriş Gerilimi V_p', 50, 440, 10, p.trVp, 'V', v => { p.trVp = v; }));
+      sb.appendChild(mkSlider('s_teff', 'Verim η (%)', 60, 100, 5, p.trEff, '%', v => { p.trEff = v; }));
+      sb.appendChild(mkSlider('s_tnp', 'Birincil Sarım N_p', 100, 1000, 100, p.trNp, '', v => { p.trNp = v; }));
+      sb.appendChild(mkSlider('s_tns', 'İkincil Sarım N_s', 100, 1200, 100, p.trNs, '', v => { p.trNs = v; }));
+    } else if (m === 5) {
+      ew.innerHTML = `<div class="info-card">
+        <h4>⚔️ Edison (DC) vs Tesla (AC) — Farklar Tablosu</h4>
+        <table class="cmp-tbl">
+          <tr><th>Kriter</th><th>🔴 Edison (DC)</th><th>🔵 Tesla (AC)</th></tr>
+          <tr><td><b>Trafo Uyumu</b></td><td class="ed">Çalışmaz (ΔΦ=0!)</td><td class="ts">Mükemmel (V↑, I↓)</td></tr>
+          <tr><td><b>İletim Mesafesi</b></td><td class="ed">1–2 km (dev I²R kaybı!)</td><td class="ts">Yüzlerce km (%99 verim)</td></tr>
+          <tr><td><b>Güçlü Yanı</b></td><td class="ed">Pil, akü, çip, elektroliz</td><td class="ts">Şebeke, fabrika motoru</td></tr>
+          <tr><td><b>Kazanan?</b></td><td class="ed">Cihaz &amp; Bataryada!</td><td class="ts">Dünya Şebekesinde!</td></tr>
+        </table>
+      </div>`;
+      sb.appendChild(mkSlider('s_wd', '📏 Şehir Uzaklığı (Mesafe)', 2, 100, 2, p.warDist, 'km', v => { p.warDist = v; }, true));
+      sb.appendChild(mkSlider('s_wp', 'Taşınan Güç P', 2, 20, 2, p.warPower, 'MW', v => { p.warPower = v; }, true));
+    } else if (m === 6) {
+      const sg = document.createElement('div'); sg.className = 'stat-grid'; sg.id = 'rlcGrid'; ew.appendChild(sg);
+      sb.appendChild(mkSlider('s_rf', '〰️ Frekans f (Rezonansı Bul!)', 10, 120, 1, p.rlcF, 'Hz', v => { p.rlcF = v; }, true));
+      sb.appendChild(mkSlider('s_rr', 'Direnç R', 10, 80, 5, p.rlcR, 'Ω', v => { p.rlcR = v; }));
+      sb.appendChild(mkSlider('s_rl', 'Bobin L', 40, 320, 10, p.rlcL, 'mH', v => { p.rlcL = v; }));
+      sb.appendChild(mkSlider('s_rc', 'Sığaç C', 20, 160, 5, p.rlcC, 'μF', v => { p.rlcC = v; }));
+      sb.appendChild(mkSlider('s_rv', 'V_maks', 100, 340, 10, p.rlcVm, 'V', v => { p.rlcVm = v; }));
+    } else if (m === 7) {
+      ew.appendChild(mkRowButtons('⚡ Şebeke Akım Türü', [
+        { v: 1, lbl: '〰️ AC (Tesla Sistemi)' }, { v: 0, lbl: '🔋 DC (Edison Sistemi)' }
+      ], p.engAc, p.engAc ? 'on-ok' : 'on-bad', v => { p.engAc = v; buildControls(); }, 2));
+      const sg = document.createElement('div'); sg.className = 'stat-grid'; sg.id = 'engGrid'; ew.appendChild(sg);
+      sb.appendChild(mkSlider('s_ek1', '🔺 Yükseltici Oran (N_s1/N_p1)', 1, 30, 1, p.engK1, '×', v => { p.engK1 = v; }, true));
+      sb.appendChild(mkSlider('s_ek2', '🔻 İndirici Oran (N_p2/N_s2)', 200, 2200, 20, p.engK2, '×', v => { p.engK2 = v; }, true));
+      sb.appendChild(mkSlider('s_er', 'Hat Direnci R (80 km)', 2, 16, 1, p.engR, 'Ω', v => { p.engR = v; }, true));
+    }
+
+    const w = MODS[m].why;
+    $('whyBox').innerHTML = `<h3>${w.title}</h3><ul>${w.pts.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="why-trap">${w.trap}</div><div class="why-life">${w.life}</div>`;
+    renderQuiz(); updateReadout();
+  }
+
+  function applyPreset(m, idx) {
+    S.sub[m] = idx; const p = S.p;
+    if (m === 0) { p.devIdx = idx; if (idx === 5) p.vEtk = 380; else if (idx >= 3) p.vEtk = 220; }
+    else if (m === 2) { p.hvVolt = [10, 154, 380][idx]; p.hvPower = 100; p.hvR = 10; }
+    else if (m === 3) { p.gridFocus = [-1, 1, 4, 5][idx]; p.gridTour = idx === 0 ? 1 : 0; }
+    else if (m === 4) {
+      if (idx === 0) { p.trAc = 1; p.trNp = 400; p.trNs = 800; p.trVp = 220; p.trEff = 100; }
+      else if (idx === 1) { p.trAc = 1; p.trNp = 800; p.trNs = 200; p.trVp = 220; p.trEff = 100; }
+      else if (idx === 2) { p.trAc = 1; p.trNp = 400; p.trNs = 800; p.trVp = 200; p.trEff = 80; }
+      else { p.trAc = 0; p.trNp = 400; p.trNs = 800; p.trVp = 24; p.trEff = 100; }
+    } else if (m === 5) { p.warDist = [2, 25, 80][idx]; }
+    else if (m === 6) {
+      if (idx === 0) { p.rlcF = 50; p.rlcR = 30; p.rlcL = 160; p.rlcC = 60; }
+      else if (idx === 1) { p.rlcF = 105; p.rlcR = 30; p.rlcL = 160; p.rlcC = 60; }
+      else if (idx === 2) { p.rlcF = 18; p.rlcR = 30; p.rlcL = 160; p.rlcC = 60; }
+      else { p.rlcR = 30; p.rlcL = 160; p.rlcC = 60; p.rlcF = Math.round(1 / (TAU * Math.sqrt(0.16 * 60e-6))); }
+    } else if (m === 7) {
+      if (idx === 0) { p.engPlant = 0; p.engAc = 1; p.engK1 = 10; p.engK2 = 700; }
+      else if (idx === 1) { p.engPlant = 1; p.engAc = 1; p.engK1 = 18; p.engK2 = 1200; }
+      else if (idx === 2) { p.engAc = 0; }
+      else { p.engAc = 1; p.engK1 = 25; p.engK2 = 1700; p.engR = 8; }
+    }
+    buildControls();
+  }
+
+  function renderQuiz() {
+    const m = S.mode, qi = S.qIdx[m], list = QUIZZES[m], item = list[qi];
+    $('qBadge').textContent = `Modül ${m + 1} · Soru ${qi + 1} / ${list.length}`;
+    $('qType').textContent = item.type;
+    $('qText').textContent = item.q;
+    const optsEl = $('qOpts'); optsEl.innerHTML = '';
+    const expEl = $('qExp'); expEl.textContent = '💡 Çözüm: ' + item.exp; expEl.classList.remove('show');
+    const key = `${m}_${qi}`;
+    item.opts.forEach((op, oi) => {
+      const b = document.createElement('button');
+      b.className = 'q-opt'; b.textContent = `${'ABCD'[oi]}) ${op}`;
+      if (S.solved[key] && oi === item.ans) { b.classList.add('good'); expEl.classList.add('show'); }
+      b.onclick = () => {
+        optsEl.querySelectorAll('.q-opt').forEach((btn, bi) => { btn.classList.remove('good','bad'); if (bi === item.ans) btn.classList.add('good'); });
+        if (oi === item.ans) { S.solved[key] = true; $('scoreBox').textContent = `⭐ ${Object.keys(S.solved).length} / 32`; }
+        else b.classList.add('bad');
+        expEl.classList.add('show');
+      };
+      optsEl.appendChild(b);
+    });
+  }
+  $('qPrev').onclick = () => { S.qIdx[S.mode] = (S.qIdx[S.mode] + 3) % 4; renderQuiz(); };
+  $('qNext').onclick = () => { S.qIdx[S.mode] = (S.qIdx[S.mode] + 1) % 4; renderQuiz(); };
+  $('qShow').onclick = () => {
+    const item = QUIZZES[S.mode][S.qIdx[S.mode]];
+    $('qOpts').querySelectorAll('.q-opt')[item.ans].classList.add('good');
+    $('qExp').classList.add('show');
+  };
+
+  /* ==================== LIVE READOUTS ==================== */
+  function updateReadout() {
+    const m = S.mode, sub = S.sub[m], p = S.p, rb = $('readoutBox');
+    if (m === 0) {
+      const dv = DEVICES[p.devIdx];
+      const vm = p.vEtk * Math.SQRT2;
+      rb.innerHTML = `<div class="rl"><b>Seçili Alet:</b> ${dv.icon} ${dv.name} · <b>${dv.tag}</b></div>
+        <div class="rl"><b>AC Şebeke:</b> V_etk = ${p.vEtk} V (V_maks = ${fm(vm,0)} V) · <b>f = ${p.acFreq} Hz</b> (${p.acFreq*2} yön/sn)</div>`;
+    } else if (m === 1) {
+      const fHz = Math.round(p.plantW * 35);
+      const vMax = p.plantN * p.plantB * p.plantW * 22;
+      rb.innerHTML = `<div class="rl"><b>Üretilen AC:</b> ε_maks = <b>${fm(vMax,0)} V</b> · Frekans f = <b>${fHz} Hz</b></div>
+        <div class="rl"><span class="ok">Faraday Yasası: ε = −N·ΔΦ/Δt — Mekanik → Alternatif Elektrik ✔</span></div>`;
+    } else if (m === 2) {
+      const I = (p.hvPower * 1000) / p.hvVolt; // A
+      const lossMW = (I * I * p.hvR) / 1e6;
+      const eff = clamp((1 - lossMW / p.hvPower) * 100, 0, 100);
+      const delivered = Math.max(0, p.hvPower - lossMW);
+      rb.innerHTML = `<div class="rl"><b>Sabit Güç P = ${p.hvPower} MW</b> · <b>V_hat = ${p.hvVolt} kV</b> ⇒ <b>I = ${fm(I,0)} A</b></div>
+        <div class="rl">${eff > 90 ? `<span class="ok">✅ VERİM: %${fm(eff,2)} · Kayıp sadece ${fm(lossMW,2)} MW!</span>` : `<span class="warn">🔥 DÜŞÜK GERİLİM FELAKETİ! Isı Kaybı: ${fm(Math.min(lossMW,p.hvPower),1)} MW (%${fm(100-eff,1)} yandı!)</span>`}</div>`;
+      const g = $('hvGrid');
+      if (g) g.innerHTML = [
+        ['Hat Akımı I = P/V', `${fm(I,0)} A`, p.hvVolt >= 154 ? 'Küçük ✔' : 'DEVASA! 🔥'],
+        ['Isı Kaybı I²·R', `${fm(lossMW,2)} MW`, `R = ${p.hvR} Ω`],
+        ['Şehre Ulaşan', `${fm(delivered,1)} MW`, `Verim: %${fm(eff,1)}`],
+        ['380 kV vs 10 kV', '1444× Daha Az Kayıp!', 'Karesel Etki (I²)']
+      ].map(x => `<div class="stat-box"><span class="sk">${x[0]}</span><span class="sv">${x[1]}</span><span class="sd">${x[2]}</span></div>`).join('');
+    } else if (m === 3) {
+      const activeIdx = p.gridFocus >= 0 ? p.gridFocus : (Math.floor(S.t * 0.45) % 6);
+      const st = GRID_STAGES[activeIdx];
+      rb.innerHTML = `<div class="rl"><b>Aktif İstasyon:</b> ${st.name} · <b>${st.v}</b></div>
+        <div class="rl"><span class="ok">Frekans Tüm Şebekede Sabit: 50 Hz · Ev: 220 V · Sanayi: 380 V ✔</span></div>`;
+    } else if (m === 4) {
+      const vs = p.trAc ? (p.trVp * p.trNs / p.trNp) : 0;
+      const isLoad = p.trAc ? (vs / 50) : 0;
+      const pOut = vs * isLoad;
+      const pIn = p.trAc ? (pOut / (p.trEff / 100)) : 0;
+      const ip = p.trAc ? (pIn / p.trVp) : 0;
+      const kind = !p.trAc ? '<span class="warn">⚠️ DC PİL BAĞLANDI: ΔΦ = 0 ⇒ ÇIKIŞ 0 V!</span>' :
+        (p.trNs > p.trNp ? `<span class="ok">⬆️ YÜKSELTİCİ (V artar, I düşer!) · Verim %${p.trEff}</span>` :
+        (p.trNs < p.trNp ? `<span class="ok">⬇️ ALÇALTICI (V düşer, I artar!) · Verim %${p.trEff}</span>` : '<span class="ok">⚖️ İZOLASYON TRAFOSU (1:1)</span>'));
+      rb.innerHTML = `<div class="rl">${kind}</div>
+        <div class="rl"><b>V_p/V_s = N_p/N_s</b> · <b>P_çıkış = ${fm(pOut,0)} W</b> / P_giriş = ${fm(pIn,0)} W</div>`;
+      const tg = $('trGrid');
+      if (tg) tg.innerHTML = [
+        ['Giriş V_p / I_p', `${p.trVp} V · ${fm(ip,2)} A`, p.trAc ? 'AC Giriş' : 'DC Pil'],
+        ['Çıkış V_s / I_s', `${fm(vs,0)} V · ${fm(isLoad,2)} A`, p.trAc ? `×${fm(p.trNs/p.trNp,2)}` : 'SIFIR!'],
+        ['Verim η', `%${p.trAc ? p.trEff : 0}`, 'P_s / P_p'],
+        ['Isı Kaybı', `${fm(Math.max(0, pIn - pOut),0)} W`, p.trEff===100?'İdeal Trafo':'Çekirdek+Tel']
+      ].map(x => `<div class="stat-box"><span class="sk">${x[0]}</span><span class="sv">${x[1]}</span><span class="sd">${x[2]}</span></div>`).join('');
+    } else if (m === 5) {
+      // Edison DC (fixed 1.1 kV demo equivalent vs Tesla AC 110 kV)
+      const rLine = p.warDist * 0.18;
+      const iEd = (p.warPower * 1000) / 1.5; // low DC voltage -> huge current!
+      const lossEd = Math.min(p.warPower, (iEd * iEd * rLine) / 1e6);
+      const effEd = clamp((1 - lossEd / p.warPower) * 100, 0, 100);
+      const iTs = (p.warPower * 1000) / 154; // 154 kV AC via transformer!
+      const lossTs = Math.min(p.warPower, (iTs * iTs * rLine) / 1e6);
+      const effTs = clamp((1 - lossTs / p.warPower) * 100, 0, 100);
+      rb.innerHTML = `<div class="rl"><span class="warn">🔴 Edison (DC · ${p.warDist} km): Verim %${fm(effEd,1)} (Kayıp ${fm(lossEd,2)} MW!)</span></div>
+        <div class="rl"><span class="ok">🔵 Tesla (AC · 154 kV Trafo): Verim %${fm(effTs,2)} (Kayıp ${fm(lossTs,3)} MW!)</span></div>`;
+    } else if (m === 6) {
+      const r = calcRLC();
+      rb.innerHTML = `<div class="rl"><b>f = ${p.rlcF} Hz</b> (Rezonans f₀ = <b>${fm(r.f0,1)} Hz</b>) · <b>Z = ${fm(r.z,1)} Ω</b></div>
+        <div class="rl">${r.isRes ? '<span class="ok">🎯 REZONANS! X_L = X_C ⇒ Z = R (Min) · Akım I_etk MAKSİMUM ✔</span>' :
+          (r.xl > r.xc ? '<span class="warn">🌀 Bobin Baskın (X_L > X_C) — Rezonans için frekansı düşür!</span>' : '<span class="warn">🔌 Sığaç Baskın (X_C > X_L) — Rezonans için frekansı artır!</span>')}</div>`;
+      const rg = $('rlcGrid');
+      if (rg) rg.innerHTML = [
+        ['X_L = 2πfL', `${fm(r.xl,1)} Ω`, 'Frekansla ARTAR ↑'],
+        ['X_C = 1/(2πfC)', `${fm(r.xc,1)} Ω`, 'Frekansla AZALIR ↓'],
+        ['Empedans Z', `${fm(r.z,1)} Ω`, `R = ${p.rlcR} Ω`],
+        ['I_etk = V_etk/Z', `${fm(r.iEtk,2)} A`, `V_etk = ${fm(r.vEtk,0)} V`]
+      ].map(x => `<div class="stat-box"><span class="sk">${x[0]}</span><span class="sv">${x[1]}</span><span class="sd">${x[2]}</span></div>`).join('');
+    } else if (m === 7) {
+      const e = calcEngineer();
+      rb.innerHTML = e.dcFail
+        ? `<div class="rl"><span class="warn">⚠️ DC SEÇİLDİ! Transformatörler çalışmadığı için şehre 0 V ulaştı!</span></div><div class="rl">AC (Tesla Sistemi) seçip şebekeyi kurun!</div>`
+        : `<div class="rl"><b>Hat: ${fm(e.vLine,0)} kV</b> (${fm(e.iLine,0)} A) · <b>Verim: %${fm(e.eff,1)}</b> · <b>Ev: ${fm(e.vHome,0)} V</b></div>
+           <div class="rl">${e.ok ? '<span class="ok">🏆 TEBRİKLER! Verim ≥ %95 ve Ev = 220 V (±20 V) — ŞEBEKE MÜKEMMEL ✔</span>' :
+             (e.eff < 95 ? '<span class="warn">🔥 Kayıp yüksek! Yükseltici Trafo (N_s1/N_p1) oranını artırın!</span>' :
+             `<span class="warn">⚠️ Ev gerilimi ${fm(e.vHome,0)} V! İndirici Oranı (N_p2/N_s2) ayarlayıp 220 V'a yaklaştırın!</span>`)}</div>`;
+      const eg = $('engGrid');
+      if (eg) eg.innerHTML = [
+        ['İletim Hattı', `${fm(e.vLine,0)} kV`, `${fm(e.iLine,0)} A`],
+        ['İletim Verimi', `%${fm(e.eff,1)}`, e.eff >= 95 ? 'Hedef ≥ %95 ✔' : 'Kayıp Yüksek!'],
+        ['Ev Prizi', `${fm(e.vHome,0)} V`, (e.vHome>=200&&e.vHome<=240)?'Güvenli 220V ✔':'Hedef: 220 V!'],
+        ['Sanayi (3 Faz)', `${fm(e.vInd,0)} V`, '√3 × Ev Gerilimi']
+      ].map(x => `<div class="stat-box"><span class="sk">${x[0]}</span><span class="sv">${x[1]}</span><span class="sd">${x[2]}</span></div>`).join('');
+    }
+  }
+
+  $('btnAction').onclick = () => {
+    const m = S.mode, p = S.p;
+    if (m === 0) { p.devIdx = (p.devIdx + 1) % DEVICES.length; S.sub[0] = p.devIdx; buildControls(); }
+    else if (m === 1) { p.plantW = p.plantW > 2.2 ? 0.9 : 2.5; buildControls(); }
+    else if (m === 2) { p.hvVolt = p.hvVolt < 100 ? 380 : 10; S.sub[2] = p.hvVolt === 380 ? 2 : 0; buildControls(); }
+    else if (m === 3) { p.gridFocus = (p.gridFocus + 1) % 6; p.gridTour = 0; buildControls(); }
+    else if (m === 4) { p.trAc = p.trAc ? 0 : 1; S.sub[4] = p.trAc ? 0 : 3; buildControls(); }
+    else if (m === 5) { p.warDist = p.warDist > 40 ? 5 : 80; S.sub[5] = p.warDist > 40 ? 2 : 0; buildControls(); }
+    else if (m === 6) { p.rlcF = Math.round(1 / (TAU * Math.sqrt((p.rlcL*1e-3)*(p.rlcC*1e-6)))); S.sub[6] = 3; buildControls(); }
+    else if (m === 7) { p.engAc = 1; p.engK1 = 25; p.engK2 = 1700; p.engR = 8; S.sub[7] = 3; buildControls(); }
+  };
+
+  /* ==================== 8 INTERACTIVE 3D RENDERERS ==================== */
+  function drawMod0() {
+    const p = S.p, dv = DEVICES[p.devIdx];
+    const isDC = dv.kind === 'dc', isAC = dv.kind === 'ac';
+    // Left source: Battery (DC) or Wall Outlet/Adapter (AC)
+    if (isDC && dv.id !== 0) {
+      queueBox3D(-2.55, 0.95, 0, 0.85, 1.45, 0.72, 'rgba(220,38,38,0.84)', '#fca5a5', 'DC +', '#fff');
+      queueBox3D(-2.55, 0.35, 0, 0.85, 0.48, 0.72, 'rgba(37,99,235,0.84)', '#93c5fd', '−', '#fff');
+    } else {
+      queueBox3D(-2.65, 0.95, 0, 0.85, 1.25, 0.65, 'rgba(14,165,233,0.82)', '#7dd3fc', '220V AC', '#fff');
+      if (dv.id === 0) {
+        // Rectifier Adapter box in middle!
+        queueBox3D(-0.85, 0.85, 0, 0.92, 0.68, 0.56, 'rgba(139,92,246,0.86)', '#ddd6fe', 'ADAPTÖR', '#fff');
+        const pr = CAM.proj(-0.85, 1.48, 0);
+        if (pr && S.showVec) placePillDeferred(pr.x, pr.y, 'Doğrultucu: AC → 5V DC', 'rgba(8,18,30,0.92)', '#c084fc', '#fff', 10.5);
+      }
+    }
+
+    // Right 3D Device visualization
+    const dx = 2.05;
+    if (dv.id === 0) {
+      queueBox3D(dx, 1.05, 0, 0.76, 1.48, 0.14, 'rgba(15,23,42,0.96)', '#38bdf8', '📱 %88', '#34d399');
+    } else if (dv.id === 1) {
+      queueBox3D(dx, 0.65, 0, 1.65, 0.68, 0.92, 'rgba(16,185,129,0.84)', '#6ee7b7', '🔋 EV DC', '#fff');
+      queueBox3D(dx, 1.15, 0, 0.92, 0.44, 0.82, 'rgba(56,189,248,0.68)', '#bae6fd');
+    } else if (dv.id === 2) {
+      // Electrolysis tank with Anode/Cathode + rising bubbles!
+      queueBox3D(dx, 0.75, 0, 1.48, 1.18, 0.95, 'rgba(14,165,233,0.34)', '#38bdf8');
+      queueBox3D(dx - 0.36, 0.92, 0, 0.16, 1.05, 0.16, 'rgba(244,63,94,0.92)', '#fda4af', '+', '#fff');
+      queueBox3D(dx + 0.36, 0.92, 0, 0.16, 1.05, 0.16, 'rgba(59,130,246,0.92)', '#93c5fd', '−', '#fff');
+      for (let i = 0; i < 6; i++) {
+        const by = 0.35 + ((S.t * 0.7 + i * 0.17) % 0.85);
+        queueOrb3D(dx + (i % 2 === 0 ? -0.36 : 0.36) + Math.sin(S.t*4+i)*0.06, by, 0.12, 4.5, '#e0f2fe', 6);
+      }
+    } else if (dv.id === 3) {
+      queueBox3D(dx, 0.95, 0, 1.25, 1.45, 1.05, 'rgba(226,232,240,0.88)', '#94a3b8');
+      const ang = S.t * 3.8;
+      queueOrb3D(dx, 0.95, 0.56, 22, 'rgba(14,165,233,0.85)', 8);
+      queueLine3D(dx, 0.95, 0.58, dx + Math.cos(ang)*0.32, 0.95 + Math.sin(ang)*0.32, 0.58, '#fde047', 4);
+    } else if (dv.id === 4) {
+      queueBox3D(dx, 0.78, 0, 1.35, 0.95, 0.78, 'rgba(30,41,59,0.92)', '#fb923c');
+      for (const gy of [0.55, 0.78, 1.01]) queueLine3D(dx - 0.50, gy, 0.41, dx + 0.50, gy, 0.41, '#f97316', 5.5);
+      queueOrb3D(dx, 0.78, 0.44, 18, 'rgba(249,115,22,0.38)', 22);
+    } else {
+      queueFactory3D(dx, 0, 1.0, '3 Faz Motor (380 V)');
+    }
+
+    // Conducting loop top & bottom cables
+    queueLine3D(-2.2, 1.35, 0, dx - 0.65, 1.35, 0, '#f59e0b', 4.5);
+    queueLine3D(-2.2, 0.42, 0, dx - 0.65, 0.42, 0, '#94a3b8', 4.5);
+
+    // Animated electrons showing DC (steady one-way) vs AC (oscillating back-and-forth)!
+    for (let i = 0; i < 8; i++) {
+      let ux;
+      const isRightSegmentDC = isDC && (dv.id !== 0 || i >= 4);
+      if (isRightSegmentDC) {
+        ux = -2.0 + (((i / 8) + S.t * 0.35) % 1) * (dx - 0.75 + 2.0);
+        queueOrb3D(ux, 1.35, 0.08, 6, '#fb7185', 10);
+      } else {
+        const base = -1.9 + (i / 7) * (dx - 0.85 + 1.9);
+        const osc = Math.sin(S.t * (p.acFreq * 0.14)) * 0.24;
+        queueOrb3D(base + osc, 1.35, 0.08, 6, '#38bdf8', 10);
+      }
+    }
+
+    // Live Oscilloscope HUD in bottom-right!
+    const oscTitle = isDC ? `📈 Osiloskop: ${dv.id===0?'Adaptör Çıkışı (DC)':'Doğru Akım (DC)'}` :
+      (isAC ? `〰️ Osiloskop: Alternatif Akım (${p.acFreq} Hz)` : `⚡ Omik Yük: DC & AC Eşit Isıtır`);
+    drawOscilloscope2D(CW - 252, CH - 138, 240, 96, oscTitle,
+      u => isDC ? 0.62 : Math.sin(u * TAU * (p.acFreq / 25) - S.t * 5) * 0.85,
+      isDC ? '#fb7185' : '#38bdf8',
+      isDC ? 'Sabit Yön & Sabit Gerilim' : `V_etk=${p.vEtk}V · V_maks=${fm(p.vEtk*Math.SQRT2,0)}V`);
+  }
+
+  function drawMod1() {
+    const sub = S.sub[1], p = S.p;
+    const rot = S.t * p.plantW * 3.2;
+
+    // LEFT ENERGY SOURCE (Baraj / Nükleer / Termik / Rüzgar)
+    if (sub === 0) {
+      // 3D Dam & Blue Reservoir + Waterfall penstock!
+      queueBox3D(-2.85, 0.95, 0, 1.35, 1.85, 1.95, 'rgba(14,165,233,0.48)', '#38bdf8', 'BARAJ GÖLÜ', '#e0f2fe');
+      queueBox3D(-2.05, 1.05, 0, 0.42, 2.05, 2.05, 'rgba(100,116,139,0.92)', '#cbd5e1');
+      // Flowing water jet down to turbine
+      queueLine3D(-1.85, 1.35, 0, -0.55, 0.72, 0, '#38bdf8', 9);
+      for (let i = 0; i < 6; i++) {
+        const u = (S.t * p.plantW * 0.9 + i / 6) % 1;
+        queueOrb3D(-1.85 + u * 1.3, 1.35 - u * 0.63, 0.08, 5.5, '#bae6fd', 10);
+      }
+    } else if (sub === 1) {
+      // 3D Nuclear Reactor Dome + Glowing Blue Cherenkov Core + Steam Pipe!
+      queueBox3D(-2.55, 0.95, 0, 1.38, 1.75, 1.35, 'rgba(51,65,85,0.92)', '#94a3b8');
+      queueBox3D(-2.55, 0.78, 0.45, 0.62, 0.85, 0.52, 'rgba(56,189,248,0.85)', '#e0f2fe', '☢️ U-235', '#fff');
+      queueOrb3D(-2.55, 0.78, 0.75, 16, 'rgba(56,189,248,0.55)', 24);
+      queueLine3D(-1.85, 1.45, 0, -0.55, 1.15, 0, '#e2e8f0', 7);
+      for (let i = 0; i < 6; i++) {
+        const u = (S.t * p.plantW * 0.9 + i / 6) % 1;
+        queueOrb3D(-1.85 + u * 1.3, 1.45 - u * 0.3, 0.08, 6.5, 'rgba(241,245,249,0.88)', 8);
+      }
+    } else if (sub === 2) {
+      // 3D Thermal Coal/Gas Boiler Furnace + Orange Fire + Steam!
+      queueBox3D(-2.55, 0.95, 0, 1.42, 1.75, 1.35, 'rgba(30,41,59,0.94)', '#fb923c');
+      queueBox3D(-2.55, 0.55, 0.48, 0.82, 0.68, 0.48, 'rgba(234,88,12,0.92)', '#fde047', '🔥 KAZAN', '#fff');
+      queueOrb3D(-2.55, 0.62, 0.76, 15, 'rgba(249,115,22,0.55)', 22);
+      queueLine3D(-1.85, 1.45, 0, -0.55, 1.15, 0, '#cbd5e1', 7);
+      for (let i = 0; i < 6; i++) {
+        const u = (S.t * p.plantW * 0.9 + i / 6) % 1;
+        queueOrb3D(-1.85 + u * 1.3, 1.45 - u * 0.3, 0.08, 6.5, 'rgba(254,240,138,0.85)', 8);
+      }
+    } else {
+      // 3D Wind Turbine Tower & 3 Rotating Blades!
+      queueLine3D(-2.15, 0, 0, -2.15, 2.05, 0, '#e2e8f0', 8);
+      for (let k = 0; k < 3; k++) {
+        const a = rot + k * (TAU / 3);
+        queueLine3D(-2.15, 2.05, 0.15, -2.15 + Math.cos(a)*1.15, 2.05 + Math.sin(a)*1.15, 0.15, '#38bdf8', 6.5);
+      }
+      queueOrb3D(-2.15, 2.05, 0.18, 8, '#fde047', 10);
+      queueLine3D(-2.15, 2.05, 0, -0.45, 1.05, 0, 'rgba(250,204,21,0.55)', 3.5, [4, 4]);
+    }
+
+    // CENTER: Spinning 3D Turbine Wheel + Shaft!
+    const tx = -0.35, ty = 1.05;
+    for (let k = 0; k < 6; k++) {
+      const a = rot + k * (PI / 3);
+      queueLine3D(tx, ty, 0, tx, ty + Math.cos(a)*0.62, Math.sin(a)*0.62, '#38bdf8', 4.5);
+    }
+    queueLine3D(tx, ty, 0, 1.75, ty, 0, '#cbd5e1', 5.5); // Drive shaft into generator!
+    const pTurb = CAM.proj(tx, ty + 0.88, 0);
+    if (pTurb && S.showVec) placePillDeferred(pTurb.x, pTurb.y, '⚙️ Türbin', 'rgba(8,18,30,0.92)', '#38bdf8', '#fff', 10.5);
+
+    // RIGHT: 3D AC Alternator (N & S Magnets + Rotating Copper Coil!)
+    const gx = 1.85;
+    queueBox3D(gx, ty, -0.95, 1.15, 0.95, 0.42, 'rgba(220,38,38,0.82)', '#fca5a5', 'N');
+    queueBox3D(gx, ty, 0.95, 1.15, 0.95, 0.42, 'rgba(37,99,235,0.82)', '#93c5fd', 'S');
+    const cw = 0.55, cl = 0.48;
+    const yA = ty + cw * Math.sin(rot), zA = cw * Math.cos(rot);
+    const yB = ty - cw * Math.sin(rot), zB = -cw * Math.cos(rot);
+    const col = Math.sin(rot) >= 0 ? '#34d399' : '#f472b6';
+    queueLine3D(gx - cl, yA, zA, gx + cl, yA, zA, col, 5.5);
+    queueLine3D(gx - cl, yB, zB, gx + cl, yB, zB, col, 5.5);
+    queueLine3D(gx - cl, yA, zA, gx - cl, yB, zB, '#f59e0b', 4.5);
+    queueLine3D(gx + cl, yA, zA, gx + cl, yB, zB, '#f59e0b', 4.5);
+    const pGen = CAM.proj(gx, ty + 0.95, 0);
+    if (pGen && S.showVec) placePillDeferred(pGen.x, pGen.y, '⚡ Jeneratör (AC)', 'rgba(8,18,30,0.92)', '#facc15', '#fff', 10.5);
+
+    drawOscilloscope2D(CW - 252, CH - 138, 240, 96, '〰️ Üretilen AC: ε(t) = ε_maks·sin(ωt)',
+      u => Math.sin(u * TAU * (p.plantW * 1.4) - rot) * clamp(p.plantB * p.plantN / 75, 0.25, 0.95),
+      '#34d399', `f = ${Math.round(p.plantW*35)} Hz · ε_maks = ${fm(p.plantN*p.plantB*p.plantW*22,0)} V`);
+  }
+
+  function drawMod2() {
+    const p = S.p;
+    const I = (p.hvPower * 1000) / p.hvVolt;
+    const lossMW = (I * I * p.hvR) / 1e6;
+    const lossRatio = clamp(lossMW / p.hvPower, 0, 1);
+    const bright = clamp(1 - lossRatio, 0.08, 1);
+
+    // Plant on left + Step-up Transformer + 2 Pylons + Glowing/Overheating Cable + City Houses on right!
+    queueBox3D(-3.55, 0.72, 0, 1.05, 1.38, 1.15, 'rgba(14,165,233,0.82)', '#7dd3fc', `${p.hvPower} MW`, '#fff');
+    queueTransformerMini3D(-2.35, 0, 0.95, `V_hat: ${p.hvVolt} kV`, '#fde047');
+    queuePylon3D(-1.05, 0, 2.05);
+    queuePylon3D(1.15, 0, 2.05);
+    queueHouse3D(3.15, -0.55, bright, `Şehir (${fm((1-lossRatio)*100,0)}%)`);
+    queueHouse3D(3.15, 0.72, bright, '');
+
+    // Cable color shifts dramatically from COOL CYAN (380 kV, low loss) to RED-HOT FIRE (10 kV, huge I²R loss)!
+    const cabCol = lossRatio > 0.45 ? '#ef4444' : (lossRatio > 0.12 ? '#f59e0b' : '#38bdf8');
+    const lw = 3.2 + lossRatio * 4.5;
+    queueLine3D(-2.2, 0.9, 0, -1.05, 1.85, 0, cabCol, lw);
+    queueLine3D(-1.05, 1.85, 0, 1.15, 1.85, 0, cabCol, lw + 1);
+    queueLine3D(1.15, 1.85, 0, 2.75, 0.95, 0, cabCol, lw);
+
+    // Animated current pulses (slower & calmer at 380 kV, frantic & red-hot at 10 kV!)
+    const nPulses = lossRatio > 0.35 ? 10 : 5;
+    for (let i = 0; i < nPulses; i++) {
+      const u = (S.t * (0.45 + lossRatio * 1.4) + i / nPulses) % 1;
+      queueOrb3D(-1.05 + u * 2.2, 1.85, 0.08, 5 + lossRatio * 4, lossRatio > 0.3 ? '#fef08a' : '#7dd3fc', 12);
+    }
+
+    // Rising RED HEAT SPARKS when I²R loss is high!
+    if (lossRatio > 0.08) {
+      const nHeat = Math.round(4 + lossRatio * 14);
+      for (let i = 0; i < nHeat; i++) {
+        const hx = -0.95 + ((i * 0.37) % 2.0);
+        const rise = (S.t * 1.1 + i * 0.23) % 1;
+        queueOrb3D(hx, 1.90 + rise * 0.95, Math.sin(i + S.t*4)*0.18, 4 + lossRatio*4, `rgba(251,113,133,${(1-rise)*0.9})`, 14);
+      }
+      const pm = CAM.proj(0.05, 2.65, 0);
+      if (pm && S.showVec) placePillDeferred(pm.x, pm.y, `🔥 I²·R ISI KAYBI: ${fm(Math.min(lossMW,p.hvPower),1)} MW!`, 'rgba(190,18,60,0.92)', '#fda4af', '#fff', 11.5);
+    } else {
+      const pm = CAM.proj(0.05, 2.45, 0);
+      if (pm && S.showVec) placePillDeferred(pm.x, pm.y, `✅ SERİN HAT! Kayıp sadece ${fm(lossMW,2)} MW (%${fm((1-lossRatio)*100,1)} Verim)`, 'rgba(5,150,105,0.92)', '#6ee7b7', '#fff', 11.5);
+    }
+  }
+
+  function drawMod3() {
+    const p = S.p;
+    const focus = p.gridFocus >= 0 ? p.gridFocus : (Math.floor(S.t * 0.45) % 6);
+
+    // 1. Power Plant (-3.8)
+    queueBox3D(-3.75, 0.72, 0, 0.92, 1.38, 1.1, 'rgba(14,165,233,0.85)', '#7dd3fc', '15 kV', '#fff');
+    // 2. Step-up Transformer (-2.25)
+    queueTransformerMini3D(-2.25, 0, 0.95, '🔺 15→380 kV', '#f59e0b');
+    // 3. High-Voltage Pylons (-0.85 & +0.45)
+    queuePylon3D(-0.95, 0, 2.15, '#38bdf8');
+    queuePylon3D(0.35, 0, 2.15, '#38bdf8');
+    // 4. Regional Step-down Transformer (1.55)
+    queueTransformerMini3D(1.55, 0, 0.90, '🔻 380→34,5 kV', '#a78bfa');
+    // 5. Industrial Factory (3.15, z=-0.95) with 380V Transformer!
+    queueFactory3D(3.25, -0.95, 1.0, '🏭 Sanayi (380 V)');
+    // 6. Neighborhood Transformer & Home (3.25, z=+0.95) with 220V!
+    queueHouse3D(3.25, 0.95, 1.0, '🏠 Evimiz (220 V)');
+
+    // Transmission cables linking the entire 6-stage chain!
+    queueLine3D(-3.3, 1.1, 0, -2.55, 0.75, 0, '#facc15', 3.5);
+    queueLine3D(-1.95, 0.85, 0, -0.95, 1.95, 0, '#38bdf8', 4.0);
+    queueLine3D(-0.95, 1.95, 0, 0.35, 1.95, 0, '#38bdf8', 4.5);
+    queueLine3D(0.35, 1.95, 0, 1.35, 0.85, 0, '#38bdf8', 4.0);
+    // Split to Industry (380 V) & Home (220 V)
+    queueLine3D(1.85, 0.75, 0, 2.75, 0.75, -0.95, '#a78bfa', 3.5);
+    queueLine3D(1.85, 0.75, 0, 2.75, 0.75, 0.95, '#34d399', 3.5);
+
+    // Flowing golden energy packets across the grid!
+    for (let i = 0; i < 9; i++) {
+      const u = (S.t * 0.42 + i / 9) % 1;
+      let px, py, pz = 0;
+      if (u < 0.25) { const a = u / 0.25; px = -3.3 + a * 2.35; py = 1.1 + a * 0.85; }
+      else if (u < 0.65) { const a = (u - 0.25) / 0.40; px = -0.95 + a * 2.35; py = 1.95 - (a > 0.55 ? (a-0.55)/0.45 * 1.1 : 0); }
+      else { const a = (u - 0.65) / 0.35; px = 1.85 + a * 1.1; py = 0.75; pz = (i % 2 === 0 ? -0.95 : 0.95) * a; }
+      queueOrb3D(px, py, pz, 5.5, '#fde047', 12);
+    }
+
+    // Spotlight ring around active stage!
+    const fx = GRID_STAGES[focus].x;
+    const fz = focus === 4 ? -0.95 : (focus === 5 ? 0.95 : 0);
+    for (let k = 0; k < 20; k++) {
+      const a0 = (k/20)*TAU, a1 = ((k+1)/20)*TAU;
+      queueLine3D(fx + 0.85*Math.cos(a0), 0.04, fz + 0.85*Math.sin(a0), fx + 0.85*Math.cos(a1), 0.04, fz + 0.85*Math.sin(a1), '#fde047', 3.0);
+    }
+  }
+
+  function drawMod4() {
+    const p = S.p;
+    // Large 3D Laminated Iron Core Transformer
+    queueBox3D(0, 2.25, 0, 3.3, 0.42, 0.70, 'rgba(100,116,139,0.82)', '#cbd5e1', 'Lamine Demir Çekirdek', '#e2e8f0');
+    queueBox3D(0, 0.42, 0, 3.3, 0.42, 0.70, 'rgba(100,116,139,0.82)', '#cbd5e1');
+    queueBox3D(-1.38, 1.34, 0, 0.52, 1.42, 0.70, 'rgba(100,116,139,0.82)', '#cbd5e1');
+    queueBox3D(1.38, 1.34, 0, 0.52, 1.42, 0.70, 'rgba(100,116,139,0.82)', '#cbd5e1');
+
+    const npVis = clamp(Math.round(p.trNp / 100) + 2, 3, 12);
+    const nsVis = clamp(Math.round(p.trNs / 100) + 2, 3, 14);
+    for (let i = 0; i < npVis; i++) queueBox3D(-1.38, 0.76 + (i / (npVis - 1)) * 1.15, 0, 0.72, 0.08, 0.86, 'rgba(245,158,11,0.92)', '#fef08a');
+    for (let i = 0; i < nsVis; i++) queueBox3D(1.38, 0.76 + (i / (nsVis - 1)) * 1.15, 0, 0.72, 0.08, 0.86, 'rgba(56,189,248,0.92)', '#bae6fd');
+
+    const vs = p.trAc ? (p.trVp * p.trNs / p.trNp) : 0;
+    const pl = CAM.proj(-2.65, 1.35, 0), pr = CAM.proj(2.65, 1.35, 0);
+    if (pl) placePillDeferred(pl.x, pl.y, `${p.trAc ? '〰️ AC' : '🔋 DC PİL'} ${p.trVp}V (${p.trNp})`, p.trAc ? 'rgba(202,138,4,0.92)' : 'rgba(190,18,60,0.94)', '#fde047', '#fff', 11);
+    if (pr) placePillDeferred(pr.x, pr.y, `Çıkış: ${fm(vs,0)}V (${p.trNs})`, vs > 0 ? 'rgba(5,150,105,0.92)' : 'rgba(190,18,60,0.94)', vs > 0 ? '#6ee7b7' : '#fda4af', '#fff', 11);
+
+    if (p.trAc && S.showVec) {
+      const d = Math.sin(S.t * 4.5) >= 0 ? 1 : -1;
+      queueArrow3D(-0.75 * d, 2.25, 0.48, 0.75 * d, 2.25, 0.48, '#38bdf8', 'ΔΦ ≠ 0 (Değişken Akı!)', 3.6);
+      // Glowing output bulb!
+      queueOrb3D(2.55, 2.05, 0, clamp(10 + vs / 45, 10, 22), 'rgba(254,240,138,0.88)', 22);
+    } else if (!p.trAc) {
+      const pm = CAM.proj(0, 1.35, 0.5);
+      if (pm) placePillDeferred(pm.x, pm.y, '⚠️ DC: ΔΦ = 0 ⇒ İndüksiyon YOK (0 V!)', 'rgba(190,18,60,0.95)', '#fda4af', '#fff', 11.5);
+      queueOrb3D(2.55, 2.05, 0, 10, '#334155', 0);
+    }
+  }
+
+  function drawMod5() {
+    const p = S.p;
+    const rLine = p.warDist * 0.18;
+    const iEd = (p.warPower * 1000) / 1.5;
+    const lossEd = Math.min(p.warPower, (iEd * iEd * rLine) / 1e6);
+    const effEd = clamp((1 - lossEd / p.warPower) * 100, 0, 100);
+    const brightEd = clamp(effEd / 100, 0.05, 1);
+
+    const iTs = (p.warPower * 1000) / 154;
+    const lossTs = Math.min(p.warPower, (iTs * iTs * rLine) / 1e6);
+    const effTs = clamp((1 - lossTs / p.warPower) * 100, 0, 100);
+    const brightTs = clamp(effTs / 100, 0.1, 1);
+
+    // BACK LANE (z = -1.25): EDISON DC SHOWDOWN
+    queueBox3D(-3.45, 0.72, -1.25, 1.0, 1.35, 0.9, 'rgba(190,18,60,0.88)', '#fda4af', 'EDISON DC', '#fff');
+    queuePylon3D(-1.35, -1.25, 1.75, '#fb7185');
+    queuePylon3D(0.95, -1.25, 1.75, '#fb7185');
+    queueHouse3D(3.15, -1.25, brightEd, `Edison Şehri: %${fm(effEd,0)}`);
+    const edCol = brightEd < 0.55 ? '#ef4444' : '#fb923c';
+    queueLine3D(-2.95, 1.15, -1.25, -1.35, 1.60, -1.25, edCol, 5.5);
+    queueLine3D(-1.35, 1.60, -1.25, 0.95, 1.60, -1.25, edCol, 6.0);
+    queueLine3D(0.95, 1.60, -1.25, 2.75, 0.95, -1.25, edCol, 5.5);
+    if (brightEd < 0.8) {
+      for (let i = 0; i < 8; i++) {
+        const rise = (S.t * 1.2 + i * 0.19) % 1;
+        queueOrb3D(-1.1 + i * 0.28, 1.65 + rise * 0.85, -1.25, 5, `rgba(248,113,113,${1-rise})`, 14);
+      }
+    }
+
+    // FRONT LANE (z = +1.15): TESLA AC SHOWDOWN
+    queueBox3D(-3.55, 0.72, 1.15, 0.95, 1.35, 0.9, 'rgba(14,165,233,0.88)', '#7dd3fc', 'TESLA AC', '#fff');
+    queueTransformerMini3D(-2.25, 1.15, 0.75, '🔺 154 kV', '#38bdf8');
+    queuePylon3D(-0.85, 1.15, 1.95, '#38bdf8');
+    queuePylon3D(1.05, 1.15, 1.95, '#38bdf8');
+    queueTransformerMini3D(2.15, 1.15, 0.75, '🔻 220 V', '#34d399');
+    queueHouse3D(3.35, 1.15, brightTs, `Tesla Şehri: %${fm(brightTs*100,1)}`);
+    queueLine3D(-3.05, 1.0, 1.15, -2.5, 0.65, 1.15, '#38bdf8', 3.5);
+    queueLine3D(-1.95, 0.75, 1.15, -0.85, 1.75, 1.15, '#38bdf8', 3.8);
+    queueLine3D(-0.85, 1.75, 1.15, 1.05, 1.75, 1.15, '#38bdf8', 4.0);
+    queueLine3D(1.05, 1.75, 1.15, 1.95, 0.75, 1.15, '#38bdf8', 3.8);
+    queueLine3D(2.45, 0.65, 1.15, 2.95, 0.75, 1.15, '#34d399', 3.5);
+
+    for (let i = 0; i < 6; i++) {
+      const u = (S.t * 0.65 + i / 6) % 1;
+      queueOrb3D(-0.85 + u * 1.9, 1.75, 1.22, 5, '#7dd3fc', 10);
+    }
+  }
+
+  function drawMod6() {
+    const p = S.p, r = calcRLC();
+    // 3D RLC Series Circuit on Bench: AC Source + Resistor R + Inductor Coil L + Capacitor C!
+    queueBox3D(-2.75, 0.85, 0, 0.92, 1.15, 0.72, 'rgba(14,165,233,0.85)', '#7dd3fc', `〰️ ${p.rlcF}Hz`, '#fff');
+    // Resistor R (amber zigzag box)
+    queueBox3D(-0.85, 1.45, 0, 0.95, 0.45, 0.45, 'rgba(245,158,11,0.88)', '#fde047', `R=${p.rlcR}Ω`, '#07121e');
+    // Inductor L (blue coil rings)
+    for (let i = 0; i < 6; i++) queueBox3D(0.45 + i * 0.16, 1.45, 0, 0.09, 0.62, 0.62, 'rgba(56,189,248,0.88)', '#bae6fd');
+    const pL = CAM.proj(0.85, 2.02, 0);
+    if (pL && S.showVec) placePillDeferred(pL.x, pL.y, `X_L = ${fm(r.xl,1)} Ω`, 'rgba(8,18,30,0.92)', '#38bdf8', '#fff', 10.5);
+    // Capacitor C (two pink parallel plates)
+    queueBox3D(2.25, 1.45, 0, 0.10, 0.88, 0.82, 'rgba(244,114,182,0.9)', '#fbcfe8');
+    queueBox3D(2.58, 1.45, 0, 0.10, 0.88, 0.82, 'rgba(244,114,182,0.9)', '#fbcfe8');
+    const pC = CAM.proj(2.42, 2.08, 0);
+    if (pC && S.showVec) placePillDeferred(pC.x, pC.y, `X_C = ${fm(r.xc,1)} Ω`, 'rgba(8,18,30,0.92)', '#f472b6', '#fff', 10.5);
+
+    // Connecting loop wires
+    queueLine3D(-2.28, 1.45, 0, -1.32, 1.45, 0, '#cbd5e1', 3.5);
+    queueLine3D(-0.36, 1.45, 0, 0.40, 1.45, 0, '#cbd5e1', 3.5);
+    queueLine3D(1.30, 1.45, 0, 2.20, 1.45, 0, '#cbd5e1', 3.5);
+    queueLine3D(2.63, 1.45, 0, 3.05, 1.45, 0, '#cbd5e1', 3.5);
+    queueLine3D(3.05, 1.45, 0, 3.05, 0.35, 0, '#cbd5e1', 3.5);
+    queueLine3D(3.05, 0.35, 0, -2.75, 0.35, 0, '#cbd5e1', 3.5);
+
+    // Live oscillating current indicator (glows bright NEON GREEN at Resonance!)
+    const amp = clamp(r.iEtk / 6.5, 0.15, 1.0);
+    const curCol = r.isRes ? '#34d399' : '#fde047';
+    for (let i = 0; i < 7; i++) {
+      const x = -2.0 + i * 0.78 + Math.sin(S.t * (p.rlcF * 0.12)) * 0.25 * amp;
+      queueOrb3D(x, 0.35, 0.08, 5 + amp * 4, curCol, r.isRes ? 18 : 10);
+    }
+    if (r.isRes) {
+      const pr = CAM.proj(0.2, 2.55, 0);
+      if (pr) placePillDeferred(pr.x, pr.y, '🎯 REZONANS! X_L = X_C ⇒ I_etk MAKSİMUM!', 'rgba(5,150,105,0.95)', '#6ee7b7', '#fff', 12);
+    }
+
+    // Live Resonance Curve HUD (I_etk vs Frequency f) in bottom-right!
+    qPush(-999, () => {
+      const gx = CW - 256, gy = CH - 144, gw = 244, gh = 102;
+      ctx.save();
+      ctx.fillStyle = 'rgba(7,16,28,0.92)'; ctx.strokeStyle = r.isRes ? '#34d399' : 'rgba(56,189,248,0.58)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 11); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = '800 11px sans-serif';
+      ctx.fillText(`📈 Rezonans Eğrisi (f₀ = ${fm(r.f0,1)} Hz)`, gx + 10, gy + 16);
+      const baseY = gy + gh - 16, topY = gy + 26;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4; ctx.beginPath();
+      const maxI = r.vEtk / Math.max(1, p.rlcR);
+      for (let i = 0; i <= 80; i++) {
+        const ff = 10 + (i / 80) * 110;
+        const ww = TAU * ff;
+        const zz = Math.hypot(p.rlcR, ww*(p.rlcL*1e-3) - 1/(ww*(p.rlcC*1e-6)));
+        const ii = r.vEtk / zz;
+        const xx = gx + 12 + (i / 80) * (gw - 24);
+        const yy = baseY - clamp(ii / maxI, 0, 1) * (baseY - topY);
+        if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+      // Active frequency dot
+      const fx = gx + 12 + ((p.rlcF - 10) / 110) * (gw - 24);
+      const fy = baseY - clamp(r.iEtk / maxI, 0, 1) * (baseY - topY);
+      ctx.fillStyle = r.isRes ? '#34d399' : '#f472b6';
+      ctx.beginPath(); ctx.arc(fx, fy, 6, 0, TAU); ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  function drawMod7() {
+    const p = S.p, e = calcEngineer();
+    const bright = e.dcFail ? 0.04 : clamp(e.eff / 100, 0.1, 1);
+    const homeCol = (e.vHome >= 200 && e.vHome <= 240) ? '#34d399' : '#fb7185';
+    const plantName = ['💧 BARAJ 15kV', '☢️ NÜKLEER 15kV', '🔥 TERMİK 15kV'][p.engPlant % 3];
+
+    queueBox3D(-3.65, 0.72, 0, 1.05, 1.38, 1.15, 'rgba(14,165,233,0.85)', '#7dd3fc', plantName, '#fff');
+    queueTransformerMini3D(-2.25, 0, 0.95, `🔺 ×${p.engK1} (${fm(e.vLine,0)}kV)`, e.dcFail ? '#fb7185' : '#fde047');
+    queuePylon3D(-0.85, 0, 2.05);
+    queuePylon3D(0.65, 0, 2.05);
+    queueTransformerMini3D(1.85, 0, 0.90, `🔻 ÷${p.engK2}`, homeCol);
+    queueFactory3D(3.35, -0.92, bright, `Sanayi: ${fm(e.vInd,0)}V`);
+    queueHouse3D(3.35, 0.92, bright, `Ev: ${fm(e.vHome,0)}V`);
+
+    const lineCol = e.dcFail ? '#475569' : (e.eff >= 95 ? '#34d399' : (e.eff >= 75 ? '#f59e0b' : '#ef4444'));
+    queueLine3D(-3.1, 1.0, 0, -2.55, 0.75, 0, '#fde047', 3.5);
+    queueLine3D(-1.95, 0.85, 0, -0.85, 1.85, 0, lineCol, 4.2);
+    queueLine3D(-0.85, 1.85, 0, 0.65, 1.85, 0, lineCol, 4.6);
+    queueLine3D(0.65, 1.85, 0, 1.65, 0.85, 0, lineCol, 4.2);
+    queueLine3D(2.15, 0.75, 0, 2.85, 0.75, -0.92, lineCol, 3.5);
+    queueLine3D(2.15, 0.75, 0, 2.85, 0.75, 0.92, lineCol, 3.5);
+
+    if (!e.dcFail) {
+      for (let i = 0; i < 6; i++) {
+        const u = (S.t * 0.55 + i / 6) % 1;
+        queueOrb3D(-0.85 + u * 1.5, 1.85, 0.08, 5.5, e.ok ? '#6ee7b7' : '#fde047', 12);
+      }
+    }
+    const pm = CAM.proj(-0.1, 2.58, 0);
+    if (pm) {
+      const msg = e.dcFail ? '❌ DC HATA: Transformatör Çalışmadı (0 V!)' :
+        (e.ok ? `🏆 GÖREV BAŞARILI! Verim %${fm(e.eff,1)} · Ev = ${fm(e.vHome,0)} V` :
+        `🎯 Hedef: Verim ≥ %95 (%${fm(e.eff,1)}) & Ev ≈ 220 V (${fm(e.vHome,0)} V)`);
+      placePillDeferred(pm.x, pm.y, msg, e.ok ? 'rgba(5,150,105,0.94)' : 'rgba(190,18,60,0.92)', e.ok ? '#6ee7b7' : '#fda4af', '#fff', 11.5);
+    }
+  }
+
+  /* ==================== MAIN LOOP & POINTER EVENTS ==================== */
+  let lastTs = 0;
+  function renderFrame(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    if (S.run) S.t += dt;
+    if (S.mode === 3 && S.p.gridFocus < 0 && Math.floor(S.t * 2) !== Math.floor((S.t - dt) * 2)) updateReadout();
+    CAM.update(dt);
+    labelBoxes = []; drawQueue = []; deferredPills = [];
+    drawLabBench();
+    [drawMod0, drawMod1, drawMod2, drawMod3, drawMod4, drawMod5, drawMod6, drawMod7][S.mode]();
+    flushQueue();
+
+    if (drawings.length) {
+      ctx.save(); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const st of drawings) {
+        if (st.length < 2) continue;
+        ctx.beginPath(); ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(renderFrame);
+  }
+
+  let dragging = null, lx = 0, ly = 0;
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  const ptPos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => {
+    const pt = ptPos(e); lx = pt.x; ly = pt.y; cv.setPointerCapture(e.pointerId);
+    if (S.tool === 'draw' && e.button === 0) { activeStroke = [pt]; drawings.push(activeStroke); dragging = 'draw'; return; }
+    CAM.auto = false; $('camAuto').classList.remove('on'); dragging = 'orbit';
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const pt = ptPos(e), dx = pt.x - lx, dy = pt.y - ly; lx = pt.x; ly = pt.y;
+    if (dragging === 'draw' && activeStroke) activeStroke.push(pt);
+    else if (dragging === 'orbit') { CAM.tyaw -= dx * 0.0085; CAM.tpitch = clamp(CAM.tpitch + dy * 0.007, 0.06, 1.48); }
+  });
+  cv.addEventListener('pointerup', () => { dragging = null; activeStroke = null; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); CAM.tdist = clamp(CAM.tdist + e.deltaY * 0.005, 5.0, 14.5); }, { passive: false });
+
+  $('modTabs').querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      SFX.stop();
+      $('modTabs').querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      S.mode = parseInt(btn.dataset.m, 10);
+      setCam('3d');
+      buildControls();
+      setCallout(`⚡ ${MODS[S.mode].kaz}:`, 'Değerleri değiştirin, 360° çevirin ve 32 Maarif/AYT sorusuyla kendinizi test edin!');
+    };
+  });
+  $('panelSeg').querySelectorAll('.seg-btn').forEach(btn => {
+    btn.onclick = () => {
+      $('panelSeg').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      ['pAyar', 'pSoru', 'pNeden'].forEach(id => $(id).classList.toggle('hide', id !== btn.dataset.p));
+    };
+  });
+  $('btnRun').onclick = () => { S.run = !S.run; $('btnRun').textContent = S.run ? '⏸ Durdur' : '▶ Devam Et'; $('btnRun').classList.toggle('pri', S.run); };
+  $('btnReset').onclick = () => { applyPreset(S.mode, S.sub[S.mode]); setCam('3d'); };
+  $('btnVec').onclick = () => { S.showVec = !S.showVec; $('btnVec').textContent = S.showVec ? '📌 Akış & Etiket: Açık' : '📌 Akış & Etiket: Kapalı'; };
+  document.querySelectorAll('.toolbar .act-btn[data-tool]').forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.tool;
+      if (t === 'clear') { drawings.length = 0; return; }
+      S.tool = t;
+      document.querySelectorAll('.toolbar .act-btn[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+      cv.classList.toggle('drawmode', t === 'draw');
+    };
+  });
+
+  buildControls();
+  requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
