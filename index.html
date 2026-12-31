@@ -1,49 +1,526 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Arıza Fizik Simülasyonları</title>
-<meta name="description" content="Arıza Fizik: dokunarak denenen 3B fizik simülasyonları.">
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arıza Fizik · 360° 3B Neon Fizik Laboratuvarı</title>
+<meta name="description" content="Arıza Fizik (Gökhan Ökkaya): 11. Sınıf Maarif Modeli, TYT & AYT için ücretsiz, kurulumsuz 360° 3B interaktif fizik simülasyonları!">
+<meta property="og:title" content="Arıza Fizik · 360° 3B Neon Fizik Laboratuvarı">
+<meta property="og:description" content="Ezber yok: Dokun, 360° çevir, sonucu 3 saniyede gör! 18+ ücretsiz 3B fizik simülasyonu.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1622;color:#e6eef6;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45}
-#home{max-width:640px;margin:0 auto;padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
-.hh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-h1{font-size:1.25rem;margin:0;line-height:1.15}.tag{margin:2px 0 0;color:#9bb0c4;font-size:.85rem}
-.lead{background:#12222f;border:1px solid #27394a;border-radius:12px;padding:10px 12px;margin:10px 0 14px;font-size:.92rem}
-.c{display:flex;gap:12px;align-items:center;background:#12222f;border:1px solid #27394a;border-radius:14px;padding:12px;margin:0 0 10px;color:inherit;text-decoration:none}
-.c:active{background:#183044}
-.i{font-size:2rem;flex:none;width:48px;text-align:center}
-.tx{display:flex;flex-direction:column;gap:2px}.tx b{font-size:1.02rem}.tx small{color:#b7c8d9;font-size:.84rem}
-.tx em{font-style:normal;color:#4cc3f0;font-size:.75rem;font-weight:bold}
-.c.saat{background:linear-gradient(135deg,#3a0f5a,#12122e);border:2px solid #ff2bd6;box-shadow:0 0 18px rgba(255,43,214,.35)}
-.c.saat img{width:48px;height:48px;border-radius:12px;flex:none}
-.c.saat em{color:#b6f23a}
-.f{margin-top:18px;background:#12222f;border:1px solid #27394a;border-radius:14px;padding:12px;text-align:center}
-.f p{margin:0 0 8px;font-weight:bold}
-.f a{display:block;margin:6px 0;padding:11px;border-radius:10px;color:#fff;text-decoration:none;font-weight:bold}
-.yt{background:#d62828}.ig{background:#8a3ab9}
-</style></head><body><div id="home">
-<div class="hh"><svg width="48" height="48" viewBox="0 0 52 52" role="img" aria-label="Arıza Fizik"><g fill="none" stroke="#d62828" stroke-width="3"><ellipse cx="26" cy="26" rx="23" ry="9"/><ellipse cx="26" cy="26" rx="23" ry="9" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="23" ry="9" transform="rotate(120 26 26)"/></g><circle cx="26" cy="26" r="10" fill="#d62828"/><text x="26" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" font-family="Arial,sans-serif">A</text></svg>
-<div><h1>Arıza Fizik Simülasyonları</h1><p class="tag">Fizik artık zor değil, eğlenceli!</p></div></div>
-<p class="lead">⚡ Okumak yok: bir simülasyon seç, ekrana dokun, sonucu 10 saniyede gör.</p>
-<a class="c saat" href="arizasaat.html"><img src="arizasaat-192.png" alt="ARIZA SAAT"><span class="tx"><b>ARIZA SAAT · Çalışma Saati</b><small>Bütün dersler için ücretsiz kronometre: mola, soru sayacı, günlük karne. Telefonuna yükle!</small><em>YENİ · Tüm dersler</em></span></a>
-<a class="c" href="elektrik-manyetizma-1.html"><span class="i">⚡</span><span class="tx"><b>Elektrik ve Manyetizma 1 (3B)</b><small>Coulomb kuvveti, elektrik alan çizgileri, Faraday kafesi, 3B potansiyel, iş-enerji, paralel levhalar ve sığaçlar — 8 deney + 32 Maarif sorusu!</small><em>YENİ · 11. Sınıf Maarif Modeli · AYT</em></span></a>
-<a class="c" href="elektrik-manyetizma-2.html"><span class="i">🧲</span><span class="tx"><b>Elektrik ve Manyetizma 2 (3B)</b><small>3B Sağ El Kuralı, mıknatıslar, düz tel, elektromıknatıs, Lorentz, elektrik motoru, indüksiyon, AC ve transformatör — 8 deney + 32 Maarif sorusu!</small><em>YENİ · 11. Sınıf Maarif Modeli · AYT</em></span></a>
-<a class="c" href="dc-ac-enerji.html"><span class="i">🏭</span><span class="tx"><b>DC &amp; AC · Enerji İletimi &amp; Akım Savaşları (3B)</b><small>DC/AC günlük aletler, baraj-nükleer-termik santral, 380 kV yüksek gerilim &amp; I²R kayıp, Türkiye şebekesi (380 V/220 V), transformatör, Edison vs Tesla ve AYT RLC rezonans!</small><em>YENİ · 11. Sınıf Maarif &amp; 12. Sınıf AYT</em></span></a>
-<a class="c" href="kutle-merkezi.html"><span class="i">⚖️</span><span class="tx"><b>Kütle ve Ağırlık Merkezi (3B)</b><small>KM vs AM gökdelen farkı, teller (bükülmüş, çember), üçgen 3 köşe M/3 ispatı &amp; yamuk, özkütleli 3B katılar, iple asma dengesi, parça çıkarma, katlama &amp; ekleme — 8 deney + 32 Maarif/AYT sorusu!</small><em>YENİ · 11. Sınıf Maarif &amp; AYT</em></span></a>
-<a class="c" href="cembersel3d.html"><span class="i">🎡</span><span class="tx"><b>Çembersel Hareket (3B)</b><small>Ipi kes, virajda kay, rotorda düş! 8 deney + serbest laboratuvar.</small><em>AYT · Çembersel Hareket</em></span></a>
-<a class="c" href="duzlem-ayna.html"><span class="i">🪞</span><span class="tx"><b>Düzlem Ayna (3B)</b><small>Görüntü çizimi, görüş alanı, boy–ayna, perde alanı, kesişen ve paralel aynalar</small><em>Optik</em></span></a>
-<a class="c" href="kuresel-ayna.html"><span class="i">🥄</span><span class="tx"><b>Küresel Aynalar (3B)</b><small>Çukur ve tümsek ayna: özel ışınlar, görüntü özellikleri, herhangi bir ışın, yarım ayna, ayna sistemleri, serbest lab</small><em>Optik</em></span></a>
-<a class="c" href="kirilma.html"><span class="i">🌈</span><span class="tx"><b>Işığın Kırılması</b><small>Hava-su-cam geçişi, sınır açısı, renkler, prizma, küresel yüzey, aynaya sıvı/cam, serbest lab</small><em>Optik</em></span></a>
-<a class="c" href="aydinlanma-isik-akisi.html"><span class="i">💡</span><span class="tx"><b>Aydınlanma ve Işık Akısı (3B)</b><small>Lambayı kaydır: ışık şiddeti, akı ve aydınlanma nasıl değişir? Delikli levha dahil.</small><em>Optik · Aydınlanma</em></span></a>
-<a class="c" href="egik-duzlem.html"><span class="i">📐</span><span class="tx"><b>Eğik Düzlem (3B)</b><small>Eğimi artır: cisim ne zaman kayar? Kuvvetler oklarla görünür.</small><em>TYT · AYT · Kuvvet</em></span></a>
-<a class="c" href="kuvvet-hareket.html"><span class="i">📦</span><span class="tx"><b>Kuvvet ve Hareket (3B)</b><small>Kutuyu it, sürtünmeyi değiştir: statik mi, kinetik mi?</small><em>TYT · AYT · Kuvvet</em></span></a>
-<a class="c" href="yarik-3d.html"><span class="i">🌈</span><span class="tx"><b>Çift Yarık · Tek Yarık (3B)</b><small>Perdeyi ve yarıkları sürükle: saçaklar nasıl değişiyor?</small><em>AYT · Dalgalar · Optik</em></span></a>
-<a class="c" href="girisim3d.html"><span class="i">🌊</span><span class="tx"><b>Girişim (3B)</b><small>İki kaynak, yapıcı ve yıkıcı girişim: dokun, dene, gör!</small><em>AYT · Dalgalar</em></span></a>
-<a class="c" href="acisal-momentum.html"><span class="i">🌀</span><span class="tx"><b>Açısal Momentum ve Korunumu</b><small>Patenci, disk, tekerlek, yörünge: dönme korunumu elinde.</small><em>TYT · AYT · Dönme</em></span></a>
-<a class="c" href="bagil-hiz.html"><span class="i">🚤</span><span class="tx"><b>Bağıl Hız ve Bağıl Hareket</b><small>Nehir, otobüs, balon, araçtan atış: dokun, dene, çöz!</small><em>TYT · AYT · Hareket</em></span></a>
-<a class="c" href="basit-harmonik-hareket.html"><span class="i">🔩</span><span class="tx"><b>Basit Harmonik Hareket</b><small>Yay, sarkaç, gezegen, asansör: periyot nasıl değişir?</small><em>AYT · Salınım</em></span></a>
-<a class="c" href="momentum3d.html"><span class="i">🎱</span><span class="tx"><b>Momentum ve Çarpışmalar (3B)</b><small>Topu fırlat, çarpıştır: momentum ve enerji canlı.</small><em>TYT · AYT · Momentum</em></span></a>
-<a class="c" href="nehir3d.html"><span class="i">🛶</span><span class="tx"><b>Nehirde Karşıya Geçiş (3B)</b><small>Tekneyi çevir, akıntıyı ayarla: en kısa süre hangi açıda?</small><em>TYT · AYT · Bağıl Hareket</em></span></a>
-<div class="f"><p>Yeni simülasyonları kaçırma!</p>
-<a class="yt" href="https://www.youtube.com/@arizafizik">YouTube: @arizafizik</a>
-<a class="ig" href="https://www.instagram.com/gokhanokkaya">Instagram: @gokhanokkaya</a></div>
-</div></body></html>
+  :root {
+    --bg: #050a14;
+    --card: rgba(14, 24, 46, 0.84);
+    --bdr: rgba(91, 224, 255, 0.28);
+    --txt: #f1f5f9;
+    --mut: #94b3cc;
+    --cyan: #38bdf8;
+    --gold: #facc15;
+    --pink: #e879f9;
+    --lime: #a3e635;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 85% 48% at 50% -6%, rgba(56, 189, 248, 0.28), transparent 62%),
+      radial-gradient(ellipse 65% 42% at 88% 18%, rgba(232, 121, 249, 0.20), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 12% 72%, rgba(250, 204, 21, 0.10), transparent 62%),
+      linear-gradient(180deg, #071022 0%, #050a14 60%, #030710 100%);
+    color: var(--txt);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.42;
+  }
+
+  #home {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* HERO NEON STUDIO BANNER */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 22px 24px;
+    background: linear-gradient(145deg, rgba(13, 24, 52, 0.94), rgba(28, 13, 52, 0.88) 54%, rgba(9, 28, 44, 0.94));
+    border: 2px solid rgba(91, 224, 255, 0.50);
+    box-shadow: 0 0 36px rgba(56, 189, 248, 0.24), 0 18px 44px rgba(0, 0, 0, 0.55);
+    margin-bottom: 16px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #38bdf8, #facc15 35%, #a3e635 68%, #e879f9);
+    box-shadow: 0 0 18px #38bdf8;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-row { display: flex; align-items: center; gap: 14px; }
+  .atom-logo {
+    width: 60px; height: 60px; flex: none;
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.65));
+    animation: floatSpin 14s linear infinite;
+  }
+  @keyframes floatSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 999px;
+    background: rgba(163, 230, 53, 0.16); border: 1.5px solid #a3e635;
+    color: #d9f99d; font-size: .72rem; font-weight: 900; letter-spacing: .5px;
+    margin-bottom: 5px;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #a3e635;
+    box-shadow: 0 0 8px #a3e635;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.3); } }
+  h1 {
+    font-size: clamp(1.35rem, 3.2vw, 2.05rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #fff 0%, #bae6fd 52%, #fde047 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub { color: #cbd5e1; font-size: .92rem; margin-top: 4px; }
+  .sub b { color: #fde047; }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hbtn {
+    padding: 9px 14px; border-radius: 12px; font-weight: 900; font-size: .82rem;
+    color: #fff; text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform .14s cubic-bezier(.22,1,.36,1), box-shadow .16s;
+  }
+  .hbtn:hover { transform: translateY(-2px); }
+  .hbtn:active { transform: scale(.96); }
+  .hbtn.yt { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #f87171; box-shadow: 0 6px 18px rgba(220,38,38,.32); }
+  .hbtn.ig { background: linear-gradient(135deg, #9333ea, #db2777); border-color: #f472b6; box-shadow: 0 6px 18px rgba(219,39,119,.30); }
+  .hbtn.wa { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #4ade80; box-shadow: 0 6px 18px rgba(22,163,74,.30); }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px;
+    margin-top: 16px;
+  }
+  .stat {
+    padding: 10px 12px; border-radius: 14px;
+    background: rgba(7, 15, 32, 0.72);
+    border: 1px solid rgba(91, 224, 255, 0.24);
+    backdrop-filter: blur(8px);
+  }
+  .stat b { display: block; font-size: 1.08rem; color: #38bdf8; }
+  .stat.g b { color: #facc15; }
+  .stat.p b { color: #e879f9; }
+  .stat.l b { color: #a3e635; }
+  .stat span { font-size: .74rem; color: var(--mut); font-weight: 700; }
+
+  /* CATEGORY FILTER CHIPS */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 14px 0 16px;
+    align-items: center;
+  }
+  .fbtn {
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(15, 27, 50, 0.85);
+    border: 1.5px solid rgba(91, 224, 255, 0.26);
+    color: #cbd5e1; font-weight: 900; font-size: .80rem;
+    cursor: pointer; transition: .15s;
+  }
+  .fbtn:hover { border-color: #facc15; color: #fff; }
+  .fbtn.on {
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    border-color: #7dd3fc; color: #fff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.42);
+  }
+
+  /* BENTO GRID 2.0 */
+  .sec-title {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .92rem; font-weight: 900; color: #fde047;
+    margin: 10px 0 10px; letter-spacing: .3px;
+  }
+  .sec-title small { color: var(--mut); font-weight: 700; font-size: .76rem; }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .c {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 15px 16px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(16, 28, 54, 0.90), rgba(9, 17, 34, 0.94));
+    border: 1.5px solid rgba(91, 224, 255, 0.24);
+    color: inherit;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: transform .16s cubic-bezier(.22,1,.36,1), border-color .16s, box-shadow .18s;
+    overflow: hidden;
+  }
+  .c:hover {
+    transform: translateY(-3px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 28px rgba(56, 189, 248, 0.22);
+  }
+  .c:active { transform: scale(.98); }
+
+  /* Featured 3B Neon Lab Cards */
+  .c.feat {
+    background: linear-gradient(145deg, rgba(17, 32, 66, 0.95), rgba(32, 16, 60, 0.90));
+    border: 2px solid rgba(56, 189, 248, 0.56);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.16), 0 12px 30px rgba(0, 0, 0, 0.42);
+  }
+  .c.feat:hover {
+    border-color: #facc15;
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.28), 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+  .c.saat {
+    background: linear-gradient(135deg, #3b0f5e, #121332);
+    border: 2px solid #ff2bd6;
+    box-shadow: 0 0 22px rgba(255, 43, 214, .32);
+  }
+  .c.saat img { width: 52px; height: 52px; border-radius: 14px; flex: none; }
+
+  .ico {
+    width: 52px; height: 52px; flex: none;
+    border-radius: 14px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1.5px solid rgba(91, 224, 255, 0.34);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.75rem;
+    box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.18);
+  }
+  .c.feat .ico {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(232, 121, 249, 0.22));
+    border-color: rgba(250, 204, 21, 0.55);
+  }
+  .tx { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+  .tx-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tx b { font-size: 1.02rem; color: #fff; line-height: 1.22; }
+  .tag-new {
+    padding: 2px 7px; border-radius: 999px;
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #09131e; font-size: .64rem; font-weight: 900; letter-spacing: .3px;
+  }
+  .tag-3d {
+    padding: 2px 7px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.20); border: 1px solid #38bdf8;
+    color: #7dd3fc; font-size: .64rem; font-weight: 900;
+  }
+  .tx small { color: #bdd0e2; font-size: .82rem; line-height: 1.36; }
+  .tx em {
+    font-style: normal; color: #38bdf8; font-size: .73rem; font-weight: 900;
+    margin-top: 2px; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .c.feat .tx em { color: #a3e635; }
+  .c.saat .tx em { color: #f472b6; }
+  .go-arr {
+    align-self: center;
+    font-size: 1.1rem; color: #38bdf8; font-weight: 900; opacity: .75;
+    padding-left: 4px;
+  }
+  .c:hover .go-arr { color: #facc15; opacity: 1; transform: translateX(3px); transition: .15s; }
+  .c.hide { display: none !important; }
+
+  /* FOOTER SOCIAL CTA */
+  .footer-cta {
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(13, 25, 50, 0.94), rgba(32, 13, 52, 0.90));
+    border: 1.5px solid rgba(91, 224, 255, 0.36);
+    text-align: center;
+  }
+  .footer-cta h2 { font-size: 1.1rem; color: #fde047; margin-bottom: 5px; }
+  .footer-cta p { font-size: .86rem; color: #cbd5e1; margin-bottom: 13px; }
+  .footer-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+  @media (max-width: 780px) {
+    .bento { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { padding: 16px; }
+    .go-arr { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="home">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand-row">
+        <svg class="atom-logo" viewBox="0 0 64 64" role="img" aria-label="Arıza Fizik Neon Atom">
+          <g fill="none" stroke-width="2.6">
+            <ellipse cx="32" cy="32" rx="28" ry="11" stroke="#38bdf8"/>
+            <ellipse cx="32" cy="32" rx="28" ry="11" stroke="#e879f9" transform="rotate(60 32 32)"/>
+            <ellipse cx="32" cy="32" rx="28" ry="11" stroke="#facc15" transform="rotate(120 32 32)"/>
+          </g>
+          <circle cx="32" cy="32" r="11" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+          <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Arial,sans-serif">A</text>
+        </svg>
+        <div>
+          <div class="live-pill"><span class="live-dot"></span>360° 3B NEON FİZİK LABORATUVARI • ÜCRETSİZ</div>
+          <h1>Arıza Fizik Simülasyonları</h1>
+          <p class="sub">Gökhan Ökkaya — <b>Ezber yok:</b> Dokun, 360° çevir, sonucu <b>3 saniyede</b> canlı gör!</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="hbtn yt" target="_blank" rel="noopener" href="https://www.youtube.com/@arizafizik">▶ YouTube: @arizafizik</a>
+        <a class="hbtn ig" target="_blank" rel="noopener" href="https://www.instagram.com/gokhanokkaya">📷 @gokhanokkaya</a>
+        <a class="hbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=%F0%9F%94%A5%20Ar%C4%B1za%20Fizik%20360%C2%B0%203B%20Neon%20Fizik%20Laboratuvar%C4%B1n%C4%B1%20dene%20%E2%80%94%20t%C3%BCm%20TYT%2FAYT%20deneyleri%20%C3%BCcretsiz!%20%F0%9F%91%89%20https%3A%2F%2F5nttrwjzdb-cpu.github.io%2FSimulasyon%2F">💬 Arkadaşına Gönder</a>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><b>19 Etkileşimli</b><span>3B &amp; Canlı Deney Seti</span></div>
+      <div class="stat g"><b>128+ Soru</b><span>11. Sınıf Maarif &amp; AYT</span></div>
+      <div class="stat p"><b>360° Neon Lab</b><span>Aynalı &amp; Işıklı 3B Ortam</span></div>
+      <div class="stat l"><b>%100 Ücretsiz</b><span>Kurulumsuz • Telefon &amp; PC</span></div>
+    </div>
+  </header>
+
+  <nav class="filters" id="filterBar" aria-label="Kategori filtresi">
+    <button class="fbtn on" data-f="all">🔥 Tümü (19)</button>
+    <button class="fbtn" data-f="neon">⚡ 3B Neon Lab (Yeni!)</button>
+    <button class="fbtn" data-f="maarif">🎯 11. Sınıf Maarif &amp; AYT</button>
+    <button class="fbtn" data-f="optik">🌈 Optik &amp; Dalgalar</button>
+    <button class="fbtn" data-f="mekanik">🎡 Mekanik &amp; Kuvvet</button>
+  </nav>
+
+  <div class="sec-title"><span>⚡ ÖNE ÇIKAN 360° 3B NEON LABORATUVAR DENEYLERİ</span><small>Dokun · Çevir · 32 Soruluk Test</small></div>
+  <section class="bento" id="gridAll">
+    <a class="c feat" data-cat="neon maarif mekanik" href="kutle-merkezi.html">
+      <span class="ico">⚖️</span>
+      <span class="tx">
+        <span class="tx-head"><b>Kütle ve Ağırlık Merkezi (3B)</b><span class="tag-new">YENİ</span><span class="tag-3d">3B NEON LAB</span></span>
+        <small>KM vs AM gökdelen &amp; uzay farkı, bükülmüş tel, üçgen 3 köşe M/3 ispatı &amp; yamuk, özkütleli 3B katılar, iple asma dengesi, parça çıkarma (−R/6), 2m katlama &amp; ekleme (+R/2)!</small>
+        <em>⚡ 8 Deney · 32 Maarif/AYT Sorusu · Sesli Anlatım</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c feat" data-cat="neon maarif" href="dc-ac-enerji.html">
+      <span class="ico">🏭</span>
+      <span class="tx">
+        <span class="tx-head"><b>DC &amp; AC · Enerji İletimi &amp; Akım Savaşları</b><span class="tag-new">YENİ</span><span class="tag-3d">3B NEON LAB</span></span>
+        <small>DC/AC aletler, baraj-nükleer-termik santraller, 380 kV &amp; I²R kaybı, Türkiye 6 aşamalı şebekesi, transformatör (DC=0 V), Edison vs Tesla arenası ve AYT RLC rezonans!</small>
+        <em>⚡ 8 Deney · 32 Maarif/AYT Sorusu · Sesli Anlatım</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c feat" data-cat="neon maarif" href="elektrik-manyetizma-2.html">
+      <span class="ico">🧲</span>
+      <span class="tx">
+        <span class="tx-head"><b>Elektrik ve Manyetizma 2 · 3B Sağ El</b><span class="tag-new">YENİ</span><span class="tag-3d">3B NEON LAB</span></span>
+        <small>360° serbest açılı 3B Sağ El Kuralı, 2 tel &amp; 3 tel 3B iç köşegen, paralel teller, Lorentz dairesel yörünge, elektrik motoru, indüksiyon, AC ve transformatör!</small>
+        <em>⚡ 8 Deney · 32 Maarif/AYT Sorusu · Sesli Anlatım</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c feat" data-cat="neon maarif" href="elektrik-manyetizma-1.html">
+      <span class="ico">⚡</span>
+      <span class="tx">
+        <span class="tx-head"><b>Elektrik ve Manyetizma 1 (3B)</b><span class="tag-new">YENİ</span><span class="tag-3d">3B NEON LAB</span></span>
+        <small>Coulomb kuvveti, 3B elektrik alan çizgileri, Faraday kafesi, 3B potansiyel tepesi, iş-enerji, paralel levhalar ve sığaçlar — 11. Sınıf Maarif tam kapsam!</small>
+        <em>⚡ 8 Deney · 32 Maarif/AYT Sorusu · Sesli Anlatım</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c feat" data-cat="neon optik maarif" href="girisim3d.html">
+      <span class="ico">🌊</span>
+      <span class="tx">
+        <span class="tx-head"><b>Su Dalgalarında Girişim (Gerçek 3B)</b><span class="tag-3d">WEBGL 3B</span></span>
+        <small>Parlak 3B su yüzeyini çevir, şamandırayı koy, katar ve düğüm çizgilerinde yol farkını canlı ölç! Faz farkı, vuru ve duran dalga dahil.</small>
+        <em>🌊 AYT · Dalgalar · 5 Etkileşimli Mod</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c feat" data-cat="neon mekanik maarif" href="cembersel3d.html">
+      <span class="ico">🎡</span>
+      <span class="tx">
+        <span class="tx-head"><b>Çembersel Hareket (3B WebGL)</b><span class="tag-3d">WEBGL 3B</span></span>
+        <small>İpi kes, eğimli virajda kay, rotorda yapış, silindirde dön! 8 etkileşimli 3B deney + serbest laboratuvar.</small>
+        <em>🎡 AYT · Çembersel Hareket</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c saat" data-cat="maarif" href="arizasaat.html">
+      <img src="arizasaat-192.png" alt="ARIZA SAAT">
+      <span class="tx">
+        <span class="tx-head"><b>ARIZA SAAT · Çalışma Kronometresi</b><span class="tag-new">YKS ARACI</span></span>
+        <small>Bütün dersler için ücretsiz çalışma kronometresi: mola, soru sayacı, günlük karne. Telefonuna uygulama gibi yükle!</small>
+        <em>⏱️ Tüm Dersler · TYT &amp; AYT Takip</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="optik" href="duzlem-ayna.html">
+      <span class="ico">🪞</span>
+      <span class="tx">
+        <span class="tx-head"><b>Düzlem Ayna (3B)</b><span class="tag-3d">3B</span></span>
+        <small>Görüntü çizimi, görüş alanı, boy–ayna, perde alanı, kesişen ve paralel aynalar.</small>
+        <em>Optik · TYT</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="optik" href="kuresel-ayna.html">
+      <span class="ico">🥄</span>
+      <span class="tx">
+        <span class="tx-head"><b>Küresel Aynalar (3B)</b><span class="tag-3d">3B</span></span>
+        <small>Çukur ve tümsek ayna: özel ışınlar, görüntü özellikleri, yarım ayna, ayna sistemleri.</small>
+        <em>Optik · TYT</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="optik" href="kirilma.html">
+      <span class="ico">🌈</span>
+      <span class="tx">
+        <span class="tx-head"><b>Işığın Kırılması</b></span>
+        <small>Hava-su-cam geçişi, sınır açısı, tam yansıma, renkler, prizma ve küresel yüzey.</small>
+        <em>Optik · TYT</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="optik" href="aydinlanma-isik-akisi.html">
+      <span class="ico">💡</span>
+      <span class="tx">
+        <span class="tx-head"><b>Aydınlanma ve Işık Akısı (3B)</b><span class="tag-3d">3B</span></span>
+        <small>Lambayı kaydır: ışık şiddeti, akı ve aydınlanma nasıl değişir? Delikli levha dahil.</small>
+        <em>Optik · Aydınlanma</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="optik maarif" href="yarik-3d.html">
+      <span class="ico">🔬</span>
+      <span class="tx">
+        <span class="tx-head"><b>Çift Yarık · Tek Yarık (3B)</b><span class="tag-3d">WEBGL 3B</span></span>
+        <small>Perdeyi ve yarıkları sürükle: girişim ve kırınım saçakları canlı nasıl değişiyor?</small>
+        <em>AYT · Dalga Mekaniği</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="mekanik maarif" href="egik-duzlem.html">
+      <span class="ico">📐</span>
+      <span class="tx">
+        <span class="tx-head"><b>Eğik Düzlem (3B)</b><span class="tag-3d">WEBGL 3B</span></span>
+        <small>Eğimi artır: cisim ne zaman kayar? Ağırlık bileşenleri ve sürtünme oklarla canlı.</small>
+        <em>TYT · AYT · Kuvvet</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="mekanik maarif" href="kuvvet-hareket.html">
+      <span class="ico">📦</span>
+      <span class="tx">
+        <span class="tx-head"><b>Kuvvet ve Hareket (3B)</b><span class="tag-3d">WEBGL 3B</span></span>
+        <small>Kutuyu it, sürtünmeyi değiştir: statik mi, kinetik mi? Newton yasaları canlı.</small>
+        <em>TYT · AYT · Dinamik</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="mekanik maarif" href="momentum3d.html">
+      <span class="ico">🎱</span>
+      <span class="tx">
+        <span class="tx-head"><b>Momentum ve Çarpışmalar (3B)</b><span class="tag-3d">WEBGL 3B</span></span>
+        <small>Topları fırlat, esnek ve esnek olmayan çarpışmalarda momentum &amp; enerjiyi canlı gör.</small>
+        <em>11. Sınıf · AYT · Momentum</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="mekanik maarif" href="acisal-momentum.html">
+      <span class="ico">🌀</span>
+      <span class="tx">
+        <span class="tx-head"><b>Açısal Momentum ve Korunumu</b></span>
+        <small>Patenci, disk, tekerlek, gezegen yörüngesi: dönme korunumu elinin altında.</small>
+        <em>AYT · Dönme Hareketi</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="mekanik maarif" href="basit-harmonik-hareket.html">
+      <span class="ico">🔩</span>
+      <span class="tx">
+        <span class="tx-head"><b>Basit Harmonik Hareket</b></span>
+        <small>Yay, basit sarkaç, gezegen çekimi, asansör: periyot ve geri çağırıcı kuvvet canlı.</small>
+        <em>AYT · Salınım</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="mekanik maarif" href="bagil-hiz.html">
+      <span class="ico">🚤</span>
+      <span class="tx">
+        <span class="tx-head"><b>Bağıl Hız ve Bağıl Hareket</b></span>
+        <small>Nehir, otobüs, balon, araçtan atış: gözlemciyi değiştir, hız vektörünü anında gör!</small>
+        <em>11. Sınıf · AYT · Hareket</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+
+    <a class="c" data-cat="mekanik maarif" href="nehir3d.html">
+      <span class="ico">🛶</span>
+      <span class="tx">
+        <span class="tx-head"><b>Nehirde Karşıya Geçiş (3B)</b><span class="tag-3d">3B</span></span>
+        <small>Tekneyi çevir, akıntı hızını ayarla: en kısa süre ve en kısa yol hangi açıda?</small>
+        <em>11. Sınıf · AYT · Bağıl Hareket</em>
+      </span>
+      <span class="go-arr">➜</span>
+    </a>
+  </section>
+
+  <footer class="footer-cta">
+    <h2>🚀 Yeni 3B Deneyleri &amp; AYT Yazılı Çözümlerini Kaçırma!</h2>
+    <p>Her hafta yeni 360° 3B fizik laboratuvarı, ücretsiz PDF çalışma kağıtları ve sınav tuzakları:</p>
+    <div class="footer-btns">
+      <a class="hbtn yt" target="_blank" rel="noopener" href="https://www.youtube.com/@arizafizik">▶ YouTube: @arizafizik</a>
+      <a class="hbtn ig" target="_blank" rel="noopener" href="https://www.instagram.com/gokhanokkaya">📷 Instagram: @gokhanokkaya</a>
+      <a class="hbtn wa" target="_blank" rel="noopener" href="https://wa.me/905317951809">💬 WhatsApp: 0531 795 18 09</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const btns = document.querySelectorAll('#filterBar .fbtn');
+  const cards = document.querySelectorAll('#gridAll .c');
+  btns.forEach(b => {
+    b.onclick = () => {
+      btns.forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const f = b.dataset.f;
+      cards.forEach(c => {
+        const cats = (c.dataset.cat || '').split(/\s+/);
+        c.classList.toggle('hide', f !== 'all' && !cats.includes(f));
+      });
+    };
+  });
+})();
+</script>
+</body>
+</html>

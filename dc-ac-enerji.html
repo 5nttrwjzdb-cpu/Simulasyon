@@ -254,6 +254,7 @@
   </div>
 </div>
 
+<script src="ariza-lab-3d.js"></script>
 <script>
 (() => {
   'use strict';
@@ -300,8 +301,8 @@
   resize();
 
   const CAM = {
-    yaw: 0.44, pitch: 0.34, dist: 8.6,
-    tyaw: 0.44, tpitch: 0.34, tdist: 8.6,
+    yaw: 0.44, pitch: 0.34, dist: 7.8,
+    tyaw: 0.44, tpitch: 0.34, tdist: 7.8,
     cx: 0, cy: 1.15, cz: 0, auto: false,
     update(dt) {
       if (this.auto) this.tyaw += dt * 0.38;
@@ -381,33 +382,10 @@
   }
 
   function drawLabBench() {
-    const g = ctx.createRadialGradient(CW * 0.5, CH * 0.22, 20, CW * 0.5, CH * 0.45, CW * 0.88);
-    g.addColorStop(0, '#162949'); g.addColorStop(0.55, '#091523'); g.addColorStop(1, '#040911');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
-    const tx = 4.6, tz = 2.6;
-    const pts = [CAM.proj(-tx, 0, -tz), CAM.proj(tx, 0, -tz), CAM.proj(tx, 0, tz), CAM.proj(-tx, 0, tz)];
-    if (!pts.every(Boolean)) return;
-    ctx.save();
-    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.closePath();
-    const tg = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
-    tg.addColorStop(0, '#12243a'); tg.addColorStop(0.5, '#19304a'); tg.addColorStop(1, '#0d1b2d');
-    ctx.fillStyle = tg; ctx.fill();
-    ctx.strokeStyle = 'rgba(56,189,248,0.12)'; ctx.lineWidth = 1;
-    for (let gx = -4; gx <= 4; gx++) {
-      const a = CAM.proj(gx, 0.002, -tz), b = CAM.proj(gx, 0.002, tz);
-      if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    if (window.ArizaLab3D) {
+      window.ArizaLab3D.drawRoom(ctx, CAM, CW, CH, S.t || 0, { tx: 4.6, tz: 2.6, accent: '#38bdf8', accent2: '#facc15' });
+      return;
     }
-    for (let gz = -2; gz <= 2; gz++) {
-      const a = CAM.proj(-tx, 0.002, gz), b = CAM.proj(tx, 0.002, gz);
-      if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-    }
-    ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.closePath(); ctx.stroke();
-    ctx.restore();
   }
 
   function queueLine3D(x0, y0, z0, x1, y1, z1, col, lw = 2.4, dash = null) {

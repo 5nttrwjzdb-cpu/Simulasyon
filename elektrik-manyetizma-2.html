@@ -249,6 +249,7 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
   </div>
 </div>
 
+<script src="ariza-lab-3d.js"></script>
 <script>
 (() => {
   'use strict';
@@ -340,8 +341,8 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
   resize();
 
   const CAM = {
-    yaw: -0.44, pitch: 0.36, dist: 8.2,
-    tyaw: -0.44, tpitch: 0.36, tdist: 8.2,
+    yaw: -0.44, pitch: 0.36, dist: 7.5,
+    tyaw: -0.44, tpitch: 0.36, tdist: 7.5,
     tx: 0, ty: 1.05, tz: 0, auto: false, fov: 600,
     ex: 0, ey: 0, ez: 0, rx: 1, ry: 0, rz: 0, ux: 0, uy: 1, uz: 0, fx: 0, fy: 0, fz: 1,
     update(dt) {
@@ -485,34 +486,9 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
   }
 
   function drawLabBench() {
-    const g = ctx.createRadialGradient(CW * 0.5, CH * 0.25, 20, CW * 0.5, CH * 0.45, CW * 0.85);
-    g.addColorStop(0, '#182644'); g.addColorStop(0.55, '#091522'); g.addColorStop(1, '#040911');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
-
-    const tx = 4.2, tz = 2.6;
-    const pts = [CAM.proj(-tx,0,-tz), CAM.proj(tx,0,-tz), CAM.proj(tx,0,tz), CAM.proj(-tx,0,tz)];
-    if (pts.every(Boolean)) {
-      ctx.save();
-      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
-      ctx.closePath();
-      const tg = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
-      tg.addColorStop(0, '#142438'); tg.addColorStop(0.5, '#192f47'); tg.addColorStop(1, '#0e1d2e');
-      ctx.fillStyle = tg; ctx.fill();
-      ctx.strokeStyle = 'rgba(139,92,246,0.13)'; ctx.lineWidth = 1;
-      for (let gx = -4; gx <= 4; gx++) {
-        const a = CAM.proj(gx, 0.002, -tz), b = CAM.proj(gx, 0.002, tz);
-        if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-      }
-      for (let gz = -2; gz <= 2; gz++) {
-        const a = CAM.proj(-tx, 0.002, gz), b = CAM.proj(tx, 0.002, gz);
-        if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-      }
-      ctx.strokeStyle = 'rgba(56,189,248,0.42)'; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
-      ctx.closePath(); ctx.stroke();
-      ctx.restore();
+    if (window.ArizaLab3D) {
+      window.ArizaLab3D.drawRoom(ctx, CAM, CW, CH, S.t || 0, { tx: 4.2, tz: 2.6, accent: '#38bdf8', accent2: '#f472b6' });
+      return;
     }
   }
 
