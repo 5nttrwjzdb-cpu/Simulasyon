@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kütle ve Ağırlık Merkezi (360° 3B) — Arıza Fizik</title>
+<meta name="description" content="11. Sınıf Maarif Modeli & AYT Fizik: Kütle vs Ağırlık Merkezi farkı, Teller (düz/bükülmüş/çember), Levhalar (dikdörtgen/daire/üçgen 3 köşe ispatı/yamuk), 3B Katı Cisimler (özkütle d·V), İple Asma Dengesi, Parça Çıkarma, Katlama & Ekleme + 32 soru!">
+<style>
+  :root{
+    --bg:#060e18; --panel:#0d1b2a; --card:#122438; --line:#213a54;
+    --ink:#edf5ff; --mut:#9ab3cb; --acc:#38bdf8; --gold:#facc15;
+    --pink:#f472b6; --ok:#34d399; --bad:#fb7185; --purp:#a78bfa; --org:#fb923c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%;background:radial-gradient(circle at 18% 8%,#142847 0%,#060e18 58%,#040911 100%);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45;overflow-x:hidden}
+  .wrap{max-width:1380px;margin:0 auto;padding:10px 12px calc(28px + env(safe-area-inset-bottom))}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .back{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;background:#122438;border:1px solid #284664;color:#bae6fd;text-decoration:none;font-weight:700;font-size:.86rem}
+  .back:hover{border-color:var(--acc);color:#fff}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{padding:5px 10px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.2px;border:1px solid}
+  .badge.meb{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.5);color:#6ee7b7}
+  .badge.ayt{background:rgba(250,204,21,.15);border-color:rgba(250,204,21,.55);color:#fde047}
+  .badge.s3d{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.5);color:#7dd3fc}
+
+  .hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .hdr h1{font-size:clamp(1.25rem,2.4vw,1.72rem);font-weight:900;letter-spacing:-.3px;background:linear-gradient(90deg,#fff 0%,#fde047 50%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hdr p{font-size:.85rem;color:var(--mut);margin-top:2px}
+  .score-pill{padding:7px 13px;border-radius:12px;background:linear-gradient(135deg,#1d2444,#102338);border:1.5px solid rgba(250,204,21,.55);font-weight:900;font-size:.86rem;color:#fde047;white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(350px,455px);gap:12px;align-items:start}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}}
+
+  .stage-col{display:flex;flex-direction:column;gap:9px}
+  .stage-box{position:relative;border-radius:18px;overflow:hidden;border:2px solid #244361;background:#07121e;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+  #cv{display:block;width:100%;height:510px;touch-action:none;cursor:grab}
+  #cv:active{cursor:grabbing}
+  #cv.drawmode{cursor:crosshair}
+  @media(max-width:680px){#cv{height:380px}}
+
+  .hud-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+  .hud-top>*{pointer-events:auto}
+  .kaz-pill{max-width:56%;padding:6px 11px;border-radius:10px;background:rgba(8,19,31,.86);border:1px solid rgba(250,204,21,.45);font-size:.76rem;font-weight:800;color:#fde047;backdrop-filter:blur(6px)}
+  @media(max-width:640px){.kaz-pill{display:none}}
+  .cam-bar{display:flex;gap:4px;flex-wrap:wrap;background:rgba(8,19,31,.84);padding:4px;border-radius:11px;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+  .cam-btn{border:1px solid transparent;background:transparent;color:#cbd5e1;padding:5px 8px;border-radius:7px;font-size:.75rem;font-weight:800;cursor:pointer}
+  .cam-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .cam-btn.on{background:rgba(56,189,248,.22);border-color:var(--acc);color:#fff}
+
+  .hud-legend{position:absolute;left:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:10px;background:rgba(6,14,24,.88);border:1px solid rgba(250,204,21,.35);font-size:.74rem;font-weight:800;color:#e2e8f0;pointer-events:none;backdrop-filter:blur(6px);max-width:calc(100% - 20px)}
+  .hud-legend.hide{display:none}
+  .hl-it{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  .callout-row{display:flex;gap:8px;align-items:stretch}
+  .btn-listen{flex:none;display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;border:2px solid #60a5fa;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:900;font-size:.88rem;cursor:pointer;box-shadow:0 4px 16px rgba(37,99,235,.4);white-space:nowrap}
+  .btn-listen.playing{background:linear-gradient(135deg,#db2777,#be185d);border-color:#f9a8d4}
+  .callout{flex:1;padding:9px 13px;border-radius:12px;background:linear-gradient(135deg,rgba(16,35,56,.96),rgba(13,26,42,.96));border:1.5px solid #264869;border-left:4px solid var(--gold);font-size:.86rem}
+  .callout b{color:#fde047}
+  .callout small{display:block;color:var(--mut);font-size:.78rem;margin-top:2px}
+
+  .toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  @media(max-width:560px){.toolbar{grid-template-columns:repeat(2,1fr)}}
+  .act-btn{padding:9px 8px;border-radius:11px;border:1.5px solid #274460;background:#102235;color:#e2e8f0;font-weight:800;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.14s}
+  .act-btn:hover{border-color:var(--acc);color:#fff}
+  .act-btn.pri{background:linear-gradient(135deg,#0ea5e9,#0284c7);border-color:#7dd3fc;color:#fff}
+  .act-btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fde047;color:#09131e}
+  .act-btn.on{background:rgba(250,204,21,.22);border-color:var(--gold);color:#fef08a}
+
+  .panel{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+  .sec-hd{display:flex;align-items:center;justify-content:space-between;font-size:.9rem;font-weight:900;color:#fde047}
+  .mod-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .tab{padding:8px 9px;border-radius:11px;border:1.5px solid #213a54;background:#102133;color:#cbd5e1;font-weight:800;font-size:.77rem;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px;transition:.15s}
+  .tab:hover{border-color:var(--acc);color:#fff}
+  .tab.on{background:linear-gradient(135deg,#1d4ed8,#7c3aed);border-color:#7dd3fc;color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.35)}
+  .tab .ti{font-size:1.1rem;flex:none}
+  .tab small{display:block;font-weight:600;font-size:.66rem;opacity:.85}
+
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#081320;padding:4px;border-radius:12px;border:1px solid #1e354d}
+  .seg-btn{padding:8px 6px;border-radius:9px;border:none;background:transparent;color:var(--mut);font-weight:800;font-size:.8rem;cursor:pointer}
+  .seg-btn.on{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff}
+
+  .readout{background:#081320;border:1.5px solid #1f3954;border-radius:13px;padding:9px 11px;font-size:.81rem;display:flex;flex-direction:column;gap:4px}
+  .readout .rl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .readout b{color:#fde047}
+  .readout .ok{color:#6ee7b7;font-weight:800}
+  .readout .warn{color:#fda4af;font-weight:800}
+
+  .presets{display:flex;gap:5px;flex-wrap:wrap}
+  .pre-btn{padding:6px 10px;border-radius:9px;border:1px solid #2b4a68;background:#102235;color:#bae6fd;font-size:.75rem;font-weight:800;cursor:pointer}
+  .pre-btn:hover{border-color:var(--gold);color:#fff}
+  .pre-btn.on{background:rgba(56,189,248,.24);border-color:var(--acc);color:#fff}
+
+  .dir-card{background:#081320;border:1.5px solid #244564;border-radius:12px;padding:9px 10px}
+  .dir-lbl{font-size:.76rem;font-weight:900;color:#fde047;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  .dir-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+  .dir-btn{padding:7px 6px;border-radius:8px;border:1px solid #2a4968;background:#112337;color:#dbeafe;font-size:.74rem;font-weight:800;cursor:pointer;text-align:center}
+  .dir-btn:hover{border-color:#fde047;color:#fff}
+  .dir-btn.on{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fef08a;color:#09131e}
+  .dir-btn.on-b{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#7dd3fc;color:#fff}
+  .dir-btn.on-ok{background:linear-gradient(135deg,#059669,#047857);border-color:#6ee7b7;color:#fff}
+
+  .cell-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .cell-btn{padding:8px 4px;border-radius:8px;border:1.5px solid #38bdf8;background:rgba(56,189,248,.22);color:#fff;font-weight:900;font-size:.74rem;cursor:pointer}
+  .cell-btn.cut{background:rgba(244,63,94,.12);border-color:#fb7185;border-style:dashed;color:#fda4af}
+  .cell-btn.dbl{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fef08a;color:#09131e}
+
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:460px){.sliders{grid-template-columns:1fr}}
+  .sl{background:#0a1726;border:1px solid #1e354d;border-radius:11px;padding:7px 9px}
+  .sl.full{grid-column:1 / -1}
+  .sl-top{display:flex;justify-content:space-between;font-size:.76rem;font-weight:800;color:#cbd5e1;margin-bottom:3px}
+  .sl-top b{color:#7dd3fc}
+  .sl input[type=range]{width:100%;accent-color:#38bdf8;cursor:pointer}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .stat-box{background:#0a1726;border:1px solid #223d58;border-radius:10px;padding:7px 9px;display:flex;flex-direction:column;gap:2px}
+  .stat-box .sk{font-size:.7rem;color:var(--mut);font-weight:700}
+  .stat-box .sv{font-size:.92rem;color:#fff;font-weight:900}
+  .stat-box .sd{font-size:.71rem;font-weight:800;color:#6ee7b7}
+
+  .info-card{background:#0a1726;border:1.5px solid #23415e;border-radius:12px;padding:10px 11px;font-size:.8rem;color:#dbeafe}
+  .info-card h4{font-size:.88rem;color:#fde047;margin-bottom:5px}
+
+  .q-card{background:#081320;border:1.5px solid #234260;border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}
+  .q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:800;color:#7dd3fc}
+  .q-text{font-size:.87rem;font-weight:700;color:#fff}
+  .q-opts{display:flex;flex-direction:column;gap:6px}
+  .q-opt{padding:8px 10px;border-radius:10px;border:1.5px solid #24405c;background:#102235;color:#e2e8f0;text-align:left;font-size:.81rem;font-weight:700;cursor:pointer}
+  .q-opt:hover{border-color:var(--acc)}
+  .q-opt.good{background:rgba(16,185,129,.22);border-color:var(--ok);color:#a7f3d0}
+  .q-opt.bad{background:rgba(244,63,94,.22);border-color:var(--bad);color:#fecdd3}
+  .q-exp{padding:8px 10px;border-radius:10px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.45);font-size:.79rem;color:#fef08a;display:none}
+  .q-exp.show{display:block}
+  .q-nav{display:flex;justify-content:space-between;gap:6px}
+
+  .why-box{background:#081320;border:1.5px solid #223f5c;border-radius:13px;padding:11px;font-size:.82rem;display:flex;flex-direction:column;gap:8px}
+  .why-box h3{font-size:.92rem;color:#fde047}
+  .why-box ul{padding-left:18px;display:flex;flex-direction:column;gap:5px;color:#dbeafe}
+  .why-trap{padding:8px 10px;border-radius:10px;background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.45);color:#fecdd3;font-weight:700}
+  .why-life{padding:8px 10px;border-radius:10px;background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.42);color:#a7f3d0}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Tüm Simülasyonlar</a>
+    <div class="badges">
+      <span class="badge meb">🇹🇷 11. Sınıf Maarif Modeli</span>
+      <span class="badge ayt">🎯 AYT Fizik · Tam Kapsam</span>
+      <span class="badge s3d">⚖️ 360° 3B KÜTLE &amp; AĞIRLIK MERKEZİ</span>
+    </div>
+  </div>
+
+  <div class="hdr">
+    <div>
+      <h1>⚖️ Kütle ve Ağırlık Merkezi (360° 3B)</h1>
+      <p>ARIZA FİZİK · Gökhan Ökkaya — KM vs AM Farkı, Teller, Levhalar (Üçgen 3 Köşe İspatı &amp; Yamuk), 3B Katılar (Özkütle d·V), İple Asma Dengesi, Parça Çıkarma, Katlama &amp; Ekleme</p>
+    </div>
+    <div class="score-pill" id="scoreBox">⭐ 0 / 32</div>
+  </div>
+
+  <div class="grid">
+    <div class="stage-col">
+      <div class="stage-box" id="stageBox">
+        <canvas id="cv"></canvas>
+        <div class="hud-top">
+          <div class="kaz-pill" id="kazPill">Kütle Merkezi vs Ağırlık Merkezi</div>
+          <div class="cam-bar">
+            <button class="cam-btn on" id="cam3d" title="3B Perspektif">🎥 3B</button>
+            <button class="cam-btn" id="camFront" title="Tam Karşıdan (2B)">⬜ Ön</button>
+            <button class="cam-btn" id="camTop" title="Üstten Görünüm">⬇ Üst</button>
+            <button class="cam-btn" id="camAuto" title="360° Otomatik Döndür">🔄 Oto</button>
+            <button class="cam-btn" id="camFs" title="Tam Ekran">⛶</button>
+          </div>
+        </div>
+        <div class="hud-legend" id="hudLegend"></div>
+      </div>
+
+      <div class="callout-row">
+        <button class="btn-listen" id="btnListen">🔊 Dinle</button>
+        <div class="callout" id="callout">
+          <div><b>⚖️ Kütle &amp; Ağırlık Merkezi 3B Lab:</b> Parça çıkar, katla, iple asıp salla, üçgenin 3 köşe ispatını gör ve özkütleyle 3B katı hesapla!</div>
+          <small>Sahneyi 360° sürükleyip inceleyin — tüm deneyler 11. Sınıf &amp; AYT Fizik müfredatına %100 uyumludur.</small>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="act-btn pri" id="btnRun">⏸ Durdur</button>
+        <button class="act-btn" id="btnReset">↺ Sıfırla</button>
+        <button class="act-btn gold" id="btnAction">⚡ Hızlı Deney</button>
+        <button class="act-btn on" data-tool="tap">👆 Dokun / Sürükle</button>
+        <button class="act-btn" data-tool="orbit">🎥 360° Döndür</button>
+        <button class="act-btn" data-tool="draw">✏️ Tahta Çizimi</button>
+        <button class="act-btn" data-tool="clear">🧹 Çizimi Sil</button>
+        <button class="act-btn" id="btnVec">📌 Vektör &amp; Etiket: Açık</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-hd"><span>⚖️ Deney Seç (8 İnteraktif 3B Modül)</span><span id="modNum" style="font-size:.78rem;color:#7dd3fc">1 / 8</span></div>
+      <div class="mod-tabs" id="modTabs">
+        <button class="tab on" data-m="0"><span class="ti">🏙️</span><span><b>1. KM vs AM Farkı</b><small>Gökdelen · g(h) · Uzay</small></span></button>
+        <button class="tab" data-m="1"><span class="ti">〰️</span><span><b>2. 1B Teller (L)</b><small>Düz · Bükülmüş · Çember</small></span></button>
+        <button class="tab" data-m="2"><span class="ti">📐</span><span><b>3. 2B Levhalar</b><small>Üçgen 3 Köşe · Yamuk</small></span></button>
+        <button class="tab" data-m="3"><span class="ti">🧊</span><span><b>4. 3B Katı (d·V)</b><small>Küre · Silindir · Özkütle</small></span></button>
+        <button class="tab" data-m="4"><span class="ti">🧵</span><span><b>5. İple Asma &amp; Denge</b><small>Döndür · İp Uzantısı G!</small></span></button>
+        <button class="tab" data-m="5"><span class="ti">⭕</span><span><b>6. Parça Çıkarma</b><small>Daire−Daire/Üçgen/Kare</small></span></button>
+        <button class="tab" data-m="6"><span class="ti">✂️</span><span><b>7. Katla · Kes · Ekle</b><small>2m Katlama · Izgara · Δx</small></span></button>
+        <button class="tab" data-m="7"><span class="ti">🧪</span><span><b>8. Serbest Lab</b><small>Koordinat · 32 Soru</small></span></button>
+      </div>
+
+      <div class="seg" id="panelSeg">
+        <button class="seg-btn on" data-p="pAyar">⚙️ Ayar &amp; Deney</button>
+        <button class="seg-btn" data-p="pSoru">❓ Maarif / AYT</button>
+        <button class="seg-btn" data-p="pNeden">📖 Neden &amp; Tuzak</button>
+      </div>
+
+      <div id="pAyar" style="display:flex;flex-direction:column;gap:9px">
+        <div class="readout" id="readoutBox"></div>
+        <div class="presets" id="presetBox"></div>
+        <div id="extraWidget" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="sliders" id="sliderBox"></div>
+      </div>
+
+      <div id="pSoru" class="hide">
+        <div class="q-card">
+          <div class="q-meta"><span id="qBadge">Soru 1 / 4</span><span id="qType">Maarif &amp; AYT</span></div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-opts" id="qOpts"></div>
+          <div class="q-exp" id="qExp"></div>
+          <div class="q-nav">
+            <button class="act-btn" id="qPrev">◀ Önceki</button>
+            <button class="act-btn gold" id="qShow">💡 Çözümü Gör</button>
+            <button class="act-btn pri" id="qNext">Sonraki ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pNeden" class="hide">
+        <div class="why-box" id="whyBox"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PI = Math.PI, TAU = PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fm = (v, d = 2) => Number(v).toFixed(d).replace('.', ',');
+
+  /* ==================== AUDIO NARRATION ==================== */
+  const SFX = {
+    audio: null, playing: false,
+    stop() {
+      if (this.audio) { try { this.audio.pause(); this.audio.currentTime = 0; } catch (e) {} }
+      this.playing = false;
+      $('btnListen').classList.remove('playing');
+      $('btnListen').textContent = '🔊 Dinle';
+    },
+    toggle(mIdx) {
+      if (this.playing) { this.stop(); return; }
+      this.audio = new Audio(`kutle-merkezi-ses-${mIdx + 1}.m4a`);
+      this.playing = true;
+      $('btnListen').classList.add('playing');
+      $('btnListen').textContent = '⏹ Durdur';
+      this.audio.onended = () => this.stop();
+      this.audio.onerror = () => this.stop();
+      this.audio.play().catch(() => this.stop());
+    }
+  };
+  $('btnListen').onclick = () => SFX.toggle(S.mode);
+
+  /* ==================== 3D CAMERA & ENGINE ==================== */
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let CW = 860, CH = 510, DPR = Math.min(2, window.devicePixelRatio || 1);
+  function resize() {
+    const r = cv.getBoundingClientRect();
+    CW = Math.max(300, Math.round(r.width));
+    CH = Math.max(260, Math.round(r.height));
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = CW * DPR; cv.height = CH * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const CAM = {
+    yaw: 0.36, pitch: 0.28, dist: 8.2,
+    tyaw: 0.36, tpitch: 0.28, tdist: 8.2,
+    cx: 0, cy: 1.35, cz: 0, auto: false,
+    update(dt) {
+      if (this.auto) this.tyaw += dt * 0.42;
+      const k = Math.min(1, dt * 8);
+      this.yaw += (this.tyaw - this.yaw) * k;
+      this.pitch += (this.tpitch - this.pitch) * k;
+      this.dist += (this.tdist - this.dist) * k;
+    },
+    proj(x, y, z) {
+      const dx = x - this.cx, dy = y - this.cy, dz = z - this.cz;
+      const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
+      const x1 = dx * cy - dz * sy, z1 = dx * sy + dz * cy;
+      const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+      const y2 = dy * cp - z1 * sp, z2 = dy * sp + z1 * cp + this.dist;
+      if (z2 < 0.35) return null;
+      const f = Math.min(CW, CH) * 1.12;
+      const s = f / z2;
+      return { x: CW * 0.5 + x1 * s, y: CH * 0.54 - y2 * s, z: z2, s };
+    }
+  };
+
+  function setCam(v) {
+    CAM.auto = false; $('camAuto').classList.remove('on');
+    ['cam3d','camFront','camTop'].forEach(id => $(id).classList.remove('on'));
+    if (v === '3d') { CAM.tyaw = 0.36; CAM.tpitch = 0.28; CAM.tdist = 8.2; $('cam3d').classList.add('on'); }
+    else if (v === 'front') { CAM.tyaw = 0.0; CAM.tpitch = 0.02; CAM.tdist = 7.6; $('camFront').classList.add('on'); }
+    else if (v === 'top') { CAM.tyaw = 0.0; CAM.tpitch = 1.44; CAM.tdist = 8.8; $('camTop').classList.add('on'); }
+  }
+  $('cam3d').onclick = () => setCam('3d');
+  $('camFront').onclick = () => setCam('front');
+  $('camTop').onclick = () => setCam('top');
+  $('camAuto').onclick = () => { CAM.auto = !CAM.auto; $('camAuto').classList.toggle('on', CAM.auto); };
+  $('camFs').onclick = () => {
+    const el = $('stageBox');
+    if (!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.();
+  };
+
+  /* ==================== 3D DRAW QUEUE & COLLISION-FREE PILLS ==================== */
+  let drawQueue = [], deferredPills = [], labelBoxes = [], drawings = [], activeStroke = null;
+  const qPush = (z, fn) => drawQueue.push({ z, fn });
+
+  function placePillDeferred(sx, sy, text, bg, bdr, txtCol = '#fff', fontSz = 11) {
+    deferredPills.push(() => placePillNow(sx, sy, text, bg, bdr, txtCol, fontSz));
+  }
+  function placePillNow(sx, sy, text, bg, bdr, txtCol = '#fff', fontSz = 11) {
+    ctx.save();
+    ctx.font = `800 ${fontSz}px "Trebuchet MS",system-ui,sans-serif`;
+    const pw = ctx.measureText(text).width + 14, ph = fontSz + 8;
+    const minY = 48, maxY = CH - ph - 48;
+    let x = clamp(sx - pw * 0.5, 8, CW - pw - 8);
+    let y = clamp(sy - ph * 0.5, minY, maxY);
+    for (let tries = 0; tries < 10; tries++) {
+      let hit = false;
+      for (const b of labelBoxes) {
+        if (x < b.x + b.w + 4 && x + pw + 4 > b.x && y < b.y + b.h + 4 && y + ph + 4 > b.y) {
+          y = clamp((y < b.y) ? b.y - ph - 4 : b.y + b.h + 4, minY, maxY);
+          hit = true;
+        }
+      }
+      if (!hit) break;
+    }
+    labelBoxes.push({ x, y, w: pw, h: ph });
+    ctx.beginPath(); ctx.roundRect(x, y, pw, ph, 8);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = bdr; ctx.stroke();
+    ctx.fillStyle = txtCol; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + pw * 0.5, y + ph * 0.5 + 0.5);
+    ctx.restore();
+  }
+
+  function flushQueue() {
+    drawQueue.sort((a, b) => b.z - a.z);
+    for (let i = 0; i < drawQueue.length; i++) drawQueue[i].fn();
+    drawQueue = [];
+    for (const dp of deferredPills) dp();
+    deferredPills = [];
+  }
+
+  function drawLabBench() {
+    const g = ctx.createRadialGradient(CW * 0.5, CH * 0.22, 20, CW * 0.5, CH * 0.45, CW * 0.88);
+    g.addColorStop(0, '#162949'); g.addColorStop(0.55, '#091523'); g.addColorStop(1, '#040911');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+    const tx = 4.4, tz = 2.4;
+    const pts = [CAM.proj(-tx, 0, -tz), CAM.proj(tx, 0, -tz), CAM.proj(tx, 0, tz), CAM.proj(-tx, 0, tz)];
+    if (!pts.every(Boolean)) return;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    const tg = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
+    tg.addColorStop(0, '#12243a'); tg.addColorStop(0.5, '#19304a'); tg.addColorStop(1, '#0d1b2d');
+    ctx.fillStyle = tg; ctx.fill();
+    ctx.strokeStyle = 'rgba(56,189,248,0.12)'; ctx.lineWidth = 1;
+    for (let gx = -4; gx <= 4; gx++) {
+      const a = CAM.proj(gx, 0.002, -tz), b = CAM.proj(gx, 0.002, tz);
+      if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (let gz = -2; gz <= 2; gz++) {
+      const a = CAM.proj(-tx, 0.002, gz), b = CAM.proj(tx, 0.002, gz);
+      if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    ctx.strokeStyle = 'rgba(56,189,248,0.42)'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function queueLine3D(x0, y0, z0, x1, y1, z1, col, lw = 2.4, dash = null) {
+    const a = CAM.proj(x0, y0, z0), b = CAM.proj(x1, y1, z1);
+    if (!a || !b) return;
+    qPush((a.z + b.z) * 0.5, () => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function queuePoly3D(pts3, fill, stroke, lw = 1.8, zBias = 0) {
+    const ps = pts3.map(v => CAM.proj(v[0], v[1], v[2]));
+    if (ps.some(p => !p)) return;
+    const zm = ps.reduce((a, b) => a + b.z, 0) / ps.length + zBias;
+    qPush(zm, () => {
+      ctx.save(); ctx.beginPath(); ctx.moveTo(ps[0].x, ps[0].y);
+      for (let i = 1; i < ps.length; i++) ctx.lineTo(ps[i].x, ps[i].y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      ctx.restore();
+    });
+  }
+
+  // Extruded 3D plate from 2D polygon [(x,y), ...] centered at z with thickness dz!
+  function queueExtrudedPlate3D(poly2d, zCenter, dz, fillFront, fillSide, stroke) {
+    const zf = zCenter + dz * 0.5, zb = zCenter - dz * 0.5;
+    queuePoly3D(poly2d.map(([x, y]) => [x, y, zb]), fillSide, stroke, 1.3);
+    for (let i = 0; i < poly2d.length; i++) {
+      const a = poly2d[i], b = poly2d[(i + 1) % poly2d.length];
+      queuePoly3D([[a[0], a[1], zb], [b[0], b[1], zb], [b[0], b[1], zf], [a[0], a[1], zf]], fillSide, stroke, 1.1);
+    }
+    queuePoly3D(poly2d.map(([x, y]) => [x, y, zf]), fillFront, stroke, 2.0, -0.02);
+  }
+
+  function queueArrow3D(x0, y0, z0, x1, y1, z1, col, label = '', lw = 3.4) {
+    if (!S.showVec && label) label = '';
+    const a = CAM.proj(x0, y0, z0), b = CAM.proj(x1, y1, z1);
+    if (!a || !b) return;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 4) return;
+    qPush((a.z + b.z) * 0.5 - 0.14, () => {
+      ctx.save();
+      const ang = Math.atan2(b.y - a.y, b.x - a.x), hl = clamp(len * 0.25, 7, 13);
+      ctx.shadowColor = col; ctx.shadowBlur = 9;
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x - Math.cos(ang)*hl*0.6, b.y - Math.sin(ang)*hl*0.6); ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x - Math.cos(ang - 0.42)*hl, b.y - Math.sin(ang - 0.42)*hl);
+      ctx.lineTo(b.x - Math.cos(ang + 0.42)*hl, b.y - Math.sin(ang + 0.42)*hl);
+      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+      if (label) placePillDeferred(b.x + Math.cos(ang)*16, b.y + Math.sin(ang)*14, label, 'rgba(8,18,30,0.92)', col, '#fff', 11);
+      ctx.restore();
+    });
+  }
+
+  function queueBox3D(cx, cy, cz, sx, sy, sz, fillCol, strokeCol, label = '', labelCol = '#fff') {
+    const hx = sx*0.5, hy = sy*0.5, hz = sz*0.5;
+    const verts = [
+      [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz],
+      [cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
+    ];
+    const p = verts.map(v => CAM.proj(v[0], v[1], v[2]));
+    if (p.some(v => !v)) return;
+    for (const f of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]]) {
+      const zm = (p[f[0]].z + p[f[1]].z + p[f[2]].z + p[f[3]].z) * 0.25;
+      qPush(zm, () => {
+        ctx.save(); ctx.beginPath(); ctx.moveTo(p[f[0]].x, p[f[0]].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(p[f[i]].x, p[f[i]].y);
+        ctx.closePath(); ctx.fillStyle = fillCol; ctx.fill();
+        ctx.strokeStyle = strokeCol; ctx.lineWidth = 1.25; ctx.stroke(); ctx.restore();
+      });
+    }
+    if (label) {
+      const mid = CAM.proj(cx, cy, cz);
+      if (mid) qPush(mid.z - 0.35, () => {
+        ctx.save(); ctx.fillStyle = labelCol; ctx.font = '900 12px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, mid.x, mid.y); ctx.restore();
+      });
+    }
+  }
+
+  function queueSphere3D(x, y, z, radW, cLight, cDark, label = '', onTop = false) {
+    const p = CAM.proj(x, y, z);
+    if (!p) return;
+    const r = clamp(radW * p.s, 7, 110);
+    qPush(onTop ? (-850 + p.z * 0.001) : p.z, () => {
+      ctx.save();
+      const g = ctx.createRadialGradient(p.x - r*0.32, p.y - r*0.32, r*0.08, p.x, p.y, r);
+      g.addColorStop(0, cLight); g.addColorStop(0.75, cDark); g.addColorStop(1, '#08121e');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = cLight; ctx.lineWidth = 1.5; ctx.stroke();
+      if (label) {
+        ctx.fillStyle = '#fff'; ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, p.x, p.y);
+      }
+      ctx.restore();
+    });
+  }
+
+  // Iconic Black-and-Gold Physics Center-of-Mass (CM/CG) Target Marker!
+  function queueCMTarget3D(x, y, z, label = 'G (KM)', col = '#facc15', rPx = 10) {
+    const p = CAM.proj(x, y, z);
+    if (!p) return;
+    qPush(-900 + p.z * 0.001, () => {
+      ctx.save();
+      ctx.shadowColor = col; ctx.shadowBlur = 14;
+      ctx.fillStyle = '#07121e'; ctx.strokeStyle = col; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rPx, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      // Classic CM quadrant quadrants
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.arc(p.x, p.y, rPx - 1.5, 0, PI * 0.5); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.arc(p.x, p.y, rPx - 1.5, PI, PI * 1.5); ctx.closePath(); ctx.fill();
+      if (label && S.showVec) placePillDeferred(p.x, p.y - rPx - 14, label, 'rgba(8,18,30,0.94)', col, '#fff', 11);
+      ctx.restore();
+    });
+  }
+
+  function queueCylinder3D(cx, cy, cz, rad, len, axis, fill, stroke) {
+    const segs = 16, hl = len * 0.5;
+    const pt = (ax, a) => axis === 'x'
+      ? [cx + ax, cy + rad*Math.cos(a), cz + rad*Math.sin(a)]
+      : [cx + rad*Math.cos(a), cy + ax, cz + rad*Math.sin(a)];
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i/segs)*TAU, a1 = ((i+1)/segs)*TAU;
+      queuePoly3D([pt(-hl, a0), pt(hl, a0), pt(hl, a1), pt(-hl, a1)], fill, stroke, 1.0);
+    }
+    const cap0 = [], cap1 = [];
+    for (let i = 0; i < segs; i++) { const a = (i/segs)*TAU; cap0.push(pt(-hl, a)); cap1.push(pt(hl, a)); }
+    queuePoly3D(cap0, fill, stroke, 1.3);
+    queuePoly3D(cap1, fill, stroke, 1.3);
+  }
+
+  function queueCone3D(cx, yBase, cz, rad, h, fill, stroke) {
+    const segs = 16, apex = [cx, yBase + h, cz], base = [];
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i/segs)*TAU, a1 = ((i+1)/segs)*TAU;
+      const p0 = [cx + rad*Math.cos(a0), yBase, cz + rad*Math.sin(a0)];
+      const p1 = [cx + rad*Math.cos(a1), yBase, cz + rad*Math.sin(a1)];
+      base.push(p0);
+      queuePoly3D([p0, p1, apex], fill, stroke, 1.0);
+    }
+    queuePoly3D(base, fill, stroke, 1.2);
+  }
+
+  function circlePoly2D(cx, cy, r, n = 28) {
+    const out = [];
+    for (let i = 0; i < n; i++) { const a = (i/n)*TAU; out.push([cx + r*Math.cos(a), cy + r*Math.sin(a)]); }
+    return out;
+  }
+
+  /* ==================== MODULE STATE ==================== */
+  const S = {
+    mode: 0, run: true, showVec: true, tool: 'tap', t: 0,
+    sub: [0, 0, 0, 0, 0, 0, 0, 0],
+    p: {
+      // Mod 0: KM vs AM (Skyscraper gravity gradient)
+      towerH: 800, gravGrad: 6, zeroG: 0,
+      // Mod 1: 1D Wires (0=Düz/İki Tel, 1=Bükülmüş L Tel, 2=Çember & Yarım Çember)
+      wL1: 2.4, wL2: 2.4, wAng: 90, wLam2: 1.0, wRingHalf: 0,
+      // Mod 2: 2D Plates (0=Üçgen + 3 Köşe İspatı, 1=Yamuk, 2=Dikdörtgen, 3=Daire)
+      triAx: -1.7, triBx: 1.7, triCx: 0.45, triCy: 2.55, triProof: 1,
+      trapB: 3.4, trapA: 1.4, trapH: 2.0,
+      rectW: 2.8, rectH: 1.8, discR: 1.25,
+      // Mod 3: 3D Solids with Density m = d·V (0=Küre+Silindir, 1=İki Farklı Küre, 2=Silindir+Koni)
+      sR1: 0.85, sD1: 2.0, sR2: 0.70, sH2: 1.9, sD2: 6.0,
+      // Mod 4: Hanging String Equilibrium & Pendulum
+      hangHole: 0, hangTilt: 0.65, hangAng: 0.65, hangVel: 0, hangTrace: [],
+      // Mod 5: Cutout Lab (0=Daire-Daire, 1=Daire-Üçgen, 2=Daire-Dikdörtgen)
+      cutR: 1.50, cutSubR: 0.75, cutOff: 0.75, cutPi3: 1,
+      // Mod 6: Fold, Cut Grid & Reattach (0=4x3 Izgara Çıkar, 1=Katlama 2m, 2=Çıkar & Karşıya Ekle, 3=İp Dengesi 4x3)
+      gridCells: [1,1,1,1, 1,1,1,1, 1,1,1,1],
+      foldAnim: 1.0, reattachMode: 1,
+      // Mod 7: Free Coordinate Sandbox
+      pts: [
+        { x: -1.8, y: 0.9, m: 4 },
+        { x: 1.6,  y: 0.9, m: 2 },
+        { x: 0.2,  y: 2.4, m: 6 }
+      ],
+      selPt: 0
+    },
+    qIdx: [0,0,0,0,0,0,0,0], solved: {}
+  };
+
+  const MODS = [
+    {
+      kaz: '11. Sınıf & AYT · Kütle Merkezi (KM) ve Ağırlık Merkezi (AM) Farkı',
+      actionTxt: '🚀 Uzayda (g=0) Test Et!',
+      legend: '<span class="hl-it"><span class="dot" style="background:#38bdf8"></span>O: Kütle Merkezi (KM)</span><span class="hl-it"><span class="dot" style="background:#facc15"></span>G: Ağırlık Merkezi (AM)</span><span class="hl-it"><span class="dot" style="background:#fb7185"></span>g_alt > g_üst ⇒ G altta!</span>',
+      presets: ['🏙️ Dev Gökdelen (g Değişir)', '📦 Küçük Cisim (KM = AM)', '🚀 Derin Uzay (g = 0!)'],
+      why: {
+        title: '🏙️ Kütle Merkezi ve Ağırlık Merkezi Neden Farklıdır?',
+        pts: [
+          '<b>Kütle Merkezi (KM):</b> Cismin tüm kütlesinin toplandığı varsayılan geometrik/kütle noktasıdır; <b>yer çekimine BAĞLI DEĞİLDİR!</b>',
+          '<b>Ağırlık Merkezi (AM):</b> Cisme etki eden yer çekimi kuvvetlerinin (ağırlıkların) bileşke uygulama noktasıdır.',
+          '<b>Yükseklik Farkı:</b> Yerden yükseldikçe <b>g = G·M/(R+h)²</b> azalır. Dev gökdelenlerde alt katların ağırlığı üst katlardan biraz daha fazladır ⇒ <b>Ağırlık Merkezi (G), Kütle Merkezinin (O) biraz ALTINDADIR!</b>'
+        ],
+        trap: '⚠️ AYT Tuzağı: Yer çekimsiz ortamda (g = 0) bir cismin <b>KÜTLE MERKEZİ VARDIR</b> ancak ağırlığı olmadığı için <b>AĞIRLIK MERKEZİ YOKTUR!</b>',
+        life: '🌍 Günlük Hayat: Küçük cisimlerde (kitap, masa) alt ve üst arasında g farkı ihmal edildiğinden KM ile AM çakışık kabul edilir.'
+      }
+    },
+    {
+      kaz: '1B Cisimler · Düz Tel, Bükülmüş L Tel & Çember Tel (Kütle ∝ Uzunluk L)',
+      actionTxt: '🔄 Teli 90° ↔ 180° Bük',
+      legend: '<span class="hl-it"><span class="dot" style="background:#f59e0b"></span>Homojen Tel: m ∝ L</span><span class="hl-it"><span class="dot" style="background:#facc15"></span>G: Bileşke Kütle Merkezi</span>',
+      presets: ['➖ İki Farklı Düz Tel', '📐 Bükülmüş Tel (L Şekli)', '⭕ Çember Tel (Boş Merkez!)', '🌗 Yarım Çember Tel'],
+      why: {
+        title: '〰️ Tellerde Kütle Merkezi (1 Boyutlu = Uzunluk L)',
+        pts: [
+          'Aynı maddeden ve aynı kalınlıktaki homojen tellerde kütle doğrudan <b>UZUNLUK (L)</b> ile orantılıdır: <b>m ∝ L</b>!',
+          '<b>Bükülmüş Tel (L / U):</b> Her düz kolun kendi orta noktasından uzunluğu kadar ağırlık indirilir ve iki kolun bileşkesi alınır — <b>KM telin dışındaki boşlukta çıkabilir!</b>',
+          '<b>Çember Tel:</b> Çevre <b>L = 2πr</b>; simetriden dolayı kütle merkezi tam ortadaki <b>boş merkez O</b> noktasındadır!'
+        ],
+        trap: '⚠️ Sınav Tuzağı: "Kütle merkezi her zaman cismin kendi maddesi üzerinde olmak zorundadır" YANLIŞTIR! Çember, halka, bükülmüş L tel ve U mıknatısında KM cismin dışındaki boşluktadır!',
+        life: '🌍 Günlük Hayat: Yüksek atlama sporcuları (Fosbury Flop) belini bükerek kütle merkezini çıtanın ALTINDAN geçirip daha yükseğe zıplar!'
+      }
+    },
+    {
+      kaz: '2B Levhalar · Üçgen (3 Köşe M/3 İspatı!), Yamuk, Dikdörtgen & Daire',
+      actionTxt: '🔺 Üçgen 3 Köşe İspatını Aç/Kapat',
+      legend: '<span class="hl-it"><span class="dot" style="background:#38bdf8"></span>Levha: m ∝ Alan (A)</span><span class="hl-it"><span class="dot" style="background:#facc15"></span>G: Kenarortay (2:1)</span><span class="hl-it"><span class="dot" style="background:#34d399"></span>Köşeler: M/3 · M/3 · M/3</span>',
+      presets: ['🔺 Üçgen + 3 Köşe İspatı!', '📐 Yamuk Levha (y_G)', '▭ Dikdörtgen Levha', '🔵 Dairesel Levha'],
+      why: {
+        title: '📐 Levhalar, Üçgenin 3 Köşeye M/3 Dağıtım İspatı & Yamuk',
+        pts: [
+          '<b>Homojen Levhalarda Kütle ∝ ALAN (A)!</b> Dikdörtgen (a·b), Daire (πr²), Üçgen (taban·h/2), Yamuk ((a+b)·h/2).',
+          '<b>Üçgen 3 Köşe Eşit Dağıtım İspatı:</b> Hangi üçgen olursa olsun (eşkenar, dik, geniş açılı, çeşitkenar!), ağırlık merkezi kenarortayların <b>2:1</b> kesim noktasıdır: <b>G = ((A+B+C)/3)</b>. Dolayısıyla toplam <b>M</b> kütlesini 3 köşeye <b>M/3, M/3, M/3</b> eşit dağıttığımızda bileşke tork ve koordinat HER ZAMAN birebir aynı <b>G</b> noktasını verir!',
+          '<b>Yamuk Levha:</b> Köşegenle iki üçgene bölünerek bulunur: <b>y_G = (h/3)·(2a + b)/(a + b)</b> — daima geniş tabana daha yakındır!'
+        ],
+        trap: '⚠️ AYT Süper İpucu: Karışık üçgen levha sorularında üçgenin ağırlığını 3 köşeye M/3, M/3, M/3 paylaştırmak (ya da 2:1 kenarortay almak) soruyu saniyeler içinde çözer!',
+        life: '🌍 Günlük Hayat: Köprü taşıyıcı üçgen kafes sistemleri ve uçak kanat kirişleri bu geometriyle dengelenir.'
+      }
+    },
+    {
+      kaz: '3B Katı Cisimler · Özkütle ve Hacimle Hesaplama (m = d · V)',
+      actionTxt: '⚖️ Özkütleleri Eşitle / Değiştir',
+      legend: '<span class="hl-it"><span class="dot" style="background:#38bdf8"></span>Cisim 1: m₁ = d₁·V₁</span><span class="hl-it"><span class="dot" style="background:#f472b6"></span>Cisim 2: m₂ = d₂·V₂</span><span class="hl-it"><span class="dot" style="background:#facc15"></span>G: x_KM = (m₁x₁+m₂x₂)/(m₁+m₂)</span>',
+      presets: ['🔵 Küre + Silindir (d₁≠d₂)', '⚪ İki Farklı Küre (r³!)', '🍦 Silindir + Koni (h/4)'],
+      why: {
+        title: '🧊 3 Boyutlu Katı Cisimlerde Özkütle (m = d · V) Hesabı',
+        pts: [
+          '3 boyutlu dolu katı cisimlerde kütle doğrudan <b>m = d · V</b> (Özkütle × Hacim) ile hesaplanır!',
+          '<b>Hacim Formülleri:</b> Küre <b>V = (4/3)πr³</b> · Silindir <b>V = πr²h</b> · Koni <b>V = (1/3)πr²h</b> (Koninin KM\'si tabandan <b>h/4</b> yukarıdadır!).',
+          'Yarıçap 2 katına çıkarsa kürenin hacmi <b>2³ = 8 KAT</b> büyür; kütle merkezi hızla büyük veya özkütlesi büyük cisme kayar!'
+        ],
+        trap: '⚠️ AYT Tuzağı: Aynı maddeden yapılmış iki küreyi birleştirirken yarıçapla değil <b>r³</b> ile, iki daire levhayı birleştirirken <b>r²</b> ile, iki çember teli birleştirirken <b>r</b> ile oranla!',
+        life: '🌍 Günlük Hayat: Hacıyatmaz oyuncaklarının tabanına yoğun kurşun/demir (yüksek özkütle d) konur ki ağırlık merkezi çok aşağıda kalsın ve asla devrilmesin!'
+      }
+    },
+    {
+      kaz: 'Denge Şartı · İple Asılan Cisimlerde İp Uzantısı Daima KM\'den Geçer!',
+      actionTxt: '🔄 Başka Noktadan As & Salla!',
+      legend: '<span class="hl-it"><span class="dot" style="background:#facc15"></span>G: Kütle Merkezi</span><span class="hl-it"><span class="dot" style="background:#34d399"></span>İp Uzantısı → Daima G\'den Geçer!</span><span class="hl-it"><span class="dot" style="background:#fb7185"></span>τ = m·g·d_⊥ = 0</span>',
+      presets: ['📌 A Noktasından As', '📌 B Noktasından As', '📌 C Noktasından As', '📌 D Noktasından As'],
+      why: {
+        title: '🧵 İple Asma, Döndürme ve Denge Kuralı',
+        pts: [
+          'Herhangi bir cisim hangi noktasından iple asılırsa asılsın, serbest bırakıldığında ağırlığının oluşturduğu net tork (<b>τ = m·g·d_⊥</b>) cismi döndürür!',
+          'Dengeye geldiğinde <b>net tork SIFIR</b> olur ⇒ <b>İpin düşey uzantısı MUTLAKA cismin Kütle Merkezinden (G) geçer!</b>',
+          '<b>2 İp Deneyi:</b> Şekilsiz bir levha 2 farklı noktadan asılıp ip uzantıları çizilirse, bu iki doğrunun <b>kesişim noktası tam Kütle Merkezidir (G)!</b>'
+        ],
+        trap: '⚠️ Sınav Klasiği: Tabanı üzerine oturan bir cismin devrilmemesi için de G\'den inen düşey doğrunun mutlaka <b>taban alanı içinden</b> geçmesi gerekir!',
+        life: '🌍 Günlük Hayat: Pisa Kulesi\'nin hâlâ ayakta durmasının sebebi, ağırlık merkezinden inen düşeyin henüz taban dışına çıkmamış olmasıdır.'
+      }
+    },
+    {
+      kaz: 'Parça Çıkarma Şovu · Daireden Daire, Üçgen & Dikdörtgen Çıkarma!',
+      actionTxt: '🔄 π = 3 ↔ π = 3,14 Değiştir',
+      legend: '<span class="hl-it"><span class="dot" style="background:#38bdf8"></span>Tam Levha (+A_tam)</span><span class="hl-it"><span class="dot" style="background:#fb7185"></span>Çıkan Parça (−A_çık ↑)</span><span class="hl-it"><span class="dot" style="background:#facc15"></span>Yeni G\' (Zıt Yöne Kayar!)</span>',
+      presets: ['⭕ Daireden Daire (R/2)', '🔺 Daireden Üçgen Çıkar', '▭ Daireden Dikdörtgen Çıkar'],
+      why: {
+        title: '⭕ Parça Çıkarma Sorularının Altın Yöntemi (Ters Yönlü Vektör!)',
+        pts: [
+          'Bir levhadan parça çıkarıldığında o parçanın ağırlığı <b>TERS YÖNLÜ (yukarı ok, −m_çık)</b> bir kuvvet olarak gösterilir!',
+          'Yeni kütle merkezi <b>çıkarılan parçanın ZIT TARAFINA</b> doğru kayar: <b>Δx = −(A_çık · x_çık) / (A_tam − A_çık)</b>.',
+          '<b>Klasik AYT Sonucu:</b> Yarıçapı R olan daireden yarıçapı R/2 olan teğet daire çıkarılırsa alanın 1/4\'ü gider ⇒ KM zıt yönde tam <b>R / 6</b> kadar kayar!'
+        ],
+        trap: '⚠️ AYT İşlem Tuzağı: Paydaya toplam alanı (A_tam) DEĞİL, mutlaka <b>KALAN ALANI (A_tam − A_çık)</b> yazın!',
+        life: '🌍 Günlük Hayat: Araba jantlarında balans ayarı yapılırken eksik/çıkan kütlenin yarattığı KM kayması küçük kurşun ağırlıklarla dengelenir.'
+      }
+    },
+    {
+      kaz: 'Kesme, Katlama (2m) & Başka Yere Ekleme · KM Nasıl Değişir?',
+      actionTxt: '📄 Katla / Aç Animasyonu',
+      legend: '<span class="hl-it"><span class="dot" style="background:#fb7185"></span>Boş (Kesilen)</span><span class="hl-it"><span class="dot" style="background:#facc15"></span>Çift Kat (2m)</span><span class="hl-it"><span class="dot" style="background:#34d399"></span>Δx = (m_çık · d) / M_top</span>',
+      presets: ['✂️ 4×3 Izgaradan Parça Çıkar', '📄 Köşe / Şerit Katla (2m!)', '🔄 Çıkar & Karşıya Ekle (Δx!)', '⚖️ İp Dengesi: Simetrik Çıkarma'],
+      why: {
+        title: '✂️ Kesme, Katlama ve Başka Yere Ekleme Kuralları',
+        pts: [
+          '<b>Katlama (2m):</b> Bir parça kendi yanına katlandığında toplam kütle <b>M_toplam DEĞİŞMEZ!</b> Sadece parça d kadar yer değiştirmiş olur ⇒ <b>Δx = (m_parça · d) / M_toplam</b>!',
+          '<b>Çıkarıp Başka Yere Ekleme:</b> Örneğin R yarıçaplı daireden R/2 parça çıkarılıp zıt uca yapıştırılırsa <b>M_toplam değişmez</b>; parça merkezinden 2R uzağa taşındığı için KM o yönde tam <b>R / 2</b> kayar!',
+          '<b>İple Asılı Izgara Levha:</b> Denge bozulmaması için ip ekseninin solundan ve sağından <b>eşit torklu (simetrik)</b> parçalar çıkarılmalıdır!'
+        ],
+        trap: '⚠️ Süper AYT Kısayolu: Parçayı kesip başka yere yapıştırdığınızda ya da katladığınızda toplam kütle değişmediği için <b>Δx = (m_taşınan · yer_değiştirme) / M_toplam</b> formülü 3 saniyede kesin sonuç verir!',
+        life: '🌍 Günlük Hayat: Kargo uçaklarında tek bir konteynerin yerini değiştirmek uçağın kütle merkezini tam bu formülle kaydırır.'
+      }
+    },
+    {
+      kaz: '5E Serbest Koordinat Lab · Kendi Sistemini Kur & 32 Soru Çöz!',
+      actionTxt: '🎲 Rastgele 3 Kütle Yerleştir',
+      legend: '<span class="hl-it"><span class="dot" style="background:#38bdf8"></span>m₁ · m₂ · m₃ Kütleleri</span><span class="hl-it"><span class="dot" style="background:#facc15"></span>G(x_KM, y_KM) Canlı Hesap</span>',
+      presets: ['⚖️ Eşit 3 Kütle', '🎯 Ağırlıklı Sistem', '📐 Doğrusal 3 Kütle'],
+      why: {
+        title: '🧪 Serbest Koordinat Sistemi: x_KM = Σ(m·x)/Σm',
+        pts: [
+          'Herhangi bir sistemin kütle merkezi koordinatları: <b>x_KM = (m₁x₁ + m₂x₂ + m₃x₃) / (m₁ + m₂ + m₃)</b> ve <b>y_KM = (m₁y₁ + m₂y₂ + m₃y₃) / (m₁ + m₂ + m₃)</b>.',
+          'Kütlelerden biri artırıldığında <b>G</b> doğrudan o kütleye doğru düz bir çizgi boyunca yaklaşır!',
+          'İki kütlenin bileşkesi her zaman iki kütleyi birleştiren doğru üzerinde ve <b>büyük kütleye daha yakın</b> (ters orantılı: m₁·d₁ = m₂·d₂) yerdedir!'
+        ],
+        trap: '⚠️ Kontrol İpucu: Kütle merkezi ASLA tüm kütleleri saran dış sınırın (konveks zarfın) dışına çıkamaz!',
+        life: '🌍 Günlük Hayat: Dünya–Ay sisteminin ortak kütle merkezi Dünya\'nın merkezinden ~4670 km uzakta, Dünya kabuğunun hemen içindedir!'
+      }
+    }
+  ];
+
+  /* ==================== 32 MAARIF & AYT QUESTIONS ==================== */
+  const QUIZZES = [
+    [
+      { type: 'AYT · KM vs AM', q: 'Çok yüksek ve homojen bir gökdelenin Kütle Merkezi (O) ile Ağırlık Merkezi (G) arasındaki ilişki nasıldır?', opts: ['G, O\'nun biraz üstündedir', 'G, O\'nun biraz altındadır', 'Tamamen çakışıktır', 'Yalnızca rüzgar varken ayrılır'], ans: 1, exp: 'Yerden yükseldikçe g azalır; alt katlara etki eden yer çekimi üst katlardan biraz büyük olduğu için Ağırlık Merkezi (G), Kütle Merkezinin (O) biraz altındadır!' },
+      { type: 'Yerçekimsiz Ortam', q: 'Yer çekiminin sıfır olduğu derin uzayda bulunan bir uydu için hangisi DOĞRUDUR?', opts: ['Hem KM hem AM vardır', 'Ne KM ne AM vardır', 'Kütle merkezi vardır, ağırlık merkezi yoktur', 'Ağırlık merkezi vardır, kütle merkezi yoktur'], ans: 2, exp: 'Kütle çekime bağlı değildir ⇒ KM vardır; ağırlık g=0 olduğundan yoktur ⇒ AM yoktur!' },
+      { type: 'Düzgün g Alanı', q: 'Küçük bir kitabın kütle merkezi ile ağırlık merkezinin aynı kabul edilme nedeni nedir?', opts: ['Kütlesinin olmaması', 'Alt ve üst noktaları arasında g ivmesinin sabit kabul edilmesi', 'İçinin boş olması', 'Sürtünmesiz olması'], ans: 1, exp: 'g sabit (düzgün) olduğunda her parçanın ağırlığı kütlesiyle birebir orantılı olur ve KM ile AM çakışır.' },
+      { type: 'AYT Yorum', q: 'Dünya yüzeyinden uzaya doğru yükseldikçe bir cismin kütlesi ve ağırlığı nasıl değişir?', opts: ['İkisi de azalır', 'Kütle sabit kalır, ağırlık azalır', 'Kütle artar, ağırlık sabit kalır', 'İkisi de artar'], ans: 1, exp: 'Kütle değişmeyen madde miktarıdır (sabit); g azaldığı için ağırlık (m·g) azalır.' }
+    ],
+    [
+      { type: '1B Tel Kuralı', q: 'Aynı maddeden ve aynı kalınlıkta kesilen homojen tellerin kütleleri hangi nicelikle doğru orantılıdır?', opts: ['Alanıyla (L²)', 'Uzunluğuyla (L)', 'Hacminin küpüyle (L³)', 'Sadece kalınlığıyla'], ans: 1, exp: 'Aynı kesit ve özkütledeki tellerde m = d·S·L ⇒ kütle doğrudan uzunluk L ile orantılıdır!' },
+      { type: 'Bükülmüş Tel', q: 'Homojen bir tel ortasından 90° bükülerek L şekline getirilirse kütle merkezi nerede bulunur?', opts: ['Tam büküm köşesinde', 'Telin dışındaki boşlukta, iki kolun orta noktalarının tam ortasında', 'Uzun kolun ucunda', 'Kütlesi değiştiği için kaybolur'], ans: 1, exp: 'İki eşit kolun orta noktalarının orta noktası telin dışındaki iç bölgede (boşlukta) yer alır!' },
+      { type: 'Çember Tel', q: 'Yarıçapı r olan homojen bir çember tel ile aynı telden yapılmış uzunluğu 2πr olan düz tel birleştirilirse hangisinin kütlesi büyüktür?', opts: ['Çember tel büyüktür', 'Düz tel büyüktür', 'Kütleleri eşittir', 'r bilinmeden bulunamaz'], ans: 2, exp: 'Çember telin çevresi L = 2πr olduğundan düz telle aynı uzunluğa ve aynı kütleye sahiptir!' },
+      { type: 'Farklı İki Tel', q: 'Eşit uzunluklu iki telden X\'in birim uzunluk kütlesi 3λ, Y\'ninki λ ise uç uca eklendiklerinde KM hangisine daha yakındır?', opts: ['X teline daha yakındır', 'Y teline daha yakındır', 'Tam birleşim noktasındadır', 'Orta noktadadır'], ans: 0, exp: 'Kütle merkezi daima kütlesi büyük olan parçaya (3λ) daha yakındır!' }
+    ],
+    [
+      { type: 'Üçgen 3 Köşe İspatı!', q: 'Herhangi bir homojen üçgen levhanın toplam M kütlesi 3 köşeye M/3, M/3, M/3 olarak dağıtılırsa elde edilen KM nerede olur?', opts: ['Sadece eşkenar üçgende aynı çıkar', 'Sadece dik üçgende aynı çıkar', 'HER ÜÇGENDE levhanın gerçek ağırlık merkeziyle (2:1 kenarortay) birebir aynı çıkar!', 'Kenar ortasında çıkar'], ans: 2, exp: 'Her üçgende G = ((A+B+C)/3) olduğundan, kütleyi 3 köşeye M/3 eşit dağıtmak daima gerçek ağırlık merkezini verir!' },
+      { type: 'Üçgen Kenarortay', q: 'Yüksekliği h = 12 cm olan homojen üçgen levhanın ağırlık merkezi tabandan kaç cm yukarıdadır?', opts: ['3 cm', '4 cm', '6 cm', '8 cm'], ans: 1, exp: 'Kenarortay 2:1 bölündüğünden tabandan h/3 = 12/3 = 4 cm yukarıda, tepeden 8 cm aşağıdadır!' },
+      { type: 'Yamuk Levha', q: 'Homojen bir yamuk levhanın ağırlık merkezi hangi tabana daha yakındır?', opts: ['Dar (üst) tabana', 'Geniş (alt) tabana', 'Tam h/2 ortasına', 'Kenar eğimine bağlıdır'], ans: 1, exp: 'y_G = (h/3)·(2a+b)/(a+b) < h/2 olduğundan ağırlık merkezi daima daha geniş olan tabana yakındır!' },
+      { type: '2B Levha Kuralı', q: 'Aynı maddeden ve aynı kalınlıktaki dairesel levhaların kütleleri yarıçaplarıyla nasıl orantılıdır?', opts: ['r ile', 'r² ile (Alan = πr²)', 'r³ ile', '1/r ile'], ans: 1, exp: 'Levha 2 boyutludur; alan A = πr² olduğundan kütle r² ile doğru orantılıdır!' }
+    ],
+    [
+      { type: '3B Küre (r³!)', q: 'Aynı maddeden yapılmış r ve 2r yarıçaplı içi dolu iki küre birbirine yapıştırılırsa 2r yarıçaplı kürenin kütlesi diğerinin kaç katıdır?', opts: ['2 katı', '4 katı', '8 katı', '16 katı'], ans: 2, exp: 'V = (4/3)πr³ olduğundan yarıçap 2 katına çıkınca hacim ve kütle 2³ = 8 katına çıkar!' },
+      { type: 'Özkütle Farkı', q: 'Eşit hacimli iki silindirden birinin özkütlesi d, diğerinin 3d ise uç uca birleştirildiklerinde KM merkezler arası uzaklığı nasıl böler?', opts: ['Eşit (1:1)', '3d olana 1 birim, d olana 3 birim (1:3)', 'd olana daha yakın', '3d olanın dışına çıkar'], ans: 1, exp: 'm₁ = dV, m₂ = 3dV ⇒ Tork eşitliği: m₁·x₁ = m₂·x₂ ⇒ x₁/x₂ = 3/1 (büyük kütleye 3 kat yakın!).' },
+      { type: '3B Koni', q: 'Yüksekliği h = 16 cm olan içi dolu homojen dik koninin kütle merkezi tabandan kaç cm yukarıdadır?', opts: ['4 cm (h/4)', '5,3 cm (h/3)', '8 cm (h/2)', '12 cm (3h/4)'], ans: 0, exp: '3B dolu koninin kütle merkezi tabandan h/4 = 16/4 = 4 cm yukarıdadır (üçgen levhada h/3 ile karıştırma!).' },
+      { type: 'Hacıyatmaz', q: 'Hacıyatmaz oyuncağının devrilmeden hep dik durmasını sağlayan temel fizik ilkesi nedir?', opts: ['Çok hafif olması', 'Tabanında yüksek özkütleli maddeyle ağırlık merkezinin çok aşağıda tutulması', 'Mıknatıs içermesi', 'Sürtünmenin sıfır olması'], ans: 1, exp: 'Eğildiğinde tabandaki ağır kütle merkezi geri döndürücü tork üretip oyuncağı tekrar dikeltir!' }
+    ],
+    [
+      { type: 'İple Asma Kuralı', q: 'Şekilsiz bir levha herhangi bir K noktasından iple asılıp dengeye geldiğinde aşağıdakilerden hangisi KESİNLİKLE doğrudur?', opts: ['K noktası kütle merkezidir', 'İpin düşey uzantısı cismin kütle merkezinden geçer', 'Levha yatay durur', 'Cisim sürekli döner'], ans: 1, exp: 'Dengede net tork sıfır olmalıdır; bu yalnızca ip uzantısı G (kütle merkezi) üzerinden geçtiğinde sağlanır!' },
+      { type: '2 İp Yöntemi', q: 'Düzensiz bir levha önce A, sonra B noktasından asılıp her iki durumda ipin düşey uzantısı levha üzerine çiziliyor. İki çizginin kesişim noktası nedir?', opts: ['En ağır köşe', 'Levhanın tam kütle merkezi (G)', 'A ile B\'nin orta noktası', 'Rastgele bir nokta'], ans: 1, exp: 'Her iki ip uzantısı da G\'den geçtiği için kesişim noktaları kesinlikle G (kütle merkezi) olur!' },
+      { type: 'Devrilme Şartı', q: 'Yatay masa üzerinde duran eğik bir kulenin devrilmeden dengede kalması için gerekli şart nedir?', opts: ['Ağırlık merkezinden inen düşeyin taban alanı içinde kalması', 'Çok yüksek olması', 'Özkütlesinin küçük olması', 'Renginin koyu olması'], ans: 0, exp: 'G\'den inen düşey taban kenarını aştığı anda devirici tork oluşur ve cisim devrilir!' },
+      { type: 'Tork ve Denge', q: 'İple asılı bir cisim serbest bırakılınca kütle merkezi ip uzantısının sağındaysa hangi yöne döner?', opts: ['Saat yönünde (G aşağı inip ip altına gelene kadar)', 'Saat tersine', 'Hiç dönmez', 'Yukarı kalkar'], ans: 0, exp: 'Ağırlık aşağı çektiği için sağdaki G saat yönünde tork üretir ve ip uzantısının tam altına gelince durur!' }
+    ],
+    [
+      { type: 'AYT Klasiği (R/6!)', q: 'R yarıçaplı homojen dairesel levhadan R/2 yarıçaplı teğet bir daire çıkarılırsa kalan parçanın kütle merkezi ilk merkezden ne kadar kayar?', opts: ['R / 2', 'R / 4', 'R / 6 (zıt yöne)', 'R / 8'], ans: 2, exp: 'A_tam = 4A, A_çık = A ⇒ Kalan = 3A. Δx = (A · R/2) / (3A) = R / 6 (çıkan parçanın zıt yönüne)!' },
+      { type: 'Kayma Yönü', q: 'Homojen bir levhanın sağ tarafından bir parça kesilip atılırsa yeni kütle merkezi hangi yöne kayar?', opts: ['Sağa doğru', 'Sola doğru (çıkan parçanın zıt tarafına)', 'Yukarı', 'Değişmez'], ans: 1, exp: 'Sağdan kütle eksildiği için denge noktası sol tarafa (çıkarılan parçanın zıt yönüne) kayar!' },
+      { type: 'Negatif Kütle', q: 'Parça çıkarma sorularında çıkarılan parçanın ağırlık vektörü hangi yönde çizilerek tork alınır?', opts: ['Aşağı yönde (+)', 'Yukarı yönde (−, ters yönlü)', 'Yatay sağa', 'Çizilmez'], ans: 1, exp: 'Çıkarılan kütle sistemden eksildiği için yukarı yönlü (−P_çık) vektör gibi alınıp bileşke hesaplanır.' },
+      { type: 'Payda Tuzağı', q: 'Parça çıkarma formülü x_G\' = (A_tam·x_0 − A_çık·x_çık) / (?) ifadesinde soru işareti yerine ne yazılır?', opts: ['A_tam', 'A_çık', 'A_tam + A_çık', 'A_tam − A_çık (Kalan Alan)'], ans: 3, exp: 'Sistemde kalan toplam kütle/alan (A_tam − A_çık) olduğu için paydaya mutlaka kalan alan yazılır!' }
+    ],
+    [
+      { type: 'AYT Ekleme (R/2!)', q: 'R yarıçaplı daireden R/2 yarıçaplı teğet daire çıkarılıp zıt kenara (sağ uca) yapıştırılırsa KM ne kadar kayar?', opts: ['R / 6', 'R / 4', 'R / 2 (eklenen yöne!)', 'R'], ans: 2, exp: 'Toplam kütle (4A) değişmez! Parça (−R/2)\'den (+3R/2)\'ye d = 2R taşınır ⇒ Δx = (A · 2R) / (4A) = R / 2!' },
+      { type: 'Katlama Kuralı', q: 'Homojen dikdörtgen levhanın sağ uçtaki bir bölmesi kendi yanına katlanırsa (çift kat 2m) toplam kütle ve KM nasıl değişir?', opts: ['Toplam kütle artar', 'Toplam kütle değişmez, KM katlanan yöne doğru kayar', 'KM değişmez', 'KM boşalan uca kayar'], ans: 1, exp: 'Parça atılmadığı için M_toplam sabittir; kütle katlanan tarafa yaklaştığından KM katlanan yöne kayar!' },
+      { type: 'İp Dengesi', q: 'İple asılı simetrik kare bölmeli levhadan bir parça çıkarıldığında levhanın yatay dengesinin bozulmaması için ne yapılmalıdır?', opts: ['Herhangi bir parça çıkarılabilir', 'İp eksenine göre karşı taraftan eşit torklu (simetrik) bir parça daha çıkarılmalı', 'Aynı taraftan bir parça daha çıkarılmalı', 'İp kısaltılmalı'], ans: 1, exp: 'İp eksenine göre sol ve sağ tork azalışı eşit olursa Στ = 0 korunur ve levha dönmeden dengede kalır!' },
+      { type: 'Kısayol Formülü', q: 'Toplam kütlesi 10m olan sistemde 2m\'lik bir parça sağa doğru 15 cm taşınırsa tüm sistemin KM\'si ne kadar kayar?', opts: ['1,5 cm sağa', '3 cm sağa', '6 cm sağa', '15 cm sağa'], ans: 1, exp: 'Δx = (m_taşınan · d) / M_toplam = (2m · 15) / 10m = 3 cm sağa!' }
+    ],
+    [
+      { type: 'Koordinat Hesabı', q: 'x₁ = 0\'da 2 kg ve x₂ = 6 m\'de 4 kg kütle varsa sistemin kütle merkezi x_KM kaç metredir?', opts: ['2 m', '3 m', '4 m', '5 m'], ans: 2, exp: 'x_KM = (2·0 + 4·6) / (2 + 4) = 24 / 6 = 4 m (büyük kütleye 2 kat daha yakın!).' },
+      { type: 'Ters Orantı', q: 'İki noktasal kütlenin bileşke kütle merkezi m₁\'e 2 birim, m₂\'ye 6 birim uzaklıktaysa m₁ / m₂ oranı nedir?', opts: ['1 / 3', '1 / 2', '3', '4'], ans: 2, exp: 'm₁ · 2 = m₂ · 6 ⇒ m₁ / m₂ = 6 / 2 = 3!' },
+      { type: '2B Koordinat', q: '(0,0)\'da 2 kg, (4,0)\'da 2 kg ve (2,6)\'da 4 kg varsa (x_KM, y_KM) nedir?', opts: ['(2, 2)', '(2, 3)', '(3, 3)', '(1, 4)'], ans: 1, exp: 'x_KM = (0+8+8)/8 = 2; y_KM = (0+0+24)/8 = 3 ⇒ (2, 3)!' },
+      { type: 'Kütle Artışı', q: 'Bir sistemdeki kütlelerden birinin değeri artırılırsa tüm sistemin kütle merkezi nasıl hareket eder?', opts: ['Artırılan kütleden uzaklaşır', 'Artırılan kütleye doğru düz çizgi boyunca yaklaşır', 'Değişmez', 'Dairesel döner'], ans: 1, exp: 'Büyüyen kütle toplam ağırlık ortalamasını kendine doğru çeker!' }
+    ]
+  ];
+
+  /* ==================== PHYSICS & GEOMETRY HELPERS ==================== */
+  function calcWireCM() {
+    const sub = S.sub[1], p = S.p;
+    if (sub === 0) {
+      // Two joined horizontal rods: [-L1, 0] (density 1) and [0, L2] (density wLam2)
+      const m1 = p.wL1, x1 = -p.wL1 * 0.5;
+      const m2 = p.wL2 * p.wLam2, x2 = p.wL2 * 0.5;
+      return { x: (m1*x1 + m2*x2) / (m1 + m2), y: 1.45, m1, m2, x1, x2 };
+    } else if (sub === 1) {
+      // Bent L-wire: corner at (-0.6, 0.5), arm 1 horizontal right length wL1, arm 2 at angle wAng length wL2
+      const ox = -0.6, oy = 0.55;
+      const a = p.wAng * PI / 180;
+      const p1 = [ox + p.wL1, oy], p2 = [ox + p.wL2 * Math.cos(a), oy + p.wL2 * Math.sin(a)];
+      const c1 = [ox + p.wL1 * 0.5, oy], c2 = [ox + p.wL2 * 0.5 * Math.cos(a), oy + p.wL2 * 0.5 * Math.sin(a)];
+      const x = (p.wL1 * c1[0] + p.wL2 * c2[0]) / (p.wL1 + p.wL2);
+      const y = (p.wL1 * c1[1] + p.wL2 * c2[1]) / (p.wL1 + p.wL2);
+      return { ox, oy, p1, p2, c1, c2, x, y };
+    } else if (sub === 2) {
+      return { x: 0, y: 1.45, r: 1.25 };
+    } else {
+      // Half-ring wire: CM is at 2r/pi above center!
+      const r = 1.25;
+      return { x: 0, y: 0.75 + (2 * r) / PI, cy: 0.75, r };
+    }
+  }
+
+  function calcSolidCM() {
+    const sub = S.sub[3], p = S.p;
+    if (sub === 0) {
+      // Sphere (left, centered at -r1) + Cylinder (right, length sH2, centered at +sH2/2) touching at x=0!
+      const V1 = (4/3) * PI * Math.pow(p.sR1, 3), m1 = p.sD1 * V1, x1 = -p.sR1;
+      const V2 = PI * p.sR2 * p.sR2 * p.sH2, m2 = p.sD2 * V2, x2 = p.sH2 * 0.5;
+      return { V1, m1, x1, V2, m2, x2, xCM: (m1*x1 + m2*x2)/(m1 + m2), yCM: 1.35 };
+    } else if (sub === 1) {
+      // Two touching spheres at x=0!
+      const V1 = (4/3) * PI * Math.pow(p.sR1, 3), m1 = p.sD1 * V1, x1 = -p.sR1;
+      const V2 = (4/3) * PI * Math.pow(p.sR2, 3), m2 = p.sD2 * V2, x2 = +p.sR2;
+      return { V1, m1, x1, V2, m2, x2, xCM: (m1*x1 + m2*x2)/(m1 + m2), yCM: 1.35 };
+    } else {
+      // Vertical Cylinder (bottom, height sH2) + Cone (top, height sH2, CM at base + h/4)!
+      const V1 = PI * p.sR1 * p.sR1 * p.sH2, m1 = p.sD1 * V1, y1 = p.sH2 * 0.5;
+      const V2 = (1/3) * PI * p.sR1 * p.sR1 * p.sH2, m2 = p.sD2 * V2, y2 = p.sH2 + p.sH2 * 0.25;
+      return { V1, m1, y1, V2, m2, y2, xCM: 0, yCM: (m1*y1 + m2*y2)/(m1 + m2) };
+    }
+  }
+
+  // Asymmetric L-plate in local coordinates for Mod 4 (Hanging String Equilibrium)
+  const L_PARTS = [
+    { cx: -0.55, cy: 0.0,  w: 0.9, h: 2.2, m: 2.2 }, // vertical bar
+    { cx:  0.55, cy: -0.65, w: 1.3, h: 0.9, m: 1.3 } // bottom-right foot
+  ];
+  const L_CM = (() => {
+    const M = L_PARTS.reduce((s, a) => s + a.m, 0);
+    return {
+      x: L_PARTS.reduce((s, a) => s + a.m * a.cx, 0) / M,
+      y: L_PARTS.reduce((s, a) => s + a.m * a.cy, 0) / M
+    };
+  })();
+  const HANG_HOLES = [
+    { id: 'A', x: -0.92, y:  0.98 },
+    { id: 'B', x: -0.18, y:  0.98 },
+    { id: 'C', x:  1.08, y: -0.32 },
+    { id: 'D', x: -0.88, y: -0.98 }
+  ];
+
+  function calcCutoutCM() {
+    const sub = S.sub[5], p = S.p;
+    const piV = p.cutPi3 ? 3.0 : PI;
+    const R = p.cutR, aFull = piV * R * R;
+    if (sub === 0) {
+      const r = clamp(p.cutSubR, 0.25, R * 0.85);
+      const off = clamp(p.cutOff, 0, R - r);
+      const aCut = piV * r * r;
+      const aRem = aFull - aCut;
+      const xNew = -(aCut * off) / Math.max(0.01, aRem);
+      return { aFull, aCut, aRem, xCut: off, xNew, yNew: 0, r, off };
+    } else if (sub === 1) {
+      // Right/isosceles triangle inside right half: vertices (0, R), (0, -R), (R, 0) -> base 2R, height R, Area = R^2, CM at (R/3, 0)!
+      const aCut = R * R, xCut = R / 3;
+      const aRem = aFull - aCut;
+      const xNew = -(aCut * xCut) / Math.max(0.01, aRem);
+      return { aFull, aCut, aRem, xCut, xNew, yNew: 0 };
+    } else {
+      // Rectangular window inside right half: width w, height h centered at (off, 0)
+      const w = R * 0.65, h = R * 0.85, off = clamp(p.cutOff, 0, R * 0.48);
+      const aCut = w * h, aRem = aFull - aCut;
+      const xNew = -(aCut * off) / Math.max(0.01, aRem);
+      return { aFull, aCut, aRem, xCut: off, xNew, yNew: 0, w, h, off };
+    }
+  }
+
+  function calcGridCM() {
+    const cells = S.p.gridCells;
+    let sx = 0, sy = 0, cnt = 0;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+      const w = cells[r * 4 + c];
+      if (!w) continue;
+      const cx = (c - 1.5) * 0.78, cy = (1 - r) * 0.78;
+      sx += w * cx; sy += w * cy; cnt += w;
+    }
+    return cnt > 0 ? { x: sx / cnt, y: sy / cnt, cnt } : { x: 0, y: 0, cnt: 0 };
+  }
+
+  /* ==================== UI CONTROLS ==================== */
+  function setCallout(title, desc) {
+    $('callout').innerHTML = `<div><b>${title}</b> ${desc}</div><small>Sahneyi 360° sürükleyip inceleyin — tüm deneyler 11. Sınıf &amp; AYT Fizik müfredatına %100 uyumludur.</small>`;
+  }
+
+  function mkSlider(id, label, min, max, step, val, unit, onCh, full = false) {
+    const div = document.createElement('div');
+    div.className = 'sl' + (full ? ' full' : '');
+    const dec = step < 1 ? (step < 0.1 ? 2 : 1) : 0;
+    div.innerHTML = `<div class="sl-top"><span>${label}</span><b id="v_${id}">${fm(val, dec)} ${unit}</b></div>
+      <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
+    const inp = div.querySelector('input');
+    inp.addEventListener('input', () => {
+      const v = parseFloat(inp.value);
+      div.querySelector(`#v_${id}`).textContent = `${fm(v, dec)} ${unit}`;
+      onCh(v); updateReadout();
+    });
+    return div;
+  }
+
+  function mkRowButtons(title, items, activeVal, activeClass, onSelect, cols = 2) {
+    const box = document.createElement('div');
+    box.className = 'dir-card';
+    box.innerHTML = `<div class="dir-lbl"><span>${title}</span></div><div class="dir-grid" style="grid-template-columns:repeat(${cols},1fr)"></div>`;
+    const g = box.querySelector('.dir-grid');
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.className = 'dir-btn' + (it.v === activeVal ? (' ' + activeClass) : '');
+      b.textContent = it.lbl;
+      b.onclick = () => onSelect(it.v);
+      g.appendChild(b);
+    });
+    return box;
+  }
+
+  function buildControls() {
+    const m = S.mode, sub = S.sub[m], p = S.p;
+    $('kazPill').textContent = MODS[m].kaz;
+    $('modNum').textContent = `${m + 1} / ${MODS.length}`;
+    $('btnAction').textContent = MODS[m].actionTxt;
+
+    const hl = $('hudLegend');
+    if (MODS[m].legend) { hl.innerHTML = MODS[m].legend; hl.classList.remove('hide'); }
+    else hl.classList.add('hide');
+
+    const pb = $('presetBox'); pb.innerHTML = '';
+    MODS[m].presets.forEach((lbl, idx) => {
+      const b = document.createElement('button');
+      b.className = 'pre-btn' + (idx === sub ? ' on' : '');
+      b.textContent = lbl;
+      b.onclick = () => applyPreset(m, idx);
+      pb.appendChild(b);
+    });
+
+    const sb = $('sliderBox'), ew = $('extraWidget');
+    sb.innerHTML = ''; ew.innerHTML = '';
+
+    if (m === 0) {
+      sb.appendChild(mkSlider('s_th', 'Bina Yüksekliği h', 50, 1200, 50, p.towerH, 'm', v => { p.towerH = v; }));
+      sb.appendChild(mkSlider('s_gg', 'g(h) Farkı Görselleştirme', 0, 10, 1, p.gravGrad, '×', v => { p.gravGrad = v; }));
+    } else if (m === 1) {
+      if (sub === 0) {
+        sb.appendChild(mkSlider('s_wl1', 'Sol Tel Uzunluğu L₁', 0.8, 2.8, 0.2, p.wL1, 'm', v => { p.wL1 = v; }));
+        sb.appendChild(mkSlider('s_wl2', 'Sağ Tel Uzunluğu L₂', 0.8, 2.8, 0.2, p.wL2, 'm', v => { p.wL2 = v; }));
+        sb.appendChild(mkSlider('s_wlm', 'Sağ Tel Yoğunluğu (λ₂/λ₁)', 0.5, 3.0, 0.5, p.wLam2, '×', v => { p.wLam2 = v; }, true));
+      } else if (sub === 1) {
+        sb.appendChild(mkSlider('s_wang', 'Büküm Açısı θ', 45, 180, 15, p.wAng, '°', v => { p.wAng = v; }, true));
+        sb.appendChild(mkSlider('s_wl1', 'Yatay Kol L₁', 1.0, 2.6, 0.2, p.wL1, 'm', v => { p.wL1 = v; }));
+        sb.appendChild(mkSlider('s_wl2', 'Bükülü Kol L₂', 1.0, 2.6, 0.2, p.wL2, 'm', v => { p.wL2 = v; }));
+      }
+    } else if (m === 2) {
+      if (sub === 0) {
+        ew.appendChild(mkRowButtons('🔺 Üçgen 3 Köşeye M/3 Eşit Dağıtım İspatı', [
+          { v: 1, lbl: '✅ 3 Köşe İspatı AÇIK (M/3 · M/3 · M/3)' }, { v: 0, lbl: '📐 Sadece 2:1 Kenarortaylar' }
+        ], p.triProof, 'on-ok', v => { p.triProof = v; buildControls(); }, 2));
+        sb.appendChild(mkSlider('s_tcx', 'Tepe Köşe C (x) — Çeşitkenar Yap!', -2.2, 2.2, 0.1, p.triCx, 'm', v => { p.triCx = v; }, true));
+        sb.appendChild(mkSlider('s_tcy', 'Tepe Yüksekliği h', 1.2, 2.8, 0.1, p.triCy, 'm', v => { p.triCy = v; }));
+        sb.appendChild(mkSlider('s_tbx', 'Sağ Köşe B (x)', 0.8, 2.4, 0.1, p.triBx, 'm', v => { p.triBx = v; }));
+      } else if (sub === 1) {
+        sb.appendChild(mkSlider('s_tb', 'Alt Taban b (Geniş)', 1.6, 3.8, 0.2, p.trapB, 'm', v => { p.trapB = v; }));
+        sb.appendChild(mkSlider('s_ta', 'Üst Taban a (Dar)', 0.4, 3.4, 0.2, p.trapA, 'm', v => { p.trapA = v; }));
+        sb.appendChild(mkSlider('s_th2', 'Yamuk Yüksekliği h', 1.0, 2.6, 0.2, p.trapH, 'm', v => { p.trapH = v; }, true));
+      } else if (sub === 2) {
+        sb.appendChild(mkSlider('s_rw', 'Genişlik a', 1.2, 3.6, 0.2, p.rectW, 'm', v => { p.rectW = v; }));
+        sb.appendChild(mkSlider('s_rh', 'Yükseklik b', 0.8, 2.4, 0.2, p.rectH, 'm', v => { p.rectH = v; }));
+      } else {
+        sb.appendChild(mkSlider('s_dr', 'Daire Yarıçapı r', 0.6, 1.6, 0.1, p.discR, 'm', v => { p.discR = v; }, true));
+      }
+    } else if (m === 3) {
+      ew.innerHTML = `<div class="stat-grid" id="solGrid"></div>`;
+      sb.appendChild(mkSlider('s_sd1', 'Cisim 1 Özkütle d₁', 1, 10, 0.5, p.sD1, 'g/cm³', v => { p.sD1 = v; }));
+      sb.appendChild(mkSlider('s_sd2', 'Cisim 2 Özkütle d₂', 1, 10, 0.5, p.sD2, 'g/cm³', v => { p.sD2 = v; }));
+      sb.appendChild(mkSlider('s_sr1', 'Cisim 1 Yarıçap r₁', 0.45, 1.15, 0.05, p.sR1, 'm', v => { p.sR1 = v; }));
+      if (sub === 2) sb.appendChild(mkSlider('s_sh2', 'Yükseklik h', 1.0, 2.2, 0.1, p.sH2, 'm', v => { p.sH2 = v; }));
+      else sb.appendChild(mkSlider('s_sr2', 'Cisim 2 Yarıçap r₂', 0.45, 1.15, 0.05, p.sR2, 'm', v => { p.sR2 = v; }));
+    } else if (m === 4) {
+      ew.innerHTML = `<div class="info-card"><h4>🧵 2 İp Kesişim İspatı</h4><p>A, B, C, D deliklerinden hangisini seçerseniz seçin, cisim salınıp durduğunda <b>düşey ip uzantısı (yeşil çizgi)</b> mutlaka tam <b>G (Kütle Merkezi)</b> üzerinden geçer!</p></div>`;
+      sb.appendChild(mkSlider('s_ht', 'Cismi Döndür & Serbest Bırak (Açı)', -65, 65, 5, Math.round(p.hangTilt * 180 / PI), '°', v => {
+        p.hangTilt = v * PI / 180; p.hangAng = p.hangTilt; p.hangVel = 0;
+      }, true));
+    } else if (m === 5) {
+      ew.appendChild(mkRowButtons('📐 Hesaplama Standardı', [
+        { v: 1, lbl: '🎯 AYT Standardı (π = 3)' }, { v: 0, lbl: '🔬 Gerçek (π = 3,14)' }
+      ], p.cutPi3, 'on', v => { p.cutPi3 = v; buildControls(); }, 2));
+      const sg = document.createElement('div'); sg.className = 'stat-grid'; sg.id = 'cutGrid'; ew.appendChild(sg);
+      if (sub === 0) {
+        sb.appendChild(mkSlider('s_csr', 'Çıkan Daire Yarıçapı r', 0.35, 1.05, 0.05, p.cutSubR, 'm', v => { p.cutSubR = v; p.cutOff = Math.min(p.cutOff, p.cutR - v); }));
+        sb.appendChild(mkSlider('s_coff', 'Çıkan Parça Merkezi x', 0.0, 0.95, 0.05, p.cutOff, 'm', v => { p.cutOff = v; }));
+      } else if (sub === 2) {
+        sb.appendChild(mkSlider('s_coff', 'Dikdörtgen Konumu x', 0.0, 0.72, 0.04, p.cutOff, 'm', v => { p.cutOff = v; }, true));
+      }
+    } else if (m === 6) {
+      if (sub === 0 || sub === 3) {
+        const card = document.createElement('div');
+        card.className = 'dir-card';
+        card.innerHTML = `<div class="dir-lbl"><span>✂️ 4×3 Kare Levhadan Parça Çıkar / Ekle (Tıkla!)</span></div><div class="cell-grid"></div>`;
+        const cg = card.querySelector('.cell-grid');
+        p.gridCells.forEach((val, idx) => {
+          const b = document.createElement('button');
+          b.className = 'cell-btn' + (val === 0 ? ' cut' : (val === 2 ? ' dbl' : ''));
+          b.textContent = val === 0 ? '✂️ Boş' : (val === 2 ? '2m' : `P${idx + 1}`);
+          b.onclick = () => {
+            p.gridCells[idx] = p.gridCells[idx] === 1 ? 0 : 1;
+            buildControls();
+          };
+          cg.appendChild(b);
+        });
+        ew.appendChild(card);
+      } else if (sub === 1) {
+        sb.appendChild(mkSlider('s_fa', '📄 Katlama Açısı (0° → 180° Çift Kat 2m)', 0, 180, 10, Math.round(p.foldAnim * 180), '°', v => { p.foldAnim = v / 180; }, true));
+      } else {
+        ew.appendChild(mkRowButtons('🔄 Çıkarılan R/2 Daireyi Ne Yapalım?', [
+          { v: 0, lbl: '✂️ Sadece Çıkar (Δx = −R/6)' }, { v: 1, lbl: '➕ Zıt Uca Yapıştır (Δx = +R/2!)' }
+        ], p.reattachMode, 'on', v => { p.reattachMode = v; buildControls(); }, 2));
+      }
+    } else if (m === 7) {
+      ew.appendChild(mkRowButtons('🎯 Düzenlenecek Kütleyi Seç', [
+        { v: 0, lbl: `m₁ (${p.pts[0].m} kg)` }, { v: 1, lbl: `m₂ (${p.pts[1].m} kg)` }, { v: 2, lbl: `m₃ (${p.pts[2].m} kg)` }
+      ], p.selPt, 'on', v => { p.selPt = v; buildControls(); }, 3));
+      const sp = p.pts[p.selPt];
+      sb.appendChild(mkSlider('s_pm', `Seçili Kütle m${p.selPt+1}`, 1, 10, 1, sp.m, 'kg', v => { sp.m = v; buildControls(); }, true));
+      sb.appendChild(mkSlider('s_px', 'Konum x', -2.4, 2.4, 0.2, sp.x, 'm', v => { sp.x = v; }));
+      sb.appendChild(mkSlider('s_py', 'Konum y', 0.4, 2.8, 0.2, sp.y, 'm', v => { sp.y = v; }));
+    }
+
+    const w = MODS[m].why;
+    $('whyBox').innerHTML = `<h3>${w.title}</h3><ul>${w.pts.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="why-trap">${w.trap}</div><div class="why-life">${w.life}</div>`;
+    renderQuiz(); updateReadout();
+  }
+
+  function applyPreset(m, idx) {
+    S.sub[m] = idx; const p = S.p;
+    if (m === 0) {
+      if (idx === 0) { p.towerH = 800; p.gravGrad = 6; p.zeroG = 0; }
+      else if (idx === 1) { p.towerH = 50; p.gravGrad = 0; p.zeroG = 0; }
+      else { p.zeroG = 1; p.gravGrad = 0; }
+    } else if (m === 4) {
+      p.hangHole = idx; p.hangAng = 0.68; p.hangVel = 0;
+    } else if (m === 6) {
+      if (idx === 0) p.gridCells = [1,1,1,0, 1,1,1,1, 1,1,1,1];
+      else if (idx === 3) p.gridCells = [0,1,1,0, 1,1,1,1, 1,1,1,1];
+      else if (idx === 1) p.foldAnim = 1.0;
+    } else if (m === 7) {
+      if (idx === 0) p.pts = [{ x:-1.6,y:0.8,m:4 },{ x:1.6,y:0.8,m:4 },{ x:0,y:2.4,m:4 }];
+      else if (idx === 1) p.pts = [{ x:-1.8,y:0.8,m:2 },{ x:1.8,y:0.8,m:8 },{ x:-0.4,y:2.4,m:4 }];
+      else p.pts = [{ x:-2.0,y:1.5,m:2 },{ x:0.0,y:1.5,m:4 },{ x:2.0,y:1.5,m:6 }];
+    }
+    buildControls();
+  }
+
+  function renderQuiz() {
+    const m = S.mode, qi = S.qIdx[m], list = QUIZZES[m], item = list[qi];
+    $('qBadge').textContent = `Modül ${m + 1} · Soru ${qi + 1} / ${list.length}`;
+    $('qType').textContent = item.type;
+    $('qText').textContent = item.q;
+    const optsEl = $('qOpts'); optsEl.innerHTML = '';
+    const expEl = $('qExp'); expEl.textContent = '💡 Çözüm: ' + item.exp; expEl.classList.remove('show');
+    const key = `${m}_${qi}`;
+    item.opts.forEach((op, oi) => {
+      const b = document.createElement('button');
+      b.className = 'q-opt'; b.textContent = `${'ABCD'[oi]}) ${op}`;
+      if (S.solved[key] && oi === item.ans) { b.classList.add('good'); expEl.classList.add('show'); }
+      b.onclick = () => {
+        optsEl.querySelectorAll('.q-opt').forEach((btn, bi) => { btn.classList.remove('good','bad'); if (bi === item.ans) btn.classList.add('good'); });
+        if (oi === item.ans) { S.solved[key] = true; $('scoreBox').textContent = `⭐ ${Object.keys(S.solved).length} / 32`; }
+        else b.classList.add('bad');
+        expEl.classList.add('show');
+      };
+      optsEl.appendChild(b);
+    });
+  }
+  $('qPrev').onclick = () => { S.qIdx[S.mode] = (S.qIdx[S.mode] + 3) % 4; renderQuiz(); };
+  $('qNext').onclick = () => { S.qIdx[S.mode] = (S.qIdx[S.mode] + 1) % 4; renderQuiz(); };
+  $('qShow').onclick = () => {
+    const item = QUIZZES[S.mode][S.qIdx[S.mode]];
+    $('qOpts').querySelectorAll('.q-opt')[item.ans].classList.add('good');
+    $('qExp').classList.add('show');
+  };
+
+  /* ==================== LIVE READOUTS ==================== */
+  function updateReadout() {
+    const m = S.mode, sub = S.sub[m], p = S.p, rb = $('readoutBox');
+    if (m === 0) {
+      if (p.zeroG) {
+        rb.innerHTML = `<div class="rl"><span class="warn">🚀 DERİN UZAY (g = 0): Ağırlık = 0 ⇒ Ağırlık Merkezi YOKTUR!</span></div>
+          <div class="rl"><span class="ok">✅ Kütle Merkezi (O) hâlâ tam ortadadır (h/2)!</span></div>`;
+      } else {
+        const yKM = p.towerH * 0.5;
+        const deltaMM = (p.towerH * p.towerH) / (12 * 6371000) * 1000 * (p.gravGrad > 0 ? 1 : 0);
+        rb.innerHTML = `<div class="rl"><b>Kütle Merkezi (O):</b> ${fm(yKM,1)} m · <b>g_alt > g_üst</b></div>
+          <div class="rl">${p.gravGrad > 0 ? `<span class="ok">⬇ Ağırlık Merkezi (G), KM\'nin ${fm(deltaMM,1)} mm ALTINDADIR!</span>` : '<span class="ok">⚖️ g Sabit (Küçük Cisim) ⇒ KM ile AM Çakışıktır!</span>'}</div>`;
+      }
+    } else if (m === 1) {
+      const w = calcWireCM();
+      if (sub === 0) rb.innerHTML = `<div class="rl"><b>m₁ ∝ L₁ = ${fm(w.m1,1)}</b> · <b>m₂ ∝ λ₂·L₂ = ${fm(w.m2,1)}</b></div><div class="rl"><span class="ok">x_KM = <b>${fm(w.x,2)} m</b> (${w.x > 0 ? 'Sağ tele yakın!' : (w.x < 0 ? 'Sol tele yakın!' : 'Tam ortada!')})</span></div>`;
+      else if (sub === 1) rb.innerHTML = `<div class="rl"><b>L Tel Büküm θ = ${p.wAng}°</b> · <b>G = (${fm(w.x,2)}, ${fm(w.y,2)}) m</b></div><div class="rl"><span class="ok">⚠ Dikkat: Kütle merkezi telin dışındaki boşlukta oluşabilir!</span></div>`;
+      else if (sub === 2) rb.innerHTML = `<div class="rl"><b>Çember Tel (L = 2πr):</b> Simetri merkezi O = (0, 0)</div><div class="rl"><span class="ok">Kütle merkezi çemberin tam ortasındaki BOŞLUKTADIR ✔</span></div>`;
+      else rb.innerHTML = `<div class="rl"><b>Yarım Çember Tel:</b> y_KM = <b>2r / π ≈ 0,637·r</b></div><div class="rl"><span class="ok">Telin dışında, merkezin ${fm(2*w.r/PI,2)} m üstünde!</span></div>`;
+    } else if (m === 2) {
+      if (sub === 0) {
+        const gx = (p.triAx + p.triBx + p.triCx) / 3, gy = (0.35 + 0.35 + p.triCy) / 3;
+        rb.innerHTML = `<div class="rl"><b>Kenarortay (2:1) G:</b> (${fm(gx,2)}, ${fm(gy,2)}) · <b>h/3 = ${fm((p.triCy-0.35)/3,2)} m</b></div>
+          <div class="rl"><span class="ok">✅ 3 Köşeye M/3 Dağıtım = ((x_A+x_B+x_C)/3, (y_A+y_B+y_C)/3) = (${fm(gx,2)}, ${fm(gy,2)}) — HER ÜÇGENDE BİREBİR AYNI!</span></div>`;
+      } else if (sub === 1) {
+        const yg = (p.trapH / 3) * (2 * p.trapA + p.trapB) / (p.trapA + p.trapB);
+        rb.innerHTML = `<div class="rl"><b>Yamuk Alanı:</b> ${(0.5*(p.trapA+p.trapB)*p.trapH).toFixed(2)} m² · <b>y_G = (h/3)·(2a+b)/(a+b)</b></div>
+          <div class="rl"><span class="ok">Tabandan yükseklik: y_G = <b>${fm(yg,2)} m</b> (h/2 = ${fm(p.trapH/2,2)} m → ${p.trapB>p.trapA?'Geniş alt tabana yakın!':'Geniş üst tabana yakın!'})</span></div>`;
+      } else if (sub === 2) {
+        rb.innerHTML = `<div class="rl"><b>Dikdörtgen Alan A = a·b = ${fm(p.rectW*p.rectH,2)} m²</b></div><div class="rl"><span class="ok">Köşegenlerin kesim noktası: (a/2, b/2) = (${fm(p.rectW/2,2)}, ${fm(p.rectH/2,2)}) ✔</span></div>`;
+      } else {
+        rb.innerHTML = `<div class="rl"><b>Daire Levha:</b> A = π·r² = <b>${fm(PI*p.discR*p.discR,2)} m²</b> (m ∝ r²)</div><div class="rl"><span class="ok">Homojen dairesel levhanın KM\'si tam merkez O\'dur ✔</span></div>`;
+      }
+    } else if (m === 3) {
+      const s = calcSolidCM();
+      rb.innerHTML = `<div class="rl"><b>m₁ = d₁·V₁ = ${fm(s.m1,1)} kg</b> · <b>m₂ = d₂·V₂ = ${fm(s.m2,1)} kg</b></div>
+        <div class="rl"><span class="ok">Bileşke KM: ${sub===2 ? `y_KM = ${fm(s.yCM,2)} m` : `x_KM = ${fm(s.xCM,2)} m`} (${s.m2>s.m1?'Cisim 2\'ye yakın!':'Cisim 1\'e yakın!'})</span></div>`;
+      const sg = $('solGrid');
+      if (sg) sg.innerHTML = [
+        ['Hacim V₁', `${fm(s.V1,2)} m³`, `d₁ = ${p.sD1}`],
+        ['Hacim V₂', `${fm(s.V2,2)} m³`, `d₂ = ${p.sD2}`],
+        ['Kütle m₁ = d₁V₁', `${fm(s.m1,1)} kg`, sub===2?'Silindir':'Küre 1'],
+        ['Kütle m₂ = d₂V₂', `${fm(s.m2,1)} kg`, sub===0?'Silindir':(sub===1?'Küre 2':'Koni (h/4)')]
+      ].map(x => `<div class="stat-box"><span class="sk">${x[0]}</span><span class="sv">${x[1]}</span><span class="sd">${x[2]}</span></div>`).join('');
+    } else if (m === 4) {
+      const h = HANG_HOLES[p.hangHole];
+      const deg = Math.round(p.hangAng * 180 / PI);
+      rb.innerHTML = `<div class="rl"><b>Asma Noktası:</b> Delik ${h.id} · <b>Sapma Açısı:</b> ${deg}°</div>
+        <div class="rl">${Math.abs(deg) < 2 ? '<span class="ok">⚖️ DENGEDE! Net Tork τ = 0 · İp uzantısı tam G\'den geçiyor ✔</span>' : '<span class="warn">🔄 Tork τ = m·g·d_⊥ cismi G ip altına gelene kadar döndürüyor!</span>'}</div>`;
+    } else if (m === 5) {
+      const c = calcCutoutCM();
+      rb.innerHTML = `<div class="rl"><b>Kalan Alan:</b> ${fm(c.aRem,2)} (${fm(c.aFull,2)} − ${fm(c.aCut,2)})</div>
+        <div class="rl"><span class="ok">Yeni G\' = <b>${fm(c.xNew,3)} m</b> (Zıt yöne ${fm(Math.abs(c.xNew)/p.cutR,3)}·R kaydı!)</span></div>`;
+      const cg = $('cutGrid');
+      if (cg) cg.innerHTML = [
+        ['Tam Alan A_tam', fm(c.aFull,2), p.cutPi3?'π = 3':'π = 3,14'],
+        ['Çıkan Alan (−)', fm(c.aCut,2), `x_çık = +${fm(c.xCut,2)}`],
+        ['Kalan Alan', fm(c.aRem,2), 'Payda = A_tam−A_çık'],
+        ['KM Kayması Δx', `${fm(c.xNew,3)} m`, sub===0 && Math.abs(p.cutSubR-0.75)<0.02 && Math.abs(p.cutOff-0.75)<0.02 ? 'Tam −R/6! ✔' : 'Zıt Yöne!']
+      ].map(x => `<div class="stat-box"><span class="sk">${x[0]}</span><span class="sv">${x[1]}</span><span class="sd">${x[2]}</span></div>`).join('');
+    } else if (m === 6) {
+      if (sub === 0 || sub === 3) {
+        const g = calcGridCM();
+        const bal = Math.abs(g.x) < 0.02;
+        rb.innerHTML = `<div class="rl"><b>Kalan Kare Sayısı:</b> ${g.cnt} / 12 · <b>G\' = (${fm(g.x,2)}, ${fm(g.y,2)}) m</b></div>
+          <div class="rl">${sub===3 ? (bal ? '<span class="ok">⚖️ YATAY DENGE KORUNDU! (x_G = 0 · Sol/Sağ Tork Eşit ✔)</span>' : '<span class="warn">⚠️ DENGE BOZULDU! Karşı taraftan simetrik kare çıkarın!</span>') : '<span class="ok">Herhangi bir kareye tıklayıp kesme etkisini anında görün!</span>'}</div>`;
+      } else if (sub === 1) {
+        const dx = -(1/4) * 1.0 * p.foldAnim; // folding rightmost quarter onto next quarter moves 1/4 mass left by 1.0 unit!
+        rb.innerHTML = `<div class="rl"><b>Katlama:</b> %${Math.round(p.foldAnim*100)} · <b>Toplam Kütle M: SABİT!</b></div>
+          <div class="rl"><span class="ok">Çift Kat (2m) yönüne kayma: Δx = <b>${fm(dx,2)} birim</b></span></div>`;
+      } else {
+        const R = 1.4, dx = p.reattachMode ? (R / 2) : (-R / 6);
+        rb.innerHTML = `<div class="rl"><b>İşlem:</b> ${p.reattachMode ? 'R/2 Çıkar & Zıt Uca Yapıştır (M Sabit!)' : 'Sadece R/2 Çıkar (Kalan 3/4)'}</div>
+          <div class="rl"><span class="ok">Δx = ${p.reattachMode ? '<b>+R / 2</b> (Eklenen yöne!)' : '<b>−R / 6</b> (Zıt yöne!)'} = ${fm(dx,2)} m</span></div>`;
+      }
+    } else if (m === 7) {
+      const M = p.pts.reduce((s, a) => s + a.m, 0);
+      const xk = p.pts.reduce((s, a) => s + a.m * a.x, 0) / M;
+      const yk = p.pts.reduce((s, a) => s + a.m * a.y, 0) / M;
+      rb.innerHTML = `<div class="rl"><b>Σm = ${M} kg</b> · <b>x_KM = Σ(mx)/Σm = ${fm(xk,2)} m</b></div>
+        <div class="rl"><span class="ok">G(x_KM, y_KM) = <b>(${fm(xk,2)} m, ${fm(yk,2)} m)</b> ✔</span></div>`;
+    }
+  }
+
+  $('btnAction').onclick = () => {
+    const m = S.mode, p = S.p;
+    if (m === 0) { p.zeroG = p.zeroG ? 0 : 1; S.sub[0] = p.zeroG ? 2 : 0; buildControls(); }
+    else if (m === 1) { S.sub[1] = 1; p.wAng = p.wAng === 90 ? 180 : 90; buildControls(); }
+    else if (m === 2) { S.sub[2] = 0; p.triProof = p.triProof ? 0 : 1; buildControls(); }
+    else if (m === 3) { p.sD2 = p.sD2 === p.sD1 ? 8.0 : p.sD1; buildControls(); }
+    else if (m === 4) { p.hangHole = (p.hangHole + 1) % 4; S.sub[4] = p.hangHole; p.hangAng = 0.72; p.hangVel = 0; buildControls(); }
+    else if (m === 5) { p.cutPi3 = p.cutPi3 ? 0 : 1; buildControls(); }
+    else if (m === 6) { S.sub[6] = 1; p.foldAnim = p.foldAnim > 0.5 ? 0 : 1; buildControls(); }
+    else if (m === 7) {
+      p.pts.forEach(pt => { pt.x = Math.round((Math.random()*4 - 2)*5)/5; pt.y = Math.round((0.5 + Math.random()*2.1)*5)/5; pt.m = 1 + Math.floor(Math.random()*9); });
+      buildControls();
+    }
+  };
+
+  /* ==================== 8 INTERACTIVE 3D RENDERERS ==================== */
+  function drawMod0() {
+    const p = S.p;
+    const hVis = clamp(1.2 + (p.towerH / 1200) * 2.1, 1.3, 3.3);
+    // 3D Skyscraper with floor bands
+    queueBox3D(0, hVis * 0.5, 0, 1.05, hVis, 1.05, 'rgba(30,41,59,0.72)', '#64748b');
+    const floors = Math.max(4, Math.round(hVis * 3));
+    for (let i = 1; i < floors; i++) {
+      const fy = (i / floors) * hVis;
+      queueLine3D(-0.53, fy, 0.54, 0.53, fy, 0.54, 'rgba(56,189,248,0.45)', 2);
+    }
+    // Gravity field arrows on right side showing g_alt > g_üst!
+    if (!p.zeroG && S.showVec) {
+      for (let i = 0; i < 4; i++) {
+        const y = 0.45 + (i / 3) * (hVis - 0.6);
+        const len = 0.62 - (i / 3) * (0.04 * p.gravGrad);
+        queueArrow3D(1.35, y + len * 0.5, 0, 1.35, y - len * 0.5, 0, i === 0 ? '#fb7185' : '#38bdf8', i === 0 ? 'g_alt (Büyük!)' : (i === 3 ? 'g_üst (Küçük)' : ''), 3.0);
+      }
+    }
+    // Center of Mass (O) ALWAYS at exact geometric midpoint hVis/2!
+    const yKM = hVis * 0.5;
+    queueCMTarget3D(-0.18, yKM, 0.58, 'O (Kütle Merkezi)', '#38bdf8', 10);
+    if (!p.zeroG) {
+      const sep = (p.gravGrad / 10) * 0.42 * (p.towerH / 800);
+      const yAM = clamp(yKM - sep, 0.35, yKM);
+      queueCMTarget3D(0.22, yAM, 0.60, sep > 0.03 ? 'G (Ağırlık Merkezi — ALTTA!)' : 'G = O (Çakışık)', '#facc15', 10);
+      queueArrow3D(0.22, yAM, 0.60, 0.22, Math.max(0.05, yAM - 0.72), 0.60, '#facc15', 'm·g', 3.4);
+    } else {
+      const pr = CAM.proj(0.8, yKM + 0.5, 0);
+      if (pr) placePillDeferred(pr.x, pr.y, '🚀 g = 0 ⇒ Ağırlık Merkezi YOK, KM VAR!', 'rgba(190,18,60,0.92)', '#fda4af', '#fff', 11.5);
+    }
+  }
+
+  function drawMod1() {
+    const sub = S.sub[1], p = S.p, w = calcWireCM();
+    if (sub === 0) {
+      queueLine3D(-p.wL1, 1.45, 0, 0, 1.45, 0, '#38bdf8', 7.5);
+      queueLine3D(0, 1.45, 0, p.wL2, 1.45, 0, '#f59e0b', 5.5 + p.wLam2 * 2.5);
+      queueArrow3D(w.x1, 1.45, 0, w.x1, 1.45 - 0.55, 0, '#38bdf8', `L₁ (${fm(w.m1,1)})`, 3.0);
+      queueArrow3D(w.x2, 1.45, 0, w.x2, 1.45 - 0.45 - p.wLam2*0.2, 0, '#f59e0b', `λ₂L₂ (${fm(w.m2,1)})`, 3.0);
+      queueCMTarget3D(w.x, 1.45, 0.08, `G (x=${fm(w.x,2)})`, '#facc15', 11);
+    } else if (sub === 1) {
+      queueLine3D(w.ox, w.oy, 0, w.p1[0], w.p1[1], 0, '#38bdf8', 7.5);
+      queueLine3D(w.ox, w.oy, 0, w.p2[0], w.p2[1], 0, '#f59e0b', 7.5);
+      queueLine3D(w.c1[0], w.c1[1], 0, w.c2[0], w.c2[1], 0, 'rgba(250,204,21,0.58)', 2.0, [5, 5]);
+      queueCMTarget3D(w.c1[0], w.c1[1], 0.05, 'G₁', '#38bdf8', 7);
+      queueCMTarget3D(w.c2[0], w.c2[1], 0.05, 'G₂', '#f59e0b', 7);
+      queueCMTarget3D(w.x, w.y, 0.08, 'G (Tel Dışında!)', '#facc15', 11);
+    } else if (sub === 2) {
+      const segs = 40;
+      for (let i = 0; i < segs; i++) {
+        const a0 = (i/segs)*TAU, a1 = ((i+1)/segs)*TAU;
+        queueLine3D(w.r*Math.cos(a0), w.y + w.r*Math.sin(a0), 0, w.r*Math.cos(a1), w.y + w.r*Math.sin(a1), 0, '#f59e0b', 7.5);
+      }
+      queueCMTarget3D(0, w.y, 0.08, 'G (Boş Merkez O!)', '#facc15', 11);
+    } else {
+      const segs = 28;
+      for (let i = 0; i < segs; i++) {
+        const a0 = (i/segs)*PI, a1 = ((i+1)/segs)*PI;
+        queueLine3D(w.r*Math.cos(a0), w.cy + w.r*Math.sin(a0), 0, w.r*Math.cos(a1), w.cy + w.r*Math.sin(a1), 0, '#f59e0b', 7.5);
+      }
+      queueLine3D(-w.r, w.cy, 0, w.r, w.cy, 0, 'rgba(148,163,184,0.35)', 1.5, [4, 4]);
+      queueCMTarget3D(0, w.y, 0.08, 'G (2r / π)', '#facc15', 11);
+    }
+  }
+
+  function drawMod2() {
+    const sub = S.sub[2], p = S.p;
+    if (sub === 0) {
+      const A = [p.triAx, 0.35], B = [p.triBx, 0.35], C = [p.triCx, p.triCy];
+      queueExtrudedPlate3D([A, B, C], 0, 0.22, 'rgba(14,165,233,0.48)', 'rgba(30,58,138,0.75)', '#7dd3fc');
+      const gx = (A[0]+B[0]+C[0])/3, gy = (A[1]+B[1]+C[1])/3;
+      // 3 Medians (Kenarortaylar — 2:1!)
+      const mAB = [(A[0]+B[0])/2, (A[1]+B[1])/2];
+      const mBC = [(B[0]+C[0])/2, (B[1]+C[1])/2];
+      const mCA = [(C[0]+A[0])/2, (C[1]+A[1])/2];
+      queueLine3D(C[0], C[1], 0.14, mAB[0], mAB[1], 0.14, 'rgba(250,204,21,0.78)', 2.2, [5, 4]);
+      queueLine3D(A[0], A[1], 0.14, mBC[0], mBC[1], 0.14, 'rgba(250,204,21,0.78)', 2.2, [5, 4]);
+      queueLine3D(B[0], B[1], 0.14, mCA[0], mCA[1], 0.14, 'rgba(250,204,21,0.78)', 2.2, [5, 4]);
+      if (p.triProof) {
+        // 3 EQUAL M/3 MASSES AT ALL 3 VERTICES + Midpoint 2M/3 → Exact 2:1 balance at G!
+        for (const [pt, nm] of [[A, 'M/3'], [B, 'M/3'], [C, 'M/3']]) {
+          queueSphere3D(pt[0], pt[1], 0.16, 0.18, '#6ee7b7', '#059669', nm, true);
+        }
+        queueSphere3D(mAB[0], mAB[1], 0.16, 0.15, '#fde047', '#ca8a04', '2M/3', true);
+        const pMid = CAM.proj((C[0]+gx)/2, (C[1]+gy)/2, 0.18);
+        const pBot = CAM.proj((mAB[0]+gx)/2, (mAB[1]+gy)/2, 0.18);
+        if (pMid && S.showVec) placePillDeferred(pMid.x + 24, pMid.y, '2k (M/3)', 'rgba(8,18,30,0.9)', '#34d399', '#a7f3d0', 10);
+        if (pBot && S.showVec) placePillDeferred(pBot.x + 24, pBot.y, '1k (2M/3)', 'rgba(8,18,30,0.9)', '#facc15', '#fef08a', 10);
+      }
+      queueCMTarget3D(gx, gy, 0.20, 'G = (A+B+C)/3 ✓', '#facc15', 11);
+    } else if (sub === 1) {
+      const b2 = p.trapB * 0.5, a2 = p.trapA * 0.5, y0 = 0.38, y1 = y0 + p.trapH;
+      const poly = [[-b2, y0], [b2, y0], [a2, y1], [-a2, y1]];
+      queueExtrudedPlate3D(poly, 0, 0.22, 'rgba(139,92,246,0.52)', 'rgba(76,29,149,0.75)', '#c4b5fd');
+      // Diagonal splitting trapezoid into 2 triangles!
+      queueLine3D(-b2, y0, 0.13, a2, y1, 0.13, 'rgba(250,204,21,0.55)', 1.8, [5, 4]);
+      const yg = y0 + (p.trapH / 3) * (2 * p.trapA + p.trapB) / (p.trapA + p.trapB);
+      queueLine3D(0, y0, 0.14, 0, y1, 0.14, 'rgba(56,189,248,0.65)', 2.0, [4, 4]);
+      queueCMTarget3D(0, yg, 0.20, `G (y = ${fm(yg-y0,2)} m)`, '#facc15', 11);
+    } else if (sub === 2) {
+      const w2 = p.rectW * 0.5, h2 = p.rectH * 0.5, cy = 1.45;
+      queueExtrudedPlate3D([[-w2, cy-h2], [w2, cy-h2], [w2, cy+h2], [-w2, cy+h2]], 0, 0.22, 'rgba(14,165,233,0.48)', 'rgba(30,58,138,0.75)', '#7dd3fc');
+      queueLine3D(-w2, cy-h2, 0.14, w2, cy+h2, 0.14, 'rgba(250,204,21,0.7)', 2.0, [5, 4]);
+      queueLine3D(-w2, cy+h2, 0.14, w2, cy-h2, 0.14, 'rgba(250,204,21,0.7)', 2.0, [5, 4]);
+      queueCMTarget3D(0, cy, 0.20, 'G (Köşegen Kesimi)', '#facc15', 11);
+    } else {
+      const cy = 1.45;
+      queueExtrudedPlate3D(circlePoly2D(0, cy, p.discR, 32), 0, 0.22, 'rgba(14,165,233,0.48)', 'rgba(30,58,138,0.75)', '#7dd3fc');
+      queueCMTarget3D(0, cy, 0.20, 'G (Merkez O)', '#facc15', 11);
+    }
+  }
+
+  function drawMod3() {
+    const sub = S.sub[3], p = S.p, s = calcSolidCM();
+    if (sub === 0) {
+      queueSphere3D(s.x1, 1.35, 0, p.sR1, '#7dd3fc', '#0369a1', `d₁=${p.sD1}`);
+      queueCylinder3D(s.x2, 1.35, 0, p.sR2, p.sH2, 'x', 'rgba(244,114,182,0.58)', '#fbcfe8');
+      queueArrow3D(s.x1, 1.35, 0.9, s.x1, 0.45, 0.9, '#38bdf8', `m₁=${fm(s.m1,1)}`, 3.0);
+      queueArrow3D(s.x2, 1.35, 0.9, s.x2, 0.45, 0.9, '#f472b6', `m₂=${fm(s.m2,1)}`, 3.0);
+      queueCMTarget3D(s.xCM, 1.35, 1.05, `G (x=${fm(s.xCM,2)})`, '#facc15', 11);
+    } else if (sub === 1) {
+      queueSphere3D(s.x1, 1.35, 0, p.sR1, '#7dd3fc', '#0369a1', `r₁, d₁=${p.sD1}`);
+      queueSphere3D(s.x2, 1.35, 0, p.sR2, '#f9a8d4', '#be185d', `r₂, d₂=${p.sD2}`);
+      queueCMTarget3D(s.xCM, 1.35, 1.15, `G (x=${fm(s.xCM,2)})`, '#facc15', 11);
+    } else {
+      queueCylinder3D(0, p.sH2 * 0.5, 0, p.sR1, p.sH2, 'y', 'rgba(56,189,248,0.55)', '#bae6fd');
+      queueCone3D(0, p.sH2, 0, p.sR1, p.sH2, 'rgba(244,114,182,0.62)', '#fbcfe8');
+      queueCMTarget3D(0, s.y1, p.sR1 + 0.12, 'G₁ (Silindir)', '#38bdf8', 7);
+      queueCMTarget3D(0, s.y2, p.sR1 + 0.12, 'G₂ (Koni h/4)', '#f472b6', 7);
+      queueCMTarget3D(0, s.yCM, p.sR1 + 0.25, `G (y=${fm(s.yCM,2)})`, '#facc15', 11);
+    }
+  }
+
+  function drawMod4() {
+    const p = S.p, h = HANG_HOLES[p.hangHole];
+    const pivot = [0, 2.72, 0];
+    // Equilibrium angle where vector (L_CM - h) points straight DOWN (0, -1)!
+    const dx = L_CM.x - h.x, dy = L_CM.y - h.y;
+    const eqAng = Math.atan2(dx, -dy);
+    const theta = eqAng + p.hangAng;
+    const ct = Math.cos(theta), st = Math.sin(theta);
+    const toWorld = (lx, ly) => [pivot[0] + (lx - h.x)*ct - (ly - h.y)*st, pivot[1] + (lx - h.x)*st + (ly - h.y)*ct];
+
+    // Ceiling & vertical suspension string + glowing green plumb line extending DOWN!
+    queueBox3D(0, 3.22, 0, 2.2, 0.14, 0.6, 'rgba(71,85,105,0.9)', '#94a3b8');
+    queueLine3D(0, 3.15, 0, pivot[0], pivot[1], 0, '#fde047', 3.5);
+    queueLine3D(pivot[0], pivot[1], 0.24, pivot[0], 0.15, 0.24, 'rgba(52,211,153,0.85)', 2.4, [6, 5]);
+
+    // Draw L-shaped extruded 3D body rotated around pivot!
+    for (const part of L_PARTS) {
+      const hw = part.w * 0.5, hh = part.h * 0.5;
+      const poly = [
+        toWorld(part.cx - hw, part.cy - hh), toWorld(part.cx + hw, part.cy - hh),
+        toWorld(part.cx + hw, part.cy + hh), toWorld(part.cx - hw, part.cy + hh)
+      ];
+      queueExtrudedPlate3D(poly, 0, 0.20, 'rgba(14,165,233,0.62)', 'rgba(30,58,138,0.8)', '#7dd3fc');
+    }
+
+    // All 4 selectable hang holes on the rotated plate
+    for (let i = 0; i < HANG_HOLES.length; i++) {
+      const hh = HANG_HOLES[i], wp = toWorld(hh.x, hh.y);
+      queueSphere3D(wp[0], wp[1], 0.14, 0.08, i === p.hangHole ? '#fde047' : '#cbd5e1', i === p.hangHole ? '#ca8a04' : '#475569', hh.id);
+    }
+
+    // Center of Mass G + downward gravity arrow!
+    const gW = toWorld(L_CM.x, L_CM.y);
+    queueCMTarget3D(gW[0], gW[1], 0.24, 'G (Kütle Merkezi)', '#facc15', 11);
+    queueArrow3D(gW[0], gW[1], 0.26, gW[0], gW[1] - 0.85, 0.26, '#fb7185', 'm·g', 3.4);
+  }
+
+  function drawMod5() {
+    const sub = S.sub[5], p = S.p, c = calcCutoutCM(), cy = 1.48;
+    // Full circular 3D disc
+    queueExtrudedPlate3D(circlePoly2D(0, cy, p.cutR, 36), 0, 0.22, 'rgba(14,165,233,0.52)', 'rgba(30,58,138,0.78)', '#7dd3fc');
+    // Dark cutout region rendered right on front face + red upward (−A_çık) vector!
+    if (sub === 0) {
+      queuePoly3D(circlePoly2D(c.off, cy, c.r, 28).map(([x, y]) => [x, y, 0.125]), 'rgba(7,15,26,0.94)', '#fb7185', 2.4, -0.05);
+      queueArrow3D(c.off, cy, 0.18, c.off, cy + 0.92, 0.18, '#fb7185', '−P_çık', 3.6);
+    } else if (sub === 1) {
+      const tri = [[0, cy + p.cutR], [0, cy - p.cutR], [p.cutR, cy]];
+      queuePoly3D(tri.map(([x, y]) => [x, y, 0.125]), 'rgba(7,15,26,0.94)', '#fb7185', 2.4, -0.05);
+      queueArrow3D(c.xCut, cy, 0.18, c.xCut, cy + 0.92, 0.18, '#fb7185', '−P_üçgen', 3.6);
+    } else {
+      const hw = c.w * 0.5, hh = c.h * 0.5;
+      const rect = [[c.off-hw, cy-hh], [c.off+hw, cy-hh], [c.off+hw, cy+hh], [c.off-hw, cy+hh]];
+      queuePoly3D(rect.map(([x, y]) => [x, y, 0.125]), 'rgba(7,15,26,0.94)', '#fb7185', 2.4, -0.05);
+      queueArrow3D(c.off, cy, 0.18, c.off, cy + 0.92, 0.18, '#fb7185', '−P_dikd.', 3.6);
+    }
+    // Original center O (+A_tam downward) vs Shifted New G' (opposite side!)
+    queueArrow3D(0, cy, 0.18, 0, cy - 0.95, 0.18, '#38bdf8', '+P_tam', 3.4);
+    queueCMTarget3D(0, cy, 0.18, 'O (Eski)', '#94a3b8', 7);
+    queueCMTarget3D(c.xNew, cy, 0.24, `G' (Δx=${fm(c.xNew,2)})`, '#facc15', 11);
+  }
+
+  function drawMod6() {
+    const sub = S.sub[6], p = S.p, cy = 1.48;
+    if (sub === 0 || sub === 3) {
+      const g = calcGridCM();
+      // Tilt slightly in hanging balance mode if unbalanced!
+      const tilt = sub === 3 ? clamp(g.x * 0.26, -0.35, 0.35) : 0;
+      const ct = Math.cos(tilt), st = Math.sin(tilt);
+      if (sub === 3) {
+        queueLine3D(0, 3.05, 0, 0, 2.65, 0, '#fde047', 3.5);
+        queueLine3D(0, 2.65, 0.22, 0, 0.2, 0.22, Math.abs(g.x) < 0.02 ? '#34d399' : '#fb7185', 2.2, [5, 5]);
+      }
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        const val = p.gridCells[r * 4 + c];
+        const lx = (c - 1.5) * 0.78, ly = (1 - r) * 0.78;
+        const rotP = (x, y) => [x*ct - y*st, cy + x*st + y*ct];
+        const hs = 0.37;
+        const poly = [rotP(lx-hs, ly-hs), rotP(lx+hs, ly-hs), rotP(lx+hs, ly+hs), rotP(lx-hs, ly+hs)];
+        if (val) queueExtrudedPlate3D(poly, 0, 0.18, 'rgba(14,165,233,0.58)', 'rgba(30,58,138,0.8)', '#7dd3fc');
+        else queuePoly3D(poly.map(([x, y]) => [x, y, 0.02]), 'rgba(244,63,94,0.10)', '#fb7185', 1.5);
+      }
+      const gx = g.x*ct - g.y*st, gy = cy + g.x*st + g.y*ct;
+      queueCMTarget3D(gx, gy, 0.24, `G' (${fm(g.x,2)}, ${fm(g.y,2)})`, '#facc15', 11);
+    } else if (sub === 1) {
+      // Animated 3D Folding Flap (0° -> 180° onto adjacent cell = 2m!)
+      // Fixed 3 left panels: x in [-2.0, +1.0], height 1.6
+      for (let k = 0; k < 3; k++) {
+        const cx = -1.5 + k * 1.0;
+        const isDbl = (k === 2 && p.foldAnim > 0.85);
+        queueExtrudedPlate3D([[cx-0.48, cy-0.8], [cx+0.48, cy-0.8], [cx+0.48, cy+0.8], [cx-0.48, cy+0.8]], 0, 0.18,
+          isDbl ? 'rgba(245,158,11,0.72)' : 'rgba(14,165,233,0.52)', 'rgba(30,58,138,0.8)', isDbl ? '#fde047' : '#7dd3fc');
+      }
+      // Dashed cutout outline at rightmost slot [1.0 .. 2.0]
+      queuePoly3D([[1.02, cy-0.8, 0], [1.98, cy-0.8, 0], [1.98, cy+0.8, 0], [1.02, cy+0.8, 0]], 'rgba(244,63,94,0.10)', '#fb7185', 1.6);
+      // Hinged 4th panel folding around x = 1.0 from angle 0 to PI!
+      const ang = p.foldAnim * PI;
+      const tipX = 1.0 + Math.cos(ang) * 0.96, tipZ = Math.sin(ang) * 0.96 + 0.18;
+      queuePoly3D([[1.0, cy-0.8, 0.18], [tipX, cy-0.8, tipZ], [tipX, cy+0.8, tipZ], [1.0, cy+0.8, 0.18]], 'rgba(250,204,21,0.82)', '#fef08a', 2.2);
+      const xNew = -0.25 * p.foldAnim;
+      queueCMTarget3D(0, cy, 0.22, 'O (Eski)', '#94a3b8', 7);
+      queueCMTarget3D(xNew, cy, 0.28, `G' (2m Katlandı!)`, '#facc15', 11);
+    } else {
+      // Cut R/2 from left side (-0.7) of R=1.4 disc and reattach to right edge (+2.1) -> Δx = +R/2!
+      const R = 1.4, r = 0.7;
+      queueExtrudedPlate3D(circlePoly2D(0, cy, R, 36), 0, 0.20, 'rgba(14,165,233,0.52)', 'rgba(30,58,138,0.8)', '#7dd3fc');
+      queuePoly3D(circlePoly2D(-r, cy, r, 24).map(([x, y]) => [x, y, 0.12]), 'rgba(7,15,26,0.94)', '#fb7185', 2.2, -0.05);
+      if (p.reattachMode) {
+        queueExtrudedPlate3D(circlePoly2D(R + r, cy, r, 24), 0, 0.20, 'rgba(52,211,153,0.72)', 'rgba(5,150,105,0.82)', '#6ee7b7');
+        queueCMTarget3D(R * 0.5, cy, 0.24, 'G\' (+R/2 Sağda!)', '#facc15', 11);
+      } else {
+        queueCMTarget3D(R / 6, cy, 0.24, 'G\' (+R/6 Sağda!)', '#facc15', 11);
+      }
+      queueCMTarget3D(0, cy, 0.18, 'O', '#94a3b8', 7);
+    }
+  }
+
+  function drawMod7() {
+    const p = S.p;
+    // 3D Coordinate Axes X & Y
+    queueArrow3D(-2.8, 0.25, 0, 2.8, 0.25, 0, '#64748b', '+X', 2.2);
+    queueArrow3D(0, 0.15, 0, 0, 3.05, 0, '#64748b', '+Y', 2.2);
+    let M = 0, sx = 0, sy = 0;
+    const cols = [['#7dd3fc','#0284c7'], ['#f9a8d4','#be185d'], ['#6ee7b7','#059669']];
+    p.pts.forEach((pt, i) => {
+      M += pt.m; sx += pt.m * pt.x; sy += pt.m * pt.y;
+      const rad = 0.14 + pt.m * 0.026;
+      queueSphere3D(pt.x, pt.y, 0, rad, cols[i][0], cols[i][1], `${pt.m}kg`);
+    });
+    // Triangle connecting the 3 masses (convex hull!)
+    queueLine3D(p.pts[0].x, p.pts[0].y, 0, p.pts[1].x, p.pts[1].y, 0, 'rgba(148,163,184,0.45)', 1.8, [4, 4]);
+    queueLine3D(p.pts[1].x, p.pts[1].y, 0, p.pts[2].x, p.pts[2].y, 0, 'rgba(148,163,184,0.45)', 1.8, [4, 4]);
+    queueLine3D(p.pts[2].x, p.pts[2].y, 0, p.pts[0].x, p.pts[0].y, 0, 'rgba(148,163,184,0.45)', 1.8, [4, 4]);
+    const gx = sx / M, gy = sy / M;
+    queueCMTarget3D(gx, gy, 0.20, `G (${fm(gx,2)}, ${fm(gy,2)})`, '#facc15', 12);
+  }
+
+  /* ==================== MAIN LOOP & POINTERS ==================== */
+  let lastTs = 0;
+  function renderFrame(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    if (S.run) {
+      S.t += dt;
+      // Realistic damped pendulum swing in Mod 4 until G settles directly under suspension string!
+      if (S.mode === 4) {
+        const acc = -9.5 * Math.sin(S.p.hangAng) - 1.35 * S.p.hangVel;
+        S.p.hangVel += acc * dt;
+        S.p.hangAng += S.p.hangVel * dt;
+        if (Math.floor(S.t * 5) !== Math.floor((S.t - dt) * 5)) updateReadout();
+      }
+    }
+    CAM.update(dt);
+    labelBoxes = []; drawQueue = []; deferredPills = [];
+    drawLabBench();
+    [drawMod0, drawMod1, drawMod2, drawMod3, drawMod4, drawMod5, drawMod6, drawMod7][S.mode]();
+    flushQueue();
+
+    if (drawings.length) {
+      ctx.save(); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const st of drawings) {
+        if (st.length < 2) continue;
+        ctx.beginPath(); ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(renderFrame);
+  }
+
+  let dragging = null, lx = 0, ly = 0;
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  const ptPos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => {
+    const pt = ptPos(e); lx = pt.x; ly = pt.y; cv.setPointerCapture(e.pointerId);
+    if (S.tool === 'draw' && e.button === 0) { activeStroke = [pt]; drawings.push(activeStroke); dragging = 'draw'; return; }
+    CAM.auto = false; $('camAuto').classList.remove('on'); dragging = 'orbit';
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const pt = ptPos(e), dx = pt.x - lx, dy = pt.y - ly; lx = pt.x; ly = pt.y;
+    if (dragging === 'draw' && activeStroke) activeStroke.push(pt);
+    else if (dragging === 'orbit') { CAM.tyaw -= dx * 0.0085; CAM.tpitch = clamp(CAM.tpitch + dy * 0.007, -0.08, 1.48); }
+  });
+  cv.addEventListener('pointerup', () => { dragging = null; activeStroke = null; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); CAM.tdist = clamp(CAM.tdist + e.deltaY * 0.005, 4.8, 14.0); }, { passive: false });
+
+  $('modTabs').querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      SFX.stop();
+      $('modTabs').querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      S.mode = parseInt(btn.dataset.m, 10);
+      setCam(S.mode === 2 || S.mode === 5 || S.mode === 6 ? '3d' : '3d');
+      buildControls();
+      setCallout(`⚖️ ${MODS[S.mode].kaz}:`, 'Değerleri değiştirin, 360° çevirin ve 32 Maarif/AYT sorusuyla kendinizi test edin!');
+    };
+  });
+  $('panelSeg').querySelectorAll('.seg-btn').forEach(btn => {
+    btn.onclick = () => {
+      $('panelSeg').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      ['pAyar', 'pSoru', 'pNeden'].forEach(id => $(id).classList.toggle('hide', id !== btn.dataset.p));
+    };
+  });
+  $('btnRun').onclick = () => { S.run = !S.run; $('btnRun').textContent = S.run ? '⏸ Durdur' : '▶ Devam Et'; $('btnRun').classList.toggle('pri', S.run); };
+  $('btnReset').onclick = () => { applyPreset(S.mode, S.sub[S.mode]); setCam('3d'); };
+  $('btnVec').onclick = () => { S.showVec = !S.showVec; $('btnVec').textContent = S.showVec ? '📌 Vektör & Etiket: Açık' : '📌 Vektör & Etiket: Kapalı'; };
+  document.querySelectorAll('.toolbar .act-btn[data-tool]').forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.tool;
+      if (t === 'clear') { drawings.length = 0; return; }
+      S.tool = t;
+      document.querySelectorAll('.toolbar .act-btn[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+      cv.classList.toggle('drawmode', t === 'draw');
+    };
+  });
+
+  buildControls();
+  requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
