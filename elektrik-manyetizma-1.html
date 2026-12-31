@@ -269,60 +269,52 @@ table.dt th{color:var(--cyan);font-family:inherit}
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const fm = (v, d = 1) => Number(v).toFixed(d).replace('.', ',');
 
-  /* ==================== WEB AUDIO ELECTRIC SYNTH ==================== */
+  /* ==================== PER-MODULE NARRATION AUDIO (.m4a) ==================== */
   const SFX = {
-    ctx: null, on: false, osc: null, gain: null,
+    au: null, on: false, curMode: -1,
+    stop() {
+      if (this.au) {
+        try { this.au.pause(); this.au.currentTime = 0; } catch (_) {}
+        this.au = null;
+      }
+      this.on = false;
+      this.curMode = -1;
+      $('btnSnd').classList.remove('on');
+      $('btnSnd').textContent = '🔊 Dinle';
+    },
     toggle() {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        this.ctx = new AC();
+      const m = S.mode;
+      if (this.on && this.curMode === m) {
+        this.stop();
+        return;
       }
-      if (this.ctx.state === 'suspended') this.ctx.resume();
-      this.on = !this.on;
-      $('btnSnd').classList.toggle('on', this.on);
-      $('btnSnd').textContent = this.on ? '🔇 Sustur' : '🔊 Dinle';
-      if (this.on) {
-        this.osc = this.ctx.createOscillator();
-        const osc2 = this.ctx.createOscillator();
-        this.gain = this.ctx.createGain();
-        this.osc.type = 'sine';
-        osc2.type = 'triangle';
-        this.osc.frequency.value = 110;
-        osc2.frequency.value = 220;
-        this.gain.gain.value = 0.035;
-        this.osc.connect(this.gain);
-        osc2.connect(this.gain);
-        this.gain.connect(this.ctx.destination);
-        this.osc.start();
-        osc2.start();
-        this.osc2 = osc2;
-      } else {
-        try { this.osc && this.osc.stop(); this.osc2 && this.osc2.stop(); } catch (_) {}
-        this.osc = null; this.osc2 = null; this.gain = null;
+      this.stop();
+      const src = `elektrik-manyetizma-1-ses-${m + 1}.m4a`;
+      try {
+        const a = new Audio(src);
+        this.au = a;
+        this.on = true;
+        this.curMode = m;
+        $('btnSnd').classList.add('on');
+        $('btnSnd').textContent = '⏹ Durdur';
+        a.onended = () => { if (this.au === a) this.stop(); };
+        a.onerror = () => {
+          if (this.au === a) this.stop();
+          $('btnSnd').textContent = '🔇 Ses yok';
+          setTimeout(() => { if (!this.on) $('btnSnd').textContent = '🔊 Dinle'; }, 2000);
+        };
+        const pr = a.play();
+        if (pr && pr.catch) {
+          pr.catch(() => {
+            if (this.au === a) this.stop();
+          });
+        }
+      } catch (_) {
+        this.stop();
       }
     },
-    setIntensity(norm) {
-      if (!this.on || !this.osc || !this.ctx) return;
-      const n = clamp(norm, 0, 1);
-      const t = this.ctx.currentTime;
-      this.osc.frequency.setTargetAtTime(95 + n * 165, t, 0.06);
-      if (this.osc2) this.osc2.frequency.setTargetAtTime(190 + n * 330, t, 0.06);
-      if (this.gain) this.gain.gain.setTargetAtTime(0.018 + n * 0.045, t, 0.06);
-    },
-    spark() {
-      if (!this.on || !this.ctx) return;
-      const t = this.ctx.currentTime;
-      const o = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(620, t);
-      o.frequency.exponentialRampToValueAtTime(95, t + 0.18);
-      g.gain.setValueAtTime(0.11, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-      o.connect(g); g.connect(this.ctx.destination);
-      o.start(t); o.stop(t + 0.19);
-    }
+    setIntensity() {},
+    spark() {}
   };
   $('btnSnd').addEventListener('click', () => SFX.toggle());
 
@@ -2380,6 +2372,7 @@ table.dt th{color:var(--cyan);font-family:inherit}
   /* ==================== EVENT WIRING ==================== */
   $('modTabs').querySelectorAll('.tab').forEach(btn => {
     btn.onclick = () => {
+      SFX.stop();
       $('modTabs').querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
       btn.classList.add('on');
       S.mode = parseInt(btn.dataset.m, 10);
