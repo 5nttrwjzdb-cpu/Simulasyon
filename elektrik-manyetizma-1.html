@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Elektrik ve Manyetizma 1 (3B) · 11. Sınıf Maarif Modeli — Arıza Fizik</title>
+<meta name="description" content="Arıza Fizik 11. Sınıf Maarif Modeli 360° 3B Elektrik ve Manyetizma 1 Laboratuvarı: Elektriksel Kuvvet, Elektrik Alan, Faraday Kafesi, Potansiyel, İş-Enerji, Paralel Levhalar ve Sığaçlar.">
+<style>
+:root{
+  --bg:#09131e;--card:#102030;--card2:#15283c;--bdr:#26415c;
+  --txt:#e8f2fc;--mut:#9ab3cb;--cyan:#38bdf8;--teal:#2dd4bf;
+  --gold:#facc15;--pink:#f472b6;--red:#ff5c5c;--green:#34d399;--vio:#a78bfa;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:radial-gradient(circle at 20% 0%,#12273c,#071019 70%);color:var(--txt);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.4;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1420px;margin:0 auto;padding:10px 12px calc(22px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--bdr);color:var(--gold);font-weight:700;font-size:.86rem}
+.back:hover{background:#183047}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tleft{display:flex;flex-direction:column;gap:2px}
+.trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(1.18rem,2.4vw,1.62rem);letter-spacing:-.2px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.3px}
+.b-3d{background:rgba(56,189,248,.16);border:1.5px solid var(--cyan);color:#7dd3fc}
+.b-meb{background:rgba(52,211,153,.14);border:1.5px solid var(--green);color:#6ee7b7}
+.sub{font-size:.82rem;color:var(--mut)}
+.scorebox{display:flex;align-items:center;gap:8px;background:rgba(250,204,21,.1);border:1.5px solid rgba(250,204,21,.5);padding:6px 13px;border-radius:999px;font-weight:800;color:var(--gold);font-size:.9rem}
+
+.studio{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(340px,1fr);gap:12px;align-items:start}
+@media(max-width:980px){.studio{grid-template-columns:1fr}}
+
+.leftcol,.rightcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage-card{position:relative;background:#07111a;border:1.5px solid var(--bdr);border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+#cv{display:block;width:100%;height:500px;touch-action:none;cursor:grab}
+#cv.drawmode{cursor:crosshair}
+#cv:active{cursor:grabbing}
+@media(max-width:980px){#cv{height:380px}}
+@media(max-width:520px){#cv{height:320px}}
+
+.cam-hud{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:rgba(8,18,29,.82);backdrop-filter:blur(8px);padding:5px 7px;border-radius:12px;border:1px solid rgba(56,189,248,.35);z-index:5}
+.cam-btn{background:rgba(22,42,62,.85);color:var(--txt);border:1px solid rgba(148,184,216,.25);border-radius:8px;padding:5px 9px;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:.15s}
+.cam-btn:hover{background:#1e3c5a;border-color:var(--cyan)}
+.cam-btn.on{background:linear-gradient(135deg,#0891b2,#0d9488);border-color:#5eead4;color:#fff;box-shadow:0 0 12px rgba(45,212,191,.35)}
+
+.kaz-pill{position:absolute;top:10px;left:10px;background:rgba(8,18,29,.84);backdrop-filter:blur(8px);border:1px solid rgba(52,211,153,.45);color:#86efac;padding:5px 10px;border-radius:10px;font-size:.74rem;font-weight:800;z-index:5;max-width:calc(100% - 260px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.kaz-pill{top:auto;bottom:8px;left:8px;max-width:calc(100% - 16px);font-size:.7rem}}
+
+.callout-row{display:grid;grid-template-columns:108px 1fr;gap:8px;align-items:stretch}
+.snd-btn{background:linear-gradient(135deg,#2563eb,#1d4ed8);border:1.5px solid #60a5fa;border-radius:13px;color:#fff;font-weight:800;font-size:.86rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px;transition:.15s}
+.snd-btn.on{background:linear-gradient(135deg,#059669,#0d9488);border-color:#5eead4;box-shadow:0 0 14px rgba(16,185,129,.4)}
+.callout{background:var(--card);border:1px solid var(--bdr);border-left:4px solid var(--gold);border-radius:12px;padding:9px 12px;font-size:.84rem;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.callout b{color:var(--gold)}
+.callout small{color:var(--mut);font-size:.76rem}
+
+.btnbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.act-btn{background:var(--card2);color:var(--txt);border:1.5px solid var(--bdr);border-radius:11px;padding:9px 8px;font-weight:800;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
+.act-btn:hover{border-color:var(--cyan);background:#1a334c}
+.act-btn.pri{background:linear-gradient(135deg,#0f766e,#0d9488);border-color:#5eead4;color:#fff}
+.act-btn.gold{background:linear-gradient(135deg,#ca8a04,#eab308);border-color:#fde047;color:#08121c}
+.act-btn.pink{background:linear-gradient(135deg,#be185d,#db2777);border-color:#f472b6;color:#fff}
+.act-btn.on{background:linear-gradient(135deg,#eab308,#f59e0b);border-color:#fef08a;color:#09131e}
+.act-btn.span2{grid-column:span 2}
+
+.toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+
+.panel{background:var(--card);border:1.5px solid var(--bdr);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:.9rem;color:var(--gold)}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tab{background:var(--card2);color:var(--txt);border:1.5px solid var(--bdr);border-radius:11px;padding:8px 9px;font-size:.8rem;font-weight:800;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px;transition:.15s;line-height:1.2}
+.tab:hover{border-color:var(--cyan);background:#193148}
+.tab.on{background:linear-gradient(135deg,#0284c7,#0d9488);border-color:#7dd3fc;color:#fff;box-shadow:0 0 14px rgba(56,189,248,.3)}
+.tab .ic{font-size:1.05rem;flex:none}
+
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg-btn{background:#0c1926;color:var(--mut);border:1.5px solid var(--bdr);border-radius:10px;padding:8px 6px;font-weight:800;font-size:.82rem;cursor:pointer;transition:.15s}
+.seg-btn.on{background:linear-gradient(135deg,#0d9488,#0891b2);border-color:#5eead4;color:#fff}
+
+.readout{background:#091521;border:1.5px solid rgba(250,204,21,.45);border-radius:12px;padding:10px 12px;font-size:.83rem;display:flex;flex-direction:column;gap:4px}
+.readout .rl{color:#e2f0ff}
+.readout b{color:var(--gold)}
+.readout .ok{color:var(--green);font-weight:800}
+.readout .warn{color:#fb7185;font-weight:800}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.pre-btn{background:#0d1c2b;color:#cce4fa;border:1.5px solid #2b4966;border-radius:9px;padding:6px 10px;font-size:.77rem;font-weight:800;cursor:pointer;transition:.15s}
+.pre-btn:hover{border-color:var(--cyan);color:#fff}
+.pre-btn.on{background:rgba(56,189,248,.22);border-color:var(--cyan);color:#fff;box-shadow:0 0 10px rgba(56,189,248,.25)}
+
+.sliders{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:480px){.sliders{grid-template-columns:1fr}}
+.sl{background:#0c1825;border:1px solid #213a52;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.sl.full{grid-column:span 2}
+@media(max-width:480px){.sl.full{grid-column:span 1}}
+.sl-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#c2d8ec}
+.sl-top b{color:#fff;font-family:"Consolas","JetBrains Mono",monospace;font-size:.82rem}
+input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
+
+.cap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cap-box{background:#091521;border:1px solid var(--bdr);border-radius:10px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.cap-box .ck{font-size:.72rem;color:var(--mut);font-weight:800}
+.cap-box .cv{font-size:.8rem;color:#fff;font-weight:900;font-family:monospace}
+.cap-box .cd{font-size:.66rem;font-weight:900;padding:1px 4px;border-radius:5px;display:inline-block;margin:0 auto}
+.cd.up{background:rgba(52,211,153,.2);color:#6ee7b7}
+.cd.dn{background:rgba(255,92,92,.2);color:#fca5a5}
+.cd.eq{background:rgba(148,163,184,.18);color:#cbd5e1}
+
+.ebar-wrap{display:flex;flex-direction:column;gap:5px;background:#091521;border:1px solid var(--bdr);border-radius:10px;padding:8px 10px}
+.ebar-row{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:800}
+.ebar-lbl{width:56px;color:#cde4f8}
+.ebar-track{flex:1;height:11px;background:#16293d;border-radius:99px;overflow:hidden}
+.ebar-fill{height:100%;border-radius:99px;transition:width .12s}
+.ebar-val{width:64px;text-align:right;font-family:monospace;color:#fff}
+
+.dtable-wrap{background:#091521;border:1px solid var(--bdr);border-radius:10px;padding:8px;max-height:170px;overflow:auto}
+table.dt{width:100%;border-collapse:collapse;font-size:.76rem;font-family:monospace}
+table.dt th,table.dt td{padding:4px 6px;border-bottom:1px solid #1d354c;text-align:center}
+table.dt th{color:var(--cyan);font-family:inherit}
+
+.quiz-box{display:flex;flex-direction:column;gap:8px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--cyan);font-weight:800}
+.q-text{background:#0b1825;border:1.5px solid #2b4a67;border-radius:12px;padding:11px 12px;font-size:.87rem;font-weight:700;color:#fff;line-height:1.45}
+.q-opts{display:grid;grid-template-columns:1fr;gap:6px}
+.q-opt{background:#122436;color:var(--txt);border:1.5px solid var(--bdr);border-radius:10px;padding:9px 11px;font-size:.82rem;font-weight:700;text-align:left;cursor:pointer;transition:.15s}
+.q-opt:hover{border-color:var(--cyan);background:#183149}
+.q-opt.good{background:rgba(16,185,129,.22);border-color:var(--green);color:#a7f3d0}
+.q-opt.bad{background:rgba(239,68,68,.22);border-color:var(--red);color:#fecaca}
+.q-exp{background:rgba(56,189,248,.1);border:1.5px solid rgba(56,189,248,.45);border-radius:11px;padding:10px 12px;font-size:.81rem;color:#dff2ff;line-height:1.45;display:none}
+.q-exp.show{display:block}
+.q-nav{display:flex;gap:7px}
+
+.why-card{background:#0b1825;border:1px solid var(--bdr);border-radius:12px;padding:11px 12px;font-size:.83rem;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.why-card h3{margin:0;font-size:.9rem;color:var(--gold)}
+.why-card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.why-trap{background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.45);border-radius:10px;padding:8px 10px;color:#fbcfe8;font-size:.8rem}
+.why-life{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);border-radius:10px;padding:8px 10px;color:#a7f3d0;font-size:.8rem}
+
+.hide{display:none!important}
+.foot{margin-top:12px;text-align:center;font-size:.78rem;color:var(--mut);padding-top:8px;border-top:1px solid #1b3146}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Tüm Simülasyonlar</a>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="badge b-meb">🇹🇷 11. Sınıf Maarif Modeli (TYMM)</span>
+      <span class="badge b-3d">🎥 360° GERÇEK 3B</span>
+    </div>
+  </div>
+
+  <div class="titlebar">
+    <div class="tleft">
+      <div class="trow">
+        <h1>⚡ Elektrik ve Manyetizma 1</h1>
+      </div>
+      <div class="sub">ARIZA FİZİK · Gökhan Ökkaya — Elektriksel Kuvvet, Alan Çizgileri, Faraday Kafesi, Potansiyel, İş-Enerji, Paralel Levhalar &amp; Sığaçlar</div>
+    </div>
+    <div class="scorebox" id="scoreBox">⭐ 0 / 32</div>
+  </div>
+
+  <div class="studio">
+    <!-- SOL: 3B SAHNE + ARAÇ ÇUBUĞU -->
+    <div class="leftcol">
+      <div class="stage-card" id="stageCard">
+        <div class="kaz-pill" id="kazPill">FİZ.11.2.1 · Elektriksel Kuvvet</div>
+        <div class="cam-hud">
+          <button class="cam-btn on" id="cam3d" title="3B Perspektif">🎥 3B</button>
+          <button class="cam-btn" id="camTop" title="Tepeden Bakış">⬇ Üst</button>
+          <button class="cam-btn" id="camSide" title="Yandan Bakış">↔ Yan</button>
+          <button class="cam-btn" id="camAuto" title="360° Otomatik Döndür">🔄 Oto</button>
+          <button class="cam-btn" id="camFs" title="Tam Ekran">⛶</button>
+        </div>
+        <canvas id="cv"></canvas>
+      </div>
+
+      <div class="callout-row">
+        <button class="snd-btn" id="btnSnd">🔊 Dinle</button>
+        <div class="callout" id="callout">
+          <div><b>⭐ Etkileşimli 3B Laboratuvar:</b> Sürgüleri değiştirin, sahneyi 360° çevirin veya kuvvet/alan oklarına dokunun!</div>
+          <small>İpucu: Sağ tık veya "🎥 Döndür" ile 360° çevirebilir, tekerlekle yakınlaşabilirsiniz.</small>
+        </div>
+      </div>
+
+      <div class="btnbar">
+        <button class="act-btn pri" id="btnRun">⏸ Durdur</button>
+        <button class="act-btn" id="btnReset">↺ Sıfırla</button>
+        <button class="act-btn" id="btnVec">📌 Vektörler: Açık</button>
+        <button class="act-btn gold" id="btnAction">🎯 Özel Durum</button>
+      </div>
+
+      <div class="toolbar">
+        <button class="act-btn on" data-tool="tap">👆 Dokun / Sürükle</button>
+        <button class="act-btn" data-tool="orbit">🎥 360° Döndür</button>
+        <button class="act-btn" data-tool="draw">✏ Tahta Çizimi</button>
+        <button class="act-btn" data-tool="clear">🧹 Çizimi Sil</button>
+      </div>
+    </div>
+
+    <!-- SAĞ: 8 DENEY MODU + AYAR / SORU / NEDEN -->
+    <div class="rightcol">
+      <div class="panel">
+        <div class="phead">
+          <span>🧪 Deney Seç (8 İnteraktif 3B Modül)</span>
+          <span style="font-size:.75rem;color:var(--cyan)" id="modNum">1 / 8</span>
+        </div>
+
+        <div class="tabs" id="modTabs">
+          <button class="tab on" data-m="0"><span class="ic">⚡</span><span>1. Elektriksel Kuvvet<br><small style="opacity:.8;font-weight:600">Coulomb · Denge · İp</small></span></button>
+          <button class="tab" data-m="1"><span class="ic">🧲</span><span>2. Elektrik Alan<br><small style="opacity:.8;font-weight:600">Alan Çizgileri · E=0</small></span></button>
+          <button class="tab" data-m="2"><span class="ic">🛡️</span><span>3. Faraday Kafesi<br><small style="opacity:.8;font-weight:600">Yıldırım · İletken Küre</small></span></button>
+          <button class="tab" data-m="3"><span class="ic">⛰️</span><span>4. Potansiyel (3B)<br><small style="opacity:.8;font-weight:600">3B Yüzey · Eşpotansiyel</small></span></button>
+          <button class="tab" data-m="4"><span class="ic">🔋</span><span>5. Enerji &amp; İş (W)<br><small style="opacity:.8;font-weight:600">Yol · ΔEp · Serbest</small></span></button>
+          <button class="tab" data-m="5"><span class="ic">📐</span><span>6. Paralel Levhalar<br><small style="opacity:.8;font-weight:600">Hız · Sapma · Denge</small></span></button>
+          <button class="tab" data-m="6"><span class="ic">🔌</span><span>7. Sığaçlar (C)<br><small style="opacity:.8;font-weight:600">Üreteç Bağlı / Ayrık</small></span></button>
+          <button class="tab" data-m="7"><span class="ic">🧪</span><span>8. 5E Serbest Lab<br><small style="opacity:.8;font-weight:600">Ölçüm · Tablo · Grafik</small></span></button>
+        </div>
+
+        <div class="seg3" id="panelSeg">
+          <button class="seg-btn on" data-p="pAyar">⚙ Ayar &amp; Deney</button>
+          <button class="seg-btn" data-p="pSoru">❓ Maarif Soru</button>
+          <button class="seg-btn" data-p="pNeden">📖 Neden &amp; Tuzak</button>
+        </div>
+
+        <!-- AYAR PANELİ -->
+        <div id="pAyar" style="display:flex;flex-direction:column;gap:9px">
+          <div class="readout" id="readoutBox"></div>
+          <div class="presets" id="presetBox"></div>
+          <div id="extraWidget"></div>
+          <div class="sliders" id="sliderBox"></div>
+        </div>
+
+        <!-- SORU PANELİ -->
+        <div id="pSoru" class="quiz-box hide">
+          <div class="q-meta">
+            <span id="qBadge">FİZ.11.2.1 · Soru 1 / 4</span>
+            <span id="qType">Kavramsal Yorum</span>
+          </div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-opts" id="qOpts"></div>
+          <div class="q-exp" id="qExp"></div>
+          <div class="q-nav">
+            <button class="act-btn" id="qPrev" style="flex:1">← Önceki</button>
+            <button class="act-btn gold" id="qShow" style="flex:1">💡 Çözümü Gör</button>
+            <button class="act-btn pri" id="qNext" style="flex:1">Sonraki →</button>
+          </div>
+        </div>
+
+        <!-- NEDEN PANELİ -->
+        <div id="pNeden" class="hide">
+          <div class="why-card" id="whyBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    ARIZA FİZİK · Gökhan Ökkaya · 11. Sınıf Türkiye Yüzyılı Maarif Modeli (Elektrik ve Manyetizma 1) · Ücretsiz &amp; Kurulumsuz 3B Simülasyon
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PI = Math.PI, TAU = Math.PI * 2;
+  const K_E = 9e9; // N·m²/C²
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fm = (v, d = 1) => Number(v).toFixed(d).replace('.', ',');
+
+  /* ==================== WEB AUDIO ELECTRIC SYNTH ==================== */
+  const SFX = {
+    ctx: null, on: false, osc: null, gain: null,
+    toggle() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      this.on = !this.on;
+      $('btnSnd').classList.toggle('on', this.on);
+      $('btnSnd').textContent = this.on ? '🔇 Sustur' : '🔊 Dinle';
+      if (this.on) {
+        this.osc = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        this.gain = this.ctx.createGain();
+        this.osc.type = 'sine';
+        osc2.type = 'triangle';
+        this.osc.frequency.value = 110;
+        osc2.frequency.value = 220;
+        this.gain.gain.value = 0.035;
+        this.osc.connect(this.gain);
+        osc2.connect(this.gain);
+        this.gain.connect(this.ctx.destination);
+        this.osc.start();
+        osc2.start();
+        this.osc2 = osc2;
+      } else {
+        try { this.osc && this.osc.stop(); this.osc2 && this.osc2.stop(); } catch (_) {}
+        this.osc = null; this.osc2 = null; this.gain = null;
+      }
+    },
+    setIntensity(norm) {
+      if (!this.on || !this.osc || !this.ctx) return;
+      const n = clamp(norm, 0, 1);
+      const t = this.ctx.currentTime;
+      this.osc.frequency.setTargetAtTime(95 + n * 165, t, 0.06);
+      if (this.osc2) this.osc2.frequency.setTargetAtTime(190 + n * 330, t, 0.06);
+      if (this.gain) this.gain.gain.setTargetAtTime(0.018 + n * 0.045, t, 0.06);
+    },
+    spark() {
+      if (!this.on || !this.ctx) return;
+      const t = this.ctx.currentTime;
+      const o = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(620, t);
+      o.frequency.exponentialRampToValueAtTime(95, t + 0.18);
+      g.gain.setValueAtTime(0.11, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(t); o.stop(t + 0.19);
+    }
+  };
+  $('btnSnd').addEventListener('click', () => SFX.toggle());
+
+  /* ==================== 360° 3D PERSPECTIVE ENGINE ==================== */
+  const cv = $('cv');
+  const ctx = cv.getContext('2d');
+  let CW = 800, CH = 500, DPR = 1;
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const r = cv.getBoundingClientRect();
+    CW = Math.max(320, Math.round(r.width));
+    CH = Math.max(260, Math.round(r.height));
+    cv.width = CW * DPR;
+    cv.height = CH * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const CAM = {
+    yaw: -0.45, pitch: 0.42, dist: 8.6,
+    tyaw: -0.45, tpitch: 0.42, tdist: 8.6,
+    tx: 0, ty: 0.75, tz: 0,
+    auto: false, fov: 600,
+    ex: 0, ey: 0, ez: 0,
+    rx: 1, ry: 0, rz: 0,
+    ux: 0, uy: 1, uz: 0,
+    fx: 0, fy: 0, fz: 1,
+    update(dt) {
+      if (this.auto) this.tyaw += dt * 0.42;
+      const k = Math.min(1, dt * 10);
+      this.yaw += (this.tyaw - this.yaw) * k;
+      this.pitch += (this.tpitch - this.pitch) * k;
+      this.dist += (this.tdist - this.dist) * k;
+      const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+      const sy = Math.sin(this.yaw), cy = Math.cos(this.yaw);
+      this.ex = this.tx + this.dist * cp * sy;
+      this.ey = this.ty + this.dist * sp;
+      this.ez = this.tz + this.dist * cp * cy;
+      // Forward vector (camera -> target)
+      let fx = this.tx - this.ex, fy = this.ty - this.ey, fz = this.tz - this.ez;
+      let fl = Math.hypot(fx, fy, fz) || 1;
+      fx /= fl; fy /= fl; fz /= fl;
+      this.fx = fx; this.fy = fy; this.fz = fz;
+      // Right = normalize(forward x worldUp(0,1,0)) = (-fz, 0, fx)
+      let rx = -fz, ry = 0, rz = fx;
+      let rl = Math.hypot(rx, rz) || 1;
+      rx /= rl; rz /= rl;
+      this.rx = rx; this.ry = ry; this.rz = rz;
+      // Up = right x forward
+      this.ux = ry * fz - rz * fy;
+      this.uy = rz * fx - rx * fz;
+      this.uz = rx * fy - ry * fx;
+      this.fov = Math.min(CW, CH) * 1.18;
+    },
+    proj(x, y, z) {
+      const dx = x - this.ex, dy = y - this.ey, dz = z - this.ez;
+      const cz = dx * this.fx + dy * this.fy + dz * this.fz;
+      if (cz < 0.25) return null;
+      const cx = dx * this.rx + dy * this.ry + dz * this.rz;
+      const cy = dx * this.ux + dy * this.uy + dz * this.uz;
+      const s = this.fov / cz;
+      return { x: CW * 0.5 + cx * s, y: CH * 0.52 - cy * s, z: cz, s };
+    },
+    // Raycast screen (sx, sy) onto horizontal plane y = planeY
+    unprojY(sx, sy, planeY) {
+      const nx = (sx - CW * 0.5) / this.fov;
+      const ny = (CH * 0.52 - sy) / this.fov;
+      const rdx = this.fx + nx * this.rx + ny * this.ux;
+      const rdy = this.fy + nx * this.ry + ny * this.uy;
+      const rdz = this.fz + nx * this.rz + ny * this.uz;
+      if (Math.abs(rdy) < 1e-4) return null;
+      const t = (planeY - this.ey) / rdy;
+      if (t < 0.1 || t > 40) return null;
+      return { x: this.ex + rdx * t, y: planeY, z: this.ez + rdz * t };
+    }
+  };
+  window.__cam = CAM;
+
+  function setCamPreset(name) {
+    CAM.auto = false;
+    $('camAuto').classList.remove('on');
+    ['cam3d', 'camTop', 'camSide'].forEach(id => $(id).classList.remove('on'));
+    if (name === '3d') { CAM.tyaw = -0.45; CAM.tpitch = 0.42; CAM.tdist = 8.6; $('cam3d').classList.add('on'); }
+    else if (name === 'top') { CAM.tyaw = 0; CAM.tpitch = 1.44; CAM.tdist = 9.0; $('camTop').classList.add('on'); }
+    else if (name === 'side') { CAM.tyaw = 0; CAM.tpitch = 0.08; CAM.tdist = 8.2; $('camSide').classList.add('on'); }
+  }
+  $('cam3d').onclick = () => setCamPreset('3d');
+  $('camTop').onclick = () => setCamPreset('top');
+  $('camSide').onclick = () => setCamPreset('side');
+  $('camAuto').onclick = () => { CAM.auto = !CAM.auto; $('camAuto').classList.toggle('on', CAM.auto); };
+  $('camFs').onclick = () => {
+    const el = $('stageCard');
+    if (!document.fullscreenElement) el.requestFullscreen && el.requestFullscreen();
+    else document.exitFullscreen && document.exitFullscreen();
+  };
+
+  /* ==================== 3D DRAW QUEUE & HIT-TEST ==================== */
+  let hitArrows = [];
+  let labelBoxes = [];
+  let drawQueue = [];
+  const drawings = [];
+  let activeStroke = null;
+
+  function qPush(z, fn) { drawQueue.push({ z, fn }); }
+  function flushQueue() {
+    drawQueue.sort((a, b) => b.z - a.z);
+    for (let i = 0; i < drawQueue.length; i++) drawQueue[i].fn();
+    drawQueue = [];
+  }
+
+  function placePill(sx, sy, text, bg, bdr, txtCol = '#fff', fontSz = 12) {
+    ctx.save();
+    ctx.font = `800 ${fontSz}px "Trebuchet MS",system-ui,sans-serif`;
+    const tw = ctx.measureText(text).width;
+    const pw = tw + 14, ph = fontSz + 9;
+    let x = clamp(sx - pw * 0.5, 6, CW - pw - 6);
+    let y = clamp(sy - ph * 0.5, 42, CH - ph - 8);
+    // Collision-avoidance nudge
+    for (let tries = 0; tries < 6; tries++) {
+      let hit = false;
+      for (const b of labelBoxes) {
+        if (x < b.x + b.w + 3 && x + pw + 3 > b.x && y < b.y + b.h + 3 && y + ph + 3 > b.y) {
+          y = (y < b.y) ? b.y - ph - 4 : b.y + b.h + 4;
+          y = clamp(y, 42, CH - ph - 8);
+          hit = true;
+        }
+      }
+      if (!hit) break;
+    }
+    labelBoxes.push({ x, y, w: pw, h: ph });
+    ctx.beginPath();
+    ctx.roundRect(x, y, pw, ph, 8);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = bdr;
+    ctx.stroke();
+    ctx.fillStyle = txtCol;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + pw * 0.5, y + ph * 0.5 + 0.5);
+    ctx.restore();
+    return { x, y, w: pw, h: ph };
+  }
+
+  function drawLabBench() {
+    // Studio sky gradient
+    const g = ctx.createRadialGradient(CW * 0.5, CH * 0.25, 20, CW * 0.5, CH * 0.45, CW * 0.85);
+    g.addColorStop(0, '#13283d');
+    g.addColorStop(0.55, '#091522');
+    g.addColorStop(1, '#040a11');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, CW, CH);
+
+    // Subtle floating lab dust
+    ctx.fillStyle = 'rgba(125,211,252,0.16)';
+    for (let i = 0; i < 24; i++) {
+      const px = ((i * 97 + S.t * 8) % CW);
+      const py = ((i * 53 + Math.sin(S.t + i) * 14) % (CH * 0.72));
+      ctx.beginPath(); ctx.arc(px, py, 1.3 + (i % 2) * 0.8, 0, TAU); ctx.fill();
+    }
+
+    // 3D Lab Table Top (y = 0, x in [-4.2, 4.2], z in [-2.6, 2.6])
+    const tx = 4.2, tz = 2.6, th = 0.24;
+    const pts = [
+      CAM.proj(-tx, 0, -tz), CAM.proj(tx, 0, -tz),
+      CAM.proj(tx, 0, tz), CAM.proj(-tx, 0, tz)
+    ];
+    if (pts.every(Boolean)) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      const tg = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
+      tg.addColorStop(0, '#172b3e');
+      tg.addColorStop(0.5, '#1b334a');
+      tg.addColorStop(1, '#112233');
+      ctx.fillStyle = tg;
+      ctx.fill();
+
+      // Grid on bench
+      ctx.strokeStyle = 'rgba(56,189,248,0.12)';
+      ctx.lineWidth = 1;
+      for (let gx = -4; gx <= 4; gx++) {
+        const a = CAM.proj(gx, 0.002, -tz), b = CAM.proj(gx, 0.002, tz);
+        if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      for (let gz = -2; gz <= 2; gz++) {
+        const a = CAM.proj(-tx, 0.002, gz), b = CAM.proj(tx, 0.002, gz);
+        if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+
+      // Glowing cyan table border
+      ctx.strokeStyle = 'rgba(45,212,191,0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Front thickness lip
+      const bpts = [
+        CAM.proj(-tx, -th, -tz), CAM.proj(tx, -th, -tz),
+        CAM.proj(tx, -th, tz), CAM.proj(-tx, -th, tz)
+      ];
+      const edges = [[0,1],[1,2],[2,3],[3,0]];
+      for (const [i, j] of edges) {
+        if (!bpts[i] || !bpts[j]) continue;
+        // Draw side edge if facing camera (simple depth check)
+        const mx = (i===0||j===0?-tx:0)+(i===1||j===1?tx:0);
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.lineTo(bpts[j].x, bpts[j].y);
+        ctx.lineTo(bpts[i].x, bpts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(9,19,30,0.85)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56,189,248,0.22)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function queueSphere3D(x, y, z, r, chargeVal, label, sublabel) {
+    const p = CAM.proj(x, y, z);
+    if (!p) return;
+    const rad = Math.max(7, r * p.s);
+    // Ground shadow
+    const sh = CAM.proj(x, 0.01, z);
+    if (sh) {
+      qPush(sh.z + 50, () => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.38)';
+        ctx.beginPath();
+        ctx.ellipse(sh.x, sh.y, rad * 0.95, rad * 0.36, 0, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+    qPush(p.z, () => {
+      ctx.save();
+      const isPos = chargeVal > 0.001, isNeg = chargeVal < -0.001;
+      const c1 = isPos ? '#ff9b9b' : isNeg ? '#93c5fd' : '#e2e8f0';
+      const c2 = isPos ? '#ef4444' : isNeg ? '#2563eb' : '#64748b';
+      const c3 = isPos ? '#7f1d1d' : isNeg ? '#1e3a8a' : '#334155';
+      const glow = isPos ? 'rgba(239,68,68,0.55)' : isNeg ? 'rgba(56,189,248,0.55)' : 'rgba(250,204,21,0.45)';
+
+      // Outer neon aura
+      const ag = ctx.createRadialGradient(p.x, p.y, rad * 0.5, p.x, p.y, rad * 1.9);
+      ag.addColorStop(0, glow);
+      ag.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = ag;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.9, 0, TAU); ctx.fill();
+
+      // 3D PBR-like sphere shading
+      const sg = ctx.createRadialGradient(p.x - rad * 0.32, p.y - rad * 0.34, rad * 0.08, p.x, p.y, rad);
+      sg.addColorStop(0, '#ffffff');
+      sg.addColorStop(0.22, c1);
+      sg.addColorStop(0.68, c2);
+      sg.addColorStop(1, c3);
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Sign inside sphere
+      ctx.fillStyle = '#fff';
+      ctx.font = `900 ${Math.max(11, Math.round(rad * 0.95))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(isPos ? '+' : isNeg ? '−' : '0', p.x, p.y + 1);
+
+      if (label) {
+        placePill(p.x, p.y - rad - 14, label, 'rgba(9,19,31,0.88)', isPos ? '#f87171' : isNeg ? '#60a5fa' : '#facc15', '#fff', 11);
+      }
+      if (sublabel) {
+        placePill(p.x, p.y + rad + 13, sublabel, 'rgba(9,19,31,0.82)', 'rgba(148,163,184,0.45)', '#cbd5e1', 10);
+      }
+      ctx.restore();
+    });
+  }
+
+  function queueArrow3D(x0, y0, z0, x1, y1, z1, col, label, explainText) {
+    if (!S.showVec) return;
+    const a = CAM.proj(x0, y0, z0), b = CAM.proj(x1, y1, z1);
+    if (!a || !b) return;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 4) return;
+    const zm = (a.z + b.z) * 0.5 - 0.15;
+    qPush(zm, () => {
+      ctx.save();
+      const ang = Math.atan2(b.y - a.y, b.x - a.x);
+      const hl = Math.min(14, Math.max(8, len * 0.25));
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 10;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x - Math.cos(ang) * hl * 0.65, b.y - Math.sin(ang) * hl * 0.65);
+      ctx.stroke();
+
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x - Math.cos(ang - 0.42) * hl, b.y - Math.sin(ang - 0.42) * hl);
+      ctx.lineTo(b.x - Math.cos(ang + 0.42) * hl, b.y - Math.sin(ang + 0.42) * hl);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      let pillBox = null;
+      if (label) {
+        const lx = b.x + Math.cos(ang) * 18;
+        const ly = b.y + Math.sin(ang) * 14 - 4;
+        pillBox = placePill(lx, ly, label, 'rgba(8,18,30,0.9)', col, '#fff', 11);
+      }
+      if (explainText) {
+        hitArrows.push({ x0: a.x, y0: a.y, x1: b.x, y1: b.y, box: pillBox, label, explain: explainText });
+      }
+      ctx.restore();
+    });
+  }
+
+  function queueLine3D(x0, y0, z0, x1, y1, z1, col, lw = 2, dash = null) {
+    const a = CAM.proj(x0, y0, z0), b = CAM.proj(x1, y1, z1);
+    if (!a || !b) return;
+    qPush((a.z + b.z) * 0.5, () => {
+      ctx.save();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function queueBox3D(cx, cy, cz, sx, sy, sz, fillCol, strokeCol, label) {
+    const hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+    const verts = [
+      [cx-hx, cy-hy, cz-hz], [cx+hx, cy-hy, cz-hz],
+      [cx+hx, cy+hy, cz-hz], [cx-hx, cy+hy, cz-hz],
+      [cx-hx, cy-hy, cz+hz], [cx+hx, cy-hy, cz+hz],
+      [cx+hx, cy+hy, cz+hz], [cx-hx, cy+hy, cz+hz]
+    ];
+    const p = verts.map(v => CAM.proj(v[0], v[1], v[2]));
+    if (p.some(v => !v)) return;
+    const faces = [
+      [0,1,2,3], [4,5,6,7], [0,1,5,4], [2,3,7,6], [0,3,7,4], [1,2,6,5]
+    ];
+    for (const f of faces) {
+      const zm = (p[f[0]].z + p[f[1]].z + p[f[2]].z + p[f[3]].z) * 0.25;
+      qPush(zm, () => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p[f[0]].x, p[f[0]].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(p[f[i]].x, p[f[i]].y);
+        ctx.closePath();
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+    if (label) {
+      const top = CAM.proj(cx, cy + hy + 0.22, cz);
+      if (top) qPush(top.z - 0.5, () => placePill(top.x, top.y, label, 'rgba(9,19,30,0.88)', strokeCol, '#fff', 11));
+    }
+  }
+
+  // 3D Electric Field Line RK4 Tracer
+  function fieldAt(charges, x, y, z) {
+    let ex = 0, ey = 0, ez = 0;
+    for (const c of charges) {
+      const dx = x - c.x, dy = y - c.y, dz = z - c.z;
+      const r2 = dx * dx + dy * dy + dz * dz + 0.015;
+      const r3 = r2 * Math.sqrt(r2);
+      ex += c.q * dx / r3;
+      ey += c.q * dy / r3;
+      ez += c.q * dz / r3;
+    }
+    return { x: ex, y: ey, z: ez };
+  }
+
+  function queueFieldLines3D(charges, densityMult = 1) {
+    if (!charges.length) return;
+    const seeds = [];
+    const hasPos = charges.some(c => c.q > 0.01);
+    for (const c of charges) {
+      if (Math.abs(c.q) < 0.05) continue;
+      // Launch from positive charges (or inward from negative if no positive charges exist)
+      const dir = c.q > 0 ? 1 : (hasPos ? 0 : -1);
+      if (dir === 0) continue;
+      const nRing = Math.max(6, Math.min(16, Math.round(Math.abs(c.q) * 2.4 * densityMult + 4)));
+      // Equatorial + tilted 3D rings so 360° orbit looks genuinely 3D!
+      for (let i = 0; i < nRing; i++) {
+        const a = (i / nRing) * TAU;
+        seeds.push({ x: c.x + 0.34 * Math.cos(a), y: c.y, z: c.z + 0.34 * Math.sin(a), dir });
+      }
+      const nVert = Math.max(4, Math.round(nRing * 0.5));
+      for (let i = 0; i < nVert; i++) {
+        const a = (i / nVert) * TAU + 0.3;
+        seeds.push({ x: c.x + 0.28 * Math.cos(a), y: c.y + 0.22 * Math.sin(a), z: c.z + 0.14 * Math.sin(a), dir });
+      }
+    }
+
+    const step = 0.16, maxSteps = 44;
+    for (const s of seeds) {
+      const pts = [{ x: s.x, y: s.y, z: s.z }];
+      let x = s.x, y = s.y, z = s.z;
+      for (let k = 0; k < maxSteps; k++) {
+        const e = fieldAt(charges, x, y, z);
+        const mag = Math.hypot(e.x, e.y, e.z);
+        if (mag < 1e-4) break;
+        const nx = (e.x / mag) * s.dir, ny = (e.y / mag) * s.dir, nz = (e.z / mag) * s.dir;
+        x += nx * step; y += ny * step; z += nz * step;
+        if (Math.abs(x) > 4.2 || Math.abs(z) > 2.7 || y < 0.04 || y > 3.6) break;
+        pts.push({ x, y, z });
+        let hit = false;
+        for (const c of charges) {
+          if (Math.hypot(x - c.x, y - c.y, z - c.z) < 0.28) { hit = true; break; }
+        }
+        if (hit) break;
+      }
+      if (pts.length < 3) continue;
+      const pPts = [];
+      let zSum = 0;
+      for (const pt of pts) {
+        const pr = CAM.proj(pt.x, pt.y, pt.z);
+        if (pr) { pPts.push(pr); zSum += pr.z; }
+      }
+      if (pPts.length < 2) continue;
+      const avgZ = zSum / pPts.length + 0.4;
+      const animIdx = Math.floor(((S.t * 7) % (pPts.length - 1)));
+      const forwardDir = s.dir;
+      qPush(avgZ, () => {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56,189,248,0.46)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(pPts[0].x, pPts[0].y);
+        for (let i = 1; i < pPts.length; i++) ctx.lineTo(pPts[i].x, pPts[i].y);
+        ctx.stroke();
+
+        // Flowing directional arrowhead showing + -> - field direction
+        const idx = clamp(forwardDir > 0 ? animIdx : (pPts.length - 2 - animIdx), 0, pPts.length - 2);
+        const a = pPts[idx], b = pPts[idx + 1];
+        const ang = forwardDir > 0 ? Math.atan2(b.y - a.y, b.x - a.x) : Math.atan2(a.y - b.y, a.x - b.x);
+        const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+        ctx.fillStyle = '#7dd3fc';
+        ctx.beginPath();
+        ctx.moveTo(mx + Math.cos(ang) * 6, my + Math.sin(ang) * 6);
+        ctx.lineTo(mx + Math.cos(ang + 2.45) * 5, my + Math.sin(ang + 2.45) * 5);
+        ctx.lineTo(mx + Math.cos(ang - 2.45) * 5, my + Math.sin(ang - 2.45) * 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+  }
+
+  /* ==================== MODULE DEFINITIONS & STATE ==================== */
+  const S = {
+    mode: 0,
+    run: true,
+    showVec: true,
+    tool: 'tap',
+    t: 0,
+    sub: [0, 2, 0, 0, 0, 0, 0, 0], // active preset per module
+    p: {
+      // Mod 0: Coulomb
+      q1: 4, q2: -3, d: 3.0, q3: 2, x3: 0.4, m1: 2, m2: 2,
+      // Mod 1: Electric Field
+      efQ1: 4, efQ2: -4, efD: 3.2, px: 0.0, pz: 1.0,
+      // Mod 2: Faraday & Sphere
+      cageClosed: 1, extE: 6, sphQ: 5, sphR: 1.0, probeR: 1.5, boltT: 0,
+      // Mod 3: 3D Potential
+      vpQ1: 4, vpQ2: -4, vpD: 3.0, vpx: 0.0, vpz: 0.9,
+      // Mod 4: Energy & Work
+      wQ: 5, wq: 2, rA: 1.2, rB: 3.2, pathKind: 0, animW: 0, freeRun: false, freeX: 1.2, freeV: 0,
+      // Mod 5: Parallel Plates
+      plV: 240, plD: 2.0, plQ: 2, plM: 1.0, plV0: 3.0, partX: 0, partY: 0, partVx: 0, partVy: 0, trail: [],
+      // Mod 6: Capacitors
+      capA: 2.0, capD: 1.5, capEps: 1, capV0: 12, capConn: 1, capQlock: 0, bulbGlow: 0,
+      capBase: null,
+      // Mod 7: 5E Sandbox
+      labCharges: [{ x: -1.4, z: 0, q: 4 }, { x: 1.4, z: 0, q: -2 }],
+      labPx: 0.0, labPz: 0.9, labLogs: []
+    },
+    qIdx: [0,0,0,0,0,0,0,0],
+    solved: {}
+  };
+
+  function initCapBase() {
+    const c0 = 8.85 * S.p.capEps * S.p.capA / S.p.capD; // pF-scale unit
+    const v0 = S.p.capV0;
+    const q0 = c0 * v0;
+    const e0 = v0 / S.p.capD;
+    const u0 = 0.5 * c0 * v0 * v0;
+    S.p.capBase = { C: c0, Q: q0, V: v0, E: e0, U: u0 };
+    S.p.capQlock = q0;
+  }
+  initCapBase();
+
+  function resetParticle() {
+    const sub = S.sub[5];
+    S.p.trail = [];
+    if (sub === 0) { // Accelerator (left plate -> right plate)
+      S.p.partX = -S.p.plD * 0.5 + 0.12;
+      S.p.partY = 1.25;
+      S.p.partVx = 0;
+      S.p.partVy = 0;
+    } else if (sub === 1) { // Deflector (horizontal launch between top/bottom plates)
+      S.p.partX = -2.2;
+      S.p.partY = 1.35;
+      S.p.partVx = S.p.plV0 * 0.65;
+      S.p.partVy = 0;
+    } else { // Balance qE = mg
+      S.p.partX = 0;
+      S.p.partY = 1.35;
+      S.p.partVx = 0;
+      S.p.partVy = 0;
+    }
+  }
+  resetParticle();
+
+  const MODS = [
+    {
+      kaz: 'FİZ.11.2.1 · Elektriksel Kuvvet (Coulomb Yasası)',
+      actionTxt: '🎯 Denge / Etki-Tepki',
+      presets: ['İkili Etkileşim', '3. Yük Dengesi (F=0)', 'İpte Asılı Küreler'],
+      why: {
+        title: '⚡ Elektriksel Kuvvet (Coulomb Yasası) — Maarif Model Özeti',
+        pts: [
+          'İki noktasal yük arasındaki kuvvet: <b>F = k · |q₁ · q₂| / d²</b> (vektörel büyüklüktür).',
+          'Aynı cins yükler (+/+ veya −/−) birbirini <b>iter</b>, zıt cins yükler (+/−) birbirini <b>çeker</b>.',
+          '<b>Etki-Tepki Yasası:</b> q₁ ve q₂ yükleri ne kadar farklı olursa olsun, birbirine uyguladıkları kuvvetler daima <b>eşit büyüklükte ve zıt yönlüdür</b> (|F₁₂| = |F₂₁|).',
+          'İpte asılı yüklü kürelerde sapma açısı <b>tan α = Fₑ / (m·g)</b> bağıntısıyla bulunur.'
+        ],
+        trap: '⚠️ Sınav Tuzağı: İpte asılı iki küreden q₁ > q₂ olsa bile uygulanan elektriksel kuvvetler EŞİTTİR! Açıyı belirleyen şey yük değil, KÜTLEDİR (m₁ < m₂ ise α₁ > α₂ olur).',
+        life: '🌍 Günlük Hayat: Elektrostatik toz boyama, fotokopi makineleri, baca filtreleri ve bulutlar arası yük boşalması.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.2 · Elektrik Alan ve Alan Çizgileri',
+      actionTxt: '🎯 E = 0 Noktasına Git',
+      presets: ['Tek (+) Yük', 'Tek (−) Yük', 'Elektrik Dipol (+ / −)', 'Eş İşaretli (+ / +)', 'Farklı (+4q / −q)'],
+      why: {
+        title: '🧲 Elektrik Alan ve Çizgilerinin Özellikleri',
+        pts: [
+          'Bir noktadaki elektrik alan, o noktaya konulan <b>+1 C birim test yüküne</b> etki eden elektriksel kuvvettir: <b>E = F / q₀ = k · |q| / d²</b> (N/C veya V/m).',
+          'Alan çizgileri <b>(+) yükten dışarı çıkar</b>, <b>(−) yüke içeri girer</b>.',
+          'Elektrik alan çizgileri <b>ASLA birbirini kesmez</b> (kesişseydi o noktada iki farklı alan yönü olurdu).',
+          'Çizgilerin <b>sıklaştığı yerde alan şiddeti büyüktür</b>; bir yükten çıkan/giren çizgi sayısı yükün büyüklüğü |q| ile doğru orantılıdır.'
+        ],
+        trap: '⚠️ Sınav Tuzağı: Elektrik alan çizgileri gerçek fiziksel teller değil, modellemedir. Ayrıca uzaklık 2 katına çıkarsa E yarıya değil, 4’te 1’ine (1/d²) düşer!',
+        life: '🌍 Günlük Hayat: Elektroskop yapraklarının yaklaşmayla açılması, yıldırım öncesi havadaki yüksek alan şiddeti ve dokunmatik ekran sensörleri.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.3 · Faraday Kafesi ve İletken Küre',
+      actionTxt: '⚡ Yıldırım Çak!',
+      presets: ['Faraday Kafesi (Yıldırım)', 'Yüklü İletken Küre (E-r)'],
+      why: {
+        title: '🛡️ Faraday Kafesi Nasıl Korur? (Maarif Model Kazanımı)',
+        pts: [
+          'İletken bir kafes dış elektrik alana girdiğinde yüzeydeki serbest elektronlar anında yeniden dağılır.',
+          'Bu dağılım kafesin içinde dış alana <b>eşit büyüklükte ve zıt yönlü</b> bir iç alan üretir; sonuçta içeride <b>E_net = 0</b> olur!',
+          'Yüklü iletken bir kürede yükler tamamen <b>dış yüzeyde</b> toplanır: içeride (r < R) E = 0, yüzeyde E maksimum, dışarıda E ∝ 1/r² azalır.'
+        ],
+        trap: '⚠️ Sınav Tuzağı: Yüklü iletken kürenin içinde elektrik alan SIFIRDIR (E = 0), ancak elektriksel potansiyel sıfır DEĞİLDİR — yüzeydeki potansiyele eşit ve sabittir (V_iç = kq/R)!',
+        life: '🌍 Günlük Hayat: Yıldırım çarpan uçak ve otomobillerde yolcuların güvende kalması, asansörde cep telefonu sinyalinin kesilmesi, MR (Emar) odalarının bakır/metal zırhla kaplanması.'
+      }
+    },
+    {
+      kaz: '11. Sınıf · Elektriksel Potansiyel ve Eşpotansiyel Yüzeyler',
+      actionTxt: '🎯 V = 0 Noktasını Göster',
+      presets: ['Dipol (+ / −)', 'İki Artı (+ / +)', 'Tek Yük (V vs E)'],
+      why: {
+        title: '⛰️ Elektriksel Potansiyel (V) — 3B Tepe ve Çukurlar',
+        pts: [
+          'Noktasal yükün d uzaklıktaki potansiyeli: <b>V = k · q / d</b> (birimi Volt = J/C).',
+          'Elektriksel potansiyel <b>SKALER</b> büyüklüktür! Birden fazla yük varken yönlere bakılmaz, yük işaretleriyle (+ / −) cebirsel toplanır.',
+          '(+) yükler potansiyel <b>tepesi</b>, (−) yükler potansiyel <b>çukuru</b> oluşturur.',
+          'Aynı potansiyele sahip noktaların birleşimi <b>eşpotansiyel yüzeyi</b> verir ve elektrik alan çizgileri eşpotansiyel yüzeylere daima <b>DİKTİR</b>.'
+        ],
+        trap: '⚠️ En Büyük Sınav Tuzağı: +q ve −q yüklerinin tam ortasında V = 0 ama E ≠ 0’dır! +q ve +q’nun tam ortasında ise E = 0 ama V ≠ 0’dır!',
+        life: '🌍 Günlük Hayat: Pillerin 1,5 V veya 12 V gerilimi, yüksek gerilim hatlarında potansiyel farkı ve EKG kalp potansiyel haritaları.'
+      }
+    },
+    {
+      kaz: '11. Sınıf · Elektriksel Potansiyel Enerji ve Elektriksel İş',
+      actionTxt: '▶ Yükü Serbest Bırak',
+      presets: ['Düz Yol (A → B)', 'Eğri / Zikzak Yol (A → B)', 'Eşpotansiyel Çember (W=0)'],
+      why: {
+        title: '🔋 Elektriksel Potansiyel Enerji (Ep) ve İş (W)',
+        pts: [
+          'İki yük sisteminin elektriksel potansiyel enerjisi: <b>Eₚ = k · q₁ · q₂ / d</b> (skalerdir, işaretler yazılır!).',
+          'Bir q yükünü A’dan B’ye götürürken dış kuvvetin yaptığı iş: <b>W_dış = ΔEₚ = E_pB − E_pA = q · (V_B − V_A)</b>.',
+          'Elektriksel kuvvetler <b>korunumludur</b>: yapılan iş izlenen yoldan (düz/eğri) <b>BAĞIMSIZDIR</b>; sadece başlangıç ve bitiş potansiyeline bağlıdır!',
+          'Eşpotansiyel çizgi üzerinde (V_A = V_B) hareket eden yük için yapılan iş <b>W = 0</b>’dır.'
+        ],
+        trap: '⚠️ İşaret Tuzağı: Zıt işaretli (+ / −) yükleri birbirinden uzaklaştırmak için dış kuvvet POZİTİF iş yapar ve sistemin potansiyel enerjisi (negatiften sıfıra yaklaştığı için) ARTAR!',
+        life: '🌍 Günlük Hayat: Elektron tabancaları, parçacık hızlandırıcılar (CERN) ve bataryaların kimyasal/elektriksel enerji depolaması.'
+      }
+    },
+    {
+      kaz: '11. Sınıf · Yüklü Paralel Levhalar ve Düzgün Elektrik Alan',
+      actionTxt: '🚀 Parçacığı Fırlat',
+      presets: ['Hızlandırıcı (W = qV)', 'Saptırıcı (Yatay Atış)', 'Asılı Denge (qE = mg)'],
+      why: {
+        title: '📐 Paralel Levhalar Arası Düzgün Elektrik Alan',
+        pts: [
+          'İki paralel iletken levha arasına V gerilimi uygulanırsa içeride her noktada eşit ve düzgün <b>E = V / d</b> elektrik alanı oluşur.',
+          'İçerdeki q yüküne her noktada sabit <b>F = q · E = q · V / d</b> kuvveti ve sabit <b>a = qV / (m·d)</b> ivmesi etki eder.',
+          'Bir levhadan serbest bırakılan yük karşı levhaya <b>Eₖ = W = q · V = ½ m v²</b> kinetik enerjisiyle çarpar!'
+        ],
+        trap: '⚠️ Klasik AYT Tuzağı: Hızlandırıcı levhada levhalar arası uzaklık d artırılırsa E ve ivme a AZALIR, varış süresi ARTAR; fakat karşı levhaya çarpma hızı v ve enerjisi qV <b>ASLA DEĞİŞMEZ</b>!',
+        life: '🌍 Günlük Hayat: Mürekkep püskürtmeli yazıcılar (mürekkep damlasını saptırma), eski CRT monitörler ve kütle spektrometreleri.'
+      }
+    },
+    {
+      kaz: '11. Sınıf · Sığaçlar (Kondansatörler) ve Dielektrik Etkisi',
+      actionTxt: '💡 Lambaya Boşalt!',
+      presets: ['🔋 Üreteç BAĞLI (V Sabit)', '✂️ Üreteç AYRIK (Q Sabit)'],
+      why: {
+        title: '🔌 Sığaçlar (Kondansatörler) — Üreteç Bağlı vs Ayrık',
+        pts: [
+          'Sığa (kapasite): <b>C = ε₀ · εᵣ · A / d</b>. Sığa SADECE sığacın geometrisine (A, d) ve aradaki yalıtkana (εᵣ) bağlıdır — Q veya V’ye bağlı DEĞİLDİR!',
+          'Depolanan yük: <b>Q = C · V</b> · Depolanan enerji: <b>U = ½ C V² = ½ Q V = Q² / (2C)</b>.',
+          '<b>Üreteç BAĞLIYSA (V sabit):</b> C artarsa Q artar, enerji U artar.',
+          '<b>Üreteç AYRIKSA (Q sabit):</b> Yük kaçamaz! C artarsa gerilim V = Q/C azalır, enerji U = Q²/(2C) azalır.'
+        ],
+        trap: '⚠️ En Çok Çıkan Soru: Üreteçten ayrılmış (Q sabit) sığacın levhaları arasına dielektrik konursa C ARTAR, Q SABİT KALIR, V AZALIR, E AZALIR, enerji U AZALIR!',
+        life: '🌍 Günlük Hayat: Kamera flaşları (hızlı boşalma), kalp elektroşok cihazı (defibrilatör), dokunmatik telefon ekranları ve güç kaynağı filtreleri.'
+      }
+    },
+    {
+      kaz: '5E Keşif Lab · Hipotez Kur → Ölç → Grafikle Modelle',
+      actionTxt: '📊 Ölçümü Tabloya Ekle',
+      presets: ['+q Yük Ekle', '−q Yük Ekle', 'Sıfırla (Dipol)', 'Tabloyu Temizle'],
+      why: {
+        title: '🧪 Maarif Modeli 5E Bilimsel Araştırma Laboratuvarı',
+        pts: [
+          '<b>1. Hipotez Kur:</b> Uzaklık 2 katına çıkınca E ve V nasıl değişir? Önce tahmin et!',
+          '<b>2. Deney & Ölçüm:</b> Sahnedeki probu sürükleyerek farklı mesafelerde <b>📊 Ölçümü Tabloya Ekle</b> tuşuna bas.',
+          '<b>3. Veri Analizi:</b> Tabloda E’nin 1/d² ile çok hızlı, V’nin ise 1/d ile daha yavaş düştüğünü canlı gör.',
+          '<b>4. Genelleme:</b> Kendi çoklu yük düzeneklerini kurup bileşke alan ve potansiyeli keşfet.'
+        ],
+        trap: '💡 Öğretmen İpucu: Akıllı tahtada önce tek +q yük bırakıp d = 1 m, 2 m, 3 m noktalarında ölçüm alarak öğrencilere 1/d² yasasını kendilerinin bulmasını sağlayabilirsiniz.',
+        life: '🌍 Bilimsel Yöntem: Charles-Augustin de Coulomb 1785’te burulma terazisiyle tam olarak bu veri tablosu yöntemiyle ters kare yasasını keşfetmiştir.'
+      }
+    }
+  ];
+
+  /* ==================== 32 MAARİF MODEL & AYT QUESTIONS ==================== */
+  const QUIZZES = [
+    // Mod 0: Elektriksel Kuvvet
+    [
+      {
+        type: 'Etki-Tepki & Yük Oranı',
+        q: 'Yalıtkan düzlemde sabitlenen q₁ = +4q ve q₂ = −q noktasal yüklerinin birbirine uyguladıkları elektriksel kuvvetlerin büyüklükleri F₁ ve F₂’dir. F₁ / F₂ oranı kaçtır?',
+        opts: ['1/4', '1/2', '1', '4'],
+        ans: 2,
+        exp: 'Newton’un Etki-Tepki Yasasına göre iki yükün birbirine uyguladığı Coulomb kuvvetleri büyüklük olarak DAİMA eşittir (F = k·|q₁q₂|/d²). Yüklerin farklı olması oranı değiştirmez: F₁/F₂ = 1.'
+      },
+      {
+        type: 'İpte Asılı Küreler Tuzağı',
+        q: 'Yalıtkan iplerle aynı noktadan asılan +3q yüklü m₁ kütleli X küresi ile +q yüklü m₂ kütleli Y küresi dengededir. X’in düşeyle yaptığı açı α₁, Y’nin yaptığı açı α₂ ve α₁ > α₂ olduğuna göre kesinlikle hangisi doğrudur?',
+        opts: ['X’e etki eden kuvvet daha büyüktür', 'm₁ < m₂ (X daha hafiftir)', 'm₁ > m₂ (X daha ağırdır)', 'İp gerilmeleri eşittir'],
+        ans: 1,
+        exp: 'Her iki küreye etki eden elektriksel kuvvet F eşittir! tan α = F / (m·g) olduğundan açısı büyük olanın (α₁ > α₂) kütlesi daha KÜÇÜKTÜR: m₁ < m₂.'
+      },
+      {
+        type: 'Uzaklık & Yük Değişimi',
+        q: 'Aralarında d uzaklığı olan iki yük arasındaki kuvvet F’dir. Yüklerden biri 2 katına çıkarılıp aradaki uzaklık yarıya indirilirse yeni elektriksel kuvvet kaç F olur?',
+        opts: ['2F', '4F', '8F', '16F'],
+        ans: 2,
+        exp: 'F’ = k·(2q₁·q₂) / (d/2)² = 2 / (1/4) · F = 8F olur. Uzaklık yarıya inince kuvvet 4 katına, bir yük 2 katına çıkınca toplam 8 katına çıkar.'
+      },
+      {
+        type: '3. Yük Denge Noktası',
+        q: 'Sabit +q ve +9q yükleri arasında d = 4 m uzaklık vardır. Serbest bırakılan bir +q₀ yükünün dengede kalması için +q yükünden kaç metre uzağa konulmalıdır?',
+        opts: ['1 m (yüklerin arasında)', '2 m (tam ortada)', '3 m (yüklerin arasında)', '1 m (+q’nun solunda)'],
+        ans: 0,
+        exp: 'Aynı işaretli yüklerde denge noktası iki yükün ARASINDA ve küçük yüke yakındır: k·q/x² = k·9q/(4−x)² ⇒ 1/x = 3/(4−x) ⇒ 4−x = 3x ⇒ x = 1 m.'
+      }
+    ],
+    // Mod 1: Elektrik Alan
+    [
+      {
+        type: 'Alan Çizgileri Yorumu',
+        q: 'Elektrik alan çizgileri X küresinden dışarı doğru 16 çizgi çıkıp Y küresine içeri doğru 8 çizgi giriyorsa q_X / q_Y oranı nedir?',
+        opts: ['+2', '−2', '−1/2', '+1/2'],
+        ans: 1,
+        exp: 'Çizgiler (+) yükten çıkar, (−) yüke girer → X pozitif, Y negatiftir (oran negatif). Çizgi sayısı |q| ile doğru orantılıdır: 16/8 = 2 ⇒ q_X / q_Y = −2.'
+      },
+      {
+        type: 'Alan Çizgisi Kuralları',
+        q: 'Elektrik alan çizgileriyle ilgili aşağıdakilerden hangisi YANLIŞTIR?',
+        opts: ['Pozitif yükten başlar, negatif yükte biter', 'Çizgilerin sıklaştığı bölgede alan şiddeti daha büyüktür', 'İki farklı yüke ait alan çizgileri dik açı ile kesişebilir', 'Alan çizgisine bir noktada çizilen teğet o noktadaki E yönünü verir'],
+        ans: 2,
+        exp: 'Elektrik alan çizgileri ASLA kesişmez! Eğer kesişselerdi, kesişim noktasında tek bir test yüküne aynı anda iki farklı yönde bileşke kuvvet etki etmesi gerekirdi ki bu imkânsızdır.'
+      },
+      {
+        type: 'E = 0 Sıfır Noktası',
+        q: 'Zıt işaretli ve büyüklükleri farklı (+4q ve −q) iki yük aynı doğru üzerindedir. Bileşke elektrik alanın sıfır olduğu nokta nerede bulunur?',
+        opts: ['İki yükün tam ortasında', '+4q’nun dış tarafında', '−q’nun dış tarafında (küçük yüke yakın)', 'Hiçbir yerde sıfır olmaz'],
+        ans: 2,
+        exp: 'Zıt işaretli yüklerde arada alanlar AYNI yönlü toplanır (sıfır olamaz). Alan ancak dış bölgede ve yük büyüklüğü KÜÇÜK olan −q’nun dış tarafında sıfırlanır!'
+      },
+      {
+        type: 'Test Yükü Tuzağı',
+        q: 'Bir K noktasındaki elektrik alan şiddeti E’dir. K noktasına konulan +q test yükü çıkarılıp yerine −3q yükü konulursa K noktasındaki elektrik alan şiddeti nasıl değişir?',
+        opts: ['3 katına çıkar ve yönü ters döner', 'Değişmez (E kalır, yönü değişmez)', '1/3’üne düşer', 'Sıfır olur'],
+        ans: 1,
+        exp: 'Elektrik alan kaynak yüklerin oluşturduğu uzay özelliğidir; o noktaya konulan test yükünün miktarına ve işaretine BAĞLI DEĞİLDİR! Sadece −3q yüküne etki eden kuvvet (F = qE) ters yönlü ve 3 kat olur.'
+      }
+    ],
+    // Mod 2: Faraday Kafesi & İletken Küre
+    [
+      {
+        type: 'FİZ.11.2.3 Faraday Kafesi',
+        q: 'Uçaklara veya otomobillere yıldırım çarptığında içerideki yolcuların zarar görmemesinin temel fiziksel nedeni nedir?',
+        opts: ['Lastiklerin elektriği tamamen yalıtması', 'Metal gövdenin Faraday kafesi gibi davranıp iç elektrik alanı sıfırlaması (E_iç = 0)', 'Yıldırımın metale etki etmemesi', 'Havanın içeride akımı durdurması'],
+        ans: 1,
+        exp: 'Metal gövde Faraday kafesi görevi görür. Yıldırım yükü dış metal yüzeyden toprağa/havaya aktarılır ve iletken kabuğun içinde net elektrik alan SIFIR (E_iç = 0) kalır.'
+      },
+      {
+        type: 'Faraday Kullanım Alanları',
+        q: 'Aşağıdakilerden hangisi Faraday kafesi prensibinin günlük hayat veya teknoloji uygulamalarından biri DEĞİLDİR?',
+        opts: ['MR (Emar) odalarının metal zırhla kaplanması', 'Asansör içinde cep telefonu sinyalinin zayıflaması', 'Hassas elektronik kabloların metal örgüyle sarılması', 'Mıknatısların demir tozlarını çekmesi'],
+        ans: 3,
+        exp: 'MR odaları, koaksiyel kablolar, uçak gövdeleri ve metal asansörler elektromanyetik/elektriksel koruma (Faraday kafesi) örnekleridir; mıknatısın demiri çekmesi manyetik etkileşimdir.'
+      },
+      {
+        type: 'Yüklü İletken Küre',
+        q: 'R yarıçaplı +Q yüklü içi boş iletken kürenin merkezinden r = R/2, r = R ve r = 2R uzaklıktaki elektrik alan büyüklükleri E₁, E₂, E₃ arasındaki ilişki nedir?',
+        opts: ['E₁ > E₂ > E₃', 'E₁ = E₂ > E₃', 'E₂ > E₃ > E₁ = 0', 'E₁ = E₂ = E₃'],
+        ans: 2,
+        exp: 'İletken kürenin içinde yük bulunmadığından E₁ = 0’dır! Elektrik alan yüzeyde maksimumdur (E₂ = kQ/R²), dışarıda 1/r² ile azalır (E₃ = kQ/4R²). Yani E₂ > E₃ > E₁ = 0.'
+      },
+      {
+        type: 'İletken Küre İç Potansiyeli',
+        q: 'Yüklü iletken kürenin içinde elektrik alan sıfır (E = 0) olduğuna göre, kürenin merkezindeki elektriksel potansiyel için ne söylenebilir?',
+        opts: ['Sıfırdır', 'Yüzeydeki potansiyele eşit ve sabittir (V = kQ/R)', 'Yüzeydekinin yarısıdır', 'Sonsuzdur'],
+        ans: 1,
+        exp: 'İçeride E = 0 olduğundan bir yükü yüzeyden merkeze taşımak için iş yapılmaz (W = 0). Dolayısıyla içerideki her noktanın potansiyeli yüzey potansiyeline EŞİT ve sabittir!'
+      }
+    ],
+    // Mod 3: Elektriksel Potansiyel
+    [
+      {
+        type: 'V = 0 ama E ≠ 0 Tuzağı',
+        q: 'Aralarında 2d uzaklık bulunan +q ve −q yüklerinin tam ortasındaki O noktasında bileşke elektrik alan E ve elektriksel potansiyel V nasıldır?',
+        opts: ['E = 0 ve V = 0', 'E ≠ 0 ve V = 0', 'E = 0 ve V ≠ 0', 'E ≠ 0 ve V ≠ 0'],
+        ans: 1,
+        exp: 'Potansiyel skalerdir: V = kq/d + k(−q)/d = 0! Elektrik alan ise vektöreldir; +q iter, −q çeker → ikisi AYNI yönde toplanır, yani E ≠ 0!'
+      },
+      {
+        type: 'Uzaklık Farkı (1/r vs 1/r²)',
+        q: 'Tek bir noktasal +q yükünden uzaklık d’den 2d’ye çıkarılırsa elektrik alan (E) ve potansiyel (V) nasıl değişir?',
+        opts: ['İkisi de yarıya iner', 'E yarıya iner, V 4’te 1’ine düşer', 'E 4’te 1’ine düşer, V yarıya iner', 'İkisi de 4’te 1’ine düşer'],
+        ans: 2,
+        exp: 'E = kq/d² olduğu için d → 2d yapıldığında E/4 olur. V = kq/d olduğu için V/2 olur. Potansiyel uzaklıkla daha yavaş azalır.'
+      },
+      {
+        type: 'Skaler Toplama',
+        q: 'Bir karenin üç köşesinde +q, +q ve −2q yükleri varsa karenin tam merkezindeki toplam elektriksel potansiyel kaç kq/r olur?',
+        opts: ['0', '+2', '+4', '−2'],
+        ans: 0,
+        exp: 'Merkez tüm köşelere eşit r uzaklıktadır. Potansiyel skaler toplandığından: V = k(+q + q − 2q)/r = 0.'
+      },
+      {
+        type: 'Eşpotansiyel Yüzey',
+        q: 'Eşpotansiyel yüzeyler ve elektrik alan çizgileri arasındaki geometrik ilişki nasıldır?',
+        opts: ['Birbirine paraleldir', 'Birbirine daima diktir (90°)', '45° açı yaparlar', 'İlişkisi yoktur'],
+        ans: 1,
+        exp: 'Eşpotansiyel yüzey boyunca potansiyel değişmediğinden iş W = 0 olmalıdır; bu da kuvvetin (ve E alanının) yüzeye her noktada DİK olmasını gerektirir.'
+      }
+    ],
+    // Mod 4: Potansiyel Enerji & İş
+    [
+      {
+        type: 'Yoldan Bağımsızlık',
+        q: 'Sabit +Q yükünün yakınındaki A noktasından B noktasına bir +q yükü 1. düz yoldan, 2. zikzak eğri yoldan götürülüyor. Yapılan işler W₁ ve W₂ nasıl karşılaştırılır?',
+        opts: ['W₂ > W₁ (zikzak daha uzun)', 'W₁ > W₂', 'W₁ = W₂ (yoldan bağımsızdır)', 'W₁ = 0'],
+        ans: 2,
+        exp: 'Elektriksel kuvvet korunumlu bir kuvvettir. Yapılan iş W = q·(V_B − V_A) yalnızca başlangıç ve bitiş noktalarının potansiyeline bağlıdır; izlenen yoldan BAĞIMSIZDIR!'
+      },
+      {
+        type: 'Eşpotansiyel Üzerinde İş',
+        q: '+Q yükü merkezli r yarıçaplı çember üzerinde hareket eden +q yükü yarım tur attığında elektriksel kuvvetlere karşı yapılan net iş kaç Joule’dür?',
+        opts: ['kQq / r', '2kQq / r', '0 (Sıfır)', '−kQq / r'],
+        ans: 2,
+        exp: 'Çember üzerindeki tüm noktalar +Q’ya eşit r uzaklıkta olduğundan eşpotansiyeldir (V_A = V_B). W = q(V_B − V_A) = 0!'
+      },
+      {
+        type: 'İşaret & Enerji Değişimi',
+        q: 'Zıt işaretli +q ve −q yükleri birbirinden uzaklaştırılırsa sistemin elektriksel potansiyel enerjisi (Eₚ) nasıl değişir ve işi kim yapar?',
+        opts: ['Eₚ azalır, elektriksel kuvvetler iş yapar', 'Eₚ artar, elektriksel kuvvetlere karşı dış kuvvet iş yapar', 'Eₚ değişmez', 'Eₚ sıfır olur'],
+        ans: 1,
+        exp: 'Eₚ = −k·q²/d negatiftir. d arttıkça negatif sayı sıfıra yaklaşır, yani Eₚ ARTAR! Birbirini çeken yükleri ayırmak için dış kuvvet pozitif iş yapar.'
+      },
+      {
+        type: 'Enerji Dönüşümü',
+        q: 'Potansiyeli +40 V olan K noktasından serbest bırakılan +2 C’luk yük, potansiyeli +10 V olan L noktasından geçerken kaç Joule kinetik enerji kazanır?',
+        opts: ['20 J', '40 J', '60 J', '80 J'],
+        ans: 2,
+        exp: 'ΔEₖ = −ΔEₚ = q·(V_K − V_L) = 2 · (40 − 10) = 60 J kinetik enerji kazanır!'
+      }
+    ],
+    // Mod 5: Paralel Levhalar
+    [
+      {
+        type: 'Hızlandırıcı Levha Tuzağı',
+        q: 'V gerilimli üretece bağlı paralel levhalarda (+) levhadan serbest bırakılan +q yükü karşı levhaya v hızıyla çarpıyor. Levhalar arası d uzaklığı 2 katına çıkarılırsa (V sabit) çarpma hızı nasıl değişir?',
+        opts: ['Yarıya iner', 'Değişmez (v kalır)', '√2 katına çıkar', '2 katına çıkar'],
+        ans: 1,
+        exp: 'Karşı levhaya çarpma kinetik enerjisi W = q·V = ½mv²’dir ve uzaklık d’den BAĞIMSIZDIR! d artınca E ve ivme yarıya iner, süre uzar ama çarpma hızı DEĞİŞMEZ!'
+      },
+      {
+        type: 'Düzgün Elektrik Alan',
+        q: 'V = 120 V gerilim bağlı, aralarında d = 0,4 m uzaklık bulunan paralel levhalar arasında (+) levhaya yakın A noktası ile (−) levhaya yakın B noktasındaki elektrik alan şiddetleri nedir?',
+        opts: ['E_A > E_B', 'E_B > E_A', 'Her noktada eşit ve 300 V/m’dir', 'Ortada sıfırdır'],
+        ans: 2,
+        exp: 'Paralel levhalar arasında elektrik alan düzgün ve her noktada eşittir: E = V / d = 120 / 0,4 = 300 V/m.'
+      },
+      {
+        type: 'Asılı Kalma Dengesi',
+        q: 'Yatay paralel levhalar arasında üst levha (−), alt levha (+) iken +q yüklü m kütleli damlacık havada asılı dengede kalıyor. Üreteç gerilimi V artırılırsa damlacık ne yapar?',
+        opts: ['Dengede kalmaya devam eder', 'Yukarı doğru hızlanır', 'Aşağı doğru hızlanır', 'Sabit hızla yükselir'],
+        ans: 1,
+        exp: 'Dengede yukarı qE = qV/d kuvveti aşağı mg’ye eşittir. V artarsa yukarı yönlü qE > mg olur ve net kuvvet yukarı olduğundan damlacık YUKARI HIZLANIR.'
+      },
+      {
+        type: 'Saptırıcı Levha',
+        q: 'Yatay v₀ hızıyla paralel levhalar arasına giren elektron (+ üst levhaya doğru) y kadar sapıyor. Elektronun giriş hızı v₀ artırılırsa sapma miktarı y nasıl değişir?',
+        opts: ['Artar', 'Azalır (levhalar arasında daha kısa süre kalır)', 'Değişmez', 'Sıfır olur'],
+        ans: 1,
+        exp: 't = L / v₀ olduğu için v₀ artarsa elektron levhalar arasında daha KISA süre kalır. y = ½·a·t² olduğundan sapma miktarı y AZALIR!'
+      }
+    ],
+    // Mod 6: Sığaçlar
+    [
+      {
+        type: 'Üreteç AYRIK (Q Sabit) Tuzağı',
+        q: 'Yüklendikten sonra üreteçten AYRILAN paralel plakalı bir sığacın levhaları arasına dielektrik (yalıtkan) madde yerleştirilirse C, Q ve V nasıl değişir?',
+        opts: ['C artar, Q artar, V sabit', 'C artar, Q sabit, V azalır', 'C azalır, Q sabit, V artar', 'Hepsi sabit kalır'],
+        ans: 1,
+        exp: 'Üreteç ayrık olduğu için yük gidecek yer bulamaz → Q SABİT! Dielektrik εᵣ’yi artırır → C = εA/d ARTAR! Q = C·V olduğundan V = Q/C AZALIR!'
+      },
+      {
+        type: 'Üreteç BAĞLI (V Sabit)',
+        q: 'Üretece BAĞLI tutulan sığacın levhaları arasındaki uzaklık d artırılırsa C, V ve depolanan yük Q nasıl değişir?',
+        opts: ['C azalır, V sabit, Q azalır', 'C artar, V sabit, Q artar', 'C azalır, V artar, Q sabit', 'C sabit, V azalır, Q azalır'],
+        ans: 0,
+        exp: 'Üreteç bağlıysa V SABİT kalır! d artınca C = εA/d AZALIR; Q = C·V olduğu için depolanan yük Q de AZALIR (fazla yük üretece geri döner).'
+      },
+      {
+        type: 'Sığa Neye Bağlıdır?',
+        q: 'Bir sığaca uygulanan gerilim V, 2 katına çıkarılırsa sığacın yükü Q ve sığası C nasıl değişir?',
+        opts: ['Q iki katına çıkar, C iki katına çıkar', 'Q iki katına çıkar, C DEĞİŞMEZ', 'Q değişmez, C yarıya iner', 'İkisi de değişmez'],
+        ans: 1,
+        exp: 'Sığa C = ε₀εᵣA/d yalnızca sığacın fiziksel yapısına bağlıdır, V’ye bağlı DEĞİLDİR! V iki katına çıkarsa C sabit kalır, Q = C·V iki katına çıkar.'
+      },
+      {
+        type: 'Enerji Bağıntısı',
+        q: 'Sığası C = 4 μF olan bir sığaç V = 10 V gerilimle yüklendiğinde depolanan elektriksel enerji kaç mikrojoule (μJ) olur?',
+        opts: ['20 μJ', '40 μJ', '200 μJ', '400 μJ'],
+        ans: 2,
+        exp: 'U = ½ · C · V² = ½ · 4 · 10² = 2 · 100 = 200 μJ.'
+      }
+    ],
+    // Mod 7: 5E Lab
+    [
+      {
+        type: '5E Veri Analizi',
+        q: 'Bir öğrenci +q yükünden 1 m, 2 m ve 3 m uzakta ölçtüğü elektrik alan değerlerini 36, 9 ve 4 N/C olarak kaydediyor. Bu verilerden hangi matematiksel modele ulaşır?',
+        opts: ['E ∝ 1/d', 'E ∝ 1/d² (Ters Kare Yasası)', 'E ∝ d', 'E sabittir'],
+        ans: 1,
+        exp: 'Uzaklık 2 katına çıkınca 36 → 9 (1/4), 3 katına çıkınca 36 → 4 (1/9) olmuş. Bu doğrudan E ∝ 1/d² ters kare ilişkisini kanıtlar!'
+      },
+      {
+        type: 'Grafik Karşılaştırma',
+        q: 'Aynı noktasal +q yükü için uzaklığa bağlı E(d) ve V(d) grafikleri incelendiğinde d büyüdükçe hangisi sıfıra daha HIZLI yaklaşır?',
+        opts: ['Potansiyel V(d)', 'Elektrik alan E(d)', 'İkisi aynı hızda yaklaşır', 'Hiçbiri sıfıra yaklaşmaz'],
+        ans: 1,
+        exp: 'E(d) ∝ 1/d² iken V(d) ∝ 1/d’dir. Paydadaki kare nedeniyle elektrik alan uzaklaştıkça potansiyele göre çok daha hızlı düşer.'
+      },
+      {
+        type: 'Süperpozisyon İlkesi',
+        q: 'Laboratuvar masasına birden fazla yük yerleştirildiğinde bir P noktasındaki net elektrik alan ve net potansiyel nasıl hesaplanır?',
+        opts: ['İkisi de skaler toplanır', 'Alan vektörel, potansiyel skaler toplanır', 'İkisi de vektörel toplanır', 'Sadece en yakın yük dikkate alınır'],
+        ans: 1,
+        exp: 'Süperpozisyon ilkesi: Net elektrik alan E_net = ΣEᵢ (vektörel toplama), net potansiyel V_net = ΣVᵢ (işaretli skaler toplama) ile bulunur.'
+      },
+      {
+        type: 'Kontrollü Deney (Maarif)',
+        q: 'Elektriksel kuvvetin uzaklığa bağlılığını test eden bir öğrenci hangi değişkenleri SABİT tutmalıdır?',
+        opts: ['Sadece uzaklığı', 'Yüklerin büyüklüklerini (q₁, q₂) ve ortamı (k)', 'Sadece kuvveti', 'Hiçbirini sabit tutmasına gerek yok'],
+        ans: 1,
+        exp: 'Kontrollü deneyde bağımsız değişken uzaklık (d) değiştirilirken yük miktarları (q₁, q₂) ve ortam sabit (kontrol değişkeni) tutulmalıdır.'
+      }
+    ]
+  ];
+
+  /* ==================== UI BUILDERS ==================== */
+  function setCallout(title, desc) {
+    $('callout').innerHTML = `<div><b>${title}</b> ${desc}</div><small>👆 Okların üzerine dokunarak kuvvet/alan görevini görebilirsiniz.</small>`;
+  }
+
+  function mkSlider(id, label, min, max, step, val, unit, onCh, full = false) {
+    const div = document.createElement('div');
+    div.className = 'sl' + (full ? ' full' : '');
+    div.innerHTML = `<div class="sl-top"><span>${label}</span><b id="v_${id}">${fm(val, step < 1 ? (step < 0.1 ? 2 : 1) : 0)} ${unit}</b></div>
+      <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
+    const inp = div.querySelector('input');
+    inp.addEventListener('input', () => {
+      const v = parseFloat(inp.value);
+      div.querySelector(`#v_${id}`).textContent = `${fm(v, step < 1 ? (step < 0.1 ? 2 : 1) : 0)} ${unit}`;
+      onCh(v);
+      updateReadout();
+    });
+    return div;
+  }
+
+  function buildControls() {
+    const m = S.mode, sub = S.sub[m], p = S.p;
+    $('kazPill').textContent = MODS[m].kaz;
+    $('modNum').textContent = `${m + 1} / ${MODS.length}`;
+    $('btnAction').textContent = MODS[m].actionTxt;
+
+    // Presets
+    const pb = $('presetBox');
+    pb.innerHTML = '';
+    MODS[m].presets.forEach((lbl, idx) => {
+      const b = document.createElement('button');
+      b.className = 'pre-btn' + (m !== 7 && idx === sub ? ' on' : '');
+      b.textContent = lbl;
+      b.onclick = () => applyPreset(m, idx);
+      pb.appendChild(b);
+    });
+
+    // Sliders & Extra Widget
+    const sb = $('sliderBox');
+    const ew = $('extraWidget');
+    sb.innerHTML = '';
+    ew.innerHTML = '';
+
+    if (m === 0) {
+      sb.appendChild(mkSlider('s_q1', 'Yük q₁', -6, 6, 1, p.q1, 'μC', v => { p.q1 = v || 1; }));
+      sb.appendChild(mkSlider('s_q2', 'Yük q₂', -6, 6, 1, p.q2, 'μC', v => { p.q2 = v || -1; }));
+      if (sub === 0) {
+        sb.appendChild(mkSlider('s_d', 'Uzaklık d', 1.2, 5.0, 0.2, p.d, 'm', v => { p.d = v; }, true));
+      } else if (sub === 1) {
+        sb.appendChild(mkSlider('s_q3', 'Test Yükü q₃', -4, 4, 1, p.q3, 'μC', v => { p.q3 = v || 1; }));
+        sb.appendChild(mkSlider('s_x3', 'q₃ Konumu x', -3.6, 3.6, 0.1, p.x3, 'm', v => { p.x3 = v; }));
+      } else {
+        sb.appendChild(mkSlider('s_m1', 'Kütle m₁ (Sol)', 1, 5, 0.5, p.m1, 'g', v => { p.m1 = v; }));
+        sb.appendChild(mkSlider('s_m2', 'Kütle m₂ (Sağ)', 1, 5, 0.5, p.m2, 'g', v => { p.m2 = v; }));
+      }
+    } else if (m === 1) {
+      sb.appendChild(mkSlider('s_ef1', 'Kaynak q₁', -6, 6, 1, p.efQ1, 'μC', v => { p.efQ1 = v; }));
+      sb.appendChild(mkSlider('s_ef2', 'Kaynak q₂', -6, 6, 1, p.efQ2, 'μC', v => { p.efQ2 = v; }));
+      sb.appendChild(mkSlider('s_px', 'Prob x', -3.6, 3.6, 0.1, p.px, 'm', v => { p.px = v; }));
+      sb.appendChild(mkSlider('s_pz', 'Prob z', -2.0, 2.0, 0.1, p.pz, 'm', v => { p.pz = v; }));
+    } else if (m === 2) {
+      if (sub === 0) {
+        const tg = document.createElement('div');
+        tg.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:7px';
+        tg.innerHTML = `<button class="act-btn ${p.cageClosed ? 'pri' : ''}" id="bCageOn">🛡️ Kafes KAPALI (E_iç=0)</button>
+                        <button class="act-btn ${!p.cageClosed ? 'pink' : ''}" id="bCageOff">🔓 Kafes AÇIK (Koruma Yok)</button>`;
+        ew.appendChild(tg);
+        tg.querySelector('#bCageOn').onclick = () => { p.cageClosed = 1; buildControls(); };
+        tg.querySelector('#bCageOff').onclick = () => { p.cageClosed = 0; buildControls(); };
+        sb.appendChild(mkSlider('s_extE', 'Dış Elektrik Alan Şiddeti', 1, 10, 1, p.extE, 'kV/m', v => { p.extE = v; }, true));
+      } else {
+        sb.appendChild(mkSlider('s_sq', 'Küre Yükü Q', 1, 8, 1, p.sphQ, 'μC', v => { p.sphQ = v; }));
+        sb.appendChild(mkSlider('s_pr', 'Ölçüm Noktası r / R', 0.0, 3.0, 0.1, p.probeR, 'R', v => { p.probeR = v; }));
+      }
+    } else if (m === 3) {
+      sb.appendChild(mkSlider('s_vq1', 'Yük q₁', -6, 6, 1, p.vpQ1, 'μC', v => { p.vpQ1 = v; }));
+      sb.appendChild(mkSlider('s_vq2', 'Yük q₂', -6, 6, 1, p.vpQ2, 'μC', v => { p.vpQ2 = v; }));
+      sb.appendChild(mkSlider('s_vpx', 'Prob x', -3.4, 3.4, 0.1, p.vpx, 'm', v => { p.vpx = v; }));
+      sb.appendChild(mkSlider('s_vpz', 'Prob z', -2.0, 2.0, 0.1, p.vpz, 'm', v => { p.vpz = v; }));
+    } else if (m === 4) {
+      ew.innerHTML = `<div class="ebar-wrap">
+        <div class="ebar-row"><span class="ebar-lbl">Eₚ (Pot.)</span><div class="ebar-track"><div class="ebar-fill" id="barEp" style="background:linear-gradient(90deg,#f59e0b,#ef4444);width:50%"></div></div><span class="ebar-val" id="valEp">0 mJ</span></div>
+        <div class="ebar-row"><span class="ebar-lbl">Eₖ (Kin.)</span><div class="ebar-track"><div class="ebar-fill" id="barEk" style="background:linear-gradient(90deg,#38bdf8,#34d399);width:0%"></div></div><span class="ebar-val" id="valEk">0 mJ</span></div>
+      </div>`;
+      sb.appendChild(mkSlider('s_wQ', 'Sabit Yük Q', -6, 6, 1, p.wQ, 'μC', v => { p.wQ = v || 1; p.freeRun = false; }));
+      sb.appendChild(mkSlider('s_wq', 'Taşınan Yük q', -4, 4, 1, p.wq, 'μC', v => { p.wq = v || 1; p.freeRun = false; }));
+      sb.appendChild(mkSlider('s_rA', 'Başlangıç r_A', 0.8, 3.2, 0.2, p.rA, 'm', v => { p.rA = v; p.freeRun = false; }));
+      sb.appendChild(mkSlider('s_rB', 'Bitiş r_B', 0.8, 3.4, 0.2, p.rB, 'm', v => { p.rB = v; p.freeRun = false; }));
+    } else if (m === 5) {
+      sb.appendChild(mkSlider('s_plV', 'Üreteç Gerilimi V', 40, 480, 20, p.plV, 'V', v => { p.plV = v; }));
+      sb.appendChild(mkSlider('s_plD', 'Levha Uzaklığı d', 1.2, 3.4, 0.2, p.plD, 'cm', v => { p.plD = v; if (S.sub[5]===0) resetParticle(); }));
+      sb.appendChild(mkSlider('s_plQ', 'Parçacık Yükü q', -4, 4, 1, p.plQ, 'q', v => { p.plQ = v || 1; resetParticle(); }));
+      if (sub === 1) {
+        sb.appendChild(mkSlider('s_plV0', 'Giriş Hızı v₀', 1.5, 5.0, 0.5, p.plV0, 'm/s', v => { p.plV0 = v; resetParticle(); }));
+      } else {
+        sb.appendChild(mkSlider('s_plM', 'Parçacık Kütlesi m', 0.5, 3.0, 0.5, p.plM, 'm', v => { p.plM = v; }));
+      }
+    } else if (m === 6) {
+      ew.innerHTML = `<div class="cap-grid" id="capGrid"></div>`;
+      sb.appendChild(mkSlider('s_cA', 'Levha Alanı A', 1.0, 4.0, 0.5, p.capA, 'A₀', v => { p.capA = v; }));
+      sb.appendChild(mkSlider('s_cD', 'Levha Uzaklığı d', 0.8, 3.0, 0.2, p.capD, 'd₀', v => { p.capD = v; }));
+      sb.appendChild(mkSlider('s_cE', 'Dielektrik εᵣ (1:Hava 3:Kâğıt 5:Cam 8:Seramik)', 1, 8, 1, p.capEps, 'εᵣ', v => { p.capEps = v; }, true));
+      if (p.capConn) {
+        sb.appendChild(mkSlider('s_cV', 'Üreteç Gerilimi V', 6, 24, 2, p.capV0, 'V', v => { p.capV0 = v; }, true));
+      }
+    } else if (m === 7) {
+      ew.innerHTML = `<div class="dtable-wrap"><table class="dt"><thead><tr><th>#</th><th>Konum (x,z)</th><th>d (m)</th><th>E (kN/C)</th><th>V (kV)</th></tr></thead><tbody id="labTbody"></tbody></table></div>`;
+      sb.appendChild(mkSlider('s_lpx', 'Prob x', -3.6, 3.6, 0.1, p.labPx, 'm', v => { p.labPx = v; }));
+      sb.appendChild(mkSlider('s_lpz', 'Prob z', -2.0, 2.0, 0.1, p.labPz, 'm', v => { p.labPz = v; }));
+      renderLabTable();
+    }
+
+    // Why panel
+    const w = MODS[m].why;
+    $('whyBox').innerHTML = `<h3>${w.title}</h3><ul>${w.pts.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="why-trap">${w.trap}</div><div class="why-life">${w.life}</div>`;
+
+    renderQuiz();
+    updateReadout();
+  }
+
+  function applyPreset(m, idx) {
+    const p = S.p;
+    if (m === 7) {
+      if (idx === 0 && p.labCharges.length < 5) p.labCharges.push({ x: (Math.random()-0.5)*4, z: (Math.random()-0.5)*2.4, q: 3 });
+      else if (idx === 1 && p.labCharges.length < 5) p.labCharges.push({ x: (Math.random()-0.5)*4, z: (Math.random()-0.5)*2.4, q: -3 });
+      else if (idx === 2) { p.labCharges = [{ x: -1.4, z: 0, q: 4 }, { x: 1.4, z: 0, q: -2 }]; }
+      else if (idx === 3) { p.labLogs = []; renderLabTable(); }
+      updateReadout();
+      return;
+    }
+    S.sub[m] = idx;
+    if (m === 0) {
+      if (idx === 0) { p.q1 = 4; p.q2 = -3; p.d = 3.0; }
+      else if (idx === 1) { p.q1 = 1; p.q2 = 4; p.d = 3.0; p.q3 = 2; p.x3 = 0.2; }
+      else { p.q1 = 4; p.q2 = 4; p.m1 = 2; p.m2 = 2; }
+    } else if (m === 1) {
+      if (idx === 0) { p.efQ1 = 5; p.efQ2 = 0; p.px = 1.4; p.pz = 0.6; }
+      else if (idx === 1) { p.efQ1 = -5; p.efQ2 = 0; p.px = 1.4; p.pz = 0.6; }
+      else if (idx === 2) { p.efQ1 = 4; p.efQ2 = -4; p.px = 0; p.pz = 1.1; }
+      else if (idx === 3) { p.efQ1 = 4; p.efQ2 = 4; p.px = 0; p.pz = 0.0; }
+      else { p.efQ1 = 4; p.efQ2 = -1; p.px = 2.6; p.pz = 0.0; }
+    } else if (m === 2) {
+      if (idx === 0) { p.cageClosed = 1; p.extE = 6; }
+      else { p.sphQ = 5; p.probeR = 1.0; }
+    } else if (m === 3) {
+      if (idx === 0) { p.vpQ1 = 4; p.vpQ2 = -4; p.vpx = 0; p.vpz = 0.9; }
+      else if (idx === 1) { p.vpQ1 = 4; p.vpQ2 = 4; p.vpx = 0; p.vpz = 0; }
+      else { p.vpQ1 = 5; p.vpQ2 = 0; p.vpx = 1.5; p.vpz = 0; }
+    } else if (m === 4) {
+      p.pathKind = idx; p.freeRun = false; p.animW = 0;
+      if (idx === 2) { p.rA = 2.0; p.rB = 2.0; }
+      else { p.rA = 1.2; p.rB = 3.2; }
+    } else if (m === 5) {
+      if (idx === 0) { p.plV = 240; p.plD = 2.4; p.plQ = 2; p.plM = 1.0; }
+      else if (idx === 1) { p.plV = 200; p.plD = 2.2; p.plQ = -2; p.plV0 = 3.0; }
+      else { p.plV = 200; p.plD = 2.0; p.plQ = 2; p.plM = 2.0; }
+      resetParticle();
+    } else if (m === 6) {
+      const wasConn = p.capConn;
+      p.capConn = (idx === 0) ? 1 : 0;
+      if (wasConn && !p.capConn) {
+        // Lock current charge when disconnecting battery!
+        const cNow = 8.85 * p.capEps * p.capA / p.capD;
+        p.capQlock = cNow * p.capV0;
+      }
+      initCapBase();
+      if (!p.capConn) {
+        const cNow = 8.85 * p.capEps * p.capA / p.capD;
+        p.capQlock = cNow * p.capV0;
+        p.capBase.Q = p.capQlock;
+      }
+    }
+    buildControls();
+  }
+
+  function renderLabTable() {
+    const tb = $('labTbody');
+    if (!tb) return;
+    if (!S.p.labLogs.length) {
+      tb.innerHTML = '<tr><td colspan="5" style="color:#8aa4be">Henüz ölçüm yok. "📊 Ölçümü Tabloya Ekle" tuşuna basın.</td></tr>';
+      return;
+    }
+    tb.innerHTML = S.p.labLogs.map((r, i) => `<tr><td>${i+1}</td><td>(${fm(r.x,1)}; ${fm(r.z,1)})</td><td>${fm(r.d,2)}</td><td style="color:#38bdf8">${fm(r.E,1)}</td><td style="color:#facc15">${fm(r.V,1)}</td></tr>`).join('');
+  }
+
+  /* ==================== QUIZ LOGIC ==================== */
+  function renderQuiz() {
+    const m = S.mode, qi = S.qIdx[m];
+    const list = QUIZZES[m], item = list[qi];
+    $('qBadge').textContent = `${MODS[m].kaz.split('·')[0].trim()} · Soru ${qi + 1} / ${list.length}`;
+    $('qType').textContent = item.type;
+    $('qText').textContent = item.q;
+    const optsEl = $('qOpts');
+    optsEl.innerHTML = '';
+    const expEl = $('qExp');
+    expEl.textContent = '💡 Çözüm: ' + item.exp;
+    expEl.classList.remove('show');
+    const key = `${m}_${qi}`;
+    item.opts.forEach((op, oi) => {
+      const b = document.createElement('button');
+      b.className = 'q-opt';
+      b.textContent = `${'ABCD'[oi]}) ${op}`;
+      if (S.solved[key] === true && oi === item.ans) {
+        b.classList.add('good');
+        expEl.classList.add('show');
+      }
+      b.onclick = () => {
+        optsEl.querySelectorAll('.q-opt').forEach((btn, bi) => {
+          btn.classList.remove('good', 'bad');
+          if (bi === item.ans) btn.classList.add('good');
+        });
+        if (oi === item.ans) {
+          S.solved[key] = true;
+          SFX.spark();
+          updateScore();
+        } else {
+          b.classList.add('bad');
+        }
+        expEl.classList.add('show');
+      };
+      optsEl.appendChild(b);
+    });
+  }
+  function updateScore() {
+    const n = Object.keys(S.solved).length;
+    $('scoreBox').textContent = `⭐ ${n} / 32`;
+  }
+  $('qPrev').onclick = () => { const m = S.mode; S.qIdx[m] = (S.qIdx[m] + 3) % 4; renderQuiz(); };
+  $('qNext').onclick = () => { const m = S.mode; S.qIdx[m] = (S.qIdx[m] + 1) % 4; renderQuiz(); };
+  $('qShow').onclick = () => {
+    const m = S.mode, qi = S.qIdx[m], item = QUIZZES[m][qi];
+    $('qOpts').querySelectorAll('.q-opt')[item.ans].classList.add('good');
+    $('qExp').classList.add('show');
+  };
+
+  /* ==================== LIVE READOUTS ==================== */
+  function updateReadout() {
+    const m = S.mode, sub = S.sub[m], p = S.p, rb = $('readoutBox');
+    if (m === 0) {
+      if (sub === 0) {
+        const F = (9 * Math.abs(p.q1 * p.q2)) / (p.d * p.d); // mN (since 9e9 * 1e-12 = 9e-3 N = 9 mN)
+        const attract = p.q1 * p.q2 < 0;
+        rb.innerHTML = `<div class="rl"><b>F = k·|q₁·q₂| / d²</b> = 9·|${p.q1}·${p.q2}| / ${fm(p.d,1)}² = <b>${fm(F,2)} mN</b></div>
+          <div class="rl">Etkileşim: <span class="${attract?'ok':'warn'}">${attract ? 'Zıt yükler birbirini ÇEKER' : 'Aynı yükler birbirini İTER'}</span></div>
+          <div class="rl">Etki-Tepki: <b>|F₁₂| = |F₂₁| = ${fm(F,2)} mN</b> (daima eşit ve zıt yönlü!)</div>`;
+        SFX.setIntensity(F / 80);
+      } else if (sub === 1) {
+        const x1 = -1.5, x2 = 1.5;
+        const r1 = Math.max(0.25, Math.abs(p.x3 - x1)), r2 = Math.max(0.25, Math.abs(p.x3 - x2));
+        const f1 = 9 * p.q1 * p.q3 / (r1 * r1) * Math.sign(p.x3 - x1);
+        const f2 = 9 * p.q2 * p.q3 / (r2 * r2) * Math.sign(p.x3 - x2);
+        const fnet = f1 + f2;
+        rb.innerHTML = `<div class="rl"><b>F₁→₃</b> = ${fm(f1,1)} mN · <b>F₂→₃</b> = ${fm(f2,1)} mN</div>
+          <div class="rl"><b>F_net</b> = ${fm(fnet,2)} mN → ${Math.abs(fnet) < 0.8 ? '<span class="ok">DENGEDE ✔ (F_net ≈ 0)</span>' : (fnet > 0 ? '<span class="warn">Sağa (+) kayar</span>' : '<span class="warn">Sola (−) kayar</span>')}</div>
+          <div class="rl">İpucu: <b>🎯 Denge / Etki-Tepki</b> tuşu q₃’ü tam F_net = 0 noktasına oturtur!</div>`;
+        SFX.setIntensity(Math.abs(fnet) / 50);
+      } else {
+        const Fe = 9 * Math.abs(p.q1 * p.q2) / 4.0; // mN scale
+        const a1 = Math.atan(Fe / (p.m1 * 10)) * 180 / PI;
+        const a2 = Math.atan(Fe / (p.m2 * 10)) * 180 / PI;
+        rb.innerHTML = `<div class="rl"><b>F₁ = F₂ = ${fm(Fe,1)} mN</b> (q₁ ≠ q₂ olsa da kuvvetler EŞİT!)</div>
+          <div class="rl"><b>α₁ (Sol)</b> = ${fm(a1,1)}° · <b>α₂ (Sağ)</b> = ${fm(a2,1)}° · <b>tan α = Fₑ / (m·g)</b></div>
+          <div class="rl">${Math.abs(p.m1-p.m2)<0.05 ? '<span class="ok">Kütleler eşit (m₁ = m₂) ⇒ α₁ = α₂ ✔</span>' : (p.m1 < p.m2 ? '<span class="warn">m₁ < m₂ olduğundan α₁ > α₂!</span>' : '<span class="warn">m₂ < m₁ olduğundan α₂ > α₁!</span>')}</div>`;
+        SFX.setIntensity(Fe / 60);
+      }
+    } else if (m === 1) {
+      const chs = getMod1Charges();
+      const e = fieldAt(chs, p.px, 0.7, p.pz);
+      const emag = Math.hypot(e.x, e.y, e.z) * 9; // kN/C
+      rb.innerHTML = `<div class="rl"><b>Prob Konumu:</b> (${fm(p.px,1)} m, ${fm(p.pz,1)} m) · <b>E = k·|q| / d²</b></div>
+        <div class="rl"><b>|E_net|</b> = <b>${fm(emag,2)} kN/C</b> · Bileşen: (E_x=${fm(e.x*9,1)}, E_z=${fm(e.z*9,1)})</div>
+        <div class="rl">${emag < 0.6 ? '<span class="ok">SIFIR ALAN NOKTASI (E ≈ 0) ✔</span>' : 'Çizgiler <b>(+)</b>’dan çıkar, <b>(−)</b>’ye girer — asla kesişmez!'}</div>`;
+      SFX.setIntensity(emag / 40);
+    } else if (m === 2) {
+      if (sub === 0) {
+        const Ein = p.cageClosed ? 0 : p.extE;
+        rb.innerHTML = `<div class="rl"><b>Dış Elektrik Alan:</b> ${p.extE} kV/m · <b>Kafes İçi Alan:</b> <b>${Ein} kV/m</b></div>
+          <div class="rl">${p.cageClosed ? '<span class="ok">🛡️ FARADAY KAFESİ AKTİF: E_iç = 0 ✔ (Elektroskop kapalı, yolcu güvende!)</span>' : '<span class="warn">⚠ KAFES AÇIK: Alan içeri girdi, elektroskop yaprakları açıldı!</span>'}</div>
+          <div class="rl">Sinyal Durumu: ${p.cageClosed ? '📵 Kafes içinde RF/telefon sinyali zırhlandı' : '📶 Dış elektromanyetik alan içeri ulaşıyor'}</div>`;
+        SFX.setIntensity(p.cageClosed ? 0.1 : p.extE / 10);
+      } else {
+        const r = p.probeR;
+        const E = r < 0.99 ? 0 : (9 * p.sphQ) / (r * r);
+        const V = r < 1.0 ? (9 * p.sphQ) : (9 * p.sphQ) / r;
+        rb.innerHTML = `<div class="rl"><b>Konum:</b> r = ${fm(r,1)}·R (${r < 0.99 ? 'KÜRE İÇİ' : r <= 1.05 ? 'YÜZEY' : 'KÜRE DIŞI'})</div>
+          <div class="rl"><b>Elektrik Alan E</b> = <b>${fm(E,1)} kN/C</b> · <b>Potansiyel V</b> = <b>${fm(V,1)} kV</b></div>
+          <div class="rl">${r < 0.99 ? '<span class="ok">İçeride E = 0 ama V = kQ/R SABİT (Sıfır değil!)</span>' : 'Yüzeyde E maksimum, dışarıda 1/r² ile azalır.'}</div>`;
+        SFX.setIntensity(E / 60);
+      }
+    } else if (m === 3) {
+      const chs = getMod3Charges();
+      let V = 0;
+      for (const c of chs) {
+        const d = Math.max(0.25, Math.hypot(p.vpx - c.x, p.vpz - c.z));
+        V += 9 * c.q / d;
+      }
+      const e = fieldAt(chs, p.vpx, 0.0, p.vpz);
+      const Emag = Math.hypot(e.x, e.z) * 9;
+      rb.innerHTML = `<div class="rl"><b>Skaler Potansiyel V</b> = Σ k·q/r = <b>${fm(V,2)} kV</b></div>
+        <div class="rl"><b>Vektörel Alan |E|</b> = <b>${fm(Emag,2)} kN/C</b></div>
+        <div class="rl">${Math.abs(V) < 0.5 && Emag > 1 ? '<span class="ok">🎯 DİKKAT: V ≈ 0 ama E ≠ 0! (Dipol orta düzlemi)</span>' : (Emag < 0.6 && Math.abs(V) > 2 ? '<span class="ok">🎯 DİKKAT: E ≈ 0 ama V ≠ 0! (Eş işaretli orta nokta)</span>' : 'Kırmızı tepeler (+V), mavi çukurlar (−V), halkalar eşpotansiyel!')}</div>`;
+      SFX.setIntensity(Math.abs(V) / 50);
+    } else if (m === 4) {
+      const rB = p.pathKind === 2 ? p.rA : p.rB;
+      const EpA = 9 * p.wQ * p.wq / p.rA;
+      const EpB = 9 * p.wQ * p.wq / rB;
+      const dEp = EpB - EpA;
+      const Wext = dEp;
+      const Wel = -dEp;
+      rb.innerHTML = `<div class="rl"><b>E_pA</b> = ${fm(EpA,1)} mJ · <b>E_pB</b> = ${fm(EpB,1)} mJ · <b>ΔEₚ</b> = ${fm(dEp,1)} mJ</div>
+        <div class="rl"><b>W_dış</b> = ${fm(Wext,1)} mJ · <b>W_elektriksel</b> = ${fm(Wel,1)} mJ</div>
+        <div class="rl">${p.pathKind === 2 ? '<span class="ok">Eşpotansiyel çember üzerinde V_A = V_B ⇒ W = 0 ✔</span>' : '<span class="ok">Yol düz veya eğri olsa da W = q·(V_B − V_A) AYNIDIR!</span>'}</div>`;
+      SFX.setIntensity(Math.abs(dEp) / 100);
+    } else if (m === 5) {
+      const E = p.plV / (p.plD * 0.01) / 1000; // kV/m
+      const Fe = Math.abs(p.plQ) * E; // scaled force
+      const W = Math.abs(p.plQ) * p.plV; // eV-like unit
+      const vExit = Math.sqrt(2 * W / p.plM);
+      if (sub === 0) {
+        rb.innerHTML = `<div class="rl"><b>E = V/d</b> = <b>${fm(E,1)} kV/m</b> · <b>F = q·E</b> = ${fm(Fe,1)} (sabit)</div>
+          <div class="rl"><b>Karşı Levhada Eₖ = q·V</b> = <b>${fm(W,0)} birim</b> · <b>v_çıkış</b> = ${fm(vExit,1)} m/s</div>
+          <div class="rl"><span class="ok">d değişse bile çıkış hızı v_çıkış sadece V’ye bağlıdır!</span></div>`;
+      } else if (sub === 1) {
+        rb.innerHTML = `<div class="rl"><b>Saptırıcı Alan E = V/d</b> = <b>${fm(E,1)} kV/m</b> · Giriş: <b>v₀ = ${fm(p.plV0,1)} m/s</b></div>
+          <div class="rl">Sapma: <b>y = ½·(qE/m)·(L/v₀)²</b> — Parabolik yörünge!</div>
+          <div class="rl">v₀ artarsa levha arası süre azalır → sapma miktarı AZALIR.</div>`;
+      } else {
+        const mg = p.plM * 100;
+        const upF = p.plQ * E * 10;
+        const diff = upF - mg;
+        rb.innerHTML = `<div class="rl"><b>Yukarı q·E</b> = ${fm(upF,0)} · <b>Aşağı m·g</b> = ${fm(mg,0)}</div>
+          <div class="rl">${Math.abs(diff) < 15 ? '<span class="ok">⚖️ ASILI DENGEDE (qE = mg) ✔</span>' : (diff > 0 ? '<span class="warn">qE > mg → Yukarı hızlanır!</span>' : '<span class="warn">mg > qE → Aşağı düşer!</span>')}</div>
+          <div class="rl">Denge şartı: <b>V = m·g·d / q</b></div>`;
+      }
+      SFX.setIntensity(E / 35);
+    } else if (m === 6) {
+      const C = 8.85 * p.capEps * p.capA / p.capD;
+      const V = p.capConn ? p.capV0 : (p.capQlock / C);
+      const Q = p.capConn ? (C * V) : p.capQlock;
+      const E = V / p.capD;
+      const U = 0.5 * C * V * V;
+      const b = p.capBase;
+      const cmp = (val, base) => {
+        const r = val / (base || 1e-6);
+        if (r > 1.03) return ['▲ ARTTI', 'up'];
+        if (r < 0.97) return ['▼ AZALDI', 'dn'];
+        return ['▬ SABİT', 'eq'];
+      };
+      const items = [
+        ['Sığa C', fm(C,1)+' pF', ...cmp(C, b.C)],
+        ['Yük Q', fm(Q,0)+' pC', ...cmp(Q, b.Q)],
+        ['Gerilim V', fm(V,1)+' V', ...cmp(V, b.V)],
+        ['Alan E', fm(E,1)+' V/d', ...cmp(E, b.E)],
+        ['Enerji U', fm(U,0)+' pJ', ...cmp(U, b.U)]
+      ];
+      const cg = $('capGrid');
+      if (cg) {
+        cg.innerHTML = items.map(it => `<div class="cap-box"><span class="ck">${it[0]}</span><span class="cv">${it[1]}</span><span class="cd ${it[3]}">${it[2]}</span></div>`).join('');
+      }
+      rb.innerHTML = `<div class="rl"><b>Durum:</b> ${p.capConn ? '<span class="ok">🔋 ÜRETEÇ BAĞLI (V = '+fm(V,1)+' V SABİT)</span>' : '<span class="warn">✂️ ÜRETEÇ AYRIK (Q = '+fm(Q,0)+' pC SABİT)</span>'}</div>
+        <div class="rl"><b>C = ε₀·εᵣ·A / d</b> · <b>Q = C·V</b> · <b>U = ½CV² = Q²/(2C)</b></div>`;
+      SFX.setIntensity(U / 2500);
+    } else if (m === 7) {
+      let V = 0;
+      const chs = p.labCharges.map(c => ({ x: c.x, y: 0.7, z: c.z, q: c.q }));
+      for (const c of chs) V += 9 * c.q / Math.max(0.25, Math.hypot(p.labPx - c.x, p.labPz - c.z));
+      const e = fieldAt(chs, p.labPx, 0.7, p.labPz);
+      const Emag = Math.hypot(e.x, e.z) * 9;
+      rb.innerHTML = `<div class="rl"><b>Yük Sayısı:</b> ${chs.length} · <b>Prob:</b> (${fm(p.labPx,1)}, ${fm(p.labPz,1)})</div>
+        <div class="rl"><b>|E|</b> = <b>${fm(Emag,2)} kN/C</b> · <b>V</b> = <b>${fm(V,2)} kV</b></div>
+        <div class="rl">Probu sürükleyip <b>📊 Ölçümü Tabloya Ekle</b> ile 1/d² yasasını keşfedin!</div>`;
+    }
+  }
+
+  function getMod1Charges() {
+    const p = S.p, out = [];
+    if (S.sub[1] <= 1) {
+      if (Math.abs(p.efQ1) > 0.05) out.push({ x: 0, y: 0.7, z: 0, q: p.efQ1 });
+    } else {
+      if (Math.abs(p.efQ1) > 0.05) out.push({ x: -1.5, y: 0.7, z: 0, q: p.efQ1 });
+      if (Math.abs(p.efQ2) > 0.05) out.push({ x: 1.5, y: 0.7, z: 0, q: p.efQ2 });
+    }
+    return out;
+  }
+
+  function getMod3Charges() {
+    const p = S.p, out = [];
+    if (S.sub[3] === 2) {
+      if (Math.abs(p.vpQ1) > 0.05) out.push({ x: 0, y: 0, z: 0, q: p.vpQ1 });
+    } else {
+      if (Math.abs(p.vpQ1) > 0.05) out.push({ x: -1.45, y: 0, z: 0, q: p.vpQ1 });
+      if (Math.abs(p.vpQ2) > 0.05) out.push({ x: 1.45, y: 0, z: 0, q: p.vpQ2 });
+    }
+    return out;
+  }
+
+  /* ==================== SPECIAL ACTION BUTTON ==================== */
+  $('btnAction').onclick = () => {
+    const m = S.mode, sub = S.sub[m], p = S.p;
+    SFX.spark();
+    if (m === 0) {
+      if (sub === 1) {
+        // Snap q3 to exact F_net = 0 equilibrium!
+        const a1 = Math.sqrt(Math.abs(p.q1)), a2 = Math.sqrt(Math.abs(p.q2));
+        if (p.q1 * p.q2 > 0) {
+          p.x3 = clamp(-1.5 + 3.0 * (a1 / (a1 + a2)), -3.5, 3.5);
+        } else if (Math.abs(a1 - a2) > 0.05) {
+          p.x3 = clamp(a1 < a2 ? (-1.5 - 3.0 * a1 / (a2 - a1)) : (1.5 + 3.0 * a2 / (a1 - a2)), -3.6, 3.6);
+        }
+        buildControls();
+        setCallout('🎯 Denge Noktası Bulundu:', `q₃ yükü x = ${fm(p.x3,2)} m konumunda F_net = 0 dengesinde!`);
+      } else {
+        setCallout('⚖️ Etki-Tepki Kuralı:', 'q₁ ve q₂ farklı olsa bile birbirine uyguladıkları F₁₂ ve F₂₁ kuvvetleri DAİMA eşittir!');
+      }
+    } else if (m === 1) {
+      // Move probe to E = 0 zero point
+      if (S.sub[1] >= 3 && Math.abs(p.efQ1) > 0 && Math.abs(p.efQ2) > 0) {
+        const a1 = Math.sqrt(Math.abs(p.efQ1)), a2 = Math.sqrt(Math.abs(p.efQ2));
+        if (p.efQ1 * p.efQ2 > 0) p.px = -1.5 + 3.0 * (a1 / (a1 + a2));
+        else if (Math.abs(a1 - a2) > 0.05) p.px = clamp(a1 < a2 ? (-1.5 - 3.0 * a1 / (a2 - a1)) : (1.5 + 3.0 * a2 / (a1 - a2)), -3.6, 3.6);
+        p.pz = 0;
+        buildControls();
+        setCallout('🎯 E = 0 Sıfır Alan Noktası:', `Prob x = ${fm(p.px,2)} m noktasına taşındı — iki alan birbirini sıfırlıyor!`);
+      } else {
+        p.px = 0; p.pz = 0.8; buildControls();
+        setCallout('🧲 Dipol Orta Noktası:', 'Dipol ortasında iki yükün alanları AYNI yönde toplanır — sıfır olmaz!');
+      }
+    } else if (m === 2) {
+      if (sub === 0) {
+        p.boltT = 1.4;
+        setCallout('⚡ YILDIRIM DARBESİ!', p.cageClosed ? 'Yıldırım dış metal yüzeyden aktı — içeride E_iç = 0, yolcu ve elektroskop %100 güvende!' : 'Kafes açık olduğu için elektriksel darbe içeri ulaştı!');
+      } else {
+        p.probeR = 0.4; buildControls();
+        setCallout('🛡️ İletken Küre İçi:', 'r < R bölgesinde yük bulunmadığından E = 0, potansiyel V ise yüzeyle aynı ve SABİTTİR!');
+      }
+    } else if (m === 3) {
+      p.vpx = 0; p.vpz = 0; buildControls();
+      setCallout('🎯 Merkez Nokta Analizi:', p.vpQ1 * p.vpQ2 < 0 && Math.abs(p.vpQ1) === Math.abs(p.vpQ2) ? 'Dipol merkezinde V = 0 ama E ≠ 0!' : 'Merkez noktada skaler potansiyel V ve vektörel E farkını inceleyin!');
+    } else if (m === 4) {
+      p.freeRun = !p.freeRun;
+      p.freeX = p.rA; p.freeV = 0;
+      setCallout(p.freeRun ? '▶ Yük Serbest Bırakıldı!' : '⏸ Serbest Hareket Durdu', 'Elektriksel potansiyel enerjinin kinetik enerjiye dönüşümünü (Eₚ + Eₖ = sabit) izleyin!');
+    } else if (m === 5) {
+      resetParticle();
+      setCallout('🚀 Parçacık Yeniden Fırlatıldı!', 'Düzgün E = V/d elektrik alanında sabit F = qE kuvvetini izleyin.');
+    } else if (m === 6) {
+      p.bulbGlow = 1.5;
+      setCallout('💡 Sığaç Lambaya Boşaltıldı!', 'Depolanan elektriksel enerji (U = ½CV²) anında ışık ve ısı enerjisine dönüştü!');
+    } else if (m === 7) {
+      const chs = p.labCharges;
+      const d0 = chs.length ? Math.hypot(p.labPx - chs[0].x, p.labPz - chs[0].z) : 1;
+      let V = 0;
+      for (const c of chs) V += 9 * c.q / Math.max(0.25, Math.hypot(p.labPx - c.x, p.labPz - c.z));
+      const e = fieldAt(chs.map(c => ({ x: c.x, y: 0.7, z: c.z, q: c.q })), p.labPx, 0.7, p.labPz);
+      p.labLogs.push({ x: p.labPx, z: p.labPz, d: d0, E: Math.hypot(e.x, e.z) * 9, V });
+      if (p.labLogs.length > 12) p.labLogs.shift();
+      renderLabTable();
+      setCallout('📊 Ölçüm Kaydedildi!', `Tabloda ${p.labLogs.length} veri var — uzaklık arttıkça E (1/d²) ve V (1/d) değişimini inceleyin.`);
+    }
+  };
+
+  /* ==================== SCENE RENDERERS (8 MODULES) ==================== */
+  function drawMod0() {
+    const sub = S.sub[0], p = S.p;
+    if (sub === 0) {
+      const half = p.d * 0.5;
+      const F = 9 * Math.abs(p.q1 * p.q2) / (p.d * p.d);
+      const aLen = clamp(0.5 + F * 0.035, 0.55, 1.85);
+      const dir = (p.q1 * p.q2 < 0) ? 1 : -1; // +1 attract (inward), -1 repel (outward)
+      // Distance ruler line
+      queueLine3D(-half, 0.12, 0, half, 0.12, 0, 'rgba(250,204,21,0.75)', 2, [6, 5]);
+      const mp = CAM.proj(0, 0.16, 0);
+      if (mp) qPush(mp.z, () => placePill(mp.x, mp.y, `d = ${fm(p.d,1)} m`, 'rgba(9,19,30,0.85)', '#facc15', '#facc15', 11));
+      // Insulating pedestals
+      queueLine3D(-half, 0, 0, -half, 0.75, 0, '#64748b', 5);
+      queueLine3D(half, 0, 0, half, 0.75, 0, '#64748b', 5);
+      queueSphere3D(-half, 0.85, 0, 0.24 + Math.abs(p.q1)*0.025, p.q1, `q₁ = ${p.q1>0?'+':''}${p.q1} μC`);
+      queueSphere3D(half, 0.85, 0, 0.24 + Math.abs(p.q2)*0.025, p.q2, `q₂ = ${p.q2>0?'+':''}${p.q2} μC`);
+      queueArrow3D(-half, 0.85, 0, -half + dir * aLen, 0.85, 0, '#f472b6', `F₂₁ = ${fm(F,1)} mN`, 'q₂’nin q₁’e uyguladığı Coulomb kuvveti: |F₂₁| = |F₁₂| (Etki-Tepki!).');
+      queueArrow3D(half, 0.85, 0, half - dir * aLen, 0.85, 0, '#f472b6', `F₁₂ = ${fm(F,1)} mN`, 'q₁’in q₂’ye uyguladığı Coulomb kuvveti: q₁ ve q₂ farklı olsa da daima eşittir!');
+    } else if (sub === 1) {
+      const x1 = -1.5, x2 = 1.5;
+      queueLine3D(-3.8, 0.85, 0, 3.8, 0.85, 0, 'rgba(148,163,184,0.35)', 1.5, [5,5]);
+      queueLine3D(x1, 0, 0, x1, 0.75, 0, '#64748b', 4);
+      queueLine3D(x2, 0, 0, x2, 0.75, 0, '#64748b', 4);
+      queueSphere3D(x1, 0.85, 0, 0.28, p.q1, `q₁ = ${p.q1>0?'+':''}${p.q1} μC`);
+      queueSphere3D(x2, 0.85, 0, 0.28, p.q2, `q₂ = ${p.q2>0?'+':''}${p.q2} μC`);
+      queueSphere3D(p.x3, 0.85, 0, 0.21, p.q3, `q₃ = ${p.q3>0?'+':''}${p.q3} μC`, 'sürükle');
+      const r1 = Math.max(0.3, Math.abs(p.x3 - x1)), r2 = Math.max(0.3, Math.abs(p.x3 - x2));
+      const f1 = 9 * p.q1 * p.q3 / (r1 * r1) * Math.sign(p.x3 - x1);
+      const f2 = 9 * p.q2 * p.q3 / (r2 * r2) * Math.sign(p.x3 - x2);
+      const s1 = clamp(f1 * 0.04, -1.6, 1.6), s2 = clamp(f2 * 0.04, -1.6, 1.6);
+      queueArrow3D(p.x3, 0.92, 0, p.x3 + s1, 0.92, 0, '#38bdf8', `F₁ = ${fm(Math.abs(f1),1)}`, 'q₁ yükünün q₃’e uyguladığı kuvvet.');
+      queueArrow3D(p.x3, 0.78, 0, p.x3 + s2, 0.78, 0, '#f472b6', `F₂ = ${fm(Math.abs(f2),1)}`, 'q₂ yükünün q₃’e uyguladığı kuvvet.');
+      const fnet = f1 + f2;
+      if (Math.abs(fnet) > 0.8) {
+        queueArrow3D(p.x3, 1.15, 0, p.x3 + clamp(fnet * 0.035, -1.8, 1.8), 1.15, 0, '#facc15', `F_net = ${fm(Math.abs(fnet),1)}`, 'Bileşke kuvvet sıfır değil — yük bu yönde ivmelenir!');
+      } else {
+        const pt = CAM.proj(p.x3, 1.4, 0);
+        if (pt) qPush(pt.z, () => placePill(pt.x, pt.y, '✔ F_net = 0 (DENGEDE)', 'rgba(16,185,129,0.9)', '#6ee7b7', '#fff', 12));
+      }
+    } else {
+      // Suspended 3D charged spheres on ceiling stand
+      const topY = 2.95, L = 2.05;
+      // Stand frame
+      queueLine3D(-2.2, 0, 0, -2.2, topY, 0, '#475569', 6);
+      queueLine3D(2.2, 0, 0, 2.2, topY, 0, '#475569', 6);
+      queueLine3D(-2.3, topY, 0, 2.3, topY, 0, '#94a3b8', 7);
+      queueLine3D(0, topY, 0, 0, 0.2, 0, 'rgba(250,204,21,0.35)', 1.5, [5,5]);
+      const Fe = 9 * Math.abs(p.q1 * p.q2) / 4.0;
+      const rep = (p.q1 * p.q2 >= 0) ? 1 : -0.18;
+      const a1 = clamp(Math.atan(Fe / (p.m1 * 10)), 0.08, 0.92) * rep;
+      const a2 = clamp(Math.atan(Fe / (p.m2 * 10)), 0.08, 0.92) * rep;
+      const x1 = -0.18 - L * Math.sin(Math.max(0.06, a1)), y1 = topY - L * Math.cos(Math.max(0.06, a1));
+      const x2 = 0.18 + L * Math.sin(Math.max(0.06, a2)), y2 = topY - L * Math.cos(Math.max(0.06, a2));
+      queueLine3D(0, topY, 0, x1, y1, 0, '#e2e8f0', 2.4);
+      queueLine3D(0, topY, 0, x2, y2, 0, '#e2e8f0', 2.4);
+      const a1Deg = Math.atan(Fe / (p.m1 * 10)) * 180 / PI;
+      const a2Deg = Math.atan(Fe / (p.m2 * 10)) * 180 / PI;
+      queueSphere3D(x1, y1, 0, 0.22 + p.m1*0.02, p.q1, `q₁ (${fm(p.m1,1)}g)`, `α₁ = ${fm(a1Deg,1)}°`);
+      queueSphere3D(x2, y2, 0, 0.22 + p.m2*0.02, p.q2, `q₂ (${fm(p.m2,1)}g)`, `α₂ = ${fm(a2Deg,1)}°`);
+      const flen = clamp(0.5 + Fe * 0.025, 0.5, 1.3);
+      queueArrow3D(x1, y1, 0, x1 - flen * Math.sign(rep), y1, 0, '#f472b6', `Fₑ = ${fm(Fe,1)}`, 'Elektriksel kuvvetler daima eşittir: F₁ = F₂!');
+      queueArrow3D(x2, y2, 0, x2 + flen * Math.sign(rep), y2, 0, '#f472b6', `Fₑ = ${fm(Fe,1)}`, 'Elektriksel kuvvetler daima eşittir: F₁ = F₂!');
+      queueArrow3D(x1, y1, 0, x1, y1 - 0.35 - p.m1*0.14, 0, '#34d399', `m₁g`, 'Ağırlık (m₁·g): Kütle büyüdükçe sapma açısı küçülür!');
+      queueArrow3D(x2, y2, 0, x2, y2 - 0.35 - p.m2*0.14, 0, '#34d399', `m₂g`, 'Ağırlık (m₂·g): tan α = Fₑ / (m·g).');
+    }
+  }
+
+  function drawMod1() {
+    const p = S.p, chs = getMod1Charges();
+    queueFieldLines3D(chs, 1.0);
+    for (let i = 0; i < chs.length; i++) {
+      const c = chs[i];
+      queueSphere3D(c.x, c.y, c.z, 0.26 + Math.abs(c.q)*0.02, c.q, `q${i+1} = ${c.q>0?'+':''}${c.q} μC`);
+    }
+    // Interactive 3D Probe (+q0)
+    queueSphere3D(p.px, 0.7, p.pz, 0.14, 1, '+q₀ Prob', 'sürükle');
+    // Individual E vectors + Net E vector
+    let ex = 0, ez = 0;
+    chs.forEach((c, idx) => {
+      const dx = p.px - c.x, dz = p.pz - c.z;
+      const r2 = dx * dx + dz * dz + 0.08, r3 = r2 * Math.sqrt(r2);
+      const vx = c.q * dx / r3, vz = c.q * dz / r3;
+      ex += vx; ez += vz;
+      const sc = clamp(Math.hypot(vx, vz) * 0.55, 0.3, 1.35) / (Math.hypot(vx, vz) || 1);
+      if (chs.length > 1) {
+        queueArrow3D(p.px, 0.7, p.pz, p.px + vx * sc, 0.7, p.pz + vz * sc, idx === 0 ? '#38bdf8' : '#f472b6', `E${idx+1}`, `q${idx+1} yükünün prob noktasında oluşturduğu elektrik alan vektörü.`);
+      }
+    });
+    const em = Math.hypot(ex, ez);
+    if (em > 0.05) {
+      const sc = clamp(em * 0.65, 0.45, 1.75) / em;
+      queueArrow3D(p.px, 0.74, p.pz, p.px + ex * sc, 0.74, p.pz + ez * sc, '#facc15', `E_net = ${fm(em*9,1)} kN/C`, 'Bileşke Elektrik Alan: E_net = E₁ + E₂ (vektörel toplam). +1 C yüke etki eden kuvvet!');
+    }
+  }
+
+  function drawMod2() {
+    const sub = S.sub[2], p = S.p;
+    if (sub === 0) {
+      // 3D Faraday Cage + External HV Source + Electroscope inside
+      // External HV emitter on left
+      queueBox3D(-3.3, 1.35, 0, 0.35, 2.2, 1.8, 'rgba(239,68,68,0.45)', '#f87171', '⚡ Dış Kaynak (+E)');
+      queueBox3D(3.3, 1.35, 0, 0.35, 2.2, 1.8, 'rgba(59,130,246,0.35)', '#60a5fa', 'Toprak (−)');
+
+      // External field lines (stopped at cage if closed, pass through if open!)
+      const rows = [0.6, 1.1, 1.6, 2.1], zs = [-0.55, 0, 0.55];
+      for (const y of rows) {
+        for (const z of zs) {
+          if (p.cageClosed) {
+            queueArrow3D(-3.0, y, z, -1.15, y, z, 'rgba(56,189,248,0.75)', '', '');
+            queueArrow3D(1.15, y, z, 3.0, y, z, 'rgba(56,189,248,0.75)', '', '');
+          } else {
+            queueArrow3D(-3.0, y, z, 3.0, y, z, 'rgba(244,114,182,0.85)', '', '');
+          }
+        }
+      }
+
+      // 3D Metallic Faraday Wireframe Cage (centered at 0, y in [0.1, 2.4])
+      const R = 1.12, y0 = 0.08, y1 = 2.45;
+      const nBars = p.cageClosed ? 12 : 4;
+      for (let i = 0; i < nBars; i++) {
+        const a = (i / nBars) * TAU + (p.cageClosed ? 0 : 0.4);
+        const bx = R * Math.cos(a), bz = R * Math.sin(a);
+        queueLine3D(bx, y0, bz, bx, y1, bz, p.cageClosed ? 'rgba(52,211,153,0.82)' : 'rgba(148,163,184,0.45)', 2.4);
+      }
+      const rings = p.cageClosed ? [y0, 0.85, 1.65, y1] : [y0, y1];
+      for (const ry of rings) {
+        for (let i = 0; i < 20; i++) {
+          const a0 = (i / 20) * TAU, a1 = ((i + 1) / 20) * TAU;
+          queueLine3D(R * Math.cos(a0), ry, R * Math.sin(a0), R * Math.cos(a1), ry, R * Math.sin(a1), p.cageClosed ? 'rgba(52,211,153,0.78)' : 'rgba(148,163,184,0.35)', 2);
+        }
+      }
+
+      // Induced surface charges on closed cage!
+      if (p.cageClosed) {
+        for (const iy of [0.65, 1.25, 1.85]) {
+          const pl = CAM.proj(-R - 0.05, iy, 0), pr = CAM.proj(R + 0.05, iy, 0);
+          if (pl) qPush(pl.z - 0.2, () => placePill(pl.x, pl.y, '−', 'rgba(37,99,235,0.9)', '#93c5fd', '#fff', 11));
+          if (pr) qPush(pr.z - 0.2, () => placePill(pr.x, pr.y, '+', 'rgba(220,38,38,0.9)', '#fca5a5', '#fff', 11));
+        }
+      }
+
+      // Electroscope inside the cage!
+      queueLine3D(0, 0.1, 0, 0, 1.55, 0, '#cbd5e1', 4);
+      queueSphere3D(0, 1.62, 0, 0.16, 0, p.cageClosed ? 'E_iç = 0 ✔' : 'E_iç ≠ 0 ⚠', p.cageClosed ? 'Elektroskop Kapalı' : 'Yapraklar Açıldı!');
+      const leafAng = p.cageClosed ? 0.04 : clamp(0.18 + p.extE * 0.07, 0.2, 0.9);
+      queueLine3D(0, 1.05, 0, -Math.sin(leafAng) * 0.52, 1.05 - Math.cos(leafAng) * 0.52, 0, '#facc15', 3.5);
+      queueLine3D(0, 1.05, 0, Math.sin(leafAng) * 0.52, 1.05 - Math.cos(leafAng) * 0.52, 0, '#facc15', 3.5);
+
+      // Lightning bolt animation!
+      if (p.boltT > 0) {
+        const targetX = p.cageClosed ? -R : 0;
+        let lx = -3.1, ly = 1.85;
+        for (let k = 1; k <= 7; k++) {
+          const nx = -3.1 + (targetX + 3.1) * (k / 7);
+          const ny = 1.85 + (k === 7 ? -0.25 : (Math.sin(S.t * 40 + k * 3) * 0.35));
+          queueLine3D(lx, ly, 0, nx, ny, 0, '#fef08a', 4.2);
+          lx = nx; ly = ny;
+        }
+      }
+    } else {
+      // Charged Conducting Sphere + E(r) inset graph
+      const R = 1.15;
+      // Outer metallic translucent sphere shell
+      const cp = CAM.proj(0, 1.3, 0);
+      if (cp) {
+        const rad = R * cp.s;
+        qPush(cp.z + 0.2, () => {
+          ctx.save();
+          const g = ctx.createRadialGradient(cp.x - rad*0.25, cp.y - rad*0.25, rad*0.1, cp.x, cp.y, rad);
+          g.addColorStop(0, 'rgba(56,189,248,0.14)');
+          g.addColorStop(0.78, 'rgba(56,189,248,0.22)');
+          g.addColorStop(1, 'rgba(239,68,68,0.55)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(cp.x, cp.y, rad, 0, TAU); ctx.fill();
+          ctx.strokeStyle = '#f87171';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.fillStyle = '#86efac';
+          ctx.font = '800 13px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('İÇERİDE E = 0', cp.x, cp.y - 6);
+          ctx.fillStyle = '#fde047';
+          ctx.font = '700 11px sans-serif';
+          ctx.fillText('V_iç = kQ/R (Sabit)', cp.x, cp.y + 12);
+          ctx.restore();
+        });
+      }
+      // Surface + charges & outward field rays
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * TAU;
+        const sx = R * Math.cos(a), sy = 1.3 + R * Math.sin(a);
+        const ex = (R + 1.15) * Math.cos(a), ey = 1.3 + (R + 1.15) * Math.sin(a);
+        queueArrow3D(sx, sy, 0, ex, ey, 0, 'rgba(56,189,248,0.75)', '', '');
+      }
+      // Probe at r = probeR * R
+      const px = p.probeR * R;
+      queueSphere3D(px, 1.3, 0, 0.14, 1, `r = ${fm(p.probeR,1)}R`);
+      if (p.probeR >= 0.99) {
+        const elen = clamp(1.3 / (p.probeR * p.probeR), 0.25, 1.45);
+        queueArrow3D(px, 1.3, 0, px + elen, 1.3, 0, '#facc15', `E = ${fm(9*p.sphQ/(p.probeR*p.probeR),1)} kN/C`, 'Küre dışında alan tüm yük merkezdeymiş gibi kQ/r² olur.');
+      }
+      // Inset E(r) graph drawn directly in HUD space after flush
+      qPush(-999, () => {
+        const gx = 16, gy = CH - 128, gw = 195, gh = 112;
+        ctx.save();
+        ctx.fillStyle = 'rgba(8,18,29,0.88)';
+        ctx.strokeStyle = 'rgba(56,189,248,0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#7dd3fc'; ctx.font = '800 11px sans-serif';
+        ctx.fillText('E(r) ve V(r) Grafiği', gx + 10, gy + 16);
+        const ox = gx + 22, oy = gy + gh - 20, w = gw - 34, h = gh - 44;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(ox, oy - h); ctx.lineTo(ox, oy); ctx.lineTo(ox + w, oy); ctx.stroke();
+        // E curve (0 for r<R, then 1/r^2)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy); ctx.lineTo(ox + w * 0.33, oy);
+        for (let i = 0; i <= 40; i++) {
+          const rr = 1 + (i / 40) * 2;
+          const xx = ox + (rr / 3) * w;
+          const yy = oy - (1 / (rr * rr)) * h;
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.stroke();
+        // V curve (flat inside, 1/r outside)
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(ox, oy - h * 0.85); ctx.lineTo(ox + w * 0.33, oy - h * 0.85);
+        for (let i = 0; i <= 40; i++) {
+          const rr = 1 + (i / 40) * 2;
+          ctx.lineTo(ox + (rr / 3) * w, oy - (1 / rr) * h * 0.85);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+        // Current probe marker
+        const mx = ox + (p.probeR / 3) * w;
+        ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(mx, oy - h); ctx.lineTo(mx, oy); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '700 10px sans-serif';
+        ctx.fillText('R', ox + w * 0.33 - 4, oy + 12);
+        ctx.fillText('2R', ox + w * 0.66 - 6, oy + 12);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— E', gx + 125, gy + 16);
+        ctx.fillStyle = '#facc15'; ctx.fillText('-- V', gx + 158, gy + 16);
+        ctx.restore();
+      });
+    }
+  }
+
+  function drawMod3() {
+    const p = S.p, chs = getMod3Charges();
+    // True 3D Potential Landscape Surface Mesh!
+    const NX = 24, NZ = 18;
+    const xMin = -3.4, xMax = 3.4, zMin = -2.2, zMax = 2.2;
+    const Vfn = (x, z) => {
+      let v = 0;
+      for (const c of chs) v += c.q / Math.sqrt((x - c.x) ** 2 + (z - c.z) ** 2 + 0.14);
+      return clamp(v * 0.28, -1.35, 1.85);
+    };
+    const grid = [];
+    for (let ix = 0; ix <= NX; ix++) {
+      grid[ix] = [];
+      const x = xMin + (ix / NX) * (xMax - xMin);
+      for (let iz = 0; iz <= NZ; iz++) {
+        const z = zMin + (iz / NZ) * (zMax - zMin);
+        const h = Vfn(x, z);
+        grid[ix][iz] = { x, y: 1.15 + h, z, h, pr: CAM.proj(x, 1.15 + h, z) };
+      }
+    }
+    for (let ix = 0; ix < NX; ix++) {
+      for (let iz = 0; iz < NZ; iz++) {
+        const a = grid[ix][iz], b = grid[ix+1][iz], c = grid[ix+1][iz+1], d = grid[ix][iz+1];
+        if (!a.pr || !b.pr || !c.pr || !d.pr) continue;
+        const zm = (a.pr.z + b.pr.z + c.pr.z + d.pr.z) * 0.25;
+        const hm = (a.h + b.h + c.h + d.h) * 0.25;
+        const col = hm > 0.04
+          ? `rgba(${Math.round(180 + clamp(hm,0,1)*75)}, ${Math.round(70 + (1-clamp(hm,0,1))*80)}, 95, 0.56)`
+          : hm < -0.04
+          ? `rgba(45, ${Math.round(125 + (1-clamp(-hm,0,1))*65)}, ${Math.round(205 + clamp(-hm,0,1)*50)}, 0.56)`
+          : 'rgba(52, 211, 153, 0.34)';
+        qPush(zm, () => {
+          ctx.beginPath();
+          ctx.moveTo(a.pr.x, a.pr.y); ctx.lineTo(b.pr.x, b.pr.y);
+          ctx.lineTo(c.pr.x, c.pr.y); ctx.lineTo(d.pr.x, d.pr.y);
+          ctx.closePath();
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.strokeStyle = Math.abs(hm) < 0.08 ? 'rgba(52,211,153,0.75)' : 'rgba(255,255,255,0.13)';
+          ctx.lineWidth = Math.abs(hm) < 0.08 ? 1.4 : 0.7;
+          ctx.stroke();
+        });
+      }
+    }
+    // Charges on reference plane + Probe on surface
+    for (let i = 0; i < chs.length; i++) {
+      const c = chs[i];
+      queueSphere3D(c.x, 0.25, c.z, 0.22, c.q, `q${i+1} = ${c.q>0?'+':''}${c.q} μC`);
+    }
+    const ph = Vfn(p.vpx, p.vpz);
+    queueLine3D(p.vpx, 0.02, p.vpz, p.vpx, 1.15 + ph, p.vpz, '#facc15', 2, [4,4]);
+    queueSphere3D(p.vpx, 1.15 + ph, p.vpz, 0.14, 0, 'Prob', 'sürükle');
+  }
+
+  function drawMod4() {
+    const p = S.p;
+    const rB = p.pathKind === 2 ? p.rA : p.rB;
+    // Fixed source charge Q at (-1.5, 0.8, 0)
+    const sx = -1.6;
+    queueSphere3D(sx, 0.85, 0, 0.30, p.wQ, `Sabit Q = ${p.wQ>0?'+':''}${p.wQ} μC`);
+
+    // Equipotential rings around Q
+    for (const rr of [p.rA, rB]) {
+      for (let i = 0; i < 36; i++) {
+        const a0 = (i / 36) * TAU, a1 = ((i + 1) / 36) * TAU;
+        const x0 = sx + rr * Math.cos(a0), z0 = rr * Math.sin(a0);
+        const x1 = sx + rr * Math.cos(a1), z1 = rr * Math.sin(a1);
+        if (Math.abs(x0) > 4.2 || Math.abs(x1) > 4.2 || Math.abs(z0) > 2.5 || Math.abs(z1) > 2.5) continue;
+        queueLine3D(x0, 0.06, z0, x1, 0.06, z1, 'rgba(52,211,153,0.45)', 1.5, [4, 4]);
+      }
+    }
+
+    // Path A -> B
+    const ax = sx + p.rA, az = 0;
+    const bx = p.pathKind === 2 ? sx + p.rA * Math.cos(1.65) : sx + rB;
+    const bz = p.pathKind === 2 ? p.rA * Math.sin(1.65) : 0;
+    const pathPt = u => {
+      if (p.pathKind === 0) return { x: ax + (bx - ax) * u, z: 0 };
+      if (p.pathKind === 1) return { x: ax + (bx - ax) * u, z: Math.sin(u * PI * 3) * 1.15 };
+      const ang = u * 1.65;
+      return { x: sx + p.rA * Math.cos(ang), z: p.rA * Math.sin(ang) };
+    };
+    let prev = pathPt(0);
+    for (let k = 1; k <= 36; k++) {
+      const cur = pathPt(k / 36);
+      queueLine3D(prev.x, 0.85, prev.z, cur.x, 0.85, cur.z, '#facc15', 2.8);
+      prev = cur;
+    }
+    const pA = CAM.proj(ax, 1.25, az), pB = CAM.proj(bx, 1.25, bz);
+    if (pA) qPush(pA.z, () => placePill(pA.x, pA.y, 'A Noktası', 'rgba(14,116,144,0.9)', '#38bdf8', '#fff', 11));
+    if (pB) qPush(pB.z, () => placePill(pB.x, pB.y, 'B Noktası', 'rgba(190,24,93,0.9)', '#f472b6', '#fff', 11));
+
+    // Animated q position
+    let qx, qz, curR, ekNow = 0;
+    if (p.freeRun) {
+      qx = sx + p.freeX; qz = 0; curR = p.freeX;
+      const ep0 = 9 * p.wQ * p.wq / p.rA;
+      const epNow = 9 * p.wQ * p.wq / curR;
+      ekNow = Math.max(0, ep0 - epNow);
+    } else {
+      const pt = pathPt(p.animW);
+      qx = pt.x; qz = pt.z;
+      curR = Math.max(0.4, Math.hypot(qx - sx, qz));
+    }
+    queueSphere3D(qx, 0.85, qz, 0.21, p.wq, `q = ${p.wq>0?'+':''}${p.wq} μC`);
+
+    // Update energy bars live
+    const epCur = 9 * p.wQ * p.wq / curR;
+    const epMax = Math.max(25, Math.abs(9 * p.wQ * p.wq / 0.8));
+    if ($('barEp')) {
+      $('barEp').style.width = clamp(Math.abs(epCur) / epMax * 100, 3, 100) + '%';
+      $('valEp').textContent = `${fm(epCur,1)} mJ`;
+      $('barEk').style.width = clamp(ekNow / epMax * 100, 0, 100) + '%';
+      $('valEk').textContent = `${fm(ekNow,1)} mJ`;
+    }
+  }
+
+  function drawMod5() {
+    const sub = S.sub[5], p = S.p;
+    if (sub === 0) {
+      // Vertical Accelerator Plates (left +, right -)
+      const hd = p.plD * 0.72;
+      queueBox3D(-hd, 1.35, 0, 0.16, 2.1, 1.9, 'rgba(239,68,68,0.62)', '#f87171', '+ Levha');
+      queueBox3D(hd, 1.35, 0, 0.16, 2.1, 1.9, 'rgba(37,99,235,0.62)', '#60a5fa', '− Levha');
+      // Uniform 3D E field arrows
+      for (const y of [0.7, 1.35, 2.0]) {
+        for (const z of [-0.55, 0, 0.55]) {
+          queueArrow3D(-hd + 0.14, y, z, hd - 0.14, y, z, 'rgba(56,189,248,0.58)', '', '');
+        }
+      }
+      // Battery badge underneath
+      const bp = CAM.proj(0, 0.12, 1.25);
+      if (bp) qPush(bp.z, () => placePill(bp.x, bp.y, `🔋 V = ${p.plV} V  |  d = ${fm(p.plD,1)} cm`, 'rgba(9,19,31,0.9)', '#facc15', '#facc15', 12));
+      // Particle
+      queueSphere3D(p.partX, p.partY, 0, 0.18, p.plQ, `q = ${p.plQ>0?'+':''}${p.plQ}`);
+      const fDir = Math.sign(p.plQ);
+      queueArrow3D(p.partX, p.partY, 0, p.partX + fDir * 0.9, p.partY, 0, '#f472b6', 'F = q·E', 'Levhalar arasında sabit elektriksel kuvvet F = q·V/d etki eder!');
+    } else {
+      // Horizontal Plates (Deflector or Balance)
+      const hy = p.plD * 0.45;
+      const topPol = sub === 2 ? -1 : 1; // Balance: top is - so +q feels upward force!
+      queueBox3D(0, 1.35 + hy, 0, 4.4, 0.14, 1.7, topPol > 0 ? 'rgba(239,68,68,0.62)' : 'rgba(37,99,235,0.62)', topPol > 0 ? '#f87171' : '#60a5fa', topPol > 0 ? '+ Üst Levha' : '− Üst Levha');
+      queueBox3D(0, 1.35 - hy, 0, 4.4, 0.14, 1.7, topPol > 0 ? 'rgba(37,99,235,0.62)' : 'rgba(239,68,68,0.62)', topPol > 0 ? '#60a5fa' : '#f87171', topPol > 0 ? '− Alt Levha' : '+ Alt Levha');
+      for (const x of [-1.5, -0.5, 0.5, 1.5]) {
+        const yFrom = topPol > 0 ? (1.35 + hy - 0.12) : (1.35 - hy + 0.12);
+        const yTo = topPol > 0 ? (1.35 - hy + 0.12) : (1.35 + hy - 0.12);
+        queueArrow3D(x, yFrom, 0, x, yTo, 0, 'rgba(56,189,248,0.52)', '', '');
+      }
+      // Trail
+      for (let i = 1; i < p.trail.length; i++) {
+        queueLine3D(p.trail[i-1].x, p.trail[i-1].y, 0, p.trail[i].x, p.trail[i].y, 0, '#facc15', 2.6);
+      }
+      queueSphere3D(p.partX, p.partY, 0, 0.17, p.plQ, `q = ${p.plQ>0?'+':''}${p.plQ}`);
+      if (sub === 2) {
+        queueArrow3D(p.partX, p.partY, 0, p.partX, p.partY + 0.72 * Math.sign(p.plQ), 0, '#f472b6', 'Fₑ = q·E', 'Elektriksel kuvvet yukarı doğru (qE = qV/d).');
+        queueArrow3D(p.partX, p.partY, 0, p.partX, p.partY - 0.72, 0, '#34d399', 'mg', 'Yerçekimi kuvveti aşağı doğru. qE = mg olduğunda parçacık havada asılı kalır!');
+      } else {
+        const dirY = -topPol * Math.sign(p.plQ);
+        queueArrow3D(p.partX, p.partY, 0, p.partX, p.partY + dirY * 0.75, 0, '#f472b6', 'Fₑ = q·E', 'Sabit düşey kuvvet parçacığı parabolik yörüngede saptırır!');
+      }
+    }
+  }
+
+  function drawMod6() {
+    const p = S.p;
+    const plateW = 1.1 + p.capA * 0.42;
+    const plateH = 1.45 + p.capA * 0.22;
+    const hd = p.capD * 0.48;
+    // Left (+) and Right (-) 3D metallic capacitor plates
+    queueBox3D(-hd, 1.42, 0, 0.16, plateH, plateW, 'rgba(239,68,68,0.68)', '#f87171', '+Q Levhası');
+    queueBox3D(hd, 1.42, 0, 0.16, plateH, plateW, 'rgba(37,99,235,0.68)', '#60a5fa', '−Q Levhası');
+
+    // Translucent 3D Dielectric Slab sliding in when eps > 1!
+    if (p.capEps > 1) {
+      const dCols = { 2:'rgba(250,204,21,0.28)', 3:'rgba(250,204,21,0.34)', 4:'rgba(52,211,153,0.30)', 5:'rgba(56,189,248,0.34)', 6:'rgba(167,139,250,0.34)', 7:'rgba(244,114,182,0.34)', 8:'rgba(244,114,182,0.42)' };
+      const dName = p.capEps <= 3 ? 'Kâğıt' : p.capEps <= 5 ? 'Cam' : 'Seramik';
+      queueBox3D(0, 1.42, 0, Math.max(0.18, hd * 1.72), plateH * 0.92, plateW * 0.92, dCols[p.capEps] || 'rgba(56,189,248,0.32)', '#fde047', `Dielektrik (εᵣ=${p.capEps} · ${dName})`);
+    }
+
+    // Internal electric field arrows
+    const C = 8.85 * p.capEps * p.capA / p.capD;
+    const V = p.capConn ? p.capV0 : (p.capQlock / C);
+    const nArr = clamp(Math.round(V / 4), 2, 5);
+    for (let i = 0; i < nArr; i++) {
+      const y = 0.8 + (i / (nArr - 1 || 1)) * 1.25;
+      queueArrow3D(-hd + 0.12, y, 0, hd - 0.12, y, 0, 'rgba(56,189,248,0.75)', i === 0 ? 'E = V/d' : '', 'Sığaç levhaları arasındaki elektrik alan (E = V/d).');
+    }
+
+    // Battery wires & Switch / Discharge Bulb
+    if (p.capConn) {
+      queueLine3D(-hd, 1.42, 0, -2.9, 1.42, 0, '#f87171', 3);
+      queueLine3D(-2.9, 1.42, 0, -2.9, 0.35, 0, '#f87171', 3);
+      queueLine3D(-2.9, 0.35, 0, 2.9, 0.35, 0, '#94a3b8', 3);
+      queueLine3D(2.9, 0.35, 0, 2.9, 1.42, 0, '#60a5fa', 3);
+      queueLine3D(2.9, 1.42, 0, hd, 1.42, 0, '#60a5fa', 3);
+      const bp = CAM.proj(0, 0.14, 1.65);
+      if (bp) qPush(bp.z - 2.0, () => placePill(bp.x, bp.y, `🔋 ÜRETEÇ BAĞLI (V = ${fm(V,1)} V SABİT)`, 'rgba(5,150,105,0.94)', '#6ee7b7', '#fff', 12));
+    } else {
+      const bp = CAM.proj(0, 0.14, 1.65);
+      if (bp) qPush(bp.z - 2.0, () => placePill(bp.x, bp.y, `✂️ ÜRETEÇ AYRIK (Q = ${fm(p.capQlock,0)} pC SABİT)`, 'rgba(190,24,93,0.94)', '#f472b6', '#fff', 12));
+    }
+
+    // 3D Discharge Lamp on right side
+    if (p.bulbGlow > 0.02) {
+      const lp = CAM.proj(2.8, 2.25, 0);
+      if (lp) {
+        qPush(lp.z, () => {
+          ctx.save();
+          const rad = 36 + p.bulbGlow * 28;
+          const g = ctx.createRadialGradient(lp.x, lp.y, 4, lp.x, lp.y, rad);
+          g.addColorStop(0, `rgba(255,255,210,${Math.min(1, p.bulbGlow)})`);
+          g.addColorStop(0.5, `rgba(250,204,21,${Math.min(0.75, p.bulbGlow*0.6)})`);
+          g.addColorStop(1, 'rgba(250,204,21,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(lp.x, lp.y, rad, 0, TAU); ctx.fill();
+          placePill(lp.x, lp.y - 30, '💡 ENERJİ BOŞALIYOR!', 'rgba(202,138,4,0.92)', '#fef08a', '#fff', 11);
+          ctx.restore();
+        });
+      }
+    }
+  }
+
+  function drawMod7() {
+    const p = S.p;
+    const chs = p.labCharges.map(c => ({ x: c.x, y: 0.7, z: c.z, q: c.q }));
+    queueFieldLines3D(chs, 0.85);
+    chs.forEach((c, i) => {
+      queueSphere3D(c.x, c.y, c.z, 0.25, c.q, `q${i+1}=${c.q>0?'+':''}${c.q}`);
+    });
+    queueSphere3D(p.labPx, 0.7, p.labPz, 0.14, 1, '5E Prob', 'sürükle');
+    const e = fieldAt(chs, p.labPx, 0.7, p.labPz);
+    const em = Math.hypot(e.x, e.z);
+    if (em > 0.05) {
+      const sc = clamp(em * 0.65, 0.4, 1.65) / em;
+      queueArrow3D(p.labPx, 0.72, p.labPz, p.labPx + e.x * sc, 0.72, p.labPz + e.z * sc, '#facc15', `E=${fm(em*9,1)} kN/C`, 'Prob noktasındaki bileşke elektrik alan.');
+    }
+  }
+
+  /* ==================== ANIMATION LOOP ==================== */
+  let lastTs = 0;
+  function stepPhysics(dt) {
+    if (!S.run) return;
+    S.t += dt;
+    const p = S.p;
+    if (p.boltT > 0) p.boltT = Math.max(0, p.boltT - dt);
+    if (p.bulbGlow > 0) p.bulbGlow = Math.max(0, p.bulbGlow - dt * 0.9);
+
+    if (S.mode === 4) {
+      if (p.freeRun) {
+        const a = (p.wQ * p.wq) / (p.freeX * p.freeX) * 0.18;
+        p.freeV += a * dt;
+        p.freeX += p.freeV * dt;
+        if (p.freeX > 3.9 || p.freeX < 0.65) { p.freeX = p.rA; p.freeV = 0; }
+      } else {
+        p.animW = (p.animW + dt * 0.28) % 1;
+      }
+    } else if (S.mode === 5) {
+      const sub = S.sub[5];
+      const E = p.plV / (p.plD * 0.01) / 1000;
+      if (sub === 0) {
+        const hd = p.plD * 0.72;
+        const ax = (p.plQ * E / p.plM) * 0.12;
+        p.partVx += ax * dt;
+        p.partX += p.partVx * dt;
+        if (p.partX > hd - 0.18 || p.partX < -hd + 0.18) {
+          p.partX = p.plQ > 0 ? (-hd + 0.18) : (hd - 0.18);
+          p.partVx = 0;
+        }
+      } else if (sub === 1) {
+        const hy = p.plD * 0.45;
+        const ay = (-p.plQ * E / p.plM) * 0.11;
+        p.partVy += ay * dt;
+        p.partX += p.partVx * dt;
+        p.partY += p.partVy * dt;
+        p.trail.push({ x: p.partX, y: p.partY });
+        if (p.trail.length > 60) p.trail.shift();
+        if (p.partX > 2.3 || p.partY > 1.35 + hy - 0.15 || p.partY < 1.35 - hy + 0.15) resetParticle();
+      } else {
+        const hy = p.plD * 0.45;
+        const net = (p.plQ * E * 10 - p.plM * 100) * 0.008;
+        p.partVy = clamp(p.partVy + net * dt, -2.5, 2.5);
+        p.partY += p.partVy * dt;
+        if (p.partY > 1.35 + hy - 0.2) { p.partY = 1.35 + hy - 0.2; p.partVy = 0; }
+        if (p.partY < 1.35 - hy + 0.2) { p.partY = 1.35 - hy + 0.2; p.partVy = 0; }
+      }
+    }
+  }
+
+  function renderFrame(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    stepPhysics(dt);
+    CAM.update(dt);
+
+    hitArrows = [];
+    labelBoxes = [];
+    drawQueue = [];
+    drawLabBench();
+
+    [drawMod0, drawMod1, drawMod2, drawMod3, drawMod4, drawMod5, drawMod6, drawMod7][S.mode]();
+    flushQueue();
+
+    // Teacher whiteboard overlay drawings
+    if (drawings.length) {
+      ctx.save();
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const st of drawings) {
+        if (st.length < 2) continue;
+        ctx.beginPath();
+        ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    if (!S.run) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(239,68,68,0.88)';
+      ctx.beginPath(); ctx.roundRect(12, 46, 94, 24, 12); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('⏸ DURDU', 59, 58);
+      ctx.restore();
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  /* ==================== POINTER INTERACTION (ORBIT / DRAG / DRAW) ==================== */
+  let dragging = null, lx = 0, ly = 0;
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+
+  function ptPos(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function distToSeg(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1, l2 = dx*dx + dy*dy || 1;
+    const t = clamp(((px - x1)*dx + (py - y1)*dy) / l2, 0, 1);
+    return Math.hypot(px - (x1 + t*dx), py - (y1 + t*dy));
+  }
+
+  cv.addEventListener('pointerdown', e => {
+    const pt = ptPos(e);
+    lx = pt.x; ly = pt.y;
+    cv.setPointerCapture(e.pointerId);
+
+    if (S.tool === 'draw' && e.button === 0) {
+      activeStroke = [pt];
+      drawings.push(activeStroke);
+      dragging = 'draw';
+      return;
+    }
+    if (S.tool === 'orbit' || e.button === 2 || e.shiftKey) {
+      CAM.auto = false; $('camAuto').classList.remove('on');
+      dragging = 'orbit';
+      return;
+    }
+    // Check arrow click for explanation
+    for (const a of hitArrows) {
+      const inBox = a.box && pt.x >= a.box.x && pt.x <= a.box.x + a.box.w && pt.y >= a.box.y && pt.y <= a.box.y + a.box.h;
+      if (inBox || distToSeg(pt.x, pt.y, a.x0, a.y0, a.x1, a.y1) < 16) {
+        setCallout(`📌 ${a.label || 'Vektör'}:`, a.explain);
+        SFX.spark();
+        return;
+      }
+    }
+    // Check interactive probe drag on horizontal plane
+    if ([0, 1, 3, 7].includes(S.mode)) {
+      const w = CAM.unprojY(pt.x, pt.y, S.mode === 3 ? 1.0 : 0.7);
+      if (w) {
+        if (S.mode === 0 && S.sub[0] === 1 && Math.abs(w.x - S.p.x3) < 0.7) { dragging = 'probe0'; return; }
+        if (S.mode === 1 && Math.hypot(w.x - S.p.px, w.z - S.p.pz) < 0.8) { dragging = 'probe1'; return; }
+        if (S.mode === 3 && Math.hypot(w.x - S.p.vpx, w.z - S.p.vpz) < 0.9) { dragging = 'probe3'; return; }
+        if (S.mode === 7) {
+          if (Math.hypot(w.x - S.p.labPx, w.z - S.p.labPz) < 0.7) { dragging = 'probe7'; return; }
+          for (let i = 0; i < S.p.labCharges.length; i++) {
+            const c = S.p.labCharges[i];
+            if (Math.hypot(w.x - c.x, w.z - c.z) < 0.55) { dragging = 'labC_' + i; return; }
+          }
+        }
+      }
+    }
+    // Default drag = smooth 360° orbit!
+    CAM.auto = false; $('camAuto').classList.remove('on');
+    dragging = 'orbit';
+  });
+
+  cv.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const pt = ptPos(e);
+    const dx = pt.x - lx, dy = pt.y - ly;
+    lx = pt.x; ly = pt.y;
+
+    if (dragging === 'draw' && activeStroke) {
+      activeStroke.push(pt);
+    } else if (dragging === 'orbit') {
+      CAM.tyaw -= dx * 0.0085;
+      CAM.tpitch = clamp(CAM.tpitch + dy * 0.007, 0.06, 1.48);
+    } else {
+      const w = CAM.unprojY(pt.x, pt.y, S.mode === 3 ? 1.0 : 0.7);
+      if (!w) return;
+      if (dragging === 'probe0') { S.p.x3 = clamp(w.x, -3.6, 3.6); updateReadout(); }
+      else if (dragging === 'probe1') { S.p.px = clamp(w.x, -3.6, 3.6); S.p.pz = clamp(w.z, -2.0, 2.0); updateReadout(); }
+      else if (dragging === 'probe3') { S.p.vpx = clamp(w.x, -3.4, 3.4); S.p.vpz = clamp(w.z, -2.0, 2.0); updateReadout(); }
+      else if (dragging === 'probe7') { S.p.labPx = clamp(w.x, -3.6, 3.6); S.p.labPz = clamp(w.z, -2.0, 2.0); updateReadout(); }
+      else if (dragging.startsWith('labC_')) {
+        const idx = parseInt(dragging.split('_')[1], 10);
+        S.p.labCharges[idx].x = clamp(w.x, -3.6, 3.6);
+        S.p.labCharges[idx].z = clamp(w.z, -2.0, 2.0);
+        updateReadout();
+      }
+    }
+  });
+
+  cv.addEventListener('pointerup', () => { dragging = null; activeStroke = null; });
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    CAM.tdist = clamp(CAM.tdist + e.deltaY * 0.005, 4.6, 14.0);
+  }, { passive: false });
+
+  /* ==================== EVENT WIRING ==================== */
+  $('modTabs').querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      $('modTabs').querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      S.mode = parseInt(btn.dataset.m, 10);
+      if (S.mode === 3) { CAM.tyaw = -0.58; CAM.tpitch = 0.56; CAM.tdist = 8.4; }
+      else if (S.mode === 5) { CAM.tyaw = -0.22; CAM.tpitch = 0.24; CAM.tdist = 8.2; resetParticle(); }
+      else { setCamPreset('3d'); }
+      buildControls();
+      const hints = [
+        'Yükleri ve mesafeyi değiştirin — etki-tepki eşitliğini ve ip açılarını canlı gözlemleyin!',
+        'Alan çizgilerinin (+) yükten çıkıp (−) yüke girdiğini 360° çevirerek inceleyin, probu sürükleyin!',
+        'Kafesi açıp kapatın ve ⚡ Yıldırım Çak! ile E_iç = 0 korumasını anında test edin!',
+        '3B potansiyel tepeleri (+V) ve çukurları (−V) üzerinde probu gezdirin, V = 0 düzlemini keşfedin!',
+        'Düz yol, zikzak yol ve eşpotansiyel çemberde yapılan işin yoldan bağımsız olduğunu görün!',
+        'Hızlandırıcıda d değişse bile çıkış hızının sabit kaldığını, saptırıcıda parabolik sapmayı izleyin!',
+        'Üreteç Bağlı (V sabit) ve Ayrık (Q sabit) arasında geçiş yapıp C, Q, V, E, U kartlarını karşılaştırın!',
+        'Kendi yüklerinizi ekleyip probu gezdirin, 📊 Ölçümü Tabloya Ekle ile 1/d² yasasını keşfedin!'
+      ];
+      setCallout(`⭐ ${MODS[S.mode].kaz}:`, hints[S.mode]);
+    };
+  });
+
+  $('panelSeg').querySelectorAll('.seg-btn').forEach(btn => {
+    btn.onclick = () => {
+      $('panelSeg').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      ['pAyar', 'pSoru', 'pNeden'].forEach(id => $(id).classList.toggle('hide', id !== btn.dataset.p));
+    };
+  });
+
+  $('btnRun').onclick = () => {
+    S.run = !S.run;
+    $('btnRun').textContent = S.run ? '⏸ Durdur' : '▶ Devam Et';
+    $('btnRun').classList.toggle('pri', S.run);
+  };
+
+  $('btnReset').onclick = () => {
+    applyPreset(S.mode, S.sub[S.mode]);
+    setCamPreset('3d');
+  };
+
+  $('btnVec').onclick = () => {
+    S.showVec = !S.showVec;
+    $('btnVec').textContent = S.showVec ? '📌 Vektörler: Açık' : '📌 Vektörler: Kapalı';
+  };
+
+  document.querySelectorAll('.toolbar .act-btn').forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.tool;
+      if (t === 'clear') { drawings.length = 0; return; }
+      S.tool = t;
+      document.querySelectorAll('.toolbar .act-btn').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+      cv.classList.toggle('drawmode', t === 'draw');
+    };
+  });
+
+  buildControls();
+  requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
