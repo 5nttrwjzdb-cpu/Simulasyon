@@ -1,12 +1,12 @@
 /* ============================================================================
    ARIZA FİZİK — 360° 3B NEON & AYNALI FİZİK LABORATUVARI MOTORU (v2.0)
-   PhET Colorado İlhâmlı Bilimsel Araçlar × Z Kuşağı Siber-Neon & Oyunlaştırma
+   Arıza Milimetrik Ölçüm Aletleri × Z Kuşağı Siber-Neon & Oyunlaştırma
    Gökhan Ökkaya (@arizafizik · @gokhanokkaya)
    Features automatically activated across ALL Arıza Fizik simulations:
      1) Fixed 360° 3D Mirrored Glass Walls, ARIZA FİZİK Wall Sign, Ceiling Neon Tubes,
         Volumetric Spotlights, Solid 3D Bench w/ Metallic Legs & Floor Reflection
-     2) PhET-Inspired Draggable Neon Tools: Ruler (Rotatable), 360° Protractor, Digital Stopwatch
-     3) PhET Web Audio Sonification Engine: Tactile clicks, pitch-mapped slider glide, combo chimes
+     2) Arıza Milimetrik Draggable Neon Tools: Ruler (Rotatable), 360° Protractor, Digital Stopwatch
+     3) Arıza Web Audio Sonification Engine: Tactile clicks, pitch-mapped slider glide, combo chimes
      4) Gen-Z Gamification: Live Streak (Kombo), Neon Confetti Burst, 0-3s Action Challenge Hook
      5) 1-Tap Viral Growth Bar: WhatsApp Challenge, Copy Link, YouTube & Instagram CTAs
    ============================================================================ */
@@ -22,7 +22,7 @@
     lastScoreNum: 0
   };
 
-  /* ==================== 1. PhET WEB AUDIO SONIFICATION ENGINE ==================== */
+  /* ==================== 1. ARIZA WEB AUDIO SONIFICATION ENGINE ==================== */
   const SFX = {
     ctx: null,
     lastSlideAt: 0,
@@ -570,7 +570,7 @@
     }
   }
 
-  /* ==================== 4. PhET-INSPIRED DRAGGABLE NEON INSTRUMENTS ==================== */
+  /* ==================== 4. ARIZA MILIMETRIK DRAGGABLE NEON INSTRUMENTS ==================== */
   function makeDraggable(el, handleEl) {
     let dragging = false, sx = 0, sy = 0, bx = 0, by = 0;
     const h = handleEl || el;
@@ -632,7 +632,7 @@
     layer.id = 'azToolsLayer';
     layer.className = 'az-tools-layer';
 
-    // A) PhET Neon Ruler (0–20 cm, rotatable!)
+    // A) Arıza Milimetrik Neon Ruler (0–20 cm, rotatable!)
     let ticks = '';
     for (let i = 0; i <= 40; i++) {
       const x = 14 + i * 6.8;
@@ -656,7 +656,7 @@
       <button class="az-tool-x" type="button" title="Kapat">×</button>
     `;
 
-    // B) PhET Neon 180° Protractor (Açıölçer!)
+    // B) Arıza Neon 180° Protractor (Açıölçer!)
     let pticks = '';
     for (let deg = 0; deg <= 180; deg += 5) {
       const rad = (180 - deg) * Math.PI / 180;
@@ -688,7 +688,7 @@
       <button class="az-tool-x" type="button" title="Kapat">×</button>
     `;
 
-    // C) PhET Neon Millisecond Stopwatch (Kronometre!)
+    // C) Arıza Neon Millisecond Stopwatch (Kronometre!)
     const sw = document.createElement('div');
     sw.id = 'azToolSw';
     sw.className = 'az-tool az-sw hide';
@@ -750,7 +750,7 @@
     };
   }
 
-  /* ==================== 5. ENHANCE UI (PhET TOOLS + SONIFICATION + STREAK + VIRAL BAR) ==================== */
+  /* ==================== 5. ENHANCE UI (ARIZA TOOLS + SONIFICATION + STREAK + VIRAL BAR) ==================== */
   function enhanceUI() {
     if (STATE.uiEnhanced) return;
     STATE.uiEnhanced = true;
@@ -776,7 +776,7 @@
       .tab:active, .pre-btn:active, .act-btn:active, .dir-btn:active { transform: scale(0.96) !important; }
       .tab.on { box-shadow: 0 0 18px rgba(139, 92, 246, 0.50), inset 0 0 12px rgba(91, 224, 255, 0.24) !important; }
 
-      /* PhET Tool Dock + Viral Growth Bar */
+      /* Arıza Ölçüm Aletleri Dock + Viral Growth Bar */
       .az-dock {
         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px;
         padding: 7px 11px; border-radius: 14px; margin-top: 2px;
@@ -799,7 +799,7 @@
         background: rgba(250, 204, 21, 0.16); border: 1.5px solid #facc15; color: #fde047;
       }
 
-      /* Draggable PhET Neon Instruments inside stage */
+      /* Draggable Arıza Neon Instruments inside stage */
       .az-tools-layer { position: absolute; inset: 0; pointer-events: none; z-index: 25; overflow: hidden; }
       .az-tool {
         position: absolute; top: 0; left: 0; pointer-events: auto; cursor: grab; user-select: none; touch-action: none;
@@ -916,7 +916,7 @@
       else camBar.appendChild(btn);
     }
 
-    // 3. Stage Container + PhET Tools Layer + 0-3s Gen-Z Hook Chip
+    // 3. Stage Container + Arıza Ölçüm Layer + 0-3s Gen-Z Hook Chip
     const stageEl = document.getElementById('stageBox') || document.getElementById('stageCard') || document.querySelector('.stage-box, .stage-card');
     if (stageEl) {
       buildToolsLayer(stageEl);
@@ -946,7 +946,7 @@
       }
     }
 
-    // 4. Mount PhET Measurement Tool Dock + Viral Growth Bar
+    // 4. Mount Arıza Ölçüm Aletleri Dock + Viral Growth Bar
     const stageHost = document.querySelector('.stage-col')
       || (document.getElementById('stageCard') && document.getElementById('stageCard').parentElement)
       || document.querySelector('.wrap')
@@ -958,8 +958,8 @@
       dock.className = 'az-dock';
       dock.innerHTML = `
         <div class="az-dock-grp">
-          <span class="az-dock-lbl">🧪 PhET Alet Çantası:</span>
-          <button type="button" class="az-tbtn" id="azBtnRuler">📏 Cetvel</button>
+          <span class="az-dock-lbl">🧪 Arıza Ölçüm Aletleri:</span>
+          <button type="button" class="az-tbtn" id="azBtnRuler">📏 Arıza Cetveli</button>
           <button type="button" class="az-tbtn" id="azBtnProt">📐 Açıölçer</button>
           <button type="button" class="az-tbtn" id="azBtnSw">⏱️ Kronometre</button>
           <button type="button" class="az-tbtn on" id="azBtnSfx" title="Fizik ses efektlerini aç/kapat">🔊 Fizik Sesi</button>
@@ -1037,7 +1037,7 @@
       };
     }
 
-    // 5. Global PhET Sonification + Streak & Confetti Observer!
+    // 5. Global Arıza Sonification + Streak & Confetti Observer!
     document.addEventListener('input', (e) => {
       if (e.target && e.target.type === 'range') {
         const mn = parseFloat(e.target.min) || 0, mx = parseFloat(e.target.max) || 100;
