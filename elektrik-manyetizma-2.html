@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Elektrik ve Manyetizma 2 (3B) · 11. Sınıf Maarif Modeli — Arıza Fizik</title>
+<meta name="description" content="Arıza Fizik 11. Sınıf Maarif Modeli 360° 3B Elektrik ve Manyetizma 2 Laboratuvarı: Mıknatıslar, Akım Geçen Tel, Akım Makarası, Elektromıknatıs, Manyetik Kuvvet, Elektrik Motoru, İndüksiyon, Alternatif Akım ve Transformatörler.">
+<style>
+:root{
+  --bg:#09131e;--card:#102030;--card2:#15283c;--bdr:#26415c;
+  --txt:#e8f2fc;--mut:#9ab3cb;--cyan:#38bdf8;--teal:#2dd4bf;
+  --gold:#facc15;--pink:#f472b6;--red:#ff5c5c;--green:#34d399;--vio:#a78bfa;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:radial-gradient(circle at 20% 0%,#16243d,#071019 70%);color:var(--txt);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.4;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1420px;margin:0 auto;padding:10px 12px calc(22px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--bdr);color:var(--gold);font-weight:700;font-size:.86rem}
+.back:hover{background:#183047}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tleft{display:flex;flex-direction:column;gap:2px}
+h1{margin:0;font-size:clamp(1.18rem,2.4vw,1.62rem);letter-spacing:-.2px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.3px}
+.b-3d{background:rgba(56,189,248,.16);border:1.5px solid var(--cyan);color:#7dd3fc}
+.b-meb{background:rgba(52,211,153,.14);border:1.5px solid var(--green);color:#6ee7b7}
+.sub{font-size:.82rem;color:var(--mut)}
+.scorebox{display:flex;align-items:center;gap:8px;background:rgba(250,204,21,.1);border:1.5px solid rgba(250,204,21,.5);padding:6px 13px;border-radius:999px;font-weight:800;color:var(--gold);font-size:.9rem}
+
+.studio{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(340px,1fr);gap:12px;align-items:start}
+@media(max-width:980px){.studio{grid-template-columns:1fr}}
+
+.leftcol,.rightcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage-card{position:relative;background:#07111a;border:1.5px solid var(--bdr);border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+#cv{display:block;width:100%;height:500px;touch-action:none;cursor:grab}
+#cv.drawmode{cursor:crosshair}
+#cv:active{cursor:grabbing}
+@media(max-width:980px){#cv{height:380px}}
+@media(max-width:520px){#cv{height:320px}}
+
+.cam-hud{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:rgba(8,18,29,.82);backdrop-filter:blur(8px);padding:5px 7px;border-radius:12px;border:1px solid rgba(56,189,248,.35);z-index:5}
+.cam-btn{background:rgba(22,42,62,.85);color:var(--txt);border:1px solid rgba(148,184,216,.25);border-radius:8px;padding:5px 9px;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:.15s}
+.cam-btn:hover{background:#1e3c5a;border-color:var(--cyan)}
+.cam-btn.on{background:linear-gradient(135deg,#0891b2,#0d9488);border-color:#5eead4;color:#fff;box-shadow:0 0 12px rgba(45,212,191,.35)}
+
+.kaz-pill{position:absolute;top:10px;left:10px;background:rgba(8,18,29,.84);backdrop-filter:blur(8px);border:1px solid rgba(52,211,153,.45);color:#86efac;padding:5px 10px;border-radius:10px;font-size:.74rem;font-weight:800;z-index:5;max-width:calc(100% - 365px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.kaz-pill{top:auto;bottom:8px;left:8px;max-width:calc(100% - 16px);font-size:.7rem}}
+
+.callout-row{display:grid;grid-template-columns:112px 1fr;gap:8px;align-items:stretch}
+.snd-btn{background:linear-gradient(135deg,#2563eb,#1d4ed8);border:1.5px solid #60a5fa;border-radius:13px;color:#fff;font-weight:800;font-size:.86rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px;transition:.15s}
+.snd-btn.on{background:linear-gradient(135deg,#059669,#0d9488);border-color:#5eead4;box-shadow:0 0 14px rgba(16,185,129,.4)}
+.callout{background:var(--card);border:1px solid var(--bdr);border-left:4px solid var(--gold);border-radius:12px;padding:9px 12px;font-size:.84rem;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.callout b{color:var(--gold)}
+.callout small{color:var(--mut);font-size:.76rem}
+
+.btnbar,.toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.act-btn{background:var(--card2);color:var(--txt);border:1.5px solid var(--bdr);border-radius:11px;padding:9px 8px;font-weight:800;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
+.act-btn:hover{border-color:var(--cyan);background:#1a334c}
+.act-btn.pri{background:linear-gradient(135deg,#0f766e,#0d9488);border-color:#5eead4;color:#fff}
+.act-btn.gold{background:linear-gradient(135deg,#ca8a04,#eab308);border-color:#fde047;color:#08121c}
+.act-btn.pink{background:linear-gradient(135deg,#be185d,#db2777);border-color:#f472b6;color:#fff}
+.act-btn.on{background:linear-gradient(135deg,#eab308,#f59e0b);border-color:#fef08a;color:#09131e}
+
+.panel{background:var(--card);border:1.5px solid var(--bdr);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:.9rem;color:var(--gold)}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tab{background:var(--card2);color:var(--txt);border:1.5px solid var(--bdr);border-radius:11px;padding:8px 9px;font-size:.8rem;font-weight:800;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px;transition:.15s;line-height:1.2}
+.tab:hover{border-color:var(--cyan);background:#193148}
+.tab.on{background:linear-gradient(135deg,#7c3aed,#0284c7);border-color:#93c5fd;color:#fff;box-shadow:0 0 14px rgba(139,92,246,.35)}
+.tab .ic{font-size:1.05rem;flex:none}
+
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg-btn{background:#0c1926;color:var(--mut);border:1.5px solid var(--bdr);border-radius:10px;padding:8px 6px;font-weight:800;font-size:.82rem;cursor:pointer;transition:.15s}
+.seg-btn.on{background:linear-gradient(135deg,#0d9488,#0891b2);border-color:#5eead4;color:#fff}
+
+.readout{background:#091521;border:1.5px solid rgba(250,204,21,.45);border-radius:12px;padding:10px 12px;font-size:.83rem;display:flex;flex-direction:column;gap:4px}
+.readout .rl{color:#e2f0ff}
+.readout b{color:var(--gold)}
+.readout .ok{color:var(--green);font-weight:800}
+.readout .warn{color:#fb7185;font-weight:800}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.pre-btn{background:#0d1c2b;color:#cce4fa;border:1.5px solid #2b4966;border-radius:9px;padding:6px 10px;font-size:.77rem;font-weight:800;cursor:pointer;transition:.15s}
+.pre-btn:hover{border-color:var(--cyan);color:#fff}
+.pre-btn.on{background:rgba(56,189,248,.22);border-color:var(--cyan);color:#fff;box-shadow:0 0 10px rgba(56,189,248,.25)}
+
+.sliders{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:480px){.sliders{grid-template-columns:1fr}}
+.sl{background:#0c1825;border:1px solid #213a52;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.sl.full{grid-column:span 2}
+@media(max-width:480px){.sl.full{grid-column:span 1}}
+.sl-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#c2d8ec}
+.sl-top b{color:#fff;font-family:"Consolas","JetBrains Mono",monospace;font-size:.82rem}
+input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat-box{background:#091521;border:1px solid var(--bdr);border-radius:10px;padding:7px 5px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.stat-box .sk{font-size:.71rem;color:var(--mut);font-weight:800}
+.stat-box .sv{font-size:.84rem;color:#fff;font-weight:900;font-family:monospace}
+.stat-box .sd{font-size:.67rem;font-weight:800;color:var(--cyan)}
+
+.quiz-box{display:flex;flex-direction:column;gap:8px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--cyan);font-weight:800}
+.q-text{background:#0b1825;border:1.5px solid #2b4a67;border-radius:12px;padding:11px 12px;font-size:.87rem;font-weight:700;color:#fff;line-height:1.45}
+.q-opts{display:grid;grid-template-columns:1fr;gap:6px}
+.q-opt{background:#122436;color:var(--txt);border:1.5px solid var(--bdr);border-radius:10px;padding:9px 11px;font-size:.82rem;font-weight:700;text-align:left;cursor:pointer;transition:.15s}
+.q-opt:hover{border-color:var(--cyan);background:#183149}
+.q-opt.good{background:rgba(16,185,129,.22);border-color:var(--green);color:#a7f3d0}
+.q-opt.bad{background:rgba(239,68,68,.22);border-color:var(--red);color:#fecaca}
+.q-exp{background:rgba(56,189,248,.1);border:1.5px solid rgba(56,189,248,.45);border-radius:11px;padding:10px 12px;font-size:.81rem;color:#dff2ff;line-height:1.45;display:none}
+.q-exp.show{display:block}
+.q-nav{display:flex;gap:7px}
+
+.why-card{background:#0b1825;border:1px solid var(--bdr);border-radius:12px;padding:11px 12px;font-size:.83rem;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.why-card h3{margin:0;font-size:.9rem;color:var(--gold)}
+.why-card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.why-trap{background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.45);border-radius:10px;padding:8px 10px;color:#fbcfe8;font-size:.8rem}
+.why-life{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);border-radius:10px;padding:8px 10px;color:#a7f3d0;font-size:.8rem}
+
+.hide{display:none!important}
+.foot{margin-top:12px;text-align:center;font-size:.78rem;color:var(--mut);padding-top:8px;border-top:1px solid #1b3146}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Tüm Simülasyonlar</a>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="badge b-meb">🇹🇷 11. Sınıf Maarif Modeli (FİZ.11.2.4–13)</span>
+      <span class="badge b-3d">🎥 360° GERÇEK 3B</span>
+    </div>
+  </div>
+
+  <div class="titlebar">
+    <div class="tleft">
+      <h1>🧲 Elektrik ve Manyetizma 2</h1>
+      <div class="sub">ARIZA FİZİK · Gökhan Ökkaya — Mıknatıslar, Akım Geçen Tel, Bobin &amp; Elektromıknatıs, Manyetik Kuvvet, Elektrik Motoru, İndüksiyon, AC &amp; Transformatör</div>
+    </div>
+    <div class="scorebox" id="scoreBox">⭐ 0 / 32</div>
+  </div>
+
+  <div class="studio">
+    <div class="leftcol">
+      <div class="stage-card" id="stageCard">
+        <div class="kaz-pill" id="kazPill">FİZ.11.2.4 · Mıknatıslar ve Manyetik Alan</div>
+        <div class="cam-hud">
+          <button class="cam-btn on" id="camHand" title="3B Sağ El Kuralı Göster/Gizle">✋ Sağ El</button>
+          <button class="cam-btn on" id="cam3d">🎥 3B</button>
+          <button class="cam-btn" id="camTop">⬇ Üst</button>
+          <button class="cam-btn" id="camSide">↔ Yan</button>
+          <button class="cam-btn" id="camAuto">🔄 Oto</button>
+          <button class="cam-btn" id="camFs">⛶</button>
+        </div>
+        <canvas id="cv"></canvas>
+      </div>
+
+      <div class="callout-row">
+        <button class="snd-btn" id="btnSnd">🔊 Dinle</button>
+        <div class="callout" id="callout">
+          <div><b>⭐ Manyetizma 3B Laboratuvarı:</b> Pusulayı sürükleyin, akım yönünü çevirin veya 360° döndürüp manyetik alan halkalarını canlı görün!</div>
+          <small>İpucu: 🔊 Dinle tuşu her deneyin sesli anlatımını oynatır.</small>
+        </div>
+      </div>
+
+      <div class="btnbar">
+        <button class="act-btn pri" id="btnRun">⏸ Durdur</button>
+        <button class="act-btn" id="btnReset">↺ Sıfırla</button>
+        <button class="act-btn" id="btnVec">📌 Alan &amp; Oklar: Açık</button>
+        <button class="act-btn gold" id="btnAction">🧭 Pusulayı Ortala</button>
+      </div>
+
+      <div class="toolbar">
+        <button class="act-btn on" data-tool="tap">👆 Dokun / Sürükle</button>
+        <button class="act-btn" data-tool="orbit">🎥 360° Döndür</button>
+        <button class="act-btn" data-tool="draw">✏ Tahta Çizimi</button>
+        <button class="act-btn" data-tool="clear">🧹 Çizimi Sil</button>
+      </div>
+    </div>
+
+    <div class="rightcol">
+      <div class="panel">
+        <div class="phead">
+          <span>🧲 Deney Seç (8 İnteraktif 3B Modül)</span>
+          <span style="font-size:.75rem;color:var(--cyan)" id="modNum">1 / 8</span>
+        </div>
+
+        <div class="tabs" id="modTabs">
+          <button class="tab on" data-m="0"><span class="ic">🧲</span><span>1. Mıknatıslar<br><small style="opacity:.8;font-weight:600">Alan Çizgisi · Pusula</small></span></button>
+          <button class="tab" data-m="1"><span class="ic">⚡</span><span>2. Düz Tel (Ørsted)<br><small style="opacity:.8;font-weight:600">Sağ El · B = 2kI/d</small></span></button>
+          <button class="tab" data-m="2"><span class="ic">🌀</span><span>3. Bobin &amp; Elektromıknatıs<br><small style="opacity:.8;font-weight:600">Akım Makarası · Demir</small></span></button>
+          <button class="tab" data-m="3"><span class="ic">💪</span><span>4. Manyetik Kuvvet<br><small style="opacity:.8;font-weight:600">F=BIL · Lorentz qvB</small></span></button>
+          <button class="tab" data-m="4"><span class="ic">⚙️</span><span>5. Elektrik Motoru<br><small style="opacity:.8;font-weight:600">Tork · Komütatör</small></span></button>
+          <button class="tab" data-m="5"><span class="ic">🔋</span><span>6. Akı &amp; İndüksiyon<br><small style="opacity:.8;font-weight:600">Faraday · Lenz Yasası</small></span></button>
+          <button class="tab" data-m="6"><span class="ic">〰️</span><span>7. Jeneratör &amp; AC<br><small style="opacity:.8;font-weight:600">Alternatif Akım · LED</small></span></button>
+          <button class="tab" data-m="7"><span class="ic">🏭</span><span>8. Transformatör<br><small style="opacity:.8;font-weight:600">N_p/N_s · I²R Kayıp</small></span></button>
+        </div>
+
+        <div class="seg3" id="panelSeg">
+          <button class="seg-btn on" data-p="pAyar">⚙ Ayar &amp; Deney</button>
+          <button class="seg-btn" data-p="pSoru">❓ Maarif Soru</button>
+          <button class="seg-btn" data-p="pNeden">📖 Neden &amp; Tuzak</button>
+        </div>
+
+        <div id="pAyar" style="display:flex;flex-direction:column;gap:9px">
+          <div class="readout" id="readoutBox"></div>
+          <div class="presets" id="presetBox"></div>
+          <div id="extraWidget"></div>
+          <div class="sliders" id="sliderBox"></div>
+        </div>
+
+        <div id="pSoru" class="quiz-box hide">
+          <div class="q-meta">
+            <span id="qBadge">FİZ.11.2.4 · Soru 1 / 4</span>
+            <span id="qType">Bilimsel Gözlem</span>
+          </div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-opts" id="qOpts"></div>
+          <div class="q-exp" id="qExp"></div>
+          <div class="q-nav">
+            <button class="act-btn" id="qPrev" style="flex:1">← Önceki</button>
+            <button class="act-btn gold" id="qShow" style="flex:1">💡 Çözümü Gör</button>
+            <button class="act-btn pri" id="qNext" style="flex:1">Sonraki →</button>
+          </div>
+        </div>
+
+        <div id="pNeden" class="hide">
+          <div class="why-card" id="whyBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    ARIZA FİZİK · Gökhan Ökkaya · 11. Sınıf Türkiye Yüzyılı Maarif Modeli (Elektrik ve Manyetizma 2) · Ücretsiz &amp; Kurulumsuz 3B Simülasyon
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PI = Math.PI, TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fm = (v, d = 1) => Number(v).toFixed(d).replace('.', ',');
+
+  /* ==================== PER-MODULE NARRATION AUDIO (.m4a) ==================== */
+  const SFX = {
+    au: null, on: false, curMode: -1,
+    stop() {
+      if (this.au) { try { this.au.pause(); this.au.currentTime = 0; } catch (_) {} this.au = null; }
+      this.on = false; this.curMode = -1;
+      $('btnSnd').classList.remove('on');
+      $('btnSnd').textContent = '🔊 Dinle';
+    },
+    toggle() {
+      const m = S.mode;
+      if (this.on && this.curMode === m) { this.stop(); return; }
+      this.stop();
+      const a = new Audio(`elektrik-manyetizma-2-ses-${m + 1}.m4a`);
+      this.au = a; this.on = true; this.curMode = m;
+      $('btnSnd').classList.add('on');
+      $('btnSnd').textContent = '⏹ Durdur';
+      a.onended = () => { if (this.au === a) this.stop(); };
+      a.onerror = () => {
+        if (this.au === a) this.stop();
+        $('btnSnd').textContent = '🔇 Ses yok';
+        setTimeout(() => { if (!this.on) $('btnSnd').textContent = '🔊 Dinle'; }, 2000);
+      };
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(() => { if (this.au === a) this.stop(); });
+    }
+  };
+  $('btnSnd').addEventListener('click', () => SFX.toggle());
+
+  /* ==================== 360° 3D PERSPECTIVE ENGINE ==================== */
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let CW = 800, CH = 500, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const r = cv.getBoundingClientRect();
+    CW = Math.max(320, Math.round(r.width));
+    CH = Math.max(260, Math.round(r.height));
+    cv.width = CW * DPR; cv.height = CH * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const CAM = {
+    yaw: -0.46, pitch: 0.40, dist: 8.6,
+    tyaw: -0.46, tpitch: 0.40, tdist: 8.6,
+    tx: 0, ty: 0.85, tz: 0, auto: false, fov: 600,
+    ex: 0, ey: 0, ez: 0, rx: 1, ry: 0, rz: 0, ux: 0, uy: 1, uz: 0, fx: 0, fy: 0, fz: 1,
+    update(dt) {
+      if (this.auto) this.tyaw += dt * 0.42;
+      const k = Math.min(1, dt * 10);
+      this.yaw += (this.tyaw - this.yaw) * k;
+      this.pitch += (this.tpitch - this.pitch) * k;
+      this.dist += (this.tdist - this.dist) * k;
+      const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+      const sy = Math.sin(this.yaw), cy = Math.cos(this.yaw);
+      this.ex = this.tx + this.dist * cp * sy;
+      this.ey = this.ty + this.dist * sp;
+      this.ez = this.tz + this.dist * cp * cy;
+      let fx = this.tx - this.ex, fy = this.ty - this.ey, fz = this.tz - this.ez;
+      const fl = Math.hypot(fx, fy, fz) || 1;
+      fx /= fl; fy /= fl; fz /= fl;
+      this.fx = fx; this.fy = fy; this.fz = fz;
+      let rx = -fz, rz = fx;
+      const rl = Math.hypot(rx, rz) || 1;
+      rx /= rl; rz /= rl;
+      this.rx = rx; this.ry = 0; this.rz = rz;
+      this.ux = -rz * fy; this.uy = rz * fx - rx * fz; this.uz = rx * fy;
+      this.fov = Math.min(CW, CH) * 1.18;
+    },
+    proj(x, y, z) {
+      const dx = x - this.ex, dy = y - this.ey, dz = z - this.ez;
+      const cz = dx * this.fx + dy * this.fy + dz * this.fz;
+      if (cz < 0.25) return null;
+      const cx = dx * this.rx + dy * this.ry + dz * this.rz;
+      const cy = dx * this.ux + dy * this.uy + dz * this.uz;
+      const s = this.fov / cz;
+      return { x: CW * 0.5 + cx * s, y: CH * 0.52 - cy * s, z: cz, s };
+    },
+    unprojY(sx, sy, planeY) {
+      const nx = (sx - CW * 0.5) / this.fov, ny = (CH * 0.52 - sy) / this.fov;
+      const rdx = this.fx + nx * this.rx + ny * this.ux;
+      const rdy = this.fy + nx * this.ry + ny * this.uy;
+      const rdz = this.fz + nx * this.rz + ny * this.uz;
+      if (Math.abs(rdy) < 1e-4) return null;
+      const t = (planeY - this.ey) / rdy;
+      if (t < 0.1 || t > 40) return null;
+      return { x: this.ex + rdx * t, y: planeY, z: this.ez + rdz * t };
+    }
+  };
+  window.__cam = CAM;
+
+  function setCamPreset(name) {
+    CAM.auto = false; $('camAuto').classList.remove('on');
+    ['cam3d', 'camTop', 'camSide'].forEach(id => $(id).classList.remove('on'));
+    if (name === '3d') { CAM.tyaw = -0.46; CAM.tpitch = 0.40; CAM.tdist = 8.6; $('cam3d').classList.add('on'); }
+    else if (name === 'top') { CAM.tyaw = 0; CAM.tpitch = 1.44; CAM.tdist = 9.0; $('camTop').classList.add('on'); }
+    else if (name === 'side') { CAM.tyaw = 0; CAM.tpitch = 0.08; CAM.tdist = 8.2; $('camSide').classList.add('on'); }
+  }
+  $('cam3d').onclick = () => setCamPreset('3d');
+  $('camTop').onclick = () => setCamPreset('top');
+  $('camSide').onclick = () => setCamPreset('side');
+  $('camAuto').onclick = () => { CAM.auto = !CAM.auto; $('camAuto').classList.toggle('on', CAM.auto); };
+  $('camFs').onclick = () => {
+    const el = $('stageCard');
+    if (!document.fullscreenElement) el.requestFullscreen && el.requestFullscreen();
+    else document.exitFullscreen && document.exitFullscreen();
+  };
+
+  /* ==================== DRAW QUEUE & PRIMITIVES ==================== */
+  let hitArrows = [], labelBoxes = [], drawQueue = [];
+  const drawings = []; let activeStroke = null;
+  function qPush(z, fn) { drawQueue.push({ z, fn }); }
+  function flushQueue() {
+    drawQueue.sort((a, b) => b.z - a.z);
+    for (let i = 0; i < drawQueue.length; i++) drawQueue[i].fn();
+    drawQueue = [];
+  }
+
+  function placePill(sx, sy, text, bg, bdr, txtCol = '#fff', fontSz = 12) {
+    ctx.save();
+    ctx.font = `800 ${fontSz}px "Trebuchet MS",system-ui,sans-serif`;
+    const tw = ctx.measureText(text).width;
+    const pw = tw + 14, ph = fontSz + 9;
+    let x = clamp(sx - pw * 0.5, 6, CW - pw - 6);
+    let y = clamp(sy - ph * 0.5, 42, CH - ph - 8);
+    for (let tries = 0; tries < 6; tries++) {
+      let hit = false;
+      for (const b of labelBoxes) {
+        if (x < b.x + b.w + 3 && x + pw + 3 > b.x && y < b.y + b.h + 3 && y + ph + 3 > b.y) {
+          y = clamp((y < b.y) ? b.y - ph - 4 : b.y + b.h + 4, 42, CH - ph - 8);
+          hit = true;
+        }
+      }
+      if (!hit) break;
+    }
+    labelBoxes.push({ x, y, w: pw, h: ph });
+    ctx.beginPath(); ctx.roundRect(x, y, pw, ph, 8);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = bdr; ctx.stroke();
+    ctx.fillStyle = txtCol; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + pw * 0.5, y + ph * 0.5 + 0.5);
+    ctx.restore();
+    return { x, y, w: pw, h: ph };
+  }
+
+  function drawLabBench() {
+    const g = ctx.createRadialGradient(CW * 0.5, CH * 0.25, 20, CW * 0.5, CH * 0.45, CW * 0.85);
+    g.addColorStop(0, '#182442'); g.addColorStop(0.55, '#091522'); g.addColorStop(1, '#040911');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+
+    const tx = 4.2, tz = 2.6, th = 0.24;
+    const pts = [CAM.proj(-tx,0,-tz), CAM.proj(tx,0,-tz), CAM.proj(tx,0,tz), CAM.proj(-tx,0,tz)];
+    if (pts.every(Boolean)) {
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      const tg = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
+      tg.addColorStop(0, '#16273c'); tg.addColorStop(0.5, '#1b314a'); tg.addColorStop(1, '#102032');
+      ctx.fillStyle = tg; ctx.fill();
+      ctx.strokeStyle = 'rgba(139,92,246,0.14)'; ctx.lineWidth = 1;
+      for (let gx = -4; gx <= 4; gx++) {
+        const a = CAM.proj(gx, 0.002, -tz), b = CAM.proj(gx, 0.002, tz);
+        if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      for (let gz = -2; gz <= 2; gz++) {
+        const a = CAM.proj(-tx, 0.002, gz), b = CAM.proj(tx, 0.002, gz);
+        if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      ctx.strokeStyle = 'rgba(167,139,250,0.55)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function queueLine3D(x0, y0, z0, x1, y1, z1, col, lw = 2, dash = null) {
+    const a = CAM.proj(x0, y0, z0), b = CAM.proj(x1, y1, z1);
+    if (!a || !b) return;
+    qPush((a.z + b.z) * 0.5, () => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function queueArrow3D(x0, y0, z0, x1, y1, z1, col, label, explainText) {
+    if (!S.showVec) return;
+    const a = CAM.proj(x0, y0, z0), b = CAM.proj(x1, y1, z1);
+    if (!a || !b) return;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 4) return;
+    qPush((a.z + b.z) * 0.5 - 0.15, () => {
+      ctx.save();
+      const ang = Math.atan2(b.y - a.y, b.x - a.x);
+      const hl = Math.min(13, Math.max(7, len * 0.25));
+      ctx.shadowColor = col; ctx.shadowBlur = 9;
+      ctx.strokeStyle = col; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x - Math.cos(ang) * hl * 0.65, b.y - Math.sin(ang) * hl * 0.65); ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x - Math.cos(ang - 0.42) * hl, b.y - Math.sin(ang - 0.42) * hl);
+      ctx.lineTo(b.x - Math.cos(ang + 0.42) * hl, b.y - Math.sin(ang + 0.42) * hl);
+      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+      let pillBox = null;
+      if (label) pillBox = placePill(b.x + Math.cos(ang) * 18, b.y + Math.sin(ang) * 14 - 4, label, 'rgba(8,18,30,0.92)', col, '#fff', 11);
+      if (explainText) hitArrows.push({ x0: a.x, y0: a.y, x1: b.x, y1: b.y, box: pillBox, label, explain: explainText });
+      ctx.restore();
+    });
+  }
+
+  function queueBox3D(cx, cy, cz, sx, sy, sz, fillCol, strokeCol, label, labelCol = '#fff') {
+    const hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+    const verts = [
+      [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz],
+      [cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
+    ];
+    const p = verts.map(v => CAM.proj(v[0], v[1], v[2]));
+    if (p.some(v => !v)) return;
+    const faces = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]];
+    for (const f of faces) {
+      const zm = (p[f[0]].z + p[f[1]].z + p[f[2]].z + p[f[3]].z) * 0.25;
+      qPush(zm, () => {
+        ctx.save(); ctx.beginPath(); ctx.moveTo(p[f[0]].x, p[f[0]].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(p[f[i]].x, p[f[i]].y);
+        ctx.closePath(); ctx.fillStyle = fillCol; ctx.fill();
+        ctx.strokeStyle = strokeCol; ctx.lineWidth = 1.25; ctx.stroke(); ctx.restore();
+      });
+    }
+    if (label) {
+      const mid = CAM.proj(cx, cy, cz);
+      if (mid) qPush(mid.z - 0.6, () => {
+        ctx.save(); ctx.fillStyle = labelCol; ctx.font = '900 15px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, mid.x, mid.y); ctx.restore();
+      });
+    }
+  }
+
+  function queueMagnet3D(cx, cy, cz, len, thick, flip = false) {
+    const q = len * 0.25;
+    const nX = flip ? (cx - q) : (cx + q);
+    const sX = flip ? (cx + q) : (cx - q);
+    queueBox3D(nX, cy, cz, len * 0.5, thick, thick, 'rgba(220,38,38,0.84)', '#fca5a5', 'N', '#fff');
+    queueBox3D(sX, cy, cz, len * 0.5, thick, thick, 'rgba(37,99,235,0.84)', '#93c5fd', 'S', '#fff');
+  }
+
+  function queueCompass3D(x, y, z, bx, bz, tag = '') {
+    const p = CAM.proj(x, y, z);
+    if (!p) return;
+    const ang = Math.atan2(bz, bx);
+    const nx = x + Math.cos(ang) * 0.34, nz = z + Math.sin(ang) * 0.34;
+    const sx = x - Math.cos(ang) * 0.34, sz = z - Math.sin(ang) * 0.34;
+    const pn = CAM.proj(nx, y, nz), ps = CAM.proj(sx, y, sz);
+    if (!pn || !ps) return;
+    qPush(p.z - 0.2, () => {
+      ctx.save();
+      const r = clamp(p.s * 0.32, 12, 26);
+      ctx.fillStyle = 'rgba(11,22,36,0.92)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill(); ctx.stroke();
+      // Red North half
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pn.x, pn.y); ctx.stroke();
+      // Blue/White South half
+      ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(ps.x, ps.y); ctx.stroke();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, TAU); ctx.fill();
+      if (tag) placePill(p.x, p.y - r - 12, tag, 'rgba(9,19,31,0.9)', '#facc15', '#fef08a', 10);
+      ctx.restore();
+    });
+  }
+
+  function queueHelixCoil(cx, cy, cz, len, rad, turns, currentDir, col = '#f59e0b') {
+    const steps = turns * 18;
+    let prev = null;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const x = cx - len * 0.5 + u * len;
+      const a = u * turns * TAU;
+      // Front (+Z) goes DOWN (-Y) -> Back (-Z) goes UP (+Y) so Right-Hand 4 fingers curl strictly toward +X = N pole!
+      const y = cy - rad * Math.sin(a);
+      const z = cz + rad * Math.cos(a);
+      if (prev) {
+        const pulse = Math.abs(((u * 6 - S.t * 1.4 * currentDir) % 1 + 1) % 1 - 0.5) < 0.08;
+        queueLine3D(prev.x, prev.y, prev.z, x, y, z, pulse && currentDir !== 0 ? '#fef08a' : col, pulse ? 4.2 : 2.8);
+      }
+      prev = { x, y, z };
+    }
+  }
+
+  /* ==================== 360° 3D ARTICULATED RIGHT HAND (SAĞ EL KURALI) ==================== */
+  const vNorm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };
+  const vCross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const vDot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+
+  function queueCapsule3D(p0, p1, rWorld, fillCol, bdrCol) {
+    const a = CAM.proj(p0[0], p0[1], p0[2]), b = CAM.proj(p1[0], p1[1], p1[2]);
+    if (!a || !b) return;
+    const zm = (a.z + b.z) * 0.5 - 0.06;
+    const pxW = clamp(rWorld * (a.s + b.s), 6, 26);
+    qPush(zm, () => {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = bdrCol; ctx.lineWidth = pxW + 2.6;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.strokeStyle = fillCol; ctx.lineWidth = pxW;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      // Subtle specular highlight along finger/bone
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = Math.max(1.5, pxW * 0.25);
+      ctx.beginPath(); ctx.moveTo(a.x - 1, a.y - 1); ctx.lineTo(b.x - 1, b.y - 1); ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function queuePoly3D(worldPts, fillCol, strokeCol) {
+    const pr = worldPts.map(pt => CAM.proj(pt[0], pt[1], pt[2]));
+    if (pr.some(v => !v)) return;
+    const zm = pr.reduce((s, v) => s + v.z, 0) / pr.length - 0.05;
+    qPush(zm, () => {
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(pr[0].x, pr[0].y);
+      for (let i = 1; i < pr.length; i++) ctx.lineTo(pr[i].x, pr[i].y);
+      ctx.closePath();
+      ctx.fillStyle = fillCol; ctx.fill();
+      ctx.strokeStyle = strokeCol; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  /**
+   * 3D Open Right Hand (Flat Palm) for F = I x B (Wire, Motor) and F = q(v x B) (Lorentz).
+   * Mathematically EXACT right-handed basis:
+   *   uThumb  (+X_h) = Başparmak (I veya v)
+   *   uFingers(+Y_h) = 4 Parmak  (B)
+   *   uPalm   (+Z_h) = uThumb x uFingers = AVUÇ İÇİ (+F yönü!)
+   */
+  function queueRightHandFlat3D(origin, dirThumb, dirFingers, sc = 0.72, lblThumb = '👍 I', lblFingers = '🖐 B', lblPalm = '🤚 Avuç İçi: F', isNegCharge = false) {
+    if (!S.showHand) return;
+    const uF = vNorm(dirFingers);
+    // Orthogonalize uThumb against uFingers
+    const dt = vDot(dirThumb, uF);
+    const uT = vNorm([dirThumb[0] - dt*uF[0], dirThumb[1] - dt*uF[1], dirThumb[2] - dt*uF[2]]);
+    const uP = vNorm(vCross(uT, uF)); // EXACT Right-Hand Palm Normal!
+
+    const toW = (lx, ly, lz) => [
+      origin[0] + (lx*uT[0] + ly*uF[0] + lz*uP[0]) * sc,
+      origin[1] + (lx*uT[1] + ly*uF[1] + lz*uP[1]) * sc,
+      origin[2] + (lx*uT[2] + ly*uF[2] + lz*uP[2]) * sc
+    ];
+
+    // Check which side of hand faces camera to shade Palm vs Back-of-Hand distinctly!
+    const camToHand = [CAM.ex - origin[0], CAM.ey - origin[1], CAM.ez - origin[2]];
+    const palmFacing = vDot(uP, camToHand) >= 0;
+    const palmSkin = palmFacing ? '#f6c3a1' : '#d69571';
+    const palmBdr = palmFacing ? '#a86442' : '#854b2e';
+
+    // Cyan-teal wrist cuff
+    queueCapsule3D(toW(0, -0.68, 0), toW(0, -0.34, 0), 0.16 * sc, '#0891b2', '#67e8f9');
+
+    // 3D Palm slab (front palm face + back face for true 360° thickness)
+    const palmFront = [toW(-0.34,-0.32,0.06), toW(0.32,-0.32,0.06), toW(0.34,0.34,0.06), toW(-0.36,0.28,0.06)];
+    const palmBack  = [toW(-0.34,-0.32,-0.06), toW(0.32,-0.32,-0.06), toW(0.34,0.34,-0.06), toW(-0.36,0.28,-0.06)];
+    queuePoly3D(palmBack, '#c98863', '#7c4328');
+    queuePoly3D(palmFront, '#f7c8a8', '#b06c49');
+
+    // 4 straight fingers along +uFingers (Index at +0.26, Middle +0.08, Ring -0.10, Pinky -0.28)
+    const fSpecs = [
+      { x:  0.25, len: 0.72 }, // İşaret parmağı (thumb side!)
+      { x:  0.07, len: 0.80 }, // Orta parmak
+      { x: -0.11, len: 0.73 }, // Yüzük parmağı
+      { x: -0.28, len: 0.56 }  // Serçe parmak
+    ];
+    for (const fs of fSpecs) {
+      queueCapsule3D(toW(fs.x, 0.30, 0), toW(fs.x, 0.30 + fs.len, 0), 0.062 * sc, palmSkin, palmBdr);
+      // Fingertip highlight (blue = B!)
+      queueCapsule3D(toW(fs.x, 0.30 + fs.len*0.78, 0.01), toW(fs.x, 0.30 + fs.len, 0.01), 0.052 * sc, '#38bdf8', '#0369a1');
+    }
+
+    // Articulated Thumb extending strictly along +uThumb!
+    queueCapsule3D(toW(0.28, -0.10, 0.04), toW(0.68, 0.02, 0.05), 0.078 * sc, palmSkin, palmBdr);
+    queueCapsule3D(toW(0.68, 0.02, 0.05), toW(1.06, 0.06, 0.05), 0.068 * sc, '#facc15', '#a16207');
+
+    // Glowing Palm-Center Force Marker (emerges from palm for +q/I, back-of-hand for -q!)
+    const fSign = isNegCharge ? -1 : 1;
+    const pStart = toW(0, 0.02, 0.09 * fSign);
+    const pEnd   = toW(0, 0.02, 0.78 * fSign);
+    queueArrow3D(pStart[0], pStart[1], pStart[2], pEnd[0], pEnd[1], pEnd[2], isNegCharge ? '#38bdf8' : '#f472b6', lblPalm, 'Sağ El Kuralı: Avuç içi (+) yük / tel kuvvetini, elin tersi (−) yük kuvvetini gösterir!');
+
+    // Clear 3D finger labels
+    const pT = CAM.proj(...toW(1.18, 0.08, 0.06));
+    const pF = CAM.proj(...toW(0.06, 1.24, 0.02));
+    if (pT) qPush(pT.z - 0.3, () => placePill(pT.x, pT.y, lblThumb, 'rgba(161,98,7,0.92)', '#fde047', '#fff', 10));
+    if (pF) qPush(pF.z - 0.3, () => placePill(pF.x, pF.y, lblFingers, 'rgba(3,105,161,0.92)', '#7dd3fc', '#fff', 10));
+  }
+
+  /**
+   * 3D Gripping Right Hand (Curled 4 Fingers + Extended Thumb) for Straight Wire & Solenoid.
+   * Exact right-handed curl: Thumb = +uThumb; 4 fingers curl in +theta around uThumb (uR1 x uR2 = uThumb)!
+   */
+  function queueRightHandGrip3D(origin, dirThumb, gripRadius = 0.42, sc = 0.78, lblThumb = '👍 Başparmak: I', lblCurl = '✊ 4 Parmak: B') {
+    if (!S.showHand) return;
+    const uT = vNorm(dirThumb);
+    const ref = Math.abs(uT[1]) < 0.85 ? [0, 1, 0] : [0, 0, 1];
+    const uR1 = vNorm(vCross(ref, uT));
+    const uR2 = vNorm(vCross(uT, uR1)); // uR1 x uR2 = uT (Right-handed!)
+
+    const cylPt = (ax, ang, rad) => [
+      origin[0] + ax * uT[0] + (Math.cos(ang)*uR1[0] + Math.sin(ang)*uR2[0]) * rad,
+      origin[1] + ax * uT[1] + (Math.cos(ang)*uR1[1] + Math.sin(ang)*uR2[1]) * rad,
+      origin[2] + ax * uT[2] + (Math.cos(ang)*uR1[2] + Math.sin(ang)*uR2[2]) * rad
+    ];
+
+    // Wrist & Back of Palm resting on side (angle ~ -1.8 rad)
+    const wrist0 = cylPt(-0.18 * sc, -2.1, gripRadius + 0.52 * sc);
+    const wrist1 = cylPt(-0.08 * sc, -2.0, gripRadius + 0.22 * sc);
+    queueCapsule3D(wrist0, wrist1, 0.14 * sc, '#0891b2', '#67e8f9');
+    queueCapsule3D(cylPt(-0.24 * sc, -1.75, gripRadius + 0.14 * sc), cylPt(0.24 * sc, -1.75, gripRadius + 0.14 * sc), 0.14 * sc, '#eab18e', '#9a5b3c');
+
+    // Extended Thumb pointing strictly along +uThumb!
+    const t0 = cylPt(0.20 * sc, -1.55, gripRadius + 0.14 * sc);
+    const t1 = cylPt(0.62 * sc, -1.45, gripRadius + 0.16 * sc);
+    const t2 = cylPt(0.95 * sc, -1.42, gripRadius + 0.16 * sc);
+    queueCapsule3D(t0, t1, 0.075 * sc, '#f5c19e', '#9a5b3c');
+    queueCapsule3D(t1, t2, 0.068 * sc, '#facc15', '#a16207');
+
+    // 4 Curled Fingers wrapping around cylinder strictly in increasing angle (+theta = right-hand curl!)
+    const axOffsets = [0.22, 0.07, -0.08, -0.23];
+    for (const ao of axOffsets) {
+      const aStart = -1.65, aEnd = 1.65, segs = 5;
+      let prev = cylPt(ao * sc, aStart, gripRadius + 0.06 * sc);
+      for (let k = 1; k <= segs; k++) {
+        const ang = aStart + (aEnd - aStart) * (k / segs);
+        const cur = cylPt(ao * sc, ang, gripRadius + 0.06 * sc);
+        const isTip = (k === segs);
+        queueCapsule3D(prev, cur, (isTip ? 0.056 : 0.064) * sc, isTip ? '#38bdf8' : '#f5c19e', isTip ? '#0369a1' : '#9a5b3c');
+        prev = cur;
+      }
+    }
+
+    // Labels at Thumb tip and Curled fingertip
+    const pT = CAM.proj(...cylPt(1.12 * sc, -1.42, gripRadius + 0.18 * sc));
+    const pC = CAM.proj(...cylPt(0.0, 1.85, gripRadius + 0.24 * sc));
+    if (pT) qPush(pT.z - 0.3, () => placePill(pT.x, pT.y, lblThumb, 'rgba(161,98,7,0.94)', '#fde047', '#fff', 10));
+    if (pC) qPush(pC.z - 0.3, () => placePill(pC.x, pC.y, lblCurl, 'rgba(3,105,161,0.94)', '#7dd3fc', '#fff', 10));
+  }
+
+  /* ==================== MODULE STATE & DEFINITIONS ==================== */
+  const S = {
+    mode: 0, run: true, showVec: true, showHand: true, tool: 'tap', t: 0,
+    sub: [0, 0, 0, 0, 0, 0, 0, 0],
+    p: {
+      // Mod 0: Magnets
+      magStr: 5, magD: 2.8, cpx: 0.0, cpz: 1.15,
+      // Mod 1: Straight Wire
+      wI: 4, wI2: 4, wD: 1.4, wDir: 1,
+      // Mod 2: Solenoid & Electromagnet
+      solI: 5, solN: 10, solL: 2.4, solIron: 1, solOn: 1,
+      // Mod 3: Magnetic Force & Lorentz
+      mfB: 4, mfI: 5, mfAng: 90, mfQ: 2, lorX: 0, lorZ: 0, lorAng: 0, lorTrail: [],
+      // Mod 4: Electric Motor
+      motI: 5, motB: 4, motN: 4, motComm: 1, motAng: 0.3, motVel: 0,
+      // Mod 5: Flux & Faraday-Lenz Induction
+      indX: -2.4, indPrevX: -2.4, indAuto: 1, indN: 8, indAng: 0, indEmf: 0, indPhi: 0,
+      // Mod 6: Generator & AC
+      acF: 1.2, acB: 4, acN: 6, acAng: 0, acHist: [],
+      // Mod 7: Transformer
+      trVp: 220, trNp: 400, trNs: 800, trAc: 1, trR: 4
+    },
+    qIdx: [0,0,0,0,0,0,0,0], solved: {}
+  };
+
+  const MODS = [
+    {
+      kaz: 'FİZ.11.2.4 · Mıknatıslar ve Manyetik Alan Çizgileri',
+      actionTxt: '🧭 Pusulayı Ortala',
+      presets: ['Tek Çubuk Mıknatıs', 'Zıt Kutuplar (N ↔ S Çeker)', 'Aynı Kutuplar (N ↔ N İter)', '🌍 Dünya Manyetik Alanı'],
+      why: {
+        title: '🧲 Mıknatıslar ve Manyetik Alan Özellikleri (FİZ.11.2.4)',
+        pts: [
+          'Her mıknatısın mutlaka <b>N (Kuzey)</b> ve <b>S (Güney)</b> kutbu vardır — mıknatısı ortadan kırsanız bile tek kutuplu mıknatıs oluşmaz!',
+          'Manyetik alan çizgileri mıknatıs dışında <b>N → S</b>, içinde <b>S → N</b> yönlü <b>kapalı eğriler</b> oluşturur ve asla kesişmez.',
+          'Alan çizgilerinin sıklaştığı (kutuplara yakın) bölgelerde manyetik alan şiddeti daha büyüktür.',
+          'Pusula iğnesinin kırmızı N ucu daima bulunduğu noktadaki <b>B manyetik alan vektörü yönünü</b> gösterir.'
+        ],
+        trap: '⚠️ Dünya Tuzağı: Pusulanın N ucu Coğrafi Kuzey’e döndüğü için Dünya’nın Coğrafi Kuzey kutbunda aslında Manyetik S (Güney) kutbu bulunur!',
+        life: '🌍 Günlük Hayat: Göçmen kuşlar, yunuslar ve deniz kaplumbağaları Dünya’nın manyetik alanını hissederek yön bulur; Manisa (Magnesia) mıknatısa adını vermiştir.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.5 · Akım Geçen Düz Telin Manyetik Alanı',
+      actionTxt: '🔄 Akım Yönünü Ters Çevir',
+      presets: ['Tek Düz Tel (Ørsted)', 'Paralel Tel (Aynı Yön)', 'Paralel Tel (Zıt Yön)'],
+      why: {
+        title: '⚡ Akım Geçen Düz Tel ve Sağ El Kuralı (FİZ.11.2.5)',
+        pts: [
+          'Hans Christian Ørsted (1820) elektrik akımının yakınındaki pusula iğnesini saptırdığını keşfetti.',
+          'Manyetik alan büyüklüğü: <b>B = 2 · k · I / d</b> — akım I ile doğru, tele uzaklık d ile ters orantılıdır.',
+          '<b>Sağ El Kuralı:</b> Sağ el başparmağı akım yönünü (I) gösterirken kıvrılan 4 parmak dairesel manyetik alan (B) yönünü verir!'
+        ],
+        trap: '⚠️ Sınav Tuzağı: Elektrik alanda 1/d² varken, sonsuz uzun düz telin manyetik alanında 1/d vardır! Uzaklık 2 katına çıkarsa B yarıya iner.',
+        life: '🌍 Günlük Hayat: Yüksek gerilim hatlarının altında pusula sapması ve temassız akım ölçen pens ampermetreler.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.6–7 · Akım Makarası (Bobin) & Elektromıknatıs',
+      actionTxt: '🔌 Akımı Aç / Kes',
+      presets: ['Demir Çekirdekli Elektromıknatıs', 'Hava Çekirdekli Bobin'],
+      why: {
+        title: '🌀 Akım Makarası (Bobin) ve Elektromıknatıslar',
+        pts: [
+          'Merkez eksendeki manyetik alan: <b>B = 4π · k · N · I / L</b> (akım I ve sarım sayısı N ile doğru, sarım boyu L ile ters orantılı).',
+          '<b>Sağ El Kuralı:</b> 4 parmak bobindeki akım yönünde sarılınca, açılan başparmak bobinin <b>N kutbunu</b> gösterir!',
+          'İçine yumuşak <b>demir çekirdek</b> yerleştirilirse manyetik alan yüzlerce kat güçlenir → <b>Elektromıknatıs</b> elde edilir.'
+        ],
+        trap: '⚠️ Sınav Tuzağı: Bobinin sarım sayısı N iki katına çıkıp sarım boyu L de iki katına çıkarsa birim boydaki sarım (N/L) değişmediğinden merkezdeki B DEĞİŞMEZ!',
+        life: '🌍 Günlük Hayat (FİZ.11.2.7): Hurda vinçleri, Maglev hızlı trenleri, elektrik zilleri, hoparlörler, kapı kilitleri ve MR cihazları.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.8 · Manyetik Alanda Kuvvet (F = BIL · Lorentz)',
+      actionTxt: '🔄 Akım / Yük İşaretini Çevir',
+      presets: ['Akım Geçen Tel (F = BIL·sinθ)', 'İki Paralel Tel Etkileşimi', 'Yüklü Parçacık (Lorentz qvB)'],
+      why: {
+        title: '💪 Manyetik Kuvvet ve Sağ El Kuralı (FİZ.11.2.8)',
+        pts: [
+          'Manyetik alandaki akım geçen düz tele etki eden kuvvet: <b>F = B · I · L · sin θ</b>.',
+          '<b>Sağ El Kuralı:</b> Başparmak akım (I), 4 parmak manyetik alan (B) yönünü gösterirken <b>avuç içi</b> kuvvetin (F) yönünü verir!',
+          'Tel manyetik alana paralel (θ = 0° veya 180°) konulursa <b>sin 0° = 0 ⇒ F = 0</b> olur!',
+          'Aynı yönde akım taşıyan paralel teller birbirini <b>ÇEKER</b>, zıt yönde akım taşıyan teller birbirini <b>İTER</b>.'
+        ],
+        trap: '⚠️ En Sık Karıştırılan Kural: Aynı işaretli yükler birbirini İTER, ama AYNI YÖNLÜ akım geçen teller birbirini ÇEKER!',
+        life: '🌍 Günlük Hayat: Hoparlör diyaframının titreşmesi, elektrik motorları ve parçacık hızlandırıcılarında demet yönlendirme.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.9 · Elektrik Motorunun Çalışma Prensibi',
+      actionTxt: '🔄 Komütatör Aç / Kapat',
+      presets: ['⚙️ Komütatörlü DC Motor', '⚠ Komütatörsüz Çerçeve'],
+      why: {
+        title: '⚙️ Elektrik Motoru Nasıl Sürekli Döner? (FİZ.11.2.9)',
+        pts: [
+          'Manyetik alan içindeki akım geçen dikdörtgen çerçevenin iki kenarına zıt yönlü manyetik kuvvetler etki eder → <b>Tork (döndürme etkisi)</b> oluşur!',
+          '<b>Komütatör (Yarım Halka):</b> Çerçeve her yarım turda dik konuma geldiğinde akım yönünü ters çevirerek motorun tek yönde sürekli dönmesini sağlar.',
+          'Elektrik motorları <b>elektrik enerjisini mekanik (hareket) enerjisine</b> dönüştürür.'
+        ],
+        trap: '⚠️ Sınav Tuzağı: DC motorda komütatör çıkarılırsa çerçeve sürekli dönmez — dikey konum civarında sadece ileri-geri salınıp durur!',
+        life: '🌍 Günlük Hayat: Elektrikli otomobiller (TOGG vb.), çamaşır makineleri, vantilatörler, drone motorları ve yüksek hızlı trenler.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.10–11 · Manyetik Akı ve Faraday-Lenz İndüksiyonu',
+      actionTxt: '🧲 Mıknatıs Hareketini Başlat/Durdur',
+      presets: ['Otomatik İt-Çek (Lenz)', 'Manuel Mıknatıs Kontrolü'],
+      why: {
+        title: '🔋 Manyetik Akı (Φ) ve İndüksiyon Akımı (FİZ.11.2.10–11)',
+        pts: [
+          'Manyetik akı, bir yüzeyden dik geçen alan çizgisi yoğunluğunun ölçüsüdür: <b>Φ = B · A · cos α</b> (birimi Weber).',
+          '<b>Faraday Yasası:</b> Bir bobindeki manyetik akı <b>zamanla DEĞİŞTİĞİNDE</b> indüksiyon gerilimi oluşur: <b>ε = −N · (ΔΦ / Δt)</b>.',
+          '<b>Lenz Yasası:</b> Oluşan indüksiyon akımı daima kendisini doğuran akı değişimine <b>karşı koyacak</b> yöndedir (yaklaşan N’yi iter, uzaklaşan N’yi çeker!).'
+        ],
+        trap: '⚠️ 1 Numaralı İndüksiyon Tuzağı: Çok güçlü bir mıknatıs bobinin TAM İÇİNDE hareketsiz duruyorsa ΔΦ = 0 olduğundan indüksiyon akımı SIFIRDIR!',
+        life: '🌍 Günlük Hayat: Atatürk ve Keban hidroelektrik santralleri, indüksiyon ocakları, temassız kartlar ve elektro gitar manyetikleri.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.12 · Jeneratör ve Alternatif Akım (AC)',
+      actionTxt: '⚡ Türbini Hızlandır / Yavaşlat',
+      presets: ['50 Hz Şebeke Modeli', 'Yüksek Frekans (2× Hız)'],
+      why: {
+        title: '〰️ İndüksiyondan Alternatif Akıma (FİZ.11.2.12)',
+        pts: [
+          'Manyetik alanda sabit hızla dönen tel çerçevede manyetik akı sürekli sinüs gibi artıp azalır.',
+          'Her yarım turda akımın yönü ve büyüklüğü periyodik olarak değişir → buna <b>Alternatif Akım (AC)</b> denir: <b>V(t) = V_maks · sin(ωt)</b>.',
+          'Jeneratörler motorun tersidir: <b>mekanik enerjiyi elektrik enerjisine</b> çevirir.'
+        ],
+        trap: '⚠️ Frekans Tuzağı: Jeneratörün dönme frekansı f iki katına çıkarılırsa hem dalga sıklığı 2 katına çıkar HEM DE akı değişim hızı (ΔΦ/Δt) 2 katına çıktığı için tepe gerilimi V_maks 2 katına çıkar!',
+        life: '🌍 Günlük Hayat: Rüzgâr türbinleri, hidroelektrik ve termik santrallerden evimizdeki 220 V / 50 Hz prizlere gelen elektrik.'
+      }
+    },
+    {
+      kaz: 'FİZ.11.2.13 · Transformatörler ve Verimli Enerji İletimi',
+      actionTxt: '⚡ AC / DC Kaynak Değiştir',
+      presets: ['⬆ Yükseltici (N_s > N_p)', '⬇ Alçaltıcı (N_s < N_p)', '⚠ DC Pil Tuzağı (V_s = 0!)'],
+      why: {
+        title: '🏭 Transformatörler ve İletim Kayıpları (FİZ.11.2.13)',
+        pts: [
+          'Transformatörler <b>Yalnızca Alternatif Akım (AC)</b> ile çalışır ve gerilimi yükseltip alçaltmaya yarar.',
+          'Sarım-Gerilim ilişkisi: <b>V_p / V_s = N_p / N_s</b> (N_s > N_p ise yükseltici, N_s < N_p ise alçaltıcı).',
+          'İdeal transformatörde güç korunur: <b>V_p · I_p = V_s · I_s</b> — gerilim yükselirken akım aynı oranda DÜŞER!',
+          'Hat ısınma kaybı <b>P_kayıp = I² · R</b> olduğundan enerji santrallerinde gerilim çok yükseltilip akım düşürülerek en verimli taşıma sağlanır.'
+        ],
+        trap: '⚠️ En Büyük Sınav Tuzağı: Transformatör girişine DOĞRU AKIM (DC pil) bağlanırsa çekirdekte akı değişimi (ΔΦ = 0) olmaz ve çıkış gerilimi SIFIR (V_s = 0) olur!',
+        life: '🌍 Günlük Hayat: Şehir girişindeki trafolar, yüksek gerilim direkleri (380 kV), telefon ve dizüstü bilgisayar şarj adaptörleri.'
+      }
+    }
+  ];
+
+  /* ==================== 32 MAARİF MODEL & AYT QUESTIONS ==================== */
+  const QUIZZES = [
+    // Mod 0: Magnets
+    [
+      { type: 'FİZ.11.2.4 Alan Çizgileri', q: 'Bir çubuk mıknatısın manyetik alan çizgileriyle ilgili aşağıdakilerden hangisi DOĞRUDUR?', opts: ['Dışarıda S’den N’ye doğrudur', 'Mıknatıs dışında N’den S’ye, içinde S’den N’ye kapalı eğriler oluşturur', 'Kutuplarda birbirini keserler', 'Sadece N kutbunda başlar ve boşlukta biter'], ans: 1, exp: 'Manyetik alan çizgileri asla kesilmez ve başlamaz/bitmez; dışarıda N→S, içeride S→N yönünde sürekli kapalı döngüler oluşturur.' },
+      { type: 'Mıknatıs Kırılması', q: 'Bir çubuk mıknatıs tam ortasından ikiye kırılırsa elde edilen iki parça nasıl olur?', opts: ['Biri sadece N, diğeri sadece S kutuplu olur', 'Mıknatıslık özelliği tamamen kaybolur', 'Her iki parça da yeniden N ve S kutuplu küçük birer mıknatıs olur', 'Sadece büyük parça mıknatıs kalır'], ans: 2, exp: 'Doğada tek kutuplu mıknatıs yoktur! Kırılan her parça otomatik olarak kendi N ve S kutuplarına sahip yeni bir mıknatısa dönüşür.' },
+      { type: 'Dünya Manyetik Alanı', q: 'Yeryüzünde serbest bırakılan bir pusula iğnesinin kırmızı N ucu Coğrafi Kuzey’i gösterdiğine göre, Coğrafi Kuzey kutbuna yakın olan Dünya’nın manyetik kutbu hangisidir?', opts: ['Manyetik N (Kuzey)', 'Manyetik S (Güney)', 'Ekvator kutbu', 'Dünya’nın manyetik kutbu yoktur'], ans: 1, exp: 'Zıt kutuplar birbirini çeker! Pusulanın N ucu Coğrafi Kuzey’e doğru çekiliyorsa orada Dünya’nın Manyetik S (Güney) kutbu vardır.' },
+      { type: 'Çizgi Sıklığı', q: 'İki bölgeden X bölgesinde manyetik alan çizgileri çok sık, Y bölgesinde seyrektir. Buna göre B_X ve B_Y nasıl karşılaştırılır?', opts: ['B_X > B_Y', 'B_Y > B_X', 'B_X = B_Y', 'Karşılaştırılamaz'], ans: 0, exp: 'Alan çizgilerinin birim alandaki sıklığı manyetik alan şiddetiyle doğru orantılıdır: sık yerde B daha büyüktür (B_X > B_Y).' }
+    ],
+    // Mod 1: Straight Wire
+    [
+      { type: 'FİZ.11.2.5 Uzaklık İlişkisi', q: 'Üzerinden I akımı geçen düz telden d kadar uzaktaki manyetik alan B’dir. Akım 2 katına çıkarılıp uzaklık da 2 katına çıkarılırsa yeni manyetik alan kaç B olur?', opts: ['B / 2', 'B (Değişmez)', '2B', '4B'], ans: 1, exp: 'B = 2kI/d olduğundan I → 2I ve d → 2d yapıldığında B’ = 2k(2I)/(2d) = B, yani değişmez!' },
+      { type: 'Ørsted & Sağ El', q: 'Sayfa düzleminden dışarıya doğru (⊙) akım taşıyan düz bir telin etrafındaki manyetik alan çizgileri hangi yönde döner?', opts: ['Saat yönünde', 'Saat yönünün tersinde', 'Tel boyunca dışarı', 'Sıfırdır'], ans: 1, exp: 'Sağ el başparmağı sayfadan dışarı (size doğru) tutulursa kıvrılan dört parmak saat yönünün TERSİNİ gösterir.' },
+      { type: 'İki Paralel Tel', q: 'Aynı yönde eşit I akımı taşıyan paralel iki uzun telin TAM ORTASINDAKİ bileşke manyetik alan nedir?', opts: ['2B', '4B', '0 (Sıfır)', 'B / 2'], ans: 2, exp: 'Sağ el kuralına göre sol tel ortada içeri (⊗), sağ tel ortada dışarı (⊙) eşit büyüklükte alan oluşturur; zıt yönlü olduklarından toplamları SIFIR olur!' },
+      { type: 'Akım Yönü Etkisi', q: 'Pusulanın üstünden geçen düz teldeki elektrik akımının yönü ters çevrilirse pusula iğnesine ne olur?', opts: ['Hiç kıpırdamaz', 'Ters yöne doğru sapar', 'Sürekli dönmeye başlar', 'Mıknatıslığını kaybeder'], ans: 1, exp: 'Akımın yönü ters dönünce telin oluşturduğu B manyetik alanı da 180° ters döner; pusula iğnesi ters yöne sapar.' }
+    ],
+    // Mod 2: Solenoid & Electromagnet
+    [
+      { type: 'FİZ.11.2.6 Bobin Modeli', q: 'L boyunda N sarımlı bir akım makarasının merkez eksenindeki manyetik alan B’dir. Sarım boyu L sabit tutularak akım I ve sarım sayısı N iki katına çıkarılırsa B kaç katına çıkar?', opts: ['2 kat', '4 kat', 'Değişmez', 'Yarıya iner'], ans: 1, exp: 'B = 4πkNI/L olduğundan N ve I ikişer katına çıkarsa B = 2 × 2 = 4 katına çıkar.' },
+      { type: 'FİZ.11.2.7 Elektromıknatıs', q: 'Hurdalıklarda tonlarca metali kaldıran vinçlerde kalıcı mıknatıs yerine elektromıknatıs tercih edilmesinin temel sebebi nedir?', opts: ['Daha ucuz olması', 'Akım kesildiğinde mıknatıslığın anında bitip yükün bırakılabilmesi', 'Sadece bakır çekmesi', 'Elektrik harcamaması'], ans: 1, exp: 'Elektromıknatıslar akım verildiğinde güçlü mıknatıs olur, akım kesilince mıknatıslığını kaybedip kaldırdığı metalleri kolayca bırakır!' },
+      { type: 'Demir Çekirdek', q: 'Akım makarasının içine yumuşak demir çubuk yerleştirildiğinde merkezdeki manyetik alan nasıl değişir?', opts: ['Sıfırlanır', 'Azalır', 'Çok büyük oranda artar', 'Değişmez'], ans: 2, exp: 'Demir ferromanyetik bir maddedir; bobinin alanı demir içindeki atomik mıknatısları aynı yönde hizalayarak manyetik alanı yüzlerce kat güçlendirir.' },
+      { type: 'N / L Oranı Tuzağı', q: 'Bir bobinin hem sarım sayısı N hem de sarım boyu L iki katına çıkarılırsa (akım I sabit) eksendeki manyetik alan nasıl değişir?', opts: ['2 katına çıkar', 'Yarıya iner', 'Değişmez', '4 katına çıkar'], ans: 2, exp: 'B ∝ (N/L)·I olduğundan N ve L aynı oranda artarsa birim uzunluktaki sarım sayısı (N/L) değişmez, B SABİT kalır!' }
+    ],
+    // Mod 3: Magnetic Force
+    [
+      { type: 'FİZ.11.2.8 Açı Tuzağı', q: 'Düzgün B manyetik alanına PARALEL (θ = 0°) yerleştirilen I akımlı L uzunluğundaki düz tele etki eden manyetik kuvvet kaç Newton’dur?', opts: ['B·I·L', 'B·I·L / 2', '0 (Sıfır)', '2·B·I·L'], ans: 2, exp: 'F = B·I·L·sin θ! Tel manyetik alan çizgilerine paralel ise θ = 0° ve sin 0° = 0 olduğundan manyetik kuvvet SIFIRDIR.' },
+      { type: 'Paralel Teller Kuvveti', q: 'Yan yana paralel duran iki telden AYNI YÖNDE akım geçirilirse teller birbirine nasıl kuvvet uygular?', opts: ['Birbirini çeker', 'Birbirini iter', 'Kuvvet uygulamaz', 'Yukarı kalkar'], ans: 0, exp: 'Sağ el kuralına göre aynı yönde akım taşıyan paralel teller birbirini ÇEKER, zıt yönde akım taşıyanlar İTER!' },
+      { type: 'Lorentz Kuvveti', q: 'Düzgün B manyetik alanına dik v hızıyla giren +q yüklü parçacığa etki eden Lorentz kuvveti parçacığın süratini nasıl değiştirir?', opts: ['Süratini sürekli artırır', 'Süratini azaltıp durdurur', 'Süratini değiştirmez, sadece yönünü değiştirip çembersel hareket yaptırır', 'Parçacığı doğrusal hızlandırır'], ans: 2, exp: 'Manyetik kuvvet F = qvB hıza daima DİKTİR; dolayısıyla iş yapmaz (W = 0). Sürat sabit kalır, parçacık düzgün çembersel yörünge izler!' },
+      { type: 'Kuvvet Değişkenleri', q: 'Manyetik alana dik telin akımı 3 katına çıkarılıp telin manyetik alan içindeki boyu yarıya indirilirse manyetik kuvvet F nasıl değişir?', opts: ['3/2 katına çıkar', '6 katına çıkar', 'Değişmez', '1/6’sına düşer'], ans: 0, exp: 'F = B·I·L olduğundan I → 3I ve L → L/2 yapılırsa F’ = (3/2)F olur.' }
+    ],
+    // Mod 4: Electric Motor
+    [
+      { type: 'FİZ.11.2.9 Enerji Dönüşümü', q: 'Elektrik motorları temelde hangi enerji dönüşümünü gerçekleştirir?', opts: ['Mekanik → Elektrik', 'Elektrik → Mekanik (Hareket)', 'Isı → Işık', 'Kimyasal → Nükleer'], ans: 1, exp: 'Elektrik motoru, manyetik alandaki akım geçen çerçeveye etki eden tork yardımıyla elektrik enerjisini dönme (mekanik) enerjisine çevirir.' },
+      { type: 'Komütatör Görevi', q: 'Doğru akım (DC) elektrik motorunda bulunan yarım halkalı komütatörün görevi nedir?', opts: ['Mıknatısları soğutmak', 'Her yarım turda çerçevedeki akım yönünü ters çevirip sürekli tek yönde dönüş sağlamak', 'Elektrik üretmek', 'Akımı sıfırlamak'], ans: 1, exp: 'Komütatör her 180° dönüşte akımın yönünü değiştirerek torkun yönünün hep aynı kalmasını ve motorun kesintisiz dönmesini sağlar.' },
+      { type: 'Motor Torku', q: 'Bir elektrik motorunun dönme torkunu artırmak için aşağıdakilerden hangisi yapılmalıdır?', opts: ['Akımı azaltmak', 'Daha zayıf mıknatıs kullanmak', 'Bobin sarım sayısını N ve akımı I artırmak', 'Komütatörü sökmek'], ans: 2, exp: 'Manyetik tork τ = N·B·I·A·sin θ ile doğru orantılıdır. Sarım sayısı N, alan B veya akım I artırılırsa tork artar.' },
+      { type: 'Dönme Nedeni', q: 'Manyetik alandaki dikdörtgen çerçeveden akım geçtiğinde çerçevenin dönmesini sağlayan fiziksel etki nedir?', opts: ['İki karşı kenara eşit büyüklükte ve zıt yönlü manyetik kuvvetlerin tork oluşturması', 'Yerçekimi kuvveti', 'Sadece sürtünme kuvveti', 'Elektrostatik çekim'], ans: 0, exp: 'Çerçevenin bir kenarındaki akım içeri, diğer kenarındaki akım dışarı doğru olduğundan iki kenara zıt yönlü kuvvet çifti (tork) etki eder.' }
+    ],
+    // Mod 5: Induction
+    [
+      { type: 'FİZ.11.2.10 Manyetik Akı', q: 'Düzgün B manyetik alanına dik yerleştirilen A alanlı çerçeve 90° döndürülerek alan çizgilerine paralel hale getirilirse manyetik akı Φ ne olur?', opts: ['2BA', 'BA', '0 (Sıfır)', 'BA / 2'], ans: 2, exp: 'Çerçeve alan çizgilerine paralel olunca yüzeyin içinden hiç çizgi geçmez (α = 90°, cos 90° = 0) ⇒ Φ = 0.' },
+      { type: 'FİZ.11.2.11 Hareketsiz Mıknatıs Tuzağı', q: 'Çok güçlü bir neodyum mıknatıs bir bobinin tam merkezinde HAREKETSİZ tutulursa bobine bağlı galvanometrede ne gözlenir?', opts: ['Çok büyük sabit akım', 'Sürekli artan akım', 'Sıfır (İndüksiyon akımı oluşmaz)', 'Alternatif akım'], ans: 2, exp: 'İndüksiyon akımı için manyetik akının kendisi değil, DEĞİŞİMİ (ΔΦ/Δt) gerekir! Mıknatıs duruyorsa ΔΦ = 0 ⇒ ε = 0!' },
+      { type: 'Lenz Yasası', q: 'Bir bobine mıknatısın N kutbu yaklaştırılırken bobinde oluşan indüksiyon akımı bobinin yaklaşan ucunda hangi kutbu oluşturur?', opts: ['S kutbu (çeker)', 'N kutbu (yaklaşmaya karşı koyup iter)', 'Kutup oluşmaz', 'Rastgele değişir'], ans: 1, exp: 'Lenz Yasası gereği indüksiyon akımı değişime karşı koyar: N kutbu yaklaşırken bobin o uçta N kutbu oluşturup mıknatısı İTER!' },
+      { type: 'İndüksiyon Gerilimi', q: 'Mıknatıs bobine 2 kat daha HIZLI yaklaştırılırsa oluşan indüksiyon gerilimi ε nasıl değişir?', opts: ['Yarıya iner', 'Değişmez', '2 katına çıkar', 'Sıfır olur'], ans: 2, exp: 'ε = −N·(ΔΦ/Δt). Aynı akı değişimi yarı sürede (2 kat hızla) gerçekleşirse indüksiyon gerilimi 2 katına çıkar!' }
+    ],
+    // Mod 6: AC & Generator
+    [
+      { type: 'FİZ.11.2.12 Alternatif Akım', q: 'Alternatif akımı (AC) doğru akımdan (DC) ayıran temel özellik nedir?', opts: ['Sadece pillerden elde edilmesi', 'Büyüklüğünün ve yönünün zamanla periyodik olarak değişmesi', 'Sadece ısı üretmesi', 'Manyetik alan oluşturmaması'], ans: 1, exp: 'Alternatif akımda elektronlar ileri-geri titreşir; akımın şiddeti ve yönü periyodik (sinüzoidal) olarak değişir.' },
+      { type: 'Frekans & Tepe Gerilim', q: 'Bir AC jeneratörünün dönme frekansı artırılırsa LED lambanın parlaklığı ve oluşan alternatif gerilimin maksimum değeri nasıl değişir?', opts: ['Azalır', 'Değişmez', 'Artar (ΔΦ/Δt hızlandığı için V_maks artar)', 'Lamba söner'], ans: 2, exp: 'Dönme hızı arttıkça birim zamandaki akı değişimi büyür (V_maks = N·B·A·2πf), hem frekans hem tepe gerilim artar ve LED daha parlak yanar.' },
+      { type: 'Hidroelektrik Santral', q: 'Atatürk veya Keban Barajı gibi hidroelektrik santrallerdeki jeneratörlerde hangi enerji dönüşümü gerçekleşir?', opts: ['Elektrik → Kinetik', 'Suyun mekanik enerjisi → Alternatif elektrik enerjisi', 'Işık → Mekanik', 'Kimyasal → Isı'], ans: 1, exp: 'Düşen su türbini döndürür, türbin manyetik alandaki bobini döndürerek indüksiyon yoluyla mekanik enerjiyi elektrik enerjisine dönüştürür.' },
+      { type: 'Yön Değişimi', q: 'Düzgün manyetik alanda bir tam tur (360°) dönen çerçevede indüklenen alternatif akımın yönü bir turda kaç kez ters döner?', opts: ['Hiç değişmez', '1 kez', '2 kez (her yarım turda)', '4 kez'], ans: 2, exp: 'Sinüs dalgası bir tam periyotta bir pozitif tepe bir negatif çukur yapar; yani akım yönü her yarım turda ters dönerek 1 turda 2 kez yön değiştirir.' }
+    ],
+    // Mod 7: Transformers
+    [
+      { type: 'FİZ.11.2.13 DC Tuzağı', q: 'Primer (birincil) bobinine 12 V’luk DOĞRU AKIM (DC) aküsü bağlanan bir transformatörün sekonder (ikincil) çıkış gerilimi kaç Volt olur?', opts: ['24 V', '12 V', '6 V', '0 V (Çalışmaz!)'], ans: 3, exp: 'DC akım sabit manyetik akı oluşturur (ΔΦ/Δt = 0). İndüksiyon olmadığı için transformatör DC ile ÇALIŞMAZ ve çıkış 0 V olur!' },
+      { type: 'Yükseltici Transformatör', q: 'Bir transformatörün birincil sarım sayısı N_p = 200, ikincil sarım sayısı N_s = 600’dür. Girişe 100 V AC uygulanırsa çıkış gerilimi kaç Volt olur?', opts: ['33 V', '100 V', '300 V', '600 V'], ans: 2, exp: 'V_p / V_s = N_p / N_s ⇒ 100 / V_s = 200 / 600 ⇒ V_s = 300 V (Yükseltici transformatör).' },
+      { type: 'Verimli Enerji Taşıma', q: 'Elektrik santrallerinden şehirlere enerji taşınırken gerilimin 380.000 V gibi çok yüksek değerlere çıkarılmasının amacı nedir?', opts: ['Kabloları daha çok ısıtmak', 'Akımı (I) küçülterek tellerdeki I²·R ısı kaybını en aza indirmek', 'Frekansı artırmak', 'DC akıma çevirmek'], ans: 1, exp: 'P = V·I sabitken gerilim V yükseltilirse akım I düşer! İletim hattındaki enerji kaybı P_kayıp = I²·R olduğu için düşük akımla kayıp dramatik biçimde azalır.' },
+      { type: 'İdeal Güç Korunumu', q: 'İdeal bir yükseltici transformatörde gerilim 4 katına çıkarken ikincil (sekonder) bobindeki akım nasıl değişir?', opts: ['4 katına çıkar', 'Değişmez', '4’te 1’ine düşer', '16 katına çıkar'], ans: 2, exp: 'İdeal transformatörde giriş gücü çıkış gücüne eşittir (V_p·I_p = V_s·I_s). Gerilim 4 katına çıkıyorsa akım 4’te 1’ine düşer!' }
+    ]
+  ];
+
+  /* ==================== UI BUILDERS ==================== */
+  function setCallout(title, desc) {
+    $('callout').innerHTML = `<div><b>${title}</b> ${desc}</div><small>👆 Okların üzerine dokunabilir veya 🔊 Dinle ile anlatımı açabilirsiniz.</small>`;
+  }
+
+  function mkSlider(id, label, min, max, step, val, unit, onCh, full = false) {
+    const div = document.createElement('div');
+    div.className = 'sl' + (full ? ' full' : '');
+    const dec = step < 1 ? (step < 0.1 ? 2 : 1) : 0;
+    div.innerHTML = `<div class="sl-top"><span>${label}</span><b id="v_${id}">${fm(val, dec)} ${unit}</b></div>
+      <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
+    const inp = div.querySelector('input');
+    inp.addEventListener('input', () => {
+      const v = parseFloat(inp.value);
+      div.querySelector(`#v_${id}`).textContent = `${fm(v, dec)} ${unit}`;
+      onCh(v); updateReadout();
+    });
+    return div;
+  }
+
+  function buildControls() {
+    const m = S.mode, sub = S.sub[m], p = S.p;
+    $('kazPill').textContent = MODS[m].kaz;
+    $('modNum').textContent = `${m + 1} / ${MODS.length}`;
+    $('btnAction').textContent = MODS[m].actionTxt;
+
+    const pb = $('presetBox'); pb.innerHTML = '';
+    MODS[m].presets.forEach((lbl, idx) => {
+      const b = document.createElement('button');
+      b.className = 'pre-btn' + (idx === sub ? ' on' : '');
+      b.textContent = lbl;
+      b.onclick = () => applyPreset(m, idx);
+      pb.appendChild(b);
+    });
+
+    const sb = $('sliderBox'), ew = $('extraWidget');
+    sb.innerHTML = ''; ew.innerHTML = '';
+
+    if (m === 0) {
+      sb.appendChild(mkSlider('s_ms', 'Mıknatıs Şiddeti', 1, 8, 1, p.magStr, 'B₀', v => { p.magStr = v; }));
+      if (sub === 1 || sub === 2) sb.appendChild(mkSlider('s_md', 'Mıknatıs Aralığı', 1.8, 4.0, 0.2, p.magD, 'm', v => { p.magD = v; }));
+      sb.appendChild(mkSlider('s_cpx', 'Pusula x', -3.4, 3.4, 0.1, p.cpx, 'm', v => { p.cpx = v; }));
+      sb.appendChild(mkSlider('s_cpz', 'Pusula z', -2.0, 2.0, 0.1, p.cpz, 'm', v => { p.cpz = v; }));
+    } else if (m === 1) {
+      sb.appendChild(mkSlider('s_wi', 'Tel 1 Akımı I₁', 1, 10, 1, p.wI, 'A', v => { p.wI = v; }));
+      if (sub === 0) sb.appendChild(mkSlider('s_wd', 'Ölçüm Uzaklığı d', 0.6, 2.6, 0.2, p.wD, 'm', v => { p.wD = v; }));
+      else sb.appendChild(mkSlider('s_wi2', 'Tel 2 Akımı I₂', 1, 10, 1, p.wI2, 'A', v => { p.wI2 = v; }));
+    } else if (m === 2) {
+      sb.appendChild(mkSlider('s_si', 'Akım I', 1, 10, 1, p.solI, 'A', v => { p.solI = v; }));
+      sb.appendChild(mkSlider('s_sn', 'Sarım Sayısı N', 4, 16, 2, p.solN, 'sarım', v => { p.solN = v; }));
+      sb.appendChild(mkSlider('s_sl', 'Bobin Boyu L', 1.4, 3.6, 0.2, p.solL, 'm', v => { p.solL = v; }, true));
+    } else if (m === 3) {
+      sb.appendChild(mkSlider('s_mfb', 'Manyetik Alan B', 1, 8, 1, p.mfB, 'T', v => { p.mfB = v; }));
+      if (sub === 2) {
+        sb.appendChild(mkSlider('s_mfq', 'Parçacık Yükü q', -4, 4, 1, p.mfQ, 'q', v => { p.mfQ = v || 1; p.lorTrail = []; }));
+      } else {
+        sb.appendChild(mkSlider('s_mfi', 'Akım I', 1, 10, 1, p.mfI, 'A', v => { p.mfI = v; }));
+        if (sub === 0) sb.appendChild(mkSlider('s_mfa', 'Tel-Alan Açısı θ', 0, 90, 15, p.mfAng, '°', v => { p.mfAng = v; }, true));
+      }
+    } else if (m === 4) {
+      sb.appendChild(mkSlider('s_mi', 'Bobin Akımı I', 1, 10, 1, p.motI, 'A', v => { p.motI = v; }));
+      sb.appendChild(mkSlider('s_mb', 'Mıknatıs Alanı B', 1, 8, 1, p.motB, 'T', v => { p.motB = v; }));
+      sb.appendChild(mkSlider('s_mn', 'Sarım Sayısı N', 1, 8, 1, p.motN, 'sarım', v => { p.motN = v; }, true));
+    } else if (m === 5) {
+      sb.appendChild(mkSlider('s_ix', 'Mıknatıs Konumu x', -3.2, 0.2, 0.1, p.indX, 'm', v => { p.indAuto = 0; p.indX = v; }));
+      sb.appendChild(mkSlider('s_in', 'Bobin Sarımı N', 4, 14, 2, p.indN, 'sarım', v => { p.indN = v; }));
+      sb.appendChild(mkSlider('s_ia', 'Akı Açısı α', 0, 90, 15, p.indAng, '°', v => { p.indAng = v; }, true));
+    } else if (m === 6) {
+      sb.appendChild(mkSlider('s_af', 'Dönme Frekansı f', 0.4, 2.8, 0.2, p.acF, 'Hz', v => { p.acF = v; }));
+      sb.appendChild(mkSlider('s_ab', 'Manyetik Alan B', 1, 8, 1, p.acB, 'T', v => { p.acB = v; }));
+      sb.appendChild(mkSlider('s_an', 'Sarım Sayısı N', 2, 12, 2, p.acN, 'sarım', v => { p.acN = v; }, true));
+    } else if (m === 7) {
+      ew.innerHTML = `<div class="stat-grid" id="trGrid"></div>`;
+      sb.appendChild(mkSlider('s_tvp', 'Giriş Gerilimi V_p', 50, 440, 10, p.trVp, 'V', v => { p.trVp = v; }));
+      sb.appendChild(mkSlider('s_tnp', 'Birincil Sarım N_p', 100, 1000, 100, p.trNp, '', v => { p.trNp = v; }));
+      sb.appendChild(mkSlider('s_tns', 'İkincil Sarım N_s', 100, 1200, 100, p.trNs, '', v => { p.trNs = v; }, true));
+    }
+
+    const w = MODS[m].why;
+    $('whyBox').innerHTML = `<h3>${w.title}</h3><ul>${w.pts.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="why-trap">${w.trap}</div><div class="why-life">${w.life}</div>`;
+    renderQuiz(); updateReadout();
+  }
+
+  function applyPreset(m, idx) {
+    S.sub[m] = idx; const p = S.p;
+    if (m === 2) { p.solIron = idx === 0 ? 1 : 0; p.solOn = 1; }
+    else if (m === 3) { p.lorTrail = []; p.lorAng = 0; }
+    else if (m === 4) { p.motComm = idx === 0 ? 1 : 0; }
+    else if (m === 5) { p.indAuto = idx === 0 ? 1 : 0; }
+    else if (m === 6) { p.acF = idx === 0 ? 1.0 : 2.0; }
+    else if (m === 7) {
+      if (idx === 0) { p.trAc = 1; p.trNp = 400; p.trNs = 800; p.trVp = 220; }
+      else if (idx === 1) { p.trAc = 1; p.trNp = 800; p.trNs = 200; p.trVp = 220; }
+      else { p.trAc = 0; p.trNp = 400; p.trNs = 800; p.trVp = 12; }
+    }
+    buildControls();
+  }
+
+  function renderQuiz() {
+    const m = S.mode, qi = S.qIdx[m], list = QUIZZES[m], item = list[qi];
+    $('qBadge').textContent = `${MODS[m].kaz.split('·')[0].trim()} · Soru ${qi + 1} / ${list.length}`;
+    $('qType').textContent = item.type;
+    $('qText').textContent = item.q;
+    const optsEl = $('qOpts'); optsEl.innerHTML = '';
+    const expEl = $('qExp'); expEl.textContent = '💡 Çözüm: ' + item.exp; expEl.classList.remove('show');
+    const key = `${m}_${qi}`;
+    item.opts.forEach((op, oi) => {
+      const b = document.createElement('button');
+      b.className = 'q-opt'; b.textContent = `${'ABCD'[oi]}) ${op}`;
+      if (S.solved[key] && oi === item.ans) { b.classList.add('good'); expEl.classList.add('show'); }
+      b.onclick = () => {
+        optsEl.querySelectorAll('.q-opt').forEach((btn, bi) => { btn.classList.remove('good','bad'); if (bi === item.ans) btn.classList.add('good'); });
+        if (oi === item.ans) { S.solved[key] = true; $('scoreBox').textContent = `⭐ ${Object.keys(S.solved).length} / 32`; }
+        else b.classList.add('bad');
+        expEl.classList.add('show');
+      };
+      optsEl.appendChild(b);
+    });
+  }
+  $('qPrev').onclick = () => { S.qIdx[S.mode] = (S.qIdx[S.mode] + 3) % 4; renderQuiz(); };
+  $('qNext').onclick = () => { S.qIdx[S.mode] = (S.qIdx[S.mode] + 1) % 4; renderQuiz(); };
+  $('qShow').onclick = () => {
+    const item = QUIZZES[S.mode][S.qIdx[S.mode]];
+    $('qOpts').querySelectorAll('.q-opt')[item.ans].classList.add('good');
+    $('qExp').classList.add('show');
+  };
+
+  /* ==================== LIVE READOUTS ==================== */
+  function updateReadout() {
+    const m = S.mode, sub = S.sub[m], p = S.p, rb = $('readoutBox');
+    if (m === 0) {
+      const txt = sub === 3 ? 'Dünya’nın Coğrafi Kuzeyinde <b>Manyetik S</b> kutbu bulunur!' :
+        sub === 1 ? '<span class="ok">Zıt kutuplar (N ↔ S) birbirini ÇEKER · Çizgiler N’den S’ye birleşir ✔</span>' :
+        sub === 2 ? '<span class="warn">Aynı kutuplar (N ↔ N) birbirini İTER · Ortada B = 0 noktası oluşur!</span>' :
+        'Alan çizgileri dışarıda <b>N → S</b>, içeride <b>S → N</b> kapalı döngüdür.';
+      rb.innerHTML = `<div class="rl"><b>Mıknatıs Şiddeti:</b> ${p.magStr} B₀ · <b>Pusula:</b> (${fm(p.cpx,1)}, ${fm(p.cpz,1)})</div>
+        <div class="rl">${txt}</div><div class="rl">Kırmızı pusula ucu (N) daima <b>B vektörü yönüne</b> döner.</div>`;
+    } else if (m === 1) {
+      const B = (2 * p.wI) / p.wD;
+      rb.innerHTML = `<div class="rl"><b>B = 2·k·I / d</b> → <b>${fm(B,1)} μT</b> (Akım: <b>${p.wDir>0?'⬆ Yukarı (+I)':'⬇ Aşağı (−I)'}</b>)</div>
+        <div class="rl"><b>Sağ El Kuralı:</b> Başparmak = I · 4 Parmak = <b>${p.wDir>0?'Saat yönünün tersi':'Saat yönü'}</b> halkalar!</div>
+        <div class="rl">${sub===1?'<span class="ok">Aynı yönlü eşit akımlarda iki telin tam ortasında B_net = 0!</span>':sub===2?'<span class="warn">Zıt yönlü akımlarda arada alanlar aynı yönlü toplanır (B_net = B₁ + B₂)!</span>':'Uzaklık d iki katına çıkarsa B yarıya iner (1/d).'}</div>`;
+    } else if (m === 2) {
+      const mult = p.solIron ? 12 : 1;
+      const B = p.solOn ? (p.solN * p.solI / p.solL * mult) : 0;
+      rb.innerHTML = `<div class="rl"><b>B = 4π·k·N·I / L</b> → <b>${fm(B,1)} mT</b> (${p.solIron?'Demir Çekirdek ×12':'Hava Çekirdek'})</div>
+        <div class="rl">Durum: ${p.solOn ? '<span class="ok">⚡ AKIM AÇIK — Elektromıknatıs demirleri ÇEKİYOR ✔</span>' : '<span class="warn">🔌 AKIM KESİLDİ — B = 0, demirler bırakıldı!</span>'}</div>
+        <div class="rl">Sağ El: 4 parmak akım yönünde → Başparmak <b>N Kutbunu (Sağ)</b> gösterir!</div>`;
+    } else if (m === 3) {
+      if (sub === 0) {
+        const F = p.mfB * p.mfI * Math.sin(p.mfAng * PI / 180);
+        rb.innerHTML = `<div class="rl"><b>F = B·I·L·sin θ</b> = ${p.mfB}·${p.mfI}·sin(${p.mfAng}°) = <b>${fm(F,1)} N</b></div>
+          <div class="rl">${p.mfAng===0?'<span class="warn">θ = 0° (Tel alana paralel) ⇒ F = 0!</span>':'<span class="ok">Sağ El: Başparmak I · 4 Parmak B · Avuç İçi F ✔</span>'}</div>`;
+      } else if (sub === 1) {
+        rb.innerHTML = `<div class="rl"><b>Paralel İki Tel:</b> Akımlar ${p.wDir>0?'<span class="ok">AYNI YÖNLÜ → Birbirini ÇEKER ✔</span>':'<span class="warn">ZIT YÖNLÜ → Birbirini İTER!</span>'}</div>
+          <div class="rl">Kuvvet büyüklüğü: <b>F = 2·k·I₁·I₂·L / d</b> (Etki-tepki: F₁ = F₂)</div>`;
+      } else {
+        const r = clamp(2.2 / (Math.abs(p.mfQ) * p.mfB * 0.14 + 0.35), 0.55, 1.85);
+        rb.innerHTML = `<div class="rl"><b>Lorentz Kuvveti:</b> F = q·v·B (Hıza daima DİK → İş W = 0!)</div>
+          <div class="rl">Yörünge yarıçapı: <b>r = m·v / (q·B)</b> = ${fm(r,2)} m · Yük: <b>${p.mfQ>0?'+q (Üstten saat tersi)':'−q (Üstten saat yönü)'}</b></div>`;
+      }
+    } else if (m === 4) {
+      const tq = p.motN * p.motB * p.motI;
+      rb.innerHTML = `<div class="rl"><b>Manyetik Tork:</b> τ = N·B·I·A·sin θ · Göreli Tork = <b>${tq} birim</b></div>
+        <div class="rl">${p.motComm?'<span class="ok">⚙️ KOMÜTATÖR AÇIK: Akım her yarım turda ters dönüyor → SÜREKLİ DÖNÜŞ ✔</span>':'<span class="warn">⚠ KOMÜTATÖR KAPALI: Çerçeve dönemez, sadece salınır!</span>'}</div>
+        <div class="rl">Dönüşüm: <b>Elektrik Enerjisi → Mekanik (Hareket) Enerjisi</b></div>`;
+    } else if (m === 5) {
+      rb.innerHTML = `<div class="rl"><b>Manyetik Akı Φ = B·A·cos(${p.indAng}°)</b> = <b>${fm(p.indPhi,2)} Wb</b></div>
+        <div class="rl"><b>İndüksiyon ε = −N·ΔΦ/Δt</b> = <b>${fm(p.indEmf,2)} V</b> ${Math.abs(p.indEmf)<0.05?'<span class="warn">(Mıknatıs durgun ⇒ I = 0!)</span>':'<span class="ok">(LED YANIYOR ✔)</span>'}</div>
+        <div class="rl"><b>Lenz Yasası:</b> Yaklaşırken İTER, uzaklaşırken ÇEKER!</div>`;
+    } else if (m === 6) {
+      const vmax = p.acN * p.acB * p.acF * 3.5;
+      const vNow = vmax * Math.sin(p.acAng);
+      rb.innerHTML = `<div class="rl"><b>V(t) = V_maks·sin(2πft)</b> · <b>V_maks = ${fm(vmax,1)} V</b> · f = <b>${fm(p.acF,1)} Hz</b></div>
+        <div class="rl">Anlık Gerilim: <b>${fm(vNow,1)} V</b> · Akım yönü: ${vNow>=0?'<span class="ok">(+) Pozitif Yarım Dalga</span>':'<span class="warn">(−) Ters Yarım Dalga</span>'}</div>
+        <div class="rl">Frekans artınca hem dalga sıklaşır hem <b>V_maks ARTAR!</b></div>`;
+    } else if (m === 7) {
+      const vs = p.trAc ? (p.trVp * p.trNs / p.trNp) : 0;
+      const isLoad = p.trAc ? (vs / 100) : 0;
+      const ip = p.trAc ? (isLoad * p.trNs / p.trNp) : 0;
+      const loss = isLoad * isLoad * 12;
+      const kind = !p.trAc ? '<span class="warn">⚠ DC KAYNAK: ΔΦ = 0 ⇒ ÇIKIŞ 0 V!</span>' : (p.trNs > p.trNp ? '<span class="ok">⬆ YÜKSELTİCİ (N_s > N_p · V artar, I düşer!)</span>' : p.trNs < p.trNp ? '<span class="ok">⬇ ALÇALTICI (N_s < N_p · V düşer, I artar!)</span>' : '▬ İZOLASYON (1:1)');
+      rb.innerHTML = `<div class="rl">${kind}</div><div class="rl"><b>V_p / V_s = N_p / N_s</b> · Hat Isı Kaybı <b>P_kayıp = I²·R</b>: ${fm(loss,1)} W</div>`;
+      const tg = $('trGrid');
+      if (tg) {
+        tg.innerHTML = [
+          ['Giriş V_p', fm(p.trVp,0)+' V', p.trAc?'AC':'DC Pil'],
+          ['Çıkış V_s', fm(vs,0)+' V', p.trAc?`×${fm(p.trNs/p.trNp,2)}`:'SIFIR!'],
+          ['Akım I_p', fm(ip,2)+' A', 'Birincil'],
+          ['Akım I_s', fm(isLoad,2)+' A', 'İkincil']
+        ].map(x => `<div class="stat-box"><span class="sk">${x[0]}</span><span class="sv">${x[1]}</span><span class="sd">${x[2]}</span></div>`).join('');
+      }
+    }
+  }
+
+  $('btnAction').onclick = () => {
+    const m = S.mode, p = S.p;
+    if (m === 0) { p.cpx = 0; p.cpz = 1.1; buildControls(); }
+    else if (m === 1 || m === 3) { p.wDir *= -1; p.mfQ = -p.mfQ; p.lorTrail = []; updateReadout(); setCallout('🔄 Yön Ters Çevrildi!', 'Sağ El Kuralına göre manyetik alan / kuvvet yönünün anında ters döndüğünü izleyin!'); }
+    else if (m === 2) { p.solOn = p.solOn ? 0 : 1; updateReadout(); setCallout(p.solOn ? '⚡ Akım Açıldı!' : '🔌 Akım Kesildi!', p.solOn ? 'Elektromıknatıs demir parçaları hemen çekti!' : 'Akım kesilince manyetik alan sıfırlandı ve demirler düştü!'); }
+    else if (m === 4) { p.motComm = p.motComm ? 0 : 1; S.sub[4] = p.motComm ? 0 : 1; buildControls(); }
+    else if (m === 5) { p.indAuto = p.indAuto ? 0 : 1; S.sub[5] = p.indAuto ? 0 : 1; buildControls(); }
+    else if (m === 6) { p.acF = p.acF < 1.8 ? 2.2 : 1.0; buildControls(); }
+    else if (m === 7) { p.trAc = p.trAc ? 0 : 1; S.sub[7] = p.trAc ? (p.trNs>p.trNp?0:1) : 2; buildControls(); }
+  };
+
+  /* ==================== 8 INTERACTIVE 3D SCENE RENDERERS ==================== */
+  function magFieldAt(poles, x, z) {
+    let bx = 0, bz = 0;
+    for (const pl of poles) {
+      const dx = x - pl.x, dz = z - pl.z;
+      const r2 = dx*dx + dz*dz + 0.06, r3 = r2 * Math.sqrt(r2);
+      bx += pl.s * dx / r3; bz += pl.s * dz / r3;
+    }
+    return { x: bx, z: bz };
+  }
+
+  function drawMod0() {
+    const sub = S.sub[0], p = S.p;
+    const poles = [];
+    if (sub === 0) {
+      queueMagnet3D(0, 0.72, 0, 2.2, 0.48, false);
+      poles.push({ x: 0.9, z: 0, s: p.magStr }, { x: -0.9, z: 0, s: -p.magStr });
+    } else if (sub === 1) {
+      const h = p.magD * 0.5;
+      queueMagnet3D(-h, 0.72, 0, 1.7, 0.46, false); // N right
+      queueMagnet3D(h, 0.72, 0, 1.7, 0.46, false);  // S left -> attracts!
+      poles.push({ x: -h + 0.7, z: 0, s: p.magStr }, { x: -h - 0.7, z: 0, s: -p.magStr },
+                 { x: h + 0.7, z: 0, s: p.magStr }, { x: h - 0.7, z: 0, s: -p.magStr });
+      queueArrow3D(-h + 0.9, 1.25, 0, -h + 1.5, 1.25, 0, '#34d399', 'Çeker', 'Zıt kutuplar (N ve S) birbirini çeker!');
+      queueArrow3D(h - 0.9, 1.25, 0, h - 1.5, 1.25, 0, '#34d399', 'Çeker', 'Zıt kutuplar (N ve S) birbirini çeker!');
+    } else if (sub === 2) {
+      const h = p.magD * 0.5;
+      queueMagnet3D(-h, 0.72, 0, 1.7, 0.46, false); // N right
+      queueMagnet3D(h, 0.72, 0, 1.7, 0.46, true);   // N left -> repels!
+      poles.push({ x: -h + 0.7, z: 0, s: p.magStr }, { x: -h - 0.7, z: 0, s: -p.magStr },
+                 { x: h - 0.7, z: 0, s: p.magStr }, { x: h + 0.7, z: 0, s: -p.magStr });
+      queueArrow3D(-h, 1.25, 0, -h - 0.7, 1.25, 0, '#f472b6', 'İter', 'Aynı kutuplar (N ve N) birbirini iter!');
+      queueArrow3D(h, 1.25, 0, h + 0.7, 1.25, 0, '#f472b6', 'İter', 'Aynı kutuplar (N ve N) birbirini iter!');
+    } else {
+      // Earth magnetic field!
+      const ep = CAM.proj(0, 1.35, 0);
+      if (ep) {
+        const r = ep.s * 1.15;
+        qPush(ep.z + 0.1, () => {
+          ctx.save();
+          const g = ctx.createRadialGradient(ep.x - r*0.3, ep.y - r*0.3, r*0.1, ep.x, ep.y, r);
+          g.addColorStop(0, '#60a5fa'); g.addColorStop(0.65, '#1d4ed8'); g.addColorStop(1, '#0f172a');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ep.x, ep.y, r, 0, TAU); ctx.fill();
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+          placePill(ep.x, ep.y - r - 12, 'Coğrafi Kuzey = Manyetik S', 'rgba(37,99,235,0.92)', '#93c5fd', '#fff', 11);
+          placePill(ep.x, ep.y + r + 14, 'Coğrafi Güney = Manyetik N', 'rgba(220,38,38,0.92)', '#fca5a5', '#fff', 11);
+          ctx.restore();
+        });
+      }
+      // Dipole loops around Earth (exiting bottom N, entering top S!)
+      for (const side of [-1, 1]) {
+        for (const R of [1.65, 2.35, 3.05]) {
+          let prev = null;
+          for (let i = 0; i <= 28; i++) {
+            const a = -PI * 0.44 + (i / 28) * PI * 0.88;
+            const x = side * R * Math.cos(a) * Math.cos(a);
+            const y = 1.35 + R * Math.sin(a) * 0.72;
+            if (prev && S.showVec) queueLine3D(prev.x, prev.y, 0, x, y, 0, 'rgba(56,189,248,0.58)', 1.8);
+            prev = { x, y };
+          }
+        }
+      }
+      return;
+    }
+
+    // Trace magnetic field curves from N poles
+    if (S.showVec) {
+      const nL = clamp(4 + p.magStr * 2, 6, 14);
+      for (const pl of poles) {
+        if (pl.s <= 0) continue;
+        for (let k = 0; k < nL; k++) {
+          const ang = (k / nL) * TAU;
+          let x = pl.x + 0.25 * Math.cos(ang), z = pl.z + 0.25 * Math.sin(ang);
+          let prev = { x, z };
+          for (let st = 0; st < 34; st++) {
+            const b = magFieldAt(poles, x, z);
+            const bm = Math.hypot(b.x, b.z) || 1;
+            x += (b.x / bm) * 0.17; z += (b.z / bm) * 0.17;
+            if (Math.abs(x) > 4.1 || Math.abs(z) > 2.5) break;
+            const anim = Math.floor((S.t * 8) % 34) === st;
+            queueLine3D(prev.x, 0.72, prev.z, x, 0.72, z, anim ? '#fef08a' : 'rgba(56,189,248,0.48)', anim ? 3.2 : 1.6);
+            prev = { x, z };
+            if (poles.some(q => q.s < 0 && Math.hypot(x - q.x, z - q.z) < 0.26)) break;
+          }
+        }
+      }
+    }
+    const bf = magFieldAt(poles, p.cpx, p.cpz);
+    queueCompass3D(p.cpx, 0.76, p.cpz, bf.x, bf.z, 'Pusula (sürükle)');
+  }
+
+  function drawMod1() {
+    const sub = S.sub[1], p = S.p;
+    const wires = sub === 0 ? [{ x: 0, I: p.wI * p.wDir }] :
+      [{ x: -1.4, I: p.wI * p.wDir }, { x: 1.4, I: p.wI2 * (sub === 1 ? p.wDir : -p.wDir) }];
+
+    for (const w of wires) {
+      // Vertical copper conductor
+      queueLine3D(w.x, 0.05, 0, w.x, 2.75, 0, '#f59e0b', 7);
+      // Animated current pulse arrows along wire
+      const sgn = Math.sign(w.I);
+      const py = 0.4 + (((S.t * 1.1 * sgn) % 1.8) + 1.8) % 1.8;
+      queueArrow3D(w.x, py, 0, w.x, py + sgn * 0.55, 0, '#fef08a', `I = ${Math.abs(w.I)} A`, 'Elektrik akımı yönü: Sağ el başparmağı bu yönde!');
+
+      // Concentric 3D magnetic field rings!
+      if (S.showVec) {
+        const radii = sub === 0 ? [p.wD * 0.65, p.wD, p.wD * 1.35] : [0.7, 1.2];
+        for (const rr of radii) {
+          for (let i = 0; i < 28; i++) {
+            const a0 = (i / 28) * TAU, a1 = ((i + 1) / 28) * TAU;
+            queueLine3D(w.x + rr * Math.cos(a0), 1.35, rr * Math.sin(a0), w.x + rr * Math.cos(a1), 1.35, rr * Math.sin(a1), 'rgba(56,189,248,0.62)', 2);
+          }
+          // Tangent B arrow on ring (Right-hand rule: thumb +Y => CCW looking from +Y, i.e., +Z -> +X? No: y-up, thumb +Y => curl from +Z toward +X? Let's check cross(Y, r): (0,1,0)x(x,0,z) = (z, 0, -x)!)
+          const ang = (S.t * 0.9 * sgn) % TAU;
+          const rx = Math.cos(ang), rz = Math.sin(ang);
+          const tx = rz * sgn, tz = -rx * sgn;
+          queueArrow3D(w.x + rr * rx, 1.35, rr * rz, w.x + rr * rx + tx * 0.55, 1.35, rr * rz + tz * 0.55, '#38bdf8', rr === radii[1] ? 'B' : '', 'Sağ El Kuralı: Kıvrılan 4 parmak dairesel B yönünü verir!');
+        }
+      }
+    }
+    // 3D Gripping Right Hand around wire (Mod 1)
+    const hw = wires[0];
+    queueRightHandGrip3D([hw.x, 1.35, 0], [0, Math.sign(hw.I), 0], 0.34, 0.84, '👍 Başparmak: I', '✊ 4 Parmak: B');
+
+    // Compasses around wire(s)
+    if (sub === 0) {
+      for (const a of [0, PI * 0.5, PI, PI * 1.5]) {
+        const cx = p.wD * Math.cos(a), cz = p.wD * Math.sin(a);
+        const sgn = p.wDir;
+        queueCompass3D(cx, 0.25, cz, Math.sin(a) * sgn, -Math.cos(a) * sgn, a === 0 ? `d = ${fm(p.wD,1)}m` : '');
+      }
+    } else {
+      // Compass right in the middle between two wires!
+      const bMid = (wires[0].I > 0 ? -1 : 1) * Math.abs(wires[0].I) + (wires[1].I > 0 ? 1 : -1) * Math.abs(wires[1].I);
+      queueCompass3D(0, 1.35, 0, 0, Math.abs(bMid) < 0.1 ? 0.001 : bMid, Math.abs(bMid) < 0.1 ? 'B_net = 0!' : 'B_net');
+    }
+  }
+
+  function drawMod2() {
+    const p = S.p;
+    // Iron core if enabled
+    if (p.solIron) {
+      queueBox3D(0, 1.35, 0, p.solL * 1.08, 0.55, 0.55, 'rgba(100,116,139,0.78)', '#cbd5e1', 'Demir Çekirdek', '#e2e8f0');
+    }
+    queueHelixCoil(0, 1.35, 0, p.solL, 0.48, p.solN, p.solOn ? 1 : 0, '#f59e0b');
+    // Pole labels & 3D Gripping Right Hand when powered
+    if (p.solOn) {
+      const pn = CAM.proj(p.solL * 0.5 + 0.45, 1.35, 0), ps = CAM.proj(-p.solL * 0.5 - 0.45, 1.35, 0);
+      if (pn) qPush(pn.z, () => placePill(pn.x, pn.y, 'N Kutbu', 'rgba(220,38,38,0.92)', '#fca5a5', '#fff', 12));
+      if (ps) qPush(ps.z, () => placePill(ps.x, ps.y, 'S Kutbu', 'rgba(37,99,235,0.92)', '#93c5fd', '#fff', 12));
+      if (S.showVec) {
+        for (const dy of [-0.18, 0, 0.18]) {
+          queueArrow3D(-p.solL * 0.68, 1.35 + dy, 0, p.solL * 0.68, 1.35 + dy, 0, '#38bdf8', dy === 0 ? 'B_iç (Düzgün)' : '', 'Bobin ekseninde B = 4πkNI/L düzgün manyetik alan oluşur!');
+        }
+      }
+      queueRightHandGrip3D([0, 1.35, 0], [1, 0, 0], 0.54, 0.88, '👍 Başparmak: N (B)', '✊ 4 Parmak: Akım (I)');
+    }
+    // Metallic nails/paperclips attracted to electromagnet when ON, fallen on bench when OFF!
+    for (let i = 0; i < 4; i++) {
+      const ny = p.solOn ? (1.08 + (i % 2) * 0.34) : 0.14;
+      const nx = p.solOn ? (p.solL * 0.54 + 0.14) : (p.solL * 0.55 + 0.25 + i * 0.22);
+      const nz = (i - 1.5) * 0.28;
+      queueBox3D(nx, ny, nz, 0.26, 0.12, 0.12, 'rgba(203,213,225,0.9)', '#94a3b8', i === 0 ? (p.solOn ? '🧲 Çekildi!' : 'Düştü') : '', '#facc15');
+    }
+  }
+
+  function drawMod3() {
+    const sub = S.sub[3], p = S.p;
+    if (sub === 0) {
+      // U-Magnet top N, bottom S -> vertical B downward (-Y)
+      queueBox3D(0, 2.35, 0, 2.8, 0.3, 1.3, 'rgba(220,38,38,0.75)', '#fca5a5', 'N Kutbu');
+      queueBox3D(0, 0.32, 0, 2.8, 0.3, 1.3, 'rgba(37,99,235,0.75)', '#93c5fd', 'S Kutbu');
+      for (const x of [-0.9, 0, 0.9]) queueArrow3D(x, 2.15, 0, x, 0.52, 0, 'rgba(56,189,248,0.6)', x === -0.9 ? 'B' : '', 'Manyetik alan N’den S’ye aşağı (−Y) doğrudur.');
+      // Conductor wire at angle theta
+      const th = p.mfAng * PI / 180;
+      const dx = Math.sin(th) * 1.35, dy = Math.cos(th) * 0.85;
+      const sgn = p.wDir;
+      queueLine3D(-dx, 1.35 - dy, 0, dx, 1.35 + dy, 0, '#f59e0b', 6.5);
+      queueArrow3D(-dx * 0.5 * sgn, 1.35 - dy * 0.5 * sgn, 0, dx * 0.5 * sgn, 1.35 + dy * 0.5 * sgn, 0, '#fef08a', `I = ${p.mfI} A`, 'Akım yönü (Sağ el başparmağı).');
+      const F = p.mfB * p.mfI * Math.sin(th);
+      if (F > 0.5) {
+        const fl = clamp(0.45 + F * 0.03, 0.5, 1.6);
+        // EXACT Right-Hand Rule: (+X) x (-Y) = -Z (into screen)!
+        queueArrow3D(0, 1.35, 0, 0, 1.35, -fl * sgn, '#f472b6', `F = ${fm(F,1)} N`, 'Sağ El Kuralı (I × B): Başparmak I, 4 parmak B (−Y) → Avuç içi F yönünü verir!');
+        // 3D Open Right Hand right beside the wire!
+        queueRightHandFlat3D([1.85, 1.55, 0.45], [sgn, 0, 0], [0, -1, 0], 0.86, '👍 Başparmak: I', '🖐 4 Parmak: B', '🤚 Avuç İçi: F', false);
+      }
+    } else if (sub === 1) {
+      // Two parallel wires attracting or repelling
+      const bend = p.wDir > 0 ? -0.28 : 0.28;
+      for (const [idx, baseX, dir] of [[0, -1.25, 1], [1, 1.25, p.wDir]]) {
+        let prev = null;
+        for (let k = 0; k <= 16; k++) {
+          const u = k / 16, y = 0.2 + u * 2.3;
+          const bx = baseX + (idx === 0 ? -bend : bend) * Math.sin(u * PI);
+          if (prev) queueLine3D(prev.x, prev.y, 0, bx, y, 0, '#f59e0b', 5.5);
+          prev = { x: bx, y };
+        }
+        queueArrow3D(baseX, 1.35 - dir * 0.45, 0, baseX, 1.35 + dir * 0.45, 0, '#fef08a', `I${idx+1}`, 'Teldeki akım yönü.');
+        const fDir = (idx === 0 ? 1 : -1) * (p.wDir > 0 ? 1 : -1);
+        queueArrow3D(baseX, 1.35, 0, baseX + fDir * 0.85, 1.35, 0, p.wDir > 0 ? '#34d399' : '#f472b6', p.wDir > 0 ? 'F (Çeker)' : 'F (İter)', 'Aynı yönlü akımlar çeker, zıt yönlü akımlar iter!');
+      }
+      // Show 3D Right Hand on Wire 2 (B from Wire 1 at Wire 2 is -Z into screen!)
+      queueRightHandFlat3D([2.35, 1.35, 0.3], [0, p.wDir, 0], [0, 0, -1], 0.72, '👍 I₂', '🖐 B₁ (⊗)', p.wDir > 0 ? '🤚 F (İçe Çeker)' : '🤚 F (Dışa İter)', false);
+    } else {
+      // Lorentz circular orbit of charged particle in uniform B (-Y downward)!
+      for (const x of [-1.8, 0, 1.8]) for (const z of [-1.0, 1.0]) queueArrow3D(x, 2.3, z, x, 0.3, z, 'rgba(56,189,248,0.42)', x===-1.8&&z===-1.0?'B (−Y)':'', 'Düzgün manyetik alan aşağı (−Y) yönlü.');
+      const r = clamp(2.2 / (Math.abs(p.mfQ) * p.mfB * 0.14 + 0.35), 0.55, 1.85);
+      const px = r * Math.cos(p.lorAng), pz = r * Math.sin(p.lorAng);
+      for (let i = 1; i < p.lorTrail.length; i++) queueLine3D(p.lorTrail[i-1].x, 1.25, p.lorTrail[i-1].z, p.lorTrail[i].x, 1.25, p.lorTrail[i].z, '#facc15', 2.6);
+      // Glowing particle
+      const pr = CAM.proj(px, 1.25, pz);
+      if (pr) qPush(pr.z, () => {
+        ctx.save(); ctx.fillStyle = p.mfQ > 0 ? '#ef4444' : '#3b82f6';
+        ctx.beginPath(); ctx.arc(pr.x, pr.y, 12, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '900 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(p.mfQ > 0 ? '+' : '−', pr.x, pr.y); ctx.restore();
+      });
+      // Exact velocity tangent vector (da/dt has sign opposite to mfQ so F = q(v x B) is strictly inward!)
+      const vSign = p.mfQ > 0 ? -1 : 1;
+      const vx = -Math.sin(p.lorAng) * vSign, vz = Math.cos(p.lorAng) * vSign;
+      queueArrow3D(px, 1.25, pz, px + vx * 0.75, 1.25, pz + vz * 0.75, '#facc15', 'v', 'Parçacığın anlık hız vektörü.');
+      // Centripetal Lorentz force pointing strictly inward!
+      queueArrow3D(px, 1.25, pz, px * 0.35, 1.25, pz * 0.35, '#f472b6', 'F = qvB', 'Lorentz kuvveti hıza daima dik merkezcil kuvvettir!');
+      // Live 3D Right Hand following the moving charge!
+      queueRightHandFlat3D([px * 1.45, 1.55, pz * 1.45], [vx, 0, vz], [0, -1, 0], 0.68, '👍 v (Hız)', '🖐 B', p.mfQ > 0 ? '🤚 Avuç İçi (+q): F' : '🤚 Elin Tersi (−q): F', p.mfQ < 0);
+    }
+  }
+
+  function drawMod4() {
+    const p = S.p;
+    // Stator N (left) & S (right) magnets -> B along +X
+    queueBox3D(-2.35, 1.35, 0, 0.7, 1.4, 1.5, 'rgba(220,38,38,0.78)', '#fca5a5', 'N');
+    queueBox3D(2.35, 1.35, 0, 0.7, 1.4, 1.5, 'rgba(37,99,235,0.78)', '#93c5fd', 'S');
+    for (const y of [0.95, 1.35, 1.75]) queueArrow3D(-1.95, y, 0, 1.95, y, 0, 'rgba(56,189,248,0.38)', y===1.75?'B (+X)':'', 'Stator mıknatıs manyetik alanı (N → S).');
+
+    // Rotating rectangular armature coil around Z axis
+    const a = p.motAng, W = 1.25, L = 1.05;
+    const xL = -W * Math.cos(a), yL = 1.35 - W * Math.sin(a);
+    const xR = W * Math.cos(a), yR = 1.35 + W * Math.sin(a);
+    queueLine3D(xL, yL, -L, xL, yL, L, '#f59e0b', 5.5);
+    queueLine3D(xR, yR, -L, xR, yR, L, '#f59e0b', 5.5);
+    queueLine3D(xL, yL, -L, xR, yR, -L, '#f59e0b', 5);
+    queueLine3D(xL, yL, L, xR, yR, L, '#f59e0b', 5);
+    queueBox3D(0, 1.35, L + 0.32, 0.38, 0.38, 0.24, p.motComm ? 'rgba(250,204,21,0.85)' : 'rgba(148,163,184,0.65)', '#fef08a', p.motComm ? 'K' : '×', '#09131e');
+
+    // Opposing magnetic force arrows generating Torque!
+    // Right arm carries I along +Z*effDir, B along +X => (+Z) x (+X) = +Y (UP!)
+    const effDir = p.motComm ? (Math.cos(a) >= 0 ? 1 : -1) : 1;
+    const fl = clamp(0.45 + p.motI * p.motB * 0.015, 0.45, 1.2);
+    queueArrow3D(xL, yL, 0, xL, yL - fl * effDir, 0, '#f472b6', 'F_sol', 'Sol kola etki eden manyetik kuvvet — tork oluşturur!');
+    queueArrow3D(xR, yR, 0, xR, yR + fl * effDir, 0, '#34d399', 'F_sağ', 'Sağ kola etki eden zıt yönlü manyetik kuvvet — motoru döndürür!');
+    // 3D Open Right Hand showing motor torque rule on the right arm!
+    queueRightHandFlat3D([1.55, 2.25, 0.95], [0, 0, effDir], [1, 0, 0], 0.72, '👍 I (Sağ Kol)', '🖐 B (N→S)', '🤚 F_sağ (Tork)', false);
+  }
+
+  function drawMod5() {
+    const p = S.p;
+    // Fixed copper coil at x = 0.85
+    const cx = 0.85;
+    queueHelixCoil(cx, 1.35, 0, 1.5, 0.62, p.indN, Math.abs(p.indEmf) > 0.06 ? Math.sign(p.indEmf) : 0, '#f59e0b');
+    // Movable Bar Magnet on left
+    queueMagnet3D(p.indX, 1.35, 0, 1.65, 0.45, false);
+    // Flux lines entering coil
+    if (S.showVec) {
+      const fAlpha = clamp(p.indPhi * 0.45, 0.15, 0.9);
+      for (const dy of [-0.25, 0, 0.25]) queueArrow3D(p.indX + 0.85, 1.35 + dy, 0, cx + 0.95, 1.35 + dy, 0, `rgba(56,189,248,${fAlpha})`, '', '');
+    }
+    // Galvanometer + LED on right side
+    const gp = CAM.proj(2.85, 1.55, 0);
+    if (gp) {
+      qPush(gp.z - 0.5, () => {
+        ctx.save();
+        // LED glow proportional to |EMF|
+        const glow = clamp(Math.abs(p.indEmf) * 0.45, 0, 1);
+        if (glow > 0.05) {
+          const lg = ctx.createRadialGradient(gp.x, gp.y - 54, 4, gp.x, gp.y - 54, 34 * glow + 10);
+          lg.addColorStop(0, `rgba(254,240,138,${glow})`); lg.addColorStop(1, 'rgba(250,204,21,0)');
+          ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(gp.x, gp.y - 54, 34 * glow + 10, 0, TAU); ctx.fill();
+        }
+        ctx.fillStyle = glow > 0.1 ? '#fef08a' : '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(gp.x, gp.y - 54, 11, 0, TAU); ctx.fill(); ctx.stroke();
+        // Galvanometer dial
+        ctx.fillStyle = 'rgba(11,22,36,0.94)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(gp.x, gp.y, 32, 0, TAU); ctx.fill(); ctx.stroke();
+        const na = clamp(p.indEmf * 0.55, -1.1, 1.1) - PI * 0.5;
+        ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(gp.x, gp.y + 6); ctx.lineTo(gp.x + Math.cos(na) * 24, gp.y + 6 + Math.sin(na) * 24); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('GALVANOMETRE', gp.x, gp.y + 44);
+        ctx.restore();
+      });
+    }
+  }
+
+  function drawMod6() {
+    const p = S.p;
+    // Generator N / S magnets & spinning frame
+    queueBox3D(-2.3, 1.45, 0, 0.65, 1.4, 1.4, 'rgba(220,38,38,0.78)', '#fca5a5', 'N');
+    queueBox3D(2.3, 1.45, 0, 0.65, 1.4, 1.4, 'rgba(37,99,235,0.78)', '#93c5fd', 'S');
+    const a = p.acAng, W = 1.15, L = 0.95;
+    const xL = -W * Math.cos(a), yL = 1.45 - W * Math.sin(a);
+    const xR = W * Math.cos(a), yR = 1.45 + W * Math.sin(a);
+    const curCol = Math.sin(a) >= 0 ? '#34d399' : '#f472b6';
+    queueLine3D(xL, yL, -L, xL, yL, L, curCol, 5.5);
+    queueLine3D(xR, yR, -L, xR, yR, L, curCol, 5.5);
+    queueLine3D(xL, yL, -L, xR, yR, -L, '#f59e0b', 4.5);
+    queueLine3D(xL, yL, L, xR, yR, L, '#f59e0b', 4.5);
+    // Live Oscilloscope HUD inset!
+    qPush(-999, () => {
+      const gx = 16, gy = CH - 124, gw = 230, gh = 108;
+      ctx.save();
+      ctx.fillStyle = 'rgba(8,18,29,0.9)'; ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7dd3fc'; ctx.font = '800 11px sans-serif';
+      ctx.fillText('〰️ AC Osiloskop: V(t) = V_maks·sin(ωt)', gx + 10, gy + 16);
+      const midY = gy + 64;
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(gx + 10, midY); ctx.lineTo(gx + gw - 10, midY); ctx.stroke();
+      if (p.acHist.length > 2) {
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i < p.acHist.length; i++) {
+          const xx = gx + 12 + (i / 90) * (gw - 24);
+          const yy = midY - clamp(p.acHist[i] / 120, -1, 1) * 34;
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+  }
+
+  function drawMod7() {
+    const p = S.p;
+    // 3D Laminated Iron Core Frame (4 bars forming square donut)
+    queueBox3D(0, 2.25, 0, 3.2, 0.42, 0.65, 'rgba(100,116,139,0.78)', '#cbd5e1', 'Demir Çekirdek', '#e2e8f0');
+    queueBox3D(0, 0.45, 0, 3.2, 0.42, 0.65, 'rgba(100,116,139,0.78)', '#cbd5e1');
+    queueBox3D(-1.35, 1.35, 0, 0.5, 1.4, 0.65, 'rgba(100,116,139,0.78)', '#cbd5e1');
+    queueBox3D(1.35, 1.35, 0, 0.5, 1.4, 0.65, 'rgba(100,116,139,0.78)', '#cbd5e1');
+
+    // Primary coil (left) & Secondary coil (right)
+    const npVis = clamp(Math.round(p.trNp / 100) + 2, 3, 12);
+    const nsVis = clamp(Math.round(p.trNs / 100) + 2, 3, 14);
+    for (let i = 0; i < npVis; i++) {
+      const y = 0.78 + (i / (npVis - 1)) * 1.14;
+      queueBox3D(-1.35, y, 0, 0.68, 0.08, 0.82, 'rgba(245,158,11,0.88)', '#fef08a');
+    }
+    for (let i = 0; i < nsVis; i++) {
+      const y = 0.78 + (i / (nsVis - 1)) * 1.14;
+      queueBox3D(1.35, y, 0, 0.68, 0.08, 0.82, 'rgba(56,189,248,0.88)', '#bae6fd');
+    }
+    const pl = CAM.proj(-2.35, 1.35, 0), pr = CAM.proj(2.45, 1.35, 0);
+    if (pl) qPush(pl.z, () => placePill(pl.x, pl.y, `${p.trAc?'〰️ AC':'🔋 DC'} Giriş: ${p.trVp}V (${p.trNp})`, p.trAc?'rgba(202,138,4,0.92)':'rgba(190,24,93,0.92)', '#fde047', '#fff', 11));
+    const vs = p.trAc ? (p.trVp * p.trNs / p.trNp) : 0;
+    if (pr) qPush(pr.z, () => placePill(pr.x, pr.y, `Çıkış: ${fm(vs,0)}V (${p.trNs})`, vs>0?'rgba(5,150,105,0.92)':'rgba(220,38,38,0.92)', vs>0?'#6ee7b7':'#fca5a5', '#fff', 11));
+
+    // Alternating magnetic flux arrow pulsing inside core (only when AC!)
+    if (p.trAc && S.showVec) {
+      const d = Math.sin(S.t * 5) >= 0 ? 1 : -1;
+      queueArrow3D(-0.7 * d, 2.25, 0.45, 0.7 * d, 2.25, 0.45, '#38bdf8', 'ΔΦ (Değişken Akı)', 'Alternatif akım çekirdekte sürekli değişen manyetik akı üretir!');
+    }
+  }
+
+  /* ==================== PHYSICS & MAIN LOOP ==================== */
+  let lastTs = 0;
+  function stepPhysics(dt) {
+    if (!S.run) return;
+    S.t += dt; const p = S.p;
+    if (S.mode === 3 && S.sub[3] === 2) {
+      const r = clamp(2.2 / (Math.abs(p.mfQ) * p.mfB * 0.14 + 0.35), 0.55, 1.85);
+      // Exact q(v x B) centripetal handedness with B = -Y (downward): +q orbits CCW from above (da/dt < 0)
+      p.lorAng += dt * (p.mfQ > 0 ? -1 : 1) * (1.4 + p.mfB * 0.25);
+      p.lorTrail.push({ x: r * Math.cos(p.lorAng), z: r * Math.sin(p.lorAng) });
+      if (p.lorTrail.length > 55) p.lorTrail.shift();
+    } else if (S.mode === 4) {
+      const tq = p.motN * p.motB * p.motI * 0.04;
+      if (p.motComm) {
+        p.motAng += dt * clamp(1.2 + tq * 0.55, 1.2, 6.0);
+      } else {
+        // Without commutator: oscillates around vertical equilibrium!
+        p.motAng = PI * 0.5 + Math.sin(S.t * 3.5) * 0.55;
+      }
+    } else if (S.mode === 5) {
+      if (p.indAuto) p.indX = -1.6 + Math.sin(S.t * 2.2) * 1.35;
+      const dist = Math.max(0.45, Math.abs(0.85 - p.indX));
+      const newPhi = (2.4 / (dist * dist)) * Math.cos(p.indAng * PI / 180);
+      const dPhi = (newPhi - p.indPhi) / Math.max(dt, 0.01);
+      p.indEmf = p.indEmf * 0.72 + (-p.indN * dPhi * 0.06) * 0.28;
+      p.indPhi = newPhi;
+      updateReadout();
+    } else if (S.mode === 6) {
+      p.acAng += dt * p.acF * TAU * 0.65;
+      const vmax = p.acN * p.acB * p.acF * 3.5;
+      p.acHist.push(vmax * Math.sin(p.acAng));
+      if (p.acHist.length > 90) p.acHist.shift();
+      updateReadout();
+    }
+  }
+
+  function renderFrame(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    stepPhysics(dt);
+    CAM.update(dt);
+    hitArrows = []; labelBoxes = []; drawQueue = [];
+    drawLabBench();
+    [drawMod0, drawMod1, drawMod2, drawMod3, drawMod4, drawMod5, drawMod6, drawMod7][S.mode]();
+    flushQueue();
+
+    if (drawings.length) {
+      ctx.save(); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const st of drawings) {
+        if (st.length < 2) continue;
+        ctx.beginPath(); ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(renderFrame);
+  }
+
+  /* ==================== POINTER & TAB EVENTS ==================== */
+  let dragging = null, lx = 0, ly = 0;
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  const ptPos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const distToSeg = (px,py,x1,y1,x2,y2) => {
+    const dx=x2-x1, dy=y2-y1, l2=dx*dx+dy*dy||1, t=clamp(((px-x1)*dx+(py-y1)*dy)/l2,0,1);
+    return Math.hypot(px-(x1+t*dx), py-(y1+t*dy));
+  };
+
+  cv.addEventListener('pointerdown', e => {
+    const pt = ptPos(e); lx = pt.x; ly = pt.y; cv.setPointerCapture(e.pointerId);
+    if (S.tool === 'draw' && e.button === 0) { activeStroke = [pt]; drawings.push(activeStroke); dragging = 'draw'; return; }
+    if (S.tool === 'orbit' || e.button === 2 || e.shiftKey) { CAM.auto = false; $('camAuto').classList.remove('on'); dragging = 'orbit'; return; }
+    for (const a of hitArrows) {
+      const inB = a.box && pt.x >= a.box.x && pt.x <= a.box.x + a.box.w && pt.y >= a.box.y && pt.y <= a.box.y + a.box.h;
+      if (inB || distToSeg(pt.x, pt.y, a.x0, a.y0, a.x1, a.y1) < 16) { setCallout(`📌 ${a.label || 'Vektör'}:`, a.explain); return; }
+    }
+    if (S.mode === 0) {
+      const w = CAM.unprojY(pt.x, pt.y, 0.76);
+      if (w && Math.hypot(w.x - S.p.cpx, w.z - S.p.cpz) < 0.85) { dragging = 'compass'; return; }
+    }
+    CAM.auto = false; $('camAuto').classList.remove('on'); dragging = 'orbit';
+  });
+
+  cv.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const pt = ptPos(e), dx = pt.x - lx, dy = pt.y - ly; lx = pt.x; ly = pt.y;
+    if (dragging === 'draw' && activeStroke) activeStroke.push(pt);
+    else if (dragging === 'orbit') { CAM.tyaw -= dx * 0.0085; CAM.tpitch = clamp(CAM.tpitch + dy * 0.007, 0.06, 1.48); }
+    else if (dragging === 'compass') {
+      const w = CAM.unprojY(pt.x, pt.y, 0.76);
+      if (w) { S.p.cpx = clamp(w.x, -3.4, 3.4); S.p.cpz = clamp(w.z, -2.0, 2.0); updateReadout(); }
+    }
+  });
+  cv.addEventListener('pointerup', () => { dragging = null; activeStroke = null; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); CAM.tdist = clamp(CAM.tdist + e.deltaY * 0.005, 4.6, 14.0); }, { passive: false });
+
+  $('modTabs').querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      SFX.stop();
+      $('modTabs').querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      S.mode = parseInt(btn.dataset.m, 10);
+      setCamPreset('3d');
+      buildControls();
+      setCallout(`⭐ ${MODS[S.mode].kaz}:`, 'Sürgüleri değiştirin, 360° çevirin veya 🔊 Dinle tuşuyla sesli anlatımı açın!');
+    };
+  });
+  $('panelSeg').querySelectorAll('.seg-btn').forEach(btn => {
+    btn.onclick = () => {
+      $('panelSeg').querySelectorAll('.seg-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      ['pAyar', 'pSoru', 'pNeden'].forEach(id => $(id).classList.toggle('hide', id !== btn.dataset.p));
+    };
+  });
+  $('btnRun').onclick = () => { S.run = !S.run; $('btnRun').textContent = S.run ? '⏸ Durdur' : '▶ Devam Et'; $('btnRun').classList.toggle('pri', S.run); };
+  $('btnReset').onclick = () => { applyPreset(S.mode, S.sub[S.mode]); setCamPreset('3d'); };
+  $('btnVec').onclick = () => { S.showVec = !S.showVec; $('btnVec').textContent = S.showVec ? '📌 Alan & Oklar: Açık' : '📌 Alan & Oklar: Kapalı'; };
+  $('camHand').onclick = () => { S.showHand = !S.showHand; $('camHand').classList.toggle('on', S.showHand); };
+  document.querySelectorAll('.toolbar .act-btn').forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.tool;
+      if (t === 'clear') { drawings.length = 0; return; }
+      S.tool = t;
+      document.querySelectorAll('.toolbar .act-btn').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+      cv.classList.toggle('drawmode', t === 'draw');
+    };
+  });
+
+  buildControls();
+  requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
