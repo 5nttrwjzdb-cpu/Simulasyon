@@ -83,6 +83,7 @@ h2{font-size:1rem;margin:14px 0 4px;color:var(--gold)}
 .fl a{display:inline-block;text-decoration:none;color:#fff;font-weight:bold;font-size:.88rem;border-radius:10px;padding:9px 13px;margin:0 6px 6px 0}
 .yt{background:#d62828}.ig{background:#7b3fb0}
 </style>
+<script src="ariza-lab-3d.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -134,7 +135,7 @@ var T=window.THREE,W=720,H=508,PR=Math.min(window.devicePixelRatio||1,1.5);
 var R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.setPixelRatio(PR);R.setSize(W,H,false);
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.85;
 GL3D.canvas=R.domElement;
-var scene=new T.Scene();scene.background=new T.Color(0x0b1218);var fog=new T.FogExp2(0x0e1a22,.04);scene.fog=fog;
+var scene=new T.Scene();scene.background=new T.Color(0x0b1218);var fog=new T.FogExp2(0x0e1a22,.04);scene.fog=fog;if(window.ArizaLab3D)window.ArizaLab3D.decorateThreeScene(T,scene,{floorY:-1.6});
 // ---- ortam yansıması: küçük stüdyo odası ----
 (function(){var es=new T.Scene(),bx=new T.Mesh(new T.BoxGeometry(10,10,10),new T.MeshBasicMaterial({color:0x2a3340,side:T.BackSide}));es.add(bx);
  function pan(x,y,z,w,h,c,k){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)}
@@ -636,6 +637,5 @@ window.__yg_api={setMode:setMode,arrows:function(){return arrows.length}};
 
 </script>
 <script>(function(){function mv(){var seg=document.querySelector('.yg-seg'),st=document.querySelector('.stick');if(seg&&st&&seg.parentNode===st){st.parentNode.insertBefore(seg,st.nextSibling);seg.style.margin='8px 0 0'}}mv();setTimeout(mv,0);setTimeout(mv,300);window.addEventListener('load',mv)})()</script>
-<script src="ariza-lab-3d.js"></script>
 </body>
 </html>

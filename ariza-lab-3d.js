@@ -124,9 +124,9 @@
     ctx.save();
     tracePoly(ctx, q);
     const wg = ctx.createLinearGradient(q[0].x, q[0].y, q[2].x, q[2].y);
-    wg.addColorStop(0, 'rgba(18, 34, 62, 0.72)');
-    wg.addColorStop(0.45, 'rgba(26, 20, 58, 0.68)');
-    wg.addColorStop(1, 'rgba(9, 20, 38, 0.78)');
+    wg.addColorStop(0, 'rgba(38, 56, 78, 0.56)');
+    wg.addColorStop(0.5, 'rgba(22, 35, 52, 0.72)');
+    wg.addColorStop(1, 'rgba(13, 21, 34, 0.85)');
     ctx.fillStyle = wg;
     ctx.fill();
 
@@ -138,102 +138,207 @@
     const pw = Math.max(10, maxX - minX);
     const ph = Math.max(10, maxY - minY);
 
-    // Dynamic mirror glint shifts smoothly as the user orbits 360°!
-    const shift = (((yaw * 0.45 + panelIdx * 0.31 + Math.sin(t * 0.35) * 0.04) % 1) + 1) % 1;
-    const gx0 = minX + (shift * 1.4 - 0.35) * pw;
-    const sheen = ctx.createLinearGradient(gx0, minY, gx0 + pw * 0.42, maxY);
+    // Moving architectural glass sheen when orbiting 360°
+    const shift = (((yaw * 0.42 + panelIdx * 0.29) % 1) + 1) % 1;
+    const gx0 = minX + (shift * 1.35 - 0.3) * pw;
+    const sheen = ctx.createLinearGradient(gx0, minY, gx0 + pw * 0.44, maxY);
     sheen.addColorStop(0, 'rgba(255,255,255,0)');
-    sheen.addColorStop(0.42, 'rgba(125,211,252,0.14)');
-    sheen.addColorStop(0.50, 'rgba(255,255,255,0.24)');
-    sheen.addColorStop(0.58, 'rgba(232,121,249,0.12)');
+    sheen.addColorStop(0.42, 'rgba(226,232,240,0.12)');
+    sheen.addColorStop(0.50, 'rgba(255,255,255,0.26)');
+    sheen.addColorStop(0.58, 'rgba(226,232,240,0.10)');
     sheen.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = sheen;
     ctx.fillRect(minX, minY, pw, ph);
 
-    const hg = ctx.createLinearGradient(0, minY + ph * 0.55, 0, maxY);
-    hg.addColorStop(0, 'rgba(56,189,248,0)');
-    hg.addColorStop(0.6, 'rgba(56,189,248,0.09)');
-    hg.addColorStop(1, 'rgba(232,121,249,0.16)');
+    // Warm oak bounce reflection near lower glass edge
+    const hg = ctx.createLinearGradient(0, minY + ph * 0.62, 0, maxY);
+    hg.addColorStop(0, 'rgba(216,162,96,0)');
+    hg.addColorStop(1, 'rgba(216,162,96,0.16)');
     ctx.fillStyle = hg;
-    ctx.fillRect(minX, minY + ph * 0.55, pw, ph * 0.45);
-
-    // Holographic live oscilloscope waveform etched into side mirror panels!
-    if (!isBackWall && pw > 44 && ph > 50) {
-      ctx.strokeStyle = 'rgba(56,189,248,0.26)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      const midY = minY + ph * 0.58;
-      for (let s = 0; s <= 18; s++) {
-        const fx = minX + (s / 18) * pw;
-        const fy = midY + Math.sin(s * 0.75 + t * 2.2 + panelIdx) * Math.min(13, ph * 0.08);
-        if (s === 0) ctx.moveTo(fx, fy); else ctx.lineTo(fx, fy);
-      }
-      ctx.stroke();
-    }
+    ctx.fillRect(minX, minY + ph * 0.62, pw, ph * 0.38);
     ctx.restore();
 
     ctx.save();
     tracePoly(ctx, q);
-    ctx.strokeStyle = accentCol;
-    ctx.lineWidth = 1.65;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.56)';
+    ctx.lineWidth = 2.1;
     ctx.stroke();
     ctx.restore();
   }
 
+  function drawStudioWindow(ctx, CAM, p0, p1, p2, p3) {
+    const q = projQuad(CAM, [p0, p1, p2, p3]);
+    if (!q) return;
+    ctx.save();
+    tracePoly(ctx, q);
+    const wg = ctx.createLinearGradient(q[0].x, q[3].y, q[2].x, q[1].y);
+    wg.addColorStop(0, 'rgba(186, 230, 253, 0.52)');
+    wg.addColorStop(0.48, 'rgba(125, 211, 252, 0.28)');
+    wg.addColorStop(1, 'rgba(56, 130, 196, 0.16)');
+    ctx.fillStyle = wg;
+    ctx.fill();
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 4.2;
+    ctx.stroke();
+    // Mullion crossbars (real studio window depth!)
+    const mx0 = (p0[0] + p1[0]) * 0.5, mz0 = (p0[2] + p1[2]) * 0.5;
+    const my = (p0[1] + p3[1]) * 0.5;
+    drawLine3(ctx, CAM, mx0, p0[1], mz0, mx0, p3[1], mz0, '#1e293b', 3.4, 0);
+    drawLine3(ctx, CAM, p0[0], my, p0[2], p1[0], my, p1[2], '#1e293b', 3.4, 0);
+    ctx.restore();
+  }
+
+  function drawChalkboardBay(ctx, CAM, x0, x1, yBot, yTop, zWall) {
+    const q = projQuad(CAM, [[x0, yBot, zWall], [x1, yBot, zWall], [x1, yTop, zWall], [x0, yTop, zWall]]);
+    if (!q) return;
+    ctx.save();
+    tracePoly(ctx, q);
+    const cg = ctx.createLinearGradient(q[0].x, q[3].y, q[2].x, q[0].y);
+    cg.addColorStop(0, '#1f4940');
+    cg.addColorStop(0.55, '#173832');
+    cg.addColorStop(1, '#102824');
+    ctx.fillStyle = cg;
+    ctx.fill();
+    // Wooden chalkboard frame (tactile warm wood!)
+    ctx.strokeStyle = '#8b5a2b';
+    ctx.lineWidth = 4.5;
+    ctx.stroke();
+    ctx.strokeStyle = '#d4a373';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Crisp chalk physics formulas projected onto the board
+    const c = CAM.proj((x0 + x1) * 0.5, (yBot + yTop) * 0.52, zWall + 0.03);
+    const l = CAM.proj(x0 + 0.25, (yBot + yTop) * 0.52, zWall + 0.03);
+    const r = CAM.proj(x1 - 0.25, (yBot + yTop) * 0.52, zWall + 0.03);
+    if (c && l && r && c.z > 1.2) {
+      const span = Math.hypot(r.x - l.x, r.y - l.y);
+      if (span > 45) {
+        const ang = Math.atan2(r.y - l.y, r.x - l.x);
+        const sc = Math.max(0.32, Math.min(0.95, span / 180));
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(ang);
+        ctx.scale(sc, sc);
+        ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+        ctx.font = '800 14px "Trebuchet MS",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('F = m · a    |    E = k·q / r²', 0, -34);
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.76)';
+        ctx.fillText('Φ = B · A · cosθ    |    V = I · R', 0, -6);
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.58)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let sx = -70; sx <= 70; sx += 8) {
+          const sy = 26 + Math.sin(sx * 0.075) * 14;
+          if (sx === -70) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.58)';
+        ctx.font = '700 11px "Trebuchet MS",sans-serif';
+        ctx.fillText('AYT FİZİK · MAARİF MODELİ', 0, 56);
+        ctx.restore();
+      }
+    }
+  }
+
+  function drawLabShelvesBay(ctx, CAM, x0, x1, yBot, yTop, zWall) {
+    const sy1 = yBot + (yTop - yBot) * 0.34;
+    const sy2 = yBot + (yTop - yBot) * 0.70;
+    const flaskCols = ['#38bdf8', '#facc15', '#34d399', '#f472b6', '#fb923c', '#a78bfa'];
+    [sy1, sy2].forEach((sy, si) => {
+      // Solid wooden shelf plank projecting outward into room (+Z)
+      const sq = projQuad(CAM, [[x0 + 0.15, sy, zWall], [x1 - 0.15, sy, zWall], [x1 - 0.15, sy, zWall + 0.42], [x0 + 0.15, sy, zWall + 0.42]]);
+      if (sq) {
+        ctx.save();
+        tracePoly(ctx, sq);
+        ctx.fillStyle = '#7c4d28';
+        ctx.fill();
+        ctx.strokeStyle = '#c89258';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+      }
+      drawLine3(ctx, CAM, x0 + 0.15, sy - 0.06, zWall + 0.42, x1 - 0.15, sy - 0.06, zWall + 0.42, '#4a2c15', 5.0, 0);
+      // Colorful 3D lab bottles / books standing on the wooden shelf!
+      const nItems = 5;
+      for (let k = 0; k < nItems; k++) {
+        const bx = x0 + 0.48 + k * ((x1 - x0 - 0.96) / Math.max(1, nItems - 1));
+        const bh = 0.36 + ((k * 3 + si * 2) % 3) * 0.14;
+        const bw = 0.14;
+        const bq = projQuad(CAM, [
+          [bx - bw, sy + 0.02, zWall + 0.22],
+          [bx + bw, sy + 0.02, zWall + 0.22],
+          [bx + bw * 0.72, sy + bh, zWall + 0.22],
+          [bx - bw * 0.72, sy + bh, zWall + 0.22]
+        ]);
+        if (bq) {
+          ctx.save();
+          tracePoly(ctx, bq);
+          ctx.fillStyle = flaskCols[(k + si * 3) % flaskCols.length];
+          ctx.globalAlpha = 0.72;
+          ctx.fill();
+          ctx.globalAlpha = 0.9;
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    });
+  }
+
   function drawBackWallNeonSign(ctx, CAM, zWall, yCenter, t) {
     const c = CAM.proj(0, yCenter, zWall);
-    const l = CAM.proj(-2.35, yCenter, zWall);
-    const r = CAM.proj(2.35, yCenter, zWall);
+    const l = CAM.proj(-2.25, yCenter, zWall);
+    const r = CAM.proj(2.25, yCenter, zWall);
     if (!c || !l || !r || c.z < 1.0) return;
     const span = Math.hypot(r.x - l.x, r.y - l.y);
-    if (span < 70) return;
+    if (span < 65) return;
     const ang = Math.atan2(r.y - l.y, r.x - l.x);
-    const sc = Math.max(0.45, Math.min(1.15, span / 260));
+    const sc = Math.max(0.44, Math.min(1.16, span / 255));
 
     ctx.save();
     ctx.translate(c.x, c.y);
     ctx.rotate(ang);
     ctx.scale(sc, sc);
-    ctx.globalAlpha = 0.80;
+    ctx.globalAlpha = 0.94;
 
-    const bw = 264, bh = 54;
+    const bw = 276, bh = 58;
     ctx.beginPath();
     ctx.roundRect(-bw * 0.5, -bh * 0.5, bw, bh, 14);
-    ctx.fillStyle = 'rgba(7, 15, 29, 0.78)';
+    ctx.fillStyle = 'rgba(9, 17, 30, 0.92)';
     ctx.fill();
     ctx.shadowColor = '#38bdf8';
     ctx.shadowBlur = 14;
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.4;
     ctx.stroke();
     ctx.shadowBlur = 0;
 
     ctx.save();
-    ctx.translate(-96, 0);
-    ctx.strokeStyle = '#e879f9';
-    ctx.lineWidth = 1.6;
+    ctx.translate(-98, 0);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 1.7;
     for (let k = 0; k < 3; k++) {
       ctx.save();
-      ctx.rotate(k * Math.PI / 3 + t * 0.38);
+      ctx.rotate(k * Math.PI / 3 + t * 0.35);
       ctx.beginPath(); ctx.ellipse(0, 0, 15, 5.5, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
     ctx.fillStyle = '#facc15';
-    ctx.beginPath(); ctx.arc(0, 0, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 10;
-    ctx.fillStyle = '#e0f2fe';
+    ctx.fillStyle = '#ffffff';
     ctx.font = '900 18px "Trebuchet MS","Segoe UI",sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('ARIZA FİZİK', -70, -7);
-    ctx.shadowColor = '#facc15';
-    ctx.shadowBlur = 8;
+    ctx.fillText('ARIZA FİZİK', -72, -8);
     ctx.fillStyle = '#fde047';
-    ctx.font = '800 11px "Trebuchet MS","Segoe UI",sans-serif';
-    ctx.fillText('360° 3B NEON LABORATUVARI', -70, 12);
+    ctx.font = '800 10.8px "Trebuchet MS","Segoe UI",sans-serif';
+    ctx.fillText('360° 3B FİZİK LABORATUVARI', -72, 12);
     ctx.restore();
   }
 
@@ -242,82 +347,91 @@
     const tx = cfg.tx || 4.4;
     const tz = cfg.tz || 2.6;
     const accent = cfg.accent || '#38bdf8';
-    const accent2 = cfg.accent2 || '#e879f9';
 
-    const bg = ctx.createRadialGradient(CW * 0.5, CH * 0.18, 20, CW * 0.5, CH * 0.48, Math.max(CW, CH) * 0.88);
+    // 1. Cinematic Studio Backdrop
+    const bg = ctx.createRadialGradient(CW * 0.5, CH * 0.16, 20, CW * 0.5, CH * 0.48, Math.max(CW, CH) * 0.88);
     if (STATE.mode === 'focus') {
       bg.addColorStop(0, '#142642');
       bg.addColorStop(0.55, '#091523');
       bg.addColorStop(1, '#040911');
     } else {
-      bg.addColorStop(0, '#1f1d4e');
-      bg.addColorStop(0.36, '#10213d');
-      bg.addColorStop(0.72, '#081224');
-      bg.addColorStop(1, '#040812');
+      bg.addColorStop(0, '#1e2c3d');
+      bg.addColorStop(0.48, '#111a26');
+      bg.addColorStop(1, '#070c14');
     }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, CW, CH);
 
-    const rx = 7.4, rz = 5.4, yFloor = -2.15, yCeil = 4.95;
+    const rx = 7.2, rz = 5.2, yFloor = -2.15, yCeil = 4.85;
     const yaw = CAM.yaw || 0;
-    const eye = getCamEye(CAM);
 
     if (STATE.mode === 'neon') {
-      const topWash = ctx.createRadialGradient(CW * 0.5, 0, 10, CW * 0.5, CH * 0.14, CW * 0.62);
-      topWash.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
-      topWash.addColorStop(0.45, 'rgba(232, 121, 249, 0.11)');
-      topWash.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = topWash;
-      ctx.fillRect(0, 0, CW, CH * 0.58);
-
-      const flPts = projQuad(CAM, [[-rx, yFloor, -rz], [rx, yFloor, -rz], [rx, yFloor, rz], [-rx, yFloor, rz]]);
-      if (flPts) {
+      // 2a. Architectural Acoustic Studio Ceiling
+      const ceilPts = projQuad(CAM, [[-rx, yCeil, -rz], [rx, yCeil, -rz], [rx, yCeil, rz], [-rx, yCeil, rz]]);
+      if (ceilPts) {
         ctx.save();
-        tracePoly(ctx, flPts);
-        const fg = ctx.createLinearGradient(flPts[0].x, flPts[0].y, flPts[2].x, flPts[2].y);
-        fg.addColorStop(0, 'rgba(12, 22, 44, 0.88)');
-        fg.addColorStop(0.5, 'rgba(20, 30, 62, 0.82)');
-        fg.addColorStop(1, 'rgba(7, 13, 28, 0.92)');
-        ctx.fillStyle = fg;
+        tracePoly(ctx, ceilPts);
+        ctx.fillStyle = '#0d1522';
+        ctx.fill();
+        ctx.restore();
+        for (let cx = -6; cx <= 6; cx += 3) {
+          drawLine3(ctx, CAM, cx, yCeil - 0.02, -rz, cx, yCeil - 0.02, rz, 'rgba(148,163,184,0.18)', 1.8, 0);
+        }
+      }
+
+      // 2b. ARCHITECTURAL DARK SLATE-STONE CHECKERED LAB FLOOR (strong metallic-slate 3D ground plane!)
+      const nx = 8, nz = 6;
+      const dxF = (rx * 2) / nx, dzF = (rz * 2) / nz;
+      for (let ix = 0; ix < nx; ix++) {
+        for (let iz = 0; iz < nz; iz++) {
+          const x0 = -rx + ix * dxF, x1 = x0 + dxF;
+          const z0 = -rz + iz * dzF, z1 = z0 + dzF;
+          const tp = projQuad(CAM, [[x0, yFloor, z0], [x1, yFloor, z0], [x1, yFloor, z1], [x0, yFloor, z1]]);
+          if (!tp) continue;
+          const even = (ix + iz) % 2 === 0;
+          ctx.save();
+          tracePoly(ctx, tp);
+          ctx.fillStyle = even ? '#263241' : '#18212d';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Heavy Soft Dark Cast Shadow of the wooden lab desk onto the slate floor
+      const shPts = projQuad(CAM, [[-tx * 1.08, yFloor + 0.015, -tz * 1.08], [tx * 1.08, yFloor + 0.015, -tz * 1.08], [tx * 1.08, yFloor + 0.015, tz * 1.08], [-tx * 1.08, yFloor + 0.015, tz * 1.08]]);
+      if (shPts) {
+        ctx.save();
+        tracePoly(ctx, shPts);
+        ctx.fillStyle = 'rgba(3, 6, 12, 0.68)';
         ctx.fill();
         ctx.restore();
       }
-      for (let gx = -6; gx <= 6; gx += 2) {
-        drawLine3(ctx, CAM, gx, yFloor + 0.01, -rz, gx, yFloor + 0.01, rz, 'rgba(56,189,248,0.16)', 1.1, 0);
-      }
-      for (let gz = -4; gz <= 4; gz += 2) {
-        drawLine3(ctx, CAM, -rx, yFloor + 0.01, gz, rx, yFloor + 0.01, gz, 'rgba(232,121,249,0.14)', 1.1, 0);
-      }
 
-      const fpC = CAM.proj(0, yFloor + 0.02, 0);
-      const fpR = CAM.proj(tx * 0.85, yFloor + 0.02, 0);
-      if (fpC && fpR) {
-        const rad = Math.max(40, Math.hypot(fpR.x - fpC.x, fpR.y - fpC.y));
-        ctx.save();
-        ctx.translate(fpC.x, fpC.y);
-        ctx.scale(1, 0.34);
-        const pg = ctx.createRadialGradient(0, 0, 4, 0, 0, rad);
-        pg.addColorStop(0, 'rgba(56, 189, 248, 0.30)');
-        pg.addColorStop(0.55, 'rgba(232, 121, 249, 0.15)');
-        pg.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = pg;
-        ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
-
+      // 2c. 3-TONE REALISTIC PHYSICS CLASSROOM & STUDIO WALLS (Daylight Window + Lab Shelves + Green Chalkboard + Glass Mirrors!)
       const wallDefs = [
-        { id: 'back',  vis: (eye.z > -rz + 1.2), isBack: true,
-          bays: [[-rx, -rz, -2.5, -rz], [-2.5, -rz, 2.5, -rz], [2.5, -rz, rx, -rz]],
-          rail: [[-rx, -rz], [rx, -rz]], col: 'rgba(56,189,248,0.46)', railCol: '#38bdf8' },
-        { id: 'front', vis: (eye.z < rz - 1.2), isBack: false,
-          bays: [[rx, rz, 2.5, rz], [2.5, rz, -2.5, rz], [-2.5, rz, -rx, rz]],
-          rail: [[-rx, rz], [rx, rz]], col: 'rgba(56,189,248,0.34)', railCol: '#38bdf8' },
-        { id: 'left',  vis: (eye.x > -rx + 1.2), isBack: false,
-          bays: [[-rx, rz, -rx, 1.8], [-rx, 1.8, -rx, -1.8], [-rx, -1.8, -rx, -rz]],
-          rail: [[-rx, -rz], [-rx, rz]], col: 'rgba(232,121,249,0.42)', railCol: '#e879f9' },
-        { id: 'right', vis: (eye.x < rx - 1.2), isBack: false,
-          bays: [[rx, -rz, rx, -1.8], [rx, -1.8, rx, 1.8], [rx, 1.8, rx, rz]],
-          rail: [[rx, -rz], [rx, rz]], col: 'rgba(250,204,21,0.40)', railCol: '#facc15' }
+        { id: 'back', isBack: true,
+          full: [[-rx, yFloor, -rz], [rx, yFloor, -rz], [rx, yCeil, -rz], [-rx, yCeil, -rz]],
+          wallBg: ['#29374a', '#192230'],
+          bays: [[-rx, -rz, -2.4, -rz], [-2.4, -rz, 2.4, -rz], [2.4, -rz, rx, -rz]],
+          rail: [[-rx, -rz], [rx, -rz]], col: 'rgba(148,163,184,0.52)', railCol: '#38bdf8' },
+        { id: 'front', isBack: false,
+          full: [[rx, yFloor, rz], [-rx, yFloor, rz], [-rx, yCeil, rz], [rx, yCeil, rz]],
+          wallBg: ['#243040', '#161e2b'],
+          bays: [[rx, rz, 2.4, rz], [2.4, rz, -2.4, rz], [-2.4, rz, -rx, rz]],
+          rail: [[-rx, rz], [rx, rz]], col: 'rgba(148,163,184,0.45)', railCol: '#38bdf8' },
+        { id: 'left', isBack: false, isLeft: true,
+          full: [[-rx, yFloor, rz], [-rx, yFloor, -rz], [-rx, yCeil, -rz], [-rx, yCeil, rz]],
+          wallBg: ['#263547', '#16202d'],
+          bays: [[-rx, rz, -rx, 1.7], [-rx, 1.7, -rx, -1.7], [-rx, -1.7, -rx, -rz]],
+          rail: [[-rx, -rz], [-rx, rz]], col: 'rgba(148,163,184,0.45)', railCol: '#7dd3fc' },
+        { id: 'right', isBack: false, isRight: true,
+          full: [[rx, yFloor, -rz], [rx, yFloor, rz], [rx, yCeil, rz], [rx, yCeil, -rz]],
+          wallBg: ['#313e51', '#1e2736'],
+          bays: [[rx, -rz, rx, -1.7], [rx, -1.7, rx, 1.7], [rx, 1.7, rx, rz]],
+          rail: [[rx, -rz], [rx, rz]], col: 'rgba(148,163,184,0.48)', railCol: '#facc15' }
       ];
 
       const visibleWalls = [];
@@ -332,90 +446,153 @@
 
       for (const item of visibleWalls) {
         const w = item.w;
+        const wq = projQuad(CAM, w.full);
+        if (wq) {
+          ctx.save();
+          tracePoly(ctx, wq);
+          const bgW = ctx.createLinearGradient(wq[0].x, wq[3].y, wq[0].x, wq[0].y);
+          bgW.addColorStop(0, w.wallBg[0]);
+          bgW.addColorStop(1, w.wallBg[1]);
+          ctx.fillStyle = bgW;
+          ctx.fill();
+          ctx.restore();
+        }
+        // Warm wooden classroom wainscoting / dado rail along lower wall
+        drawLine3(ctx, CAM, w.rail[0][0], yFloor + 1.10, w.rail[0][1], w.rail[1][0], yFloor + 1.10, w.rail[1][1], 'rgba(184,132,76,0.62)', 4.2, 0);
+
         w.bays.forEach((b, bi) => {
           const x0 = b[0], z0 = b[1], x1 = b[2], z1 = b[3];
-          const mx0 = x0 + (x1 - x0) * 0.06, mz0 = z0 + (z1 - z0) * 0.06;
-          const mx1 = x0 + (x1 - x0) * 0.94, mz1 = z0 + (z1 - z0) * 0.94;
-          drawWallPanel(
-            ctx, CAM,
-            [mx0, yFloor + 0.35, mz0], [mx1, yFloor + 0.35, mz1],
-            [mx1, yCeil - 0.42, mz1], [mx0, yCeil - 0.42, mz0],
-            yaw, w.col, w.isBack, bi, t
-          );
+          const mx0 = x0 + (x1 - x0) * 0.08, mz0 = z0 + (z1 - z0) * 0.08;
+          const mx1 = x0 + (x1 - x0) * 0.92, mz1 = z0 + (z1 - z0) * 0.92;
+          if (w.isLeft && bi === 1) {
+            // Real 3D daylight studio window on left wall!
+            drawStudioWindow(ctx, CAM, [mx0, yFloor + 1.35, mz0], [mx1, yFloor + 1.35, mz1], [mx1, yCeil - 0.65, mz1], [mx0, yCeil - 0.65, mz0]);
+          } else if (w.isBack && bi === 0) {
+            // Back-left bay: real wooden physics shelves + colorful glass flasks!
+            drawWallPanel(ctx, CAM, [mx0, yFloor + 1.18, mz0], [mx1, yFloor + 1.18, mz1], [mx1, yCeil - 0.55, mz1], [mx0, yCeil - 0.55, mz0], yaw, w.col, true, bi, t);
+            drawLabShelvesBay(ctx, CAM, mx0, mx1, yFloor + 1.25, yCeil - 0.70, -rz + 0.05);
+          } else if (w.isBack && bi === 2) {
+            // Back-right bay: real framed dark-green physics chalkboard with chalk formulas!
+            drawChalkboardBay(ctx, CAM, mx0, mx1, yFloor + 1.35, yCeil - 0.85, -rz + 0.06);
+          } else {
+            drawWallPanel(
+              ctx, CAM,
+              [mx0, yFloor + 1.18, mz0], [mx1, yFloor + 1.18, mz1],
+              [mx1, yCeil - 0.55, mz1], [mx0, yCeil - 0.55, mz0],
+              yaw, w.col, w.isBack, bi, t
+            );
+          }
+          drawLine3(ctx, CAM, x0, yFloor, z0, x0, yCeil, z0, '#334155', 5.5, 0);
+          drawLine3(ctx, CAM, x0, yFloor, z0, x0, yCeil, z0, '#94a3b8', 1.4, 0);
         });
-        drawLine3(ctx, CAM, w.rail[0][0], yFloor + 0.14, w.rail[0][1], w.rail[1][0], yFloor + 0.14, w.rail[1][1], w.railCol, 2.6, 12);
-        drawLine3(ctx, CAM, w.rail[0][0], yCeil - 0.15, w.rail[0][1], w.rail[1][0], yCeil - 0.15, w.rail[1][1], w.railCol, 2.4, 12);
-        drawLine3(ctx, CAM, w.rail[0][0], yFloor, w.rail[0][1], w.rail[0][0], yCeil, w.rail[0][1], 'rgba(148,163,184,0.38)', 2.2, 0);
-        drawLine3(ctx, CAM, w.rail[1][0], yFloor, w.rail[1][1], w.rail[1][0], yCeil, w.rail[1][1], 'rgba(148,163,184,0.38)', 2.2, 0);
+
+        // Subtle LED ceiling cove strip + crisp baseboard
+        drawLine3(ctx, CAM, w.rail[0][0], yCeil - 0.16, w.rail[0][1], w.rail[1][0], yCeil - 0.16, w.rail[1][1], w.railCol, 2.4, 10);
+        drawLine3(ctx, CAM, w.rail[0][0], yFloor + 0.08, w.rail[0][1], w.rail[1][0], yFloor + 0.08, w.rail[1][1], '#475569', 3.6, 0);
+        // Solid 3D corner architectural pillars
+        drawLine3(ctx, CAM, w.rail[0][0], yFloor, w.rail[0][1], w.rail[0][0], yCeil, w.rail[0][1], '#475569', 7.5, 0);
+        drawLine3(ctx, CAM, w.rail[1][0], yFloor, w.rail[1][1], w.rail[1][0], yCeil, w.rail[1][1], '#475569', 7.5, 0);
         if (w.isBack) {
-          drawBackWallNeonSign(ctx, CAM, -rz + 0.08, 2.72, t);
+          drawBackWallNeonSign(ctx, CAM, -rz + 0.10, 2.70, t);
         }
       }
 
+      // 2d. 3 REAL 3D DOME-SHADE STUDIO PENDANT LAMPS + WARM GOLDEN VOLUMETRIC LIGHT CONES!
       const lamps = [
-        { x0: -4.2, x1: -1.7, z: -0.6, col: '#38bdf8', rgb: '56,189,248' },
-        { x0: -1.25, x1: 1.25, z: -0.6, col: '#facc15', rgb: '250,204,21' },
-        { x0: 1.7, x1: 4.2, z: -0.6, col: '#e879f9', rgb: '232,121,249' }
+        { x: -3.0, z: -0.35, col: '#fef08a', rgb: '254,235,168' },
+        { x:  0.0, z: -0.35, col: '#fffbeb', rgb: '255,244,196' },
+        { x:  3.0, z: -0.35, col: '#fef08a', rgb: '254,235,168' }
       ];
       for (const lp of lamps) {
-        const yL = 4.45;
-        drawLine3(ctx, CAM, lp.x0 + 0.25, yCeil, lp.z, lp.x0 + 0.25, yL, lp.z, 'rgba(148,163,184,0.45)', 1.4, 0);
-        drawLine3(ctx, CAM, lp.x1 - 0.25, yCeil, lp.z, lp.x1 - 0.25, yL, lp.z, 'rgba(148,163,184,0.45)', 1.4, 0);
-        const cone = projQuad(CAM, [[lp.x0, yL, lp.z], [lp.x1, yL, lp.z], [lp.x1 * 1.18, 0.05, lp.z + 1.2], [lp.x0 * 1.18, 0.05, lp.z + 1.2]]);
+        const yL = 4.22;
+        drawLine3(ctx, CAM, lp.x, yCeil, lp.z, lp.x, yL + 0.18, lp.z, '#1e293b', 2.8, 0);
+        const cone = projQuad(CAM, [[lp.x - 0.35, yL, lp.z], [lp.x + 0.35, yL, lp.z], [lp.x + 1.85, 0.04, lp.z + 1.25], [lp.x - 1.85, 0.04, lp.z + 1.25]]);
         if (cone) {
           ctx.save();
           tracePoly(ctx, cone);
           const cg = ctx.createLinearGradient(cone[0].x, cone[0].y, cone[2].x, cone[2].y);
-          cg.addColorStop(0, `rgba(${lp.rgb}, 0.14)`);
+          cg.addColorStop(0, `rgba(${lp.rgb}, 0.16)`);
           cg.addColorStop(0.55, `rgba(${lp.rgb}, 0.045)`);
           cg.addColorStop(1, `rgba(${lp.rgb}, 0)`);
           ctx.fillStyle = cg;
           ctx.fill();
           ctx.restore();
         }
-        drawLine3(ctx, CAM, lp.x0, yL, lp.z, lp.x1, yL, lp.z, lp.col, 6.2, 20);
-        drawLine3(ctx, CAM, lp.x0, yL, lp.z, lp.x1, yL, lp.z, '#ffffff', 2.2, 6);
+        const pBulb = CAM.proj(lp.x, yL, lp.z);
+        if (pBulb && pBulb.z > 0.8) {
+          const rShade = Math.max(11, Math.min(28, 175 / pBulb.z));
+          ctx.save();
+          // Warm bulb halo
+          const bh = ctx.createRadialGradient(pBulb.x, pBulb.y + rShade * 0.2, 2, pBulb.x, pBulb.y + rShade * 0.2, rShade * 2.1);
+          bh.addColorStop(0, 'rgba(255,250,220,0.92)');
+          bh.addColorStop(0.35, 'rgba(254,230,138,0.36)');
+          bh.addColorStop(1, 'rgba(254,230,138,0)');
+          ctx.fillStyle = bh;
+          ctx.beginPath(); ctx.arc(pBulb.x, pBulb.y + rShade * 0.2, rShade * 2.1, 0, Math.PI * 2); ctx.fill();
+          // Matte dark industrial dome shade
+          ctx.fillStyle = '#182230';
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(pBulb.x, pBulb.y, rShade, Math.PI, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Glowing bulb filament core
+          ctx.fillStyle = '#fffbeb';
+          ctx.beginPath(); ctx.ellipse(pBulb.x, pBulb.y + 2, rShade * 0.48, rShade * 0.22, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
       }
 
+      // Subtle floating golden studio dust motes (gives instant cinematic 3D air volume!)
       ctx.save();
-      for (let i = 0; i < 26; i++) {
-        const px = ((i * 113 + t * (9 + (i % 4) * 3)) % CW);
-        const py = ((i * 67 + Math.sin(t * 0.9 + i) * 18) % (CH * 0.78));
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(56,189,248,0.28)' : (i % 3 === 1 ? 'rgba(250,204,21,0.24)' : 'rgba(232,121,249,0.24)');
-        ctx.beginPath(); ctx.arc(px, py, 1.2 + (i % 3) * 0.65, 0, Math.PI * 2); ctx.fill();
+      for (let di = 0; di < 18; di++) {
+        const dx = Math.sin(di * 2.31 + t * 0.22) * 3.8;
+        const dy = 0.55 + ((di * 0.73 + t * 0.14) % 3.2);
+        const dz = Math.cos(di * 1.77 + t * 0.18) * 2.2;
+        const dp = CAM.proj(dx, dy, dz);
+        if (!dp || dp.z < 1.2) continue;
+        const dr = Math.max(1.1, Math.min(2.8, 12 / dp.z));
+        ctx.fillStyle = 'rgba(255, 236, 179, 0.36)';
+        ctx.beginPath(); ctx.arc(dp.x, dp.y, dr, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
 
-      const lx = tx - 0.38, lz = tz - 0.32;
+      // 2e. 4 HEAVY DARK-WALNUT / STEEL 3D TABLE LEGS grounded firmly on the slate floor!
+      const lx = tx - 0.36, lz = tz - 0.30;
       const legCorners = [[-lx, -lz], [lx, -lz], [lx, lz], [-lx, lz]];
       for (const lc of legCorners) {
         const ft = CAM.proj(lc[0], yFloor + 0.02, lc[1]);
         if (ft && ft.z > 0.5) {
           ctx.save();
-          ctx.fillStyle = 'rgba(0,0,0,0.45)';
-          ctx.beginPath(); ctx.ellipse(ft.x, ft.y, 16, 6, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = 'rgba(56,189,248,0.45)';
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
+          ctx.fillStyle = 'rgba(0,0,0,0.78)';
+          ctx.beginPath(); ctx.ellipse(ft.x, ft.y, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
-        drawLine3(ctx, CAM, lc[0], -0.24, lc[1], lc[0], yFloor + 0.03, lc[1], '#334155', 7.5, 0);
-        drawLine3(ctx, CAM, lc[0], -0.24, lc[1], lc[0], yFloor + 0.03, lc[1], '#94a3b8', 2.0, 0);
+        drawLine3(ctx, CAM, lc[0], -0.34, lc[1], lc[0], yFloor + 0.04, lc[1], '#201109', 17.5, 0);
+        drawLine3(ctx, CAM, lc[0], -0.34, lc[1], lc[0], yFloor + 0.04, lc[1], '#4a2a16', 10.0, 0);
+        drawLine3(ctx, CAM, lc[0], -0.34, lc[1], lc[0], yFloor + 0.04, lc[1], '#9c663b', 2.6, 0);
       }
-      drawLine3(ctx, CAM, -lx, -1.55, -lz, lx, -1.55, -lz, 'rgba(71,85,105,0.75)', 3.2, 0);
-      drawLine3(ctx, CAM, -lx, -1.55, lz, lx, -1.55, lz, 'rgba(71,85,105,0.75)', 3.2, 0);
+      // Solid lower wooden/steel crossbar frame
+      drawLine3(ctx, CAM, -lx, -1.55, -lz, lx, -1.55, -lz, '#321c10', 6.5, 0);
+      drawLine3(ctx, CAM, -lx, -1.55, lz, lx, -1.55, lz, '#4a2b17', 6.5, 0);
+      drawLine3(ctx, CAM, -lx, -1.55, -lz, -lx, -1.55, lz, '#321c10', 5.8, 0);
+      drawLine3(ctx, CAM, lx, -1.55, -lz, lx, -1.55, lz, '#4a2b17', 5.8, 0);
     }
 
-    const th = 0.28;
+    // 3. MOMENTUM3D-LEVEL LACQUERED SOLID OAK/TEAK 3D PHYSICS LAB DESK!
+    const th = 0.38;
     const topPts = projQuad(CAM, [[-tx, 0, -tz], [tx, 0, -tz], [tx, 0, tz], [-tx, 0, tz]]);
     const botPts = projQuad(CAM, [[-tx, -th, -tz], [tx, -th, -tz], [tx, -th, tz], [-tx, -th, tz]]);
 
     if (topPts && botPts && STATE.mode === 'neon') {
+      // Rich shaded DARK WALNUT WOOD apron sides (unmistakable physical 3D thickness!)
       const sides = [
-        { idx: [0, 1], col: '#0f1f36' },
-        { idx: [1, 2], col: '#172e4c' },
-        { idx: [2, 3], col: '#1b385a' },
-        { idx: [3, 0], col: '#132742' }
+        { idx: [0, 1], c0: '#4a2c17', c1: '#231309', hi: '#8c5a34' },
+        { idx: [1, 2], c0: '#5e381d', c1: '#2c180c', hi: '#a86e42' },
+        { idx: [2, 3], c0: '#724625', c1: '#351e0f', hi: '#c98e5b' },
+        { idx: [3, 0], c0: '#54331b', c1: '#27160b', hi: '#966139' }
       ].map(sd => {
         const i0 = sd.idx[0], i1 = sd.idx[1];
         return { sd, z: (topPts[i0].z + topPts[i1].z) * 0.5 };
@@ -425,19 +602,23 @@
         const i0 = item.sd.idx[0], i1 = item.sd.idx[1];
         ctx.save();
         tracePoly(ctx, [topPts[i0], topPts[i1], botPts[i1], botPts[i0]]);
-        ctx.fillStyle = item.sd.col;
+        const sg = ctx.createLinearGradient(topPts[i0].x, topPts[i0].y, botPts[i0].x, botPts[i0].y);
+        sg.addColorStop(0, item.sd.c0);
+        sg.addColorStop(1, item.sd.c1);
+        ctx.fillStyle = sg;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(56,189,248,0.45)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = item.sd.hi;
+        ctx.lineWidth = 1.6;
         ctx.stroke();
         ctx.restore();
       }
+      // Signature Momentum3D-style razor-sharp glowing mint/cyan LED accent strip right under desk lip!
       ctx.save();
-      ctx.shadowColor = accent2;
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#22d3ee';
+      ctx.shadowBlur = 11;
       tracePoly(ctx, botPts);
-      ctx.strokeStyle = 'rgba(232,121,249,0.55)';
-      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.78)';
+      ctx.lineWidth = 2.0;
       ctx.stroke();
       ctx.restore();
     }
@@ -447,9 +628,11 @@
       tracePoly(ctx, topPts);
       const tg = ctx.createLinearGradient(topPts[0].x, topPts[0].y, topPts[2].x, topPts[2].y);
       if (STATE.mode === 'neon') {
-        tg.addColorStop(0, '#122645');
-        tg.addColorStop(0.48, '#1b365d');
-        tg.addColorStop(1, '#0d1c36');
+        // Rich lacquered honey-teak wood base (deep enough so bright yellow/cyan vectors POP with 2x contrast!)
+        tg.addColorStop(0, '#9c6a3a');
+        tg.addColorStop(0.35, '#c28b52');
+        tg.addColorStop(0.68, '#b07943');
+        tg.addColorStop(1, '#84552b');
       } else {
         tg.addColorStop(0, '#12243a');
         tg.addColorStop(0.5, '#19304a');
@@ -459,54 +642,83 @@
       ctx.fill();
 
       ctx.clip();
-      const cTop = CAM.proj(0, 0.002, 0);
-      const rTop = CAM.proj(tx * 0.72, 0.002, 0);
-      if (cTop && rTop && STATE.mode === 'neon') {
-        const sr = Math.max(50, Math.hypot(rTop.x - cTop.x, rTop.y - cTop.y));
-        const spot = ctx.createRadialGradient(cTop.x, cTop.y, 8, cTop.x, cTop.y, sr);
-        spot.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
-        spot.addColorStop(0.45, 'rgba(250, 204, 21, 0.09)');
-        spot.addColorStop(0.8, 'rgba(232, 121, 249, 0.06)');
-        spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = spot;
-        ctx.fillRect(0, 0, CW, CH);
+      if (STATE.mode === 'neon') {
+        // 8 DISTINCT NATURAL OAK/TEAK WOOD PLANKS with varied tones, grain lines & cross-joints (like Momentum3D!)
+        const plankTones = [
+          'rgba(186,126,68,0.42)', 'rgba(148,92,44,0.42)', 'rgba(202,142,82,0.40)', 'rgba(136,84,38,0.44)',
+          'rgba(176,116,60,0.42)', 'rgba(194,132,74,0.40)', 'rgba(144,90,44,0.42)', 'rgba(180,120,64,0.42)'
+        ];
+        const nPlanks = 8;
+        const pw3 = (tx * 2) / nPlanks;
+        for (let i = 0; i < nPlanks; i++) {
+          const px0 = -tx + i * pw3, px1 = px0 + pw3;
+          const pq = projQuad(CAM, [[px0, 0.001, -tz], [px1, 0.001, -tz], [px1, 0.001, tz], [px0, 0.001, tz]]);
+          if (pq) {
+            ctx.save();
+            tracePoly(ctx, pq);
+            ctx.fillStyle = plankTones[i % plankTones.length];
+            ctx.fill();
+            ctx.restore();
+          }
+          // Plank beveled seam
+          drawLine3(ctx, CAM, px0, 0.002, -tz, px0, 0.002, tz, 'rgba(54, 28, 10, 0.48)', 1.35, 0);
+          // Natural multi-fiber wood grain lines along each plank
+          drawLine3(ctx, CAM, px0 + pw3 * 0.28, 0.002, -tz, px0 + pw3 * 0.34, 0.002, tz, 'rgba(72, 38, 14, 0.22)', 1.0, 0);
+          drawLine3(ctx, CAM, px0 + pw3 * 0.66, 0.002, -tz, px0 + pw3 * 0.60, 0.002, tz, 'rgba(255, 224, 178, 0.14)', 1.0, 0);
+          // Cross-board carpentry joint
+          const jz = -tz + ((((i * 37 + 19) % 72) + 14) / 100) * (tz * 2);
+          drawLine3(ctx, CAM, px0, 0.002, jz, px1, 0.002, jz, 'rgba(54, 28, 10, 0.42)', 1.15, 0);
+        }
 
-        const minX = Math.min(topPts[0].x, topPts[1].x, topPts[2].x, topPts[3].x);
-        const maxX = Math.max(topPts[0].x, topPts[1].x, topPts[2].x, topPts[3].x);
-        const minY = Math.min(topPts[0].y, topPts[1].y, topPts[2].y, topPts[3].y);
-        const maxY = Math.max(topPts[0].y, topPts[1].y, topPts[2].y, topPts[3].y);
-        const sh = (((yaw * 0.35 + 0.4) % 1) + 1) % 1;
-        const sx = minX + sh * (maxX - minX);
-        const gloss = ctx.createLinearGradient(sx - 90, minY, sx + 120, maxY);
-        gloss.addColorStop(0, 'rgba(255,255,255,0)');
-        gloss.addColorStop(0.5, 'rgba(255,255,255,0.10)');
-        gloss.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = gloss;
-        ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
+        // Overhead warm clearcoat specular sheen + dark ambient-occlusion contact shadow under the apparatus!
+        const cTop = CAM.proj(0, 0.003, 0);
+        const rTop = CAM.proj(tx * 0.78, 0.003, 0);
+        if (cTop && rTop) {
+          const sr = Math.max(60, Math.hypot(rTop.x - cTop.x, rTop.y - cTop.y));
+          const spot = ctx.createRadialGradient(cTop.x, cTop.y - sr * 0.06, 10, cTop.x, cTop.y, sr);
+          spot.addColorStop(0, 'rgba(255, 246, 214, 0.36)');
+          spot.addColorStop(0.52, 'rgba(255, 232, 185, 0.12)');
+          spot.addColorStop(1, 'rgba(28, 14, 5, 0.30)');
+          ctx.fillStyle = spot;
+          ctx.fillRect(0, 0, CW, CH);
+
+          // Realistic dark ambient-occlusion contact shadow directly beneath the experiment!
+          ctx.save();
+          ctx.translate(cTop.x, cTop.y);
+          ctx.scale(1, 0.34);
+          const cs = ctx.createRadialGradient(0, 0, 6, 0, 0, sr * 0.56);
+          cs.addColorStop(0, 'rgba(22, 10, 3, 0.50)');
+          cs.addColorStop(0.58, 'rgba(22, 10, 3, 0.18)');
+          cs.addColorStop(1, 'rgba(22, 10, 3, 0)');
+          ctx.fillStyle = cs;
+          ctx.beginPath(); ctx.arc(0, 0, sr * 0.56, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
       }
 
-      ctx.strokeStyle = STATE.mode === 'neon' ? 'rgba(56,189,248,0.20)' : 'rgba(56,189,248,0.12)';
-      ctx.lineWidth = 1.05;
+      // Subtle precision etched laboratory grid on the wood tabletop
+      ctx.strokeStyle = STATE.mode === 'neon' ? 'rgba(48, 26, 10, 0.18)' : 'rgba(56,189,248,0.12)';
+      ctx.lineWidth = 1.0;
       const gxMax = Math.floor(tx);
       const gzMax = Math.floor(tz);
       for (let gx = -gxMax; gx <= gxMax; gx++) {
-        const a = CAM.proj(gx, 0.002, -tz), b = CAM.proj(gx, 0.002, tz);
+        const a = CAM.proj(gx, 0.003, -tz), b = CAM.proj(gx, 0.003, tz);
         if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
       }
       for (let gz = -gzMax; gz <= gzMax; gz++) {
-        const a = CAM.proj(-tx, 0.002, gz), b = CAM.proj(tx, 0.002, gz);
+        const a = CAM.proj(-tx, 0.003, gz), b = CAM.proj(tx, 0.003, gz);
         if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
       }
       if (STATE.mode === 'neon') {
-        drawLine3(ctx, CAM, -tx, 0.004, 0, tx, 0.004, 0, 'rgba(250,204,21,0.32)', 1.6, 0);
-        drawLine3(ctx, CAM, 0, 0.004, -tz, 0, 0.004, tz, 'rgba(56,189,248,0.34)', 1.6, 0);
+        drawLine3(ctx, CAM, -tx, 0.004, 0, tx, 0.004, 0, 'rgba(24, 48, 76, 0.34)', 1.4, 0);
+        drawLine3(ctx, CAM, 0, 0.004, -tz, 0, 0.004, tz, 'rgba(24, 48, 76, 0.34)', 1.4, 0);
       }
       ctx.restore();
 
+      // Crisp bright varnished wood chamfer rim around tabletop!
       ctx.save();
-      if (STATE.mode === 'neon') { ctx.shadowColor = accent; ctx.shadowBlur = 16; }
       tracePoly(ctx, topPts);
-      ctx.strokeStyle = STATE.mode === 'neon' ? '#5be0ff' : 'rgba(56,189,248,0.42)';
+      ctx.strokeStyle = STATE.mode === 'neon' ? '#f6dfb4' : 'rgba(56,189,248,0.42)';
       ctx.lineWidth = STATE.mode === 'neon' ? 2.6 : 1.8;
       ctx.stroke();
       ctx.restore();
@@ -649,7 +861,7 @@
     ruler.innerHTML = `
       <svg width="300" height="44" viewBox="0 0 300 44" style="display:block;pointer-events:none;">
         ${ticks}
-        <text x="150" y="39" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-weight="900">ARIZA NEON CETVEL (cm) · SÜRÜKLE</text>
+        <text x="150" y="39" text-anchor="middle" fill="#38bdf8" font-size="8.2" font-weight="900">ARIZA CETVELİ (cm) · EZBERİ BOZ, KENDİN ÖLÇ!</text>
       </svg>
       <span class="az-rot-h" title="Cetveli Döndür">↻</span>
       <span class="az-deg-lbl">0°</span>
@@ -758,9 +970,29 @@
     const st = document.createElement('style');
     st.id = 'arizaLabNeonCSS';
     st.textContent = `
-      .stage-box, .stage-card {
-        border: 2px solid rgba(91, 224, 255, 0.52) !important;
+      body {
+        background-image:
+          radial-gradient(ellipse 80% 45% at 50% -5%, rgba(56, 189, 248, 0.16), transparent 60%),
+          radial-gradient(ellipse 60% 40% at 88% 18%, rgba(232, 121, 249, 0.11), transparent 58%) !important;
+      }
+      .stage-box, .stage-card, .viewport-card {
+        border: 2px solid rgba(91, 224, 255, 0.54) !important;
         box-shadow: 0 0 34px rgba(56, 189, 248, 0.24), 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(139, 92, 246, 0.12) !important;
+      }
+      .stick {
+        border-radius: 16px;
+        background: linear-gradient(165deg, rgba(13, 24, 48, 0.94), rgba(18, 13, 40, 0.94)) !important;
+        border: 1.5px solid rgba(91, 224, 255, 0.34);
+        box-shadow: 0 0 26px rgba(56, 189, 248, 0.18), 0 14px 32px rgba(0, 0, 0, 0.55) !important;
+        padding: 8px !important;
+      }
+      .stick canvas {
+        border: 2px solid rgba(91, 224, 255, 0.48) !important;
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.22), inset 0 0 18px rgba(139, 92, 246, 0.14) !important;
+      }
+      .card {
+        background: linear-gradient(165deg, rgba(14, 24, 46, 0.92), rgba(9, 16, 32, 0.95)) !important;
+        border: 1.5px solid rgba(91, 224, 255, 0.26) !important;
       }
       .cam-bar, .cam-group { flex-wrap: nowrap !important; white-space: nowrap !important; }
       .cam-btn { padding: 4px 7px !important; font-size: .72rem !important; white-space: nowrap !important; }
@@ -770,25 +1002,25 @@
         border: 1.5px solid rgba(91, 224, 255, 0.26) !important;
         box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
       }
-      .tab, .pre-btn, .act-btn, .dir-btn {
+      .tab, .pre-btn, .act-btn, .dir-btn, .tabs button {
         transition: transform .13s cubic-bezier(.22,1,.36,1), box-shadow .16s, border-color .16s !important;
       }
       .tab:active, .pre-btn:active, .act-btn:active, .dir-btn:active { transform: scale(0.96) !important; }
       .tab.on { box-shadow: 0 0 18px rgba(139, 92, 246, 0.50), inset 0 0 12px rgba(91, 224, 255, 0.24) !important; }
 
-      /* Arıza Ölçüm Aletleri Dock + Viral Growth Bar */
+      /* Arıza Ölçüm Seti Dock + Viral Growth Bar */
       .az-dock {
         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px;
-        padding: 7px 11px; border-radius: 14px; margin-top: 2px;
-        background: linear-gradient(135deg, rgba(10, 22, 44, 0.94), rgba(24, 14, 48, 0.92));
-        border: 1.5px solid rgba(91, 224, 255, 0.36);
+        padding: 8px 11px; border-radius: 14px; margin-top: 6px;
+        background: linear-gradient(135deg, rgba(10, 22, 44, 0.94), rgba(26, 13, 50, 0.92));
+        border: 1.5px solid rgba(91, 224, 255, 0.40);
         box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
       }
       .az-dock-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-      .az-dock-lbl { font-size: .72rem; font-weight: 900; color: #7dd3fc; letter-spacing: .2px; }
+      .az-dock-lbl { font-size: .73rem; font-weight: 900; color: #fde047; letter-spacing: .2px; }
       .az-tbtn {
         padding: 5px 9px; border-radius: 9px; font-size: .72rem; font-weight: 900;
-        background: rgba(15, 32, 58, 0.90); border: 1.5px solid rgba(56, 189, 248, 0.36);
+        background: rgba(15, 32, 58, 0.90); border: 1.5px solid rgba(56, 189, 248, 0.38);
         color: #e0f2fe; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
         transition: transform .12s, background .15s, border-color .15s;
       }
@@ -808,7 +1040,7 @@
       .az-tool:active { cursor: grabbing; }
       .az-tool.hide { display: none !important; }
       .az-ruler {
-        border-radius: 9px; background: rgba(7, 20, 42, 0.78);
+        border-radius: 9px; background: rgba(7, 20, 42, 0.80);
         border: 1.8px solid #38bdf8; box-shadow: 0 0 16px rgba(56, 189, 248, 0.38);
         backdrop-filter: blur(5px);
       }
@@ -840,25 +1072,25 @@
       .az-sw-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
       .az-sw-btns button { padding: 4px 6px; border-radius: 8px; border: 1px solid #38bdf8; background: rgba(14,165,233,.24); color: #fff; font-size: 11px; font-weight: 900; cursor: pointer; }
 
-      /* 0-3s Gen-Z Action Challenge Hook Pill */
+      /* 0-3s Gen-Z Action Challenge Hook Pill (bottom-right so back wall ARIZA FİZİK sign stays 100% clear!) */
       .az-hook-chip {
-        position: absolute; left: 50%; top: 54px; transform: translateX(-50%); z-index: 22;
-        display: inline-flex; align-items: center; gap: 8px; max-width: 92%;
-        padding: 6px 12px; border-radius: 999px;
-        background: linear-gradient(135deg, rgba(16, 26, 54, 0.92), rgba(44, 14, 64, 0.92));
-        border: 1.8px solid #facc15; box-shadow: 0 0 20px rgba(250, 204, 21, 0.40);
-        color: #fff; font-size: .74rem; font-weight: 900;
+        position: absolute; right: 12px; bottom: 44px; z-index: 22;
+        display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 24px);
+        padding: 5px 11px; border-radius: 999px;
+        background: linear-gradient(135deg, rgba(12, 22, 42, 0.94), rgba(38, 16, 54, 0.92));
+        border: 1.8px solid #facc15; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 16px rgba(250, 204, 21, 0.32);
+        color: #fff; font-size: .72rem; font-weight: 900;
         animation: azHookPop .45s cubic-bezier(.22,1,.36,1);
         transition: opacity .35s, transform .35s;
       }
-      .az-hook-chip.out { opacity: 0; transform: translate(-50%, -10px); pointer-events: none; }
+      .az-hook-chip.out { opacity: 0; transform: translateY(10px); pointer-events: none; }
       .az-hook-btn {
         padding: 3px 9px; border-radius: 999px; border: none;
         background: linear-gradient(135deg, #facc15, #f59e0b); color: #09131e;
         font-size: .70rem; font-weight: 900; cursor: pointer; white-space: nowrap;
       }
       .az-hook-x { background: none; border: none; color: #94a3b8; font-weight: 900; cursor: pointer; font-size: 14px; padding: 0 2px; }
-      @keyframes azHookPop { from { opacity: 0; transform: translate(-50%, -14px) scale(.92); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+      @keyframes azHookPop { from { opacity: 0; transform: translateY(12px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
       /* Streak Toast */
       .az-streak-toast {
@@ -871,10 +1103,27 @@
       }
       .az-streak-toast.out { opacity: 0; transform: translate(-50%, -18px); }
 
-      /* Viral Share & Channel Growth Bar */
+      /* Smart YouTube Conversion Toast (fires on 2nd right answer — turns players into YouTube subscribers!) */
+      .az-yt-nudge {
+        position: fixed; right: 16px; bottom: 16px; z-index: 99997; max-width: 340px;
+        padding: 13px 15px; border-radius: 16px;
+        background: linear-gradient(145deg, rgba(16, 22, 40, 0.97), rgba(62, 12, 24, 0.96));
+        border: 2px solid #ef4444; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(239, 68, 68, 0.35);
+        color: #fff; font-family: "Trebuchet MS","Segoe UI",sans-serif;
+        animation: azHookPop .4s cubic-bezier(.22,1,.36,1);
+      }
+      .az-yt-nudge h4 { margin: 0 0 4px; font-size: .90rem; color: #fde047; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .az-yt-nudge p { margin: 0 0 10px; font-size: .78rem; color: #e2e8f0; line-height: 1.38; }
+      .az-yt-nudge a {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+        padding: 8px 12px; border-radius: 10px; background: linear-gradient(135deg, #ef4444, #b91c1c);
+        border: 1.5px solid #fca5a5; color: #fff; font-size: .82rem; font-weight: 900; text-decoration: none;
+      }
+
+      /* Viral Share & YouTube Subscriber Growth Bar */
       .az-viral-bar {
         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px;
-        padding: 8px 11px; border-radius: 14px; margin-top: 2px;
+        padding: 8px 11px; border-radius: 14px; margin-top: 6px;
         background: linear-gradient(135deg, rgba(14, 24, 48, 0.94), rgba(32, 14, 56, 0.90));
         border: 1.5px solid rgba(91, 224, 255, 0.38);
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
@@ -890,12 +1139,12 @@
       .az-vbtn:hover { transform: translateY(-1px); filter: brightness(1.1); text-decoration: none; }
       .az-vbtn.wa { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #4ade80; }
       .az-vbtn.cp { background: rgba(14, 165, 233, 0.22); border-color: #38bdf8; color: #bae6fd; }
-      .az-vbtn.yt { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #f87171; }
+      .az-vbtn.yt { background: linear-gradient(135deg, #ef4444, #991b1b); border-color: #fca5a5; box-shadow: 0 0 14px rgba(239, 68, 68, 0.38); }
       .az-vbtn.ig { background: linear-gradient(135deg, #9333ea, #db2777); border-color: #f472b6; }
     `;
     document.head.appendChild(st);
 
-    // 2. Camera Bar: Inject 💡 Neon (only on ArizaLab3D.drawRoom sims)
+    // 2. Camera Bar: Inject 💡 Stüdyo toggle (only on ArizaLab3D.drawRoom sims)
     const usesRoom = document.documentElement.innerHTML.indexOf('ArizaLab3D.drawRoom') !== -1;
     const fsBtn = document.getElementById('camFs');
     const camBar = (fsBtn && fsBtn.parentElement) || document.querySelector('.cam-bar');
@@ -904,30 +1153,33 @@
       const btn = document.createElement('button');
       btn.id = 'camLabNeon';
       btn.className = 'cam-btn on';
-      btn.title = '3B Neon & Aynalı Laboratuvar Ortamını Aç/Kapat';
-      btn.textContent = '💡 Neon';
+      btn.title = '3B Stüdyo Fizik Laboratuvarı Ortamını Aç/Kapat';
+      btn.textContent = '💡 Stüdyo';
       btn.onclick = () => {
         STATE.mode = STATE.mode === 'neon' ? 'focus' : 'neon';
         btn.classList.toggle('on', STATE.mode === 'neon');
-        btn.textContent = STATE.mode === 'neon' ? '💡 Neon' : '🌙 Odak';
+        btn.textContent = STATE.mode === 'neon' ? '💡 Stüdyo' : '🌙 Odak';
         SFX.click();
       };
       if (fsBtn && fsBtn.parentElement === camBar) camBar.insertBefore(btn, fsBtn);
       else camBar.appendChild(btn);
     }
 
-    // 3. Stage Container + Arıza Ölçüm Layer + 0-3s Gen-Z Hook Chip
-    const stageEl = document.getElementById('stageBox') || document.getElementById('stageCard') || document.querySelector('.stage-box, .stage-card');
+    // 3. Universal Stage Container Detection (ALL 18 simulations: #stageBox, #stageCard, #vpCard, .stage-box, .stick!)
+    const stageEl = document.getElementById('stageBox')
+      || document.getElementById('stageCard')
+      || document.getElementById('vpCard')
+      || document.querySelector('.stage-box, .stage-card, .viewport-card, .stick');
     if (stageEl) {
       buildToolsLayer(stageEl);
 
-      // 0-3s Gen-Z Instant Action Challenge Hook (auto-fades cleanly after 7s or on tap!)
+      // 0-3s Gen-Z Action Challenge Hook on our 3B Studio Lab simulations (compact bottom-right pill)
       if (usesRoom && !document.getElementById('azHookChip')) {
         const chip = document.createElement('div');
         chip.id = 'azHookChip';
         chip.className = 'az-hook-chip';
         chip.innerHTML = `
-          <span>⚡ 3 SN MEYDAN OKUMA: Sahneyi 360° çevir &amp; hızlı deneyi ateşle!</span>
+          <span>⚡ 360° çevir &amp; ezberi boz!</span>
           <button type="button" class="az-hook-btn" id="azHookGo">▶ Canlı Dene!</button>
           <button type="button" class="az-hook-x" id="azHookClose">×</button>
         `;
@@ -946,9 +1198,15 @@
       }
     }
 
-    // 4. Mount Arıza Ölçüm Aletleri Dock + Viral Growth Bar
+    // 4. Mount Catchy "ARIZA ÖLÇÜM SETİ — Ezberi Boz, Kendin Ölç!" Dock + YouTube Growth Bar on ALL 18 sims!
+    // Fixes cembersel3d (.studio-card > .stick > .stage-box) cleanly inside the left .stick column!
+    const studioStick = document.querySelector('.studio-card > .stick');
     const stageHost = document.querySelector('.stage-col')
+      || studioStick
       || (document.getElementById('stageCard') && document.getElementById('stageCard').parentElement)
+      || (document.getElementById('vpCard') && document.getElementById('vpCard').parentElement)
+      || (stageEl && stageEl.classList.contains('stick') ? stageEl.parentElement : null)
+      || (stageEl && stageEl.closest('.stick') ? stageEl.closest('.stick') : null)
       || document.querySelector('.wrap')
       || document.body;
 
@@ -958,15 +1216,19 @@
       dock.className = 'az-dock';
       dock.innerHTML = `
         <div class="az-dock-grp">
-          <span class="az-dock-lbl">🧪 Arıza Ölçüm Aletleri:</span>
+          <span class="az-dock-lbl">⚡ ARIZA ÖLÇÜM SETİ · Ezberi Boz, Kendin Ölç!</span>
           <button type="button" class="az-tbtn" id="azBtnRuler">📏 Arıza Cetveli</button>
           <button type="button" class="az-tbtn" id="azBtnProt">📐 Açıölçer</button>
           <button type="button" class="az-tbtn" id="azBtnSw">⏱️ Kronometre</button>
-          <button type="button" class="az-tbtn on" id="azBtnSfx" title="Fizik ses efektlerini aç/kapat">🔊 Fizik Sesi</button>
+          <button type="button" class="az-tbtn on" id="azBtnSfx" title="Arıza Fizik ses efektlerini aç/kapat">🔊 Arıza Sesi</button>
         </div>
-        <div class="az-streak-pill" id="azStreakPill">🔥 Seri: 0 • Fizik Lab Aktif</div>
+        <div class="az-streak-pill" id="azStreakPill">🔥 Seri: 0 • Arıza Lab Aktif</div>
       `;
-      stageHost.appendChild(dock);
+      if (stageEl.classList.contains('stick') && !studioStick && stageEl.nextSibling) {
+        stageHost.insertBefore(dock, stageEl.nextSibling);
+      } else {
+        stageHost.appendChild(dock);
+      }
 
       const togTool = (btnId, toolId) => {
         const b = document.getElementById(btnId), tEl = document.getElementById(toolId);
@@ -987,7 +1249,7 @@
         sfxBtn.onclick = () => {
           STATE.sfxOn = !STATE.sfxOn;
           sfxBtn.classList.toggle('on', STATE.sfxOn);
-          sfxBtn.textContent = STATE.sfxOn ? '🔊 Fizik Sesi' : '🔇 Sessiz';
+          sfxBtn.textContent = STATE.sfxOn ? '🔊 Arıza Sesi' : '🔇 Sessiz';
           if (STATE.sfxOn) SFX.click();
         };
       }
@@ -998,10 +1260,11 @@
       const liveUrl = location.protocol.startsWith('http')
         ? location.href.split('#')[0]
         : 'https://5nttrwjzdb-cpu.github.io/Simulasyon/';
+      const YT_SUB = 'https://www.youtube.com/@arizafizik?sub_confirmation=1';
       const makeWaHref = () => {
         const msg = STATE.solved > 0
-          ? `🏆 Arıza Fizik 3B Neon Lab'da (${pageTitle}) ${STATE.solved} soruyu doğru bilip 🔥 ${STATE.streak} seri yaptım! Beni geçebilir misin? 👉 ${liveUrl}`
-          : `🔥 Şu 360° 3B Neon fizik laboratuvarını dene (${pageTitle}) — telefonundan ücretsiz çalışıyor! 👉 ${liveUrl}`;
+          ? `🏆 Arıza Fizik 3B Stüdyo Lab'da (${pageTitle}) ${STATE.solved} soruyu doğru bilip 🔥 ${STATE.streak} seri yaptım! Beni geçebilir misin? 👉 ${liveUrl}`
+          : `🔥 Şu 360° 3B Arıza Fizik Laboratuvarını dene (${pageTitle}) — telefonundan ücretsiz çalışıyor! 👉 ${liveUrl}`;
         return `https://wa.me/?text=${encodeURIComponent(msg)}`;
       };
       const bar = document.createElement('div');
@@ -1009,14 +1272,14 @@
       bar.className = 'az-viral-bar';
       if (stageHost === document.body || stageHost.classList.contains('wrap')) {
         bar.style.maxWidth = '1280px';
-        bar.style.margin = '12px auto 16px';
+        bar.style.margin = '10px auto 16px';
       }
       bar.innerHTML = `
-        <div class="az-vb-lbl">⚡ ARIZA FİZİK 3B LAB • Arkadaşına meydan oku!</div>
+        <div class="az-vb-lbl">🎬 Tam Video Çözüm &amp; Yazılı PDF YouTube'da!</div>
         <div class="az-vb-btns">
+          <a class="az-vbtn yt" target="_blank" rel="noopener" href="${YT_SUB}">▶ YouTube Abone Ol (@arizafizik)</a>
           <a class="az-vbtn wa" id="azWaShare" target="_blank" rel="noopener" href="${makeWaHref()}">💬 WhatsApp Meydan Oku</a>
           <button class="az-vbtn cp" type="button" id="azCopyLink">🔗 Linki Kopyala</button>
-          <a class="az-vbtn yt" target="_blank" rel="noopener" href="https://www.youtube.com/@arizafizik">▶ @arizafizik</a>
           <a class="az-vbtn ig" target="_blank" rel="noopener" href="https://www.instagram.com/gokhanokkaya">📷 @gokhanokkaya</a>
         </div>
       `;
@@ -1037,7 +1300,24 @@
       };
     }
 
-    // 5. Global Arıza Sonification + Streak & Confetti Observer!
+    // 5. Global Arıza Sonification + Streak & Confetti + YouTube Conversion Nudge Observer!
+    let ytNudgeShown = false;
+    function showYoutubeNudge() {
+      if (ytNudgeShown || document.getElementById('azYtNudge')) return;
+      ytNudgeShown = true;
+      const box = document.createElement('div');
+      box.id = 'azYtNudge';
+      box.className = 'az-yt-nudge';
+      box.innerHTML = `
+        <h4><span>🏆 Süpersin! Arıza Seri Yapıyorsun!</span><button type="button" style="background:none;border:0;color:#94a3b8;font-size:16px;cursor:pointer;font-weight:900" id="azYtNudgeX">×</button></h4>
+        <p>Bu konunun <b>FULL 3B Video Çözümü</b>, <b>ücretsiz PDF çalışma kağıdı</b> ve AYT sınav tuzakları YouTube kanalında seni bekliyor!</p>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/@arizafizik?sub_confirmation=1">▶ YouTube'da Ücretsiz Abone Ol (@arizafizik)</a>
+      `;
+      document.body.appendChild(box);
+      box.querySelector('#azYtNudgeX').onclick = () => box.remove();
+      setTimeout(() => { if (document.getElementById('azYtNudge')) box.remove(); }, 12000);
+    }
+
     document.addEventListener('input', (e) => {
       if (e.target && e.target.type === 'range') {
         const mn = parseFloat(e.target.min) || 0, mx = parseFloat(e.target.max) || 100;
@@ -1049,19 +1329,20 @@
     document.addEventListener('click', (e) => {
       const btn = e.target && e.target.closest ? e.target.closest('button') : null;
       if (!btn || btn.id === 'azBtnSfx') return;
-      if (btn.classList.contains('q-opt') || btn.closest('#qOpts')) {
+      if (btn.classList.contains('q-opt') || btn.closest('#qOpts') || btn.closest('.qopts') || btn.closest('#qBox')) {
         setTimeout(() => {
-          const isOk = btn.classList.contains('ok') || btn.classList.contains('correct');
+          const isOk = btn.classList.contains('ok') || btn.classList.contains('correct') || btn.classList.contains('good');
           const isBad = btn.classList.contains('bad') || btn.classList.contains('wrong');
           const pill = document.getElementById('azStreakPill');
           if (isOk) {
             STATE.streak++;
             STATE.solved++;
             SFX.win(STATE.streak);
-            const badge = STATE.streak >= 5 ? '👑 FİZİK EFSANESİ!' : (STATE.streak >= 3 ? `🔥 ${STATE.streak}× KOMBO!` : '✅ HARİKA! DOĞRU!');
+            const badge = STATE.streak >= 5 ? '👑 ARIZA FİZİK EFSANESİ!' : (STATE.streak >= 3 ? `🔥 ${STATE.streak}× KOMBO!` : '✅ HARİKA! DOĞRU!');
             fireConfetti(`${badge} (Seri: ${STATE.streak})`);
             if (pill) pill.textContent = `🔥 Seri: ${STATE.streak} • Doğru: ${STATE.solved}`;
             global.__azRefreshWa?.();
+            if (STATE.solved === 2) setTimeout(showYoutubeNudge, 1400);
           } else if (isBad) {
             STATE.streak = 0;
             SFX.wrong();
@@ -1074,6 +1355,137 @@
     }, true);
   }
 
+  /* ==================== 6. REAL WEBGL THREE.JS 3D PHYSICS STUDIO ROOM (ALL 5 THREE.JS SIMS) ==================== */
+  function decorateThreeScene(T, scene, opts) {
+    if (!T || !scene || scene.userData.__arizaNeonRoom) return;
+    scene.userData.__arizaNeonRoom = true;
+    const cfg = opts || {};
+    const yF = typeof cfg.floorY === 'number' ? cfg.floorY : -2.24;
+    const backZ = typeof cfg.backZ === 'number' ? cfg.backZ : -6.6;
+    const sideX = typeof cfg.sideX === 'number' ? cfg.sideX : 8.5;
+    const ceilY = typeof cfg.ceilY === 'number' ? cfg.ceilY : 5.4;
+
+    try {
+      scene.background = new T.Color(0x131d29);
+      if (scene.fog && scene.fog.color) scene.fog.color.setHex(0x131d29);
+
+      const grp = new T.Group();
+
+      // 1) Architectural Matte Slate Back & Side Walls + Warm Wooden Dado Rail
+      const wallMat = new T.MeshStandardMaterial({ color: 0x1e2c3d, roughness: 0.78, metalness: 0.08 });
+      const wallH = ceilY - yF + 0.6;
+      const wallY = yF + wallH * 0.5;
+
+      const backWall = new T.Mesh(new T.PlaneGeometry(sideX * 2.2, wallH), wallMat);
+      backWall.position.set(0, wallY, backZ);
+      grp.add(backWall);
+
+      const leftW = new T.Mesh(new T.PlaneGeometry(16, wallH), wallMat);
+      leftW.position.set(-sideX, wallY, 0); leftW.rotation.y = Math.PI / 2; grp.add(leftW);
+      const rightW = new T.Mesh(new T.PlaneGeometry(16, wallH), wallMat);
+      rightW.position.set(sideX, wallY, 0); rightW.rotation.y = -Math.PI / 2; grp.add(rightW);
+
+      // Warm Wooden Acoustic Slats flanking the studio back wall (instant high-end YouTube STEM studio!)
+      const slatMat = new T.MeshStandardMaterial({ color: 0x6f4524, roughness: 0.55, metalness: 0.05 });
+      for (let sx = -7.6; sx <= 7.6; sx += 0.42) {
+        if (Math.abs(sx) < 2.8) continue;
+        const slat = new T.Mesh(new T.BoxGeometry(0.14, wallH - 1.2, 0.08), slatMat);
+        slat.position.set(sx, wallY, backZ + 0.05);
+        grp.add(slat);
+      }
+
+      // Warm Wooden Dado Rail across back wall
+      const dado = new T.Mesh(new T.BoxGeometry(sideX * 2.1, 0.12, 0.10), slatMat);
+      dado.position.set(0, yF + 1.25, backZ + 0.06);
+      grp.add(dado);
+
+      // 2) Left Bay: Glowing Daylight Studio Window + Mullions (cool directional key contrast!)
+      const winCv = document.createElement('canvas');
+      winCv.width = 256; winCv.height = 256;
+      const wx = winCv.getContext('2d');
+      const wg = wx.createLinearGradient(0, 0, 256, 256);
+      wg.addColorStop(0, '#bae6fd'); wg.addColorStop(0.55, '#60a5fa'); wg.addColorStop(1, '#1e3a5f');
+      wx.fillStyle = wg; wx.fillRect(0, 0, 256, 256);
+      wx.strokeStyle = '#0f172a'; wx.lineWidth = 14;
+      wx.strokeRect(7, 7, 242, 242);
+      wx.beginPath(); wx.moveTo(128, 0); wx.lineTo(128, 256); wx.moveTo(0, 128); wx.lineTo(256, 128); wx.stroke();
+      const winMesh = new T.Mesh(
+        new T.PlaneGeometry(2.5, 1.8),
+        new T.MeshBasicMaterial({ map: new T.CanvasTexture(winCv), transparent: true, opacity: 0.80 })
+      );
+      winMesh.position.set(-4.3, 0.55, backZ + 0.14);
+      grp.add(winMesh);
+
+      // 3) Right Bay: Framed Dark-Green Physics Chalkboard with Crisp Equations!
+      const cbCv = document.createElement('canvas');
+      cbCv.width = 512; cbCv.height = 320;
+      const cx = cbCv.getContext('2d');
+      cx.fillStyle = '#183c35'; cx.fillRect(0, 0, 512, 320);
+      cx.strokeStyle = '#8b5a2b'; cx.lineWidth = 22; cx.strokeRect(11, 11, 490, 298);
+      cx.fillStyle = 'rgba(241,245,249,0.88)'; cx.font = 'bold 34px "Trebuchet MS",sans-serif';
+      cx.fillText('F = m · a    |    p = m · v', 42, 92);
+      cx.fillStyle = '#fde047';
+      cx.fillText('F_m = m·v² / r    |    W = ΔE', 42, 156);
+      cx.strokeStyle = '#7dd3fc'; cx.lineWidth = 5;
+      cx.beginPath();
+      for (let ix = 44; ix <= 460; ix += 12) {
+        const iy = 230 + Math.sin(ix * 0.032) * 28;
+        if (ix === 44) cx.moveTo(ix, iy); else cx.lineTo(ix, iy);
+      }
+      cx.stroke();
+      const cbMesh = new T.Mesh(
+        new T.PlaneGeometry(2.65, 1.65),
+        new T.MeshBasicMaterial({ map: new T.CanvasTexture(cbCv) })
+      );
+      cbMesh.position.set(4.3, 0.55, backZ + 0.14);
+      grp.add(cbMesh);
+
+      // 4) Center Eye-Level Backlit "ARIZA FİZİK · 360° 3B FİZİK LABORATUVARI" Studio Sign!
+      const scv = document.createElement('canvas');
+      scv.width = 1024; scv.height = 220;
+      const sx2 = scv.getContext('2d');
+      sx2.fillStyle = 'rgba(9, 17, 30, 0.94)';
+      sx2.beginPath(); sx2.roundRect(12, 12, 1000, 196, 36); sx2.fill();
+      sx2.strokeStyle = '#38bdf8'; sx2.lineWidth = 8; sx2.stroke();
+      sx2.save(); sx2.translate(120, 110);
+      sx2.strokeStyle = '#38bdf8'; sx2.lineWidth = 5;
+      for (let k = 0; k < 3; k++) {
+        sx2.save(); sx2.rotate(k * Math.PI / 3);
+        sx2.beginPath(); sx2.ellipse(0, 0, 56, 20, 0, 0, Math.PI * 2); sx2.stroke();
+        sx2.restore();
+      }
+      sx2.fillStyle = '#facc15'; sx2.beginPath(); sx2.arc(0, 0, 16, 0, Math.PI * 2); sx2.fill();
+      sx2.restore();
+      sx2.shadowColor = '#38bdf8'; sx2.shadowBlur = 16;
+      sx2.fillStyle = '#ffffff'; sx2.font = '900 72px "Trebuchet MS",sans-serif';
+      sx2.textBaseline = 'middle'; sx2.fillText('ARIZA FİZİK', 215, 84);
+      sx2.shadowColor = '#facc15'; sx2.shadowBlur = 12;
+      sx2.fillStyle = '#fde047'; sx2.font = '800 36px "Trebuchet MS",sans-serif';
+      sx2.fillText('360° 3B FİZİK LABORATUVARI', 215, 152);
+
+      const sign = new T.Mesh(
+        new T.PlaneGeometry(4.2, 0.92),
+        new T.MeshBasicMaterial({ map: new T.CanvasTexture(scv), transparent: true, opacity: 0.95 })
+      );
+      sign.position.set(0, 0.52, backZ + 0.16);
+      grp.add(sign);
+
+      // Subtle architectural cyan cove rail along upper wall & floor trim
+      const addTube = (x, y, z, len, rotZ, rotY, hex) => {
+        const m = new T.Mesh(new T.CylinderGeometry(0.032, 0.032, len, 10), new T.MeshBasicMaterial({ color: hex }));
+        m.position.set(x, y, z); m.rotation.z = rotZ; m.rotation.y = rotY; grp.add(m);
+      };
+      addTube(0, 1.52, backZ + 0.10, sideX * 2, Math.PI / 2, 0, 0x38bdf8);
+      addTube(0, yF + 0.14, backZ + 0.10, sideX * 2, Math.PI / 2, 0, 0x38bdf8);
+
+      // Warm key + cool rim lighting to enhance real 3D form separation
+      const lWarm = new T.PointLight(0xffe6b3, 1.2, 22, 1.6); lWarm.position.set(3.2, 3.6, -1.8); grp.add(lWarm);
+      const lCool = new T.PointLight(0x7dd3fc, 1.0, 22, 1.6); lCool.position.set(-4.2, 2.8, -2.5); grp.add(lCool);
+
+      scene.add(grp);
+    } catch (e) {}
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', enhanceUI);
   } else {
@@ -1082,6 +1494,7 @@
 
   global.ArizaLab3D = {
     drawRoom,
+    decorateThreeScene,
     enhanceUI,
     sfx: SFX,
     confetti: fireConfetti,
@@ -1089,3 +1502,4 @@
     getMode() { return STATE.mode; }
   };
 })(window);
+
