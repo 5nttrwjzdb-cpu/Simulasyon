@@ -1189,7 +1189,8 @@
       body.az-fs #stageBox,
       body.az-fs #stageCard,
       body.az-fs #vpCard,
-      body.az-fs .stick.az-fs-target {
+      body.az-fs #azStageBox,
+      body.az-fs .studio-card .stage-box {
         position: fixed !important;
         inset: 0 !important;
         width: 100vw !important;
@@ -1201,39 +1202,155 @@
         border: 0 !important;
         z-index: 99990 !important;
         background: #060d18 !important;
+      }
+      body.az-fs #azStageBox,
+      body.az-fs .studio-card .stage-box {
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
       }
-      body.az-fs .stick.az-fs-target > *:not(.yg-wrap):not(canvas):not(.az-fs-bar):not(.az-fs-drawer):not(.az-tools-layer):not(#azAutoFsBtn) {
-        display: none !important;
-      }
-      body.az-fs .stick.az-fs-target .yg-wrap,
-      body.az-fs .stick.az-fs-target canvas#c {
+      body.az-fs #azStageBox .yg-wrap,
+      body.az-fs #azStageBox > canvas,
+      body.az-fs .studio-card .stage-box canvas {
         max-width: 100vw !important;
         max-height: 100dvh !important;
         width: auto !important;
         height: 100% !important;
         object-fit: contain !important;
       }
-      #azAutoFsBtn {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        z-index: 35;
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        border: 1.5px solid rgba(91, 224, 255, 0.55);
-        background: rgba(7, 17, 32, 0.84);
-        color: #f8fafc;
-        font-size: 16px;
-        font-weight: 900;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      body.az-fs #azStageBox .yg-wrap canvas {
+        max-width: 100vw !important;
+        max-height: 100dvh !important;
+        width: auto !important;
+        height: 100% !important;
+      }
+
+      /* ==================== 9. UNIFIED 3B STÜDYO FORMAT FOR ALL 12 CLASSIC & THREE.JS SIMS ==================== */
+      body.az-classic-upgraded .wrap {
+        max-width: 1380px !important;
+        padding: 10px 14px 36px !important;
+      }
+      body.az-classic-upgraded .wrap > .back { display: none !important; }
+      body.az-classic-upgraded .card.fl { display: none !important; }
+      .az-topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .az-back-pill {
+        display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 10px;
+        background: rgba(15, 29, 52, 0.92); border: 1.5px solid rgba(91, 224, 255, 0.36);
+        color: #e0f2fe !important; font-size: .82rem; font-weight: 900; text-decoration: none !important;
+      }
+      .az-back-pill:hover { border-color: #facc15; color: #fff !important; }
+      .az-top-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .az-tpill {
+        padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 900;
+        background: rgba(16, 185, 129, 0.16); border: 1.5px solid rgba(52, 211, 153, 0.55); color: #86efac;
+      }
+      .az-tpill.g { background: rgba(250, 204, 21, 0.15); border-color: rgba(250, 204, 21, 0.58); color: #fde047; }
+      .az-tpill.c { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.58); color: #7dd3fc; }
+
+      body.az-classic-upgraded header {
+        display: flex !important; align-items: center !important; justify-content: space-between !important;
+        gap: 12px; margin-bottom: 10px !important; padding: 0 2px;
+      }
+      body.az-classic-upgraded header h1 {
+        font-size: clamp(1.22rem, 2.3vw, 1.72rem) !important; font-weight: 900 !important; margin: 0 !important;
+        background: linear-gradient(90deg, #fff 0%, #bae6fd 58%, #fde047 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      }
+      body.az-classic-upgraded header .tag { color: #94b3cc !important; font-size: .82rem !important; margin: 2px 0 0 !important; }
+      body.az-classic-upgraded .score {
+        background: rgba(250, 204, 21, 0.15) !important; border: 1.8px solid rgba(250, 204, 21, 0.58) !important;
+        color: #fde047 !important; padding: 6px 14px !important; border-radius: 999px !important; font-weight: 900 !important;
+      }
+
+      .az-cls-studio {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.48fr) minmax(350px, .92fr) !important;
+        gap: 14px !important;
+        align-items: start !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .az-cls-left { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .az-cls-stage {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #07121e;
+        border: 2px solid rgba(91, 224, 255, 0.56);
+        border-bottom: 5px solid #8b5a2b;
+        box-shadow: 0 0 32px rgba(56, 189, 248, 0.22), 0 18px 44px rgba(0, 0, 0, 0.65);
+      }
+      .az-cls-stage canvas { border: none !important; border-radius: 0 !important; box-shadow: none !important; width: 100%; height: auto; display: block; }
+      .az-stage-emblem {
+        position: absolute; top: 9px; left: 10px; z-index: 20; pointer-events: none;
+        display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+        background: rgba(8, 17, 32, 0.84); border: 1.4px solid rgba(56, 189, 248, 0.55);
+        color: #e0f2fe; font-size: .68rem; font-weight: 900; letter-spacing: .3px;
         backdrop-filter: blur(6px);
+      }
+      .az-stage-emblem b { color: #fde047; }
+      #azUnifiedFsBtn {
+        position: absolute; top: 9px; right: 10px; z-index: 35;
+        width: 34px; height: 34px; border-radius: 10px;
+        border: 1.5px solid rgba(91, 224, 255, 0.58);
+        background: rgba(8, 18, 34, 0.88); color: #f8fafc;
+        font-size: 16px; font-weight: 900; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        backdrop-filter: blur(6px);
+      }
+      #azUnifiedFsBtn:hover { border-color: #facc15; color: #fde047; }
+
+      .az-cls-right {
+        border-radius: 18px; padding: 13px;
+        background: linear-gradient(165deg, rgba(16, 28, 52, 0.94), rgba(9, 17, 34, 0.96));
+        border: 1.5px solid rgba(91, 224, 255, 0.32);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+        min-width: 0;
+      }
+      .az-cls-rhead {
+        display: flex; align-items: center; justify-content: space-between;
+        font-size: .92rem; font-weight: 900; color: #fde047; margin-bottom: 9px;
+        padding-bottom: 7px; border-bottom: 1px solid rgba(91, 224, 255, 0.22);
+      }
+      .az-cls-rhead small { color: #7dd3fc; font-size: .72rem; }
+      .az-cls-right .mh { display: none !important; }
+      .az-cls-right #tabs {
+        display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important; margin: 0 0 10px !important;
+      }
+      .az-cls-right #tabs button {
+        padding: 9px 8px !important; border-radius: 11px !important; font-size: .78rem !important; font-weight: 800 !important;
+        background: rgba(15, 31, 56, 0.92) !important; border: 1.5px solid rgba(91, 224, 255, 0.26) !important;
+        color: #e2e8f0 !important; box-shadow: none !important; text-align: left !important; line-height: 1.25 !important;
+      }
+      .az-cls-right #tabs button.on {
+        background: linear-gradient(135deg, #0284c7, #7c3aed) !important;
+        border-color: #fde047 !important; color: #fff !important;
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.42) !important;
+      }
+      .az-cls-right #seg3 { margin: 8px 0 !important; }
+      .az-cls-right .card { margin-top: 10px !important; }
+
+      @media (max-width: 980px) {
+        .az-cls-studio { display: block !important; }
+        .az-cls-left { display: contents !important; }
+        #azStageBox {
+          position: sticky !important;
+          top: 0 !important;
+          z-index: 60 !important;
+          border-radius: 0 0 16px 16px !important;
+          margin-bottom: 8px !important;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 2px 0 rgba(56, 189, 248, 0.65) !important;
+        }
+        #azStageBox canvas { max-height: 44dvh !important; object-fit: contain; background: #07121e; }
+        .az-cls-right { margin-top: 8px !important; position: relative; z-index: 2; }
+        .az-top-pills { display: none !important; }
+        .az-stage-emblem { display: none !important; }
       }
       body.az-fs #stageBox #cv,
       body.az-fs #stageCard #cv,
@@ -1347,11 +1464,14 @@
       }
       .az-fs-drawer-body .panel,
       .az-fs-drawer-body .rightcol,
-      .az-fs-drawer-body aside.side-col {
+      .az-fs-drawer-body aside.side-col,
+      .az-fs-drawer-body .az-cls-right,
+      .az-fs-drawer-body .side-panel {
         margin: 0 !important;
         border: none !important;
         box-shadow: none !important;
         background: transparent !important;
+        padding: 4px !important;
       }
       @media (max-width: 719px) {
         .az-fs-drawer {
@@ -1367,9 +1487,111 @@
     document.head.appendChild(st);
     setTimeout(() => { try { global.dispatchEvent(new Event('resize')); } catch (e) {} }, 60);
 
+    // 1b. AUTOMATICALLY UPGRADE ALL 12 CLASSIC & OLDER THREE.JS SIMULATIONS INTO THE IDENTICAL FLAGSHIP 2-COLUMN 3B STÜDYO FORMAT!
+    const isFlagship = !!(document.getElementById('stageBox') || document.getElementById('stageCard') || document.getElementById('vpCard') || document.querySelector('.studio-card'));
+    const classicStick = !isFlagship ? document.querySelector('.wrap > .card > .stick') : null;
+    let classicLeftCol = null, classicRightCol = null, classicStage = null, classicFsBtn = null;
+
+    if (classicStick) {
+      document.body.classList.add('az-classic-upgraded');
+      const wrap = document.querySelector('.wrap');
+      const mainCard = classicStick.parentElement;
+
+      // Build flagship topbar with back pill + curriculum/studio pills
+      if (wrap && !document.getElementById('azTopbar')) {
+        const tb = document.createElement('div');
+        tb.id = 'azTopbar';
+        tb.className = 'az-topbar';
+        tb.innerHTML = `
+          <a class="az-back-pill" href="./">← Tüm Simülasyonlar</a>
+          <div class="az-top-pills">
+            <span class="az-tpill">🇹🇷 TYT · AYT · Maarif Modeli</span>
+            <span class="az-tpill g">⚡ ARIZA ÖLÇÜM SETİ</span>
+            <span class="az-tpill c">⚛ 360° 3B STÜDYO LAB</span>
+          </div>
+        `;
+        wrap.insertBefore(tb, wrap.firstChild);
+      }
+
+      // Build identical 2-column studio grid inside mainCard (moving ORIGINAL live DOM nodes so 100% listeners stay intact!)
+      mainCard.classList.add('az-cls-studio');
+      classicLeftCol = document.createElement('div');
+      classicLeftCol.className = 'az-cls-left';
+
+      classicStage = document.createElement('div');
+      classicStage.id = 'azStageBox';
+      classicStage.className = 'az-cls-stage';
+
+      // Move live canvas (or .yg-wrap wrapper) into pure sticky stage box
+      const ygWrap = classicStick.querySelector('.yg-wrap');
+      const rawCv = classicStick.querySelector('canvas');
+      if (ygWrap) classicStage.appendChild(ygWrap);
+      else if (rawCv) classicStage.appendChild(rawCv);
+
+      // Add subtle ARIZA FİZİK studio emblem + unified Fullscreen button
+      const emb = document.createElement('div');
+      emb.className = 'az-stage-emblem';
+      emb.innerHTML = '⚛ <b>ARIZA FİZİK</b> · 3B STÜDYO LAB';
+      classicStage.appendChild(emb);
+
+      classicFsBtn = document.createElement('button');
+      classicFsBtn.id = 'azUnifiedFsBtn';
+      classicFsBtn.type = 'button';
+      classicFsBtn.title = 'Tam Ekran';
+      classicFsBtn.textContent = '⛶';
+      classicStage.appendChild(classicFsBtn);
+
+      classicLeftCol.appendChild(classicStage);
+
+      // Move playback controls below stage in left column
+      ['#topline', '.bar4', '#bar', '.jmp', '#jmp', '.yg-seg'].forEach(sel => {
+        const el = classicStick.querySelector(sel) || mainCard.querySelector(':scope > ' + sel);
+        if (el && el.parentElement !== classicLeftCol) classicLeftCol.appendChild(el);
+      });
+
+      // Build right flagship control panel & move Deney Seç (#tabs), Ayar/Soru/Neden (#seg3, #pAyar, #pSoru, #pNeden), sliders & quiz!
+      classicRightCol = document.createElement('div');
+      classicRightCol.className = 'az-cls-right';
+      const tabCount = document.querySelectorAll('#tabs button').length;
+      const rhd = document.createElement('div');
+      rhd.className = 'az-cls-rhead';
+      rhd.innerHTML = `<span>🧪 Deney Seç &amp; Ayarlar</span><small>${tabCount ? tabCount + ' İnteraktif Mod' : 'Canlı Lab'}</small>`;
+      classicRightCol.appendChild(rhd);
+
+      // First pull #tabs and #seg3 from stick if they live inside stick (e.g., momentum3d, egik-duzlem, duzlem-ayna)
+      ['#tabs', '#seg3'].forEach(sel => {
+        const el = classicStick.querySelector(sel) || mainCard.querySelector(':scope > ' + sel);
+        if (el && el.parentElement !== classicRightCol) classicRightCol.appendChild(el);
+      });
+
+      // Hide old empty .stick container
+      classicStick.style.display = 'none';
+
+      // Move all remaining children of mainCard (except classicStick) into classicRightCol
+      Array.from(mainCard.children).forEach(ch => {
+        if (ch === classicStick || ch === classicLeftCol || ch === classicRightCol) return;
+        classicRightCol.appendChild(ch);
+      });
+
+      // Also move extra info cards (non-.fl) in .wrap right into classicRightCol so desktop stays super clean!
+      if (wrap) {
+        Array.from(wrap.querySelectorAll(':scope > .card')).forEach(c => {
+          if (c !== mainCard && !c.classList.contains('fl')) {
+            classicRightCol.appendChild(c);
+          }
+        });
+      }
+
+      mainCard.appendChild(classicLeftCol);
+      mainCard.appendChild(classicRightCol);
+      setTimeout(() => { try { global.dispatchEvent(new Event('resize')); } catch (e) {} }, 90);
+    }
+
     // 2. Camera Bar: Inject 💡 Stüdyo toggle (only on ArizaLab3D.drawRoom sims)
     const usesRoom = document.documentElement.innerHTML.indexOf('ArizaLab3D.drawRoom') !== -1;
-    let fsBtn = document.getElementById('camFs') || (document.getElementById('vpCard') ? document.getElementById('fsBtn') : null);
+    let fsBtn = classicFsBtn
+      || document.getElementById('camFs')
+      || ((document.getElementById('vpCard') || document.querySelector('.studio-card')) ? document.getElementById('fsBtn') : null);
     const camBar = (fsBtn && fsBtn.parentElement) || document.querySelector('.cam-bar');
     if (usesRoom && camBar && !document.getElementById('camLabNeon')) {
       camBar.style.flexWrap = 'nowrap';
@@ -1388,31 +1610,21 @@
       else camBar.appendChild(btn);
     }
 
-    // 3. Universal Stage Container Detection (ALL 18 simulations: #stageBox, #stageCard, #vpCard, .stage-box, .stick!)
-    const stageEl = document.getElementById('stageBox')
+    // 3. Universal Stage Container Detection (ALL 18 simulations!)
+    const stageEl = classicStage
+      || document.getElementById('stageBox')
       || document.getElementById('stageCard')
       || document.getElementById('vpCard')
       || document.querySelector('.stage-box, .stage-card, .viewport-card, .stick');
     if (stageEl) {
       buildToolsLayer(stageEl);
 
-      // If a sim (like momentum3d.html) has NO native fullscreen button (#camFs / #fsBtn), add one automatically!
-      if (!fsBtn && !document.getElementById('fsBtn') && stageEl.classList.contains('stick')) {
-        stageEl.classList.add('az-fs-target');
-        const autoFs = document.createElement('button');
-        autoFs.id = 'azAutoFsBtn';
-        autoFs.type = 'button';
-        autoFs.title = 'Tam Ekran';
-        autoFs.textContent = '⛶';
-        stageEl.appendChild(autoFs);
-        fsBtn = autoFs;
-      }
-
-      // 3b. Enhanced Fullscreen + Collapsible '🧪 Deney Seti' Drawer for flagship 3D labs + momentum3d (iOS Safari + Android + Desktop!)
-      const panelEl = document.querySelector('.rightcol')
+      // 3b. Unified Fullscreen + Collapsible '🧪 Deney Seti' Drawer across ALL 18 SIMULATIONS (iPhone Safari + Android + Desktop!)
+      const panelEl = classicRightCol
+        || document.querySelector('.rightcol')
         || document.querySelector('aside.side-col')
         || document.querySelector('.grid > .panel')
-        || (stageEl.classList.contains('az-fs-target') ? document.getElementById('tabs') : null);
+        || document.querySelector('.side-panel');
       if (fsBtn && panelEl && !document.getElementById('azFsBar')) {
         const drawer = document.createElement('div');
         drawer.id = 'azFsDrawer';
@@ -1434,7 +1646,6 @@
           <button type="button" class="az-fs-btn" id="azFsSndBtn">🔊 Dinle</button>
           <button type="button" class="az-fs-btn exit" id="azFsExitBtn">✕ Çık</button>
         `;
-        // Prevent clicks inside fullscreen drawer/bar from rotating the 3D canvas behind them!
         ['pointerdown', 'touchstart', 'mousedown', 'wheel'].forEach(ev => {
           drawer.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
           fsBar.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
@@ -1498,7 +1709,6 @@
           SFX.click();
         };
 
-        // Override native raw #camFs click with our iPhone-safe Fullscreen + Deney Seti experience!
         fsBtn.onclick = null;
         fsBtn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -1523,10 +1733,7 @@
           if (e.key === 'Escape' && document.body.classList.contains('az-fs')) exitFs();
         });
         document.addEventListener('fullscreenchange', () => {
-          if (!document.fullscreenElement && document.body.classList.contains('az-fs')) {
-            // Keep CSS fullscreen only if user didn't hit ESC from native FS; if native FS exited, sync clean exit
-            exitFs();
-          }
+          if (!document.fullscreenElement && document.body.classList.contains('az-fs')) exitFs();
         });
       }
 
@@ -1556,9 +1763,9 @@
     }
 
     // 4. Mount Catchy "ARIZA ÖLÇÜM SETİ — Ezberi Boz, Kendin Ölç!" Dock + YouTube Growth Bar on ALL 18 sims!
-    // Fixes cembersel3d (.studio-card > .stick > .stage-box) cleanly inside the left .stick column!
     const studioStick = document.querySelector('.studio-card > .stick');
-    const stageHost = document.querySelector('.stage-col')
+    const stageHost = classicLeftCol
+      || document.querySelector('.stage-col')
       || studioStick
       || (document.getElementById('stageCard') && document.getElementById('stageCard').parentElement)
       || (document.getElementById('vpCard') && document.getElementById('vpCard').parentElement)
