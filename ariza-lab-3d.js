@@ -1141,12 +1141,200 @@
       .az-vbtn.cp { background: rgba(14, 165, 233, 0.22); border-color: #38bdf8; color: #bae6fd; }
       .az-vbtn.yt { background: linear-gradient(135deg, #ef4444, #991b1b); border-color: #fca5a5; box-shadow: 0 0 14px rgba(239, 68, 68, 0.38); }
       .az-vbtn.ig { background: linear-gradient(135deg, #9333ea, #db2777); border-color: #f472b6; }
+
+      /* ==================== 7. MOBILE STICKY-TOP 3D STAGE (CONTROLS SCROLL UNDERNEATH!) ==================== */
+      html, body { overflow-x: clip !important; }
+      @media (max-width: 980px) {
+        .az-hook-chip { display: none !important; }
+        .grid, .studio { display: block !important; }
+        .stage-col, .leftcol, .studio-card > .stick { display: contents !important; }
+        #stageBox, #stageCard, #vpCard, .studio-card .stage-box {
+          position: sticky !important;
+          top: 0 !important;
+          z-index: 60 !important;
+          border-radius: 0 0 16px 16px !important;
+          margin-bottom: 8px !important;
+          background: #07121e !important;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 2px 0 rgba(56, 189, 248, 0.65) !important;
+        }
+        #stageBox #cv, #stageCard #cv {
+          height: min(46dvh, 385px) !important;
+          min-height: 250px !important;
+        }
+        #vpCard canvas { max-height: 44dvh !important; }
+        .studio-card .stage-box canvas { max-height: 44dvh !important; object-fit: contain; background: #07121e; }
+        .audio-bar, .callout-row, .toolbar, .btnbar, .panel, .rightcol, aside.side-col, .side-panel, .az-dock, .az-viral-bar {
+          position: relative;
+          z-index: 2;
+        }
+        .rightcol, aside.side-col, .grid > .panel, .side-panel { margin-top: 8px !important; }
+        .stick:not(.studio-card > .stick) {
+          position: sticky !important;
+          top: 0 !important;
+          z-index: 60 !important;
+        }
+      }
+      @media (max-width: 680px) {
+        .topbar { gap: 4px !important; margin-bottom: 4px !important; }
+        .hdr { margin-bottom: 6px !important; }
+        .hdr h1 { font-size: 1.15rem !important; }
+        .hdr .sub { font-size: .74rem !important; }
+      }
+
+      /* ==================== 8. FULLSCREEN MODE + COLLAPSIBLE '🧪 DENEY SETİ' DRAWER ==================== */
+      body.az-fs {
+        overflow: hidden !important;
+        touch-action: none !important;
+      }
+      body.az-fs #stageBox,
+      body.az-fs #stageCard,
+      body.az-fs #vpCard {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        max-height: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        border: 0 !important;
+        z-index: 99990 !important;
+        background: #060d18 !important;
+      }
+      body.az-fs #stageBox #cv,
+      body.az-fs #stageCard #cv,
+      body.az-fs #vpCard canvas {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: none !important;
+      }
+      body.az-fs .hud-legend,
+      body.az-fs .hand-legend { bottom: 56px !important; }
+      body.az-fs .az-hook-chip { display: none !important; }
+
+      .az-fs-bar {
+        display: none;
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        width: fit-content;
+        max-width: calc(100vw - 16px);
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        z-index: 99996;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 7px;
+        border-radius: 13px;
+        background: rgba(7, 16, 30, 0.90);
+        border: 1.5px solid rgba(56, 189, 248, 0.58);
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.68);
+        backdrop-filter: blur(10px);
+      }
+      body.az-fs .az-fs-bar { display: flex !important; }
+      .az-fs-btn {
+        padding: 6px 9px;
+        border-radius: 9px;
+        border: 1.5px solid rgba(148, 163, 184, 0.35);
+        background: rgba(15, 30, 52, 0.92);
+        color: #f8fafc;
+        font-size: .74rem;
+        font-weight: 900;
+        cursor: pointer;
+        white-space: nowrap;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .az-fs-btn.pri {
+        background: linear-gradient(135deg, #facc15, #f59e0b);
+        border-color: #fef08a;
+        color: #09131e;
+        box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+      }
+      .az-fs-btn.pri.open {
+        background: linear-gradient(135deg, #0284c7, #7c3aed);
+        border-color: #7dd3fc;
+        color: #fff;
+      }
+      .az-fs-btn.exit {
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+        border-color: #fca5a5;
+        color: #fff;
+      }
+
+      .az-fs-drawer {
+        display: none;
+        position: absolute;
+        top: 56px;
+        right: 10px;
+        bottom: calc(58px + env(safe-area-inset-bottom));
+        width: min(390px, 46vw);
+        z-index: 99995;
+        border-radius: 16px;
+        background: rgba(8, 17, 32, 0.93);
+        border: 2px solid rgba(56, 189, 248, 0.58);
+        box-shadow: 0 16px 46px rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(14px);
+        flex-direction: column;
+        overflow: hidden;
+      }
+      body.az-fs .az-fs-drawer.open { display: flex !important; }
+      .az-fs-drawer-hd {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 12px;
+        background: linear-gradient(135deg, rgba(14, 34, 62, 0.96), rgba(34, 16, 56, 0.94));
+        border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+        font-size: .82rem;
+        font-weight: 900;
+        color: #fde047;
+        flex: none;
+      }
+      .az-fs-drawer-x {
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 1px solid #f87171;
+        background: rgba(220, 38, 38, 0.85);
+        color: #fff;
+        font-size: .74rem;
+        font-weight: 900;
+        cursor: pointer;
+      }
+      .az-fs-drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 8px;
+        touch-action: pan-y;
+      }
+      .az-fs-drawer-body .panel,
+      .az-fs-drawer-body .rightcol,
+      .az-fs-drawer-body aside.side-col {
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      @media (max-width: 719px) {
+        .az-fs-drawer {
+          top: auto;
+          left: 8px;
+          right: 8px;
+          width: auto;
+          height: 45dvh;
+          bottom: calc(56px + env(safe-area-inset-bottom));
+        }
+      }
     `;
     document.head.appendChild(st);
+    setTimeout(() => { try { global.dispatchEvent(new Event('resize')); } catch (e) {} }, 60);
 
     // 2. Camera Bar: Inject 💡 Stüdyo toggle (only on ArizaLab3D.drawRoom sims)
     const usesRoom = document.documentElement.innerHTML.indexOf('ArizaLab3D.drawRoom') !== -1;
-    const fsBtn = document.getElementById('camFs');
+    const fsBtn = document.getElementById('camFs') || (document.getElementById('vpCard') ? document.getElementById('fsBtn') : null);
     const camBar = (fsBtn && fsBtn.parentElement) || document.querySelector('.cam-bar');
     if (usesRoom && camBar && !document.getElementById('camLabNeon')) {
       camBar.style.flexWrap = 'nowrap';
@@ -1173,7 +1361,128 @@
     if (stageEl) {
       buildToolsLayer(stageEl);
 
-      // 0-3s Gen-Z Action Challenge Hook on our 3B Studio Lab simulations (compact bottom-right pill)
+      // 3b. Enhanced Fullscreen + Collapsible '🧪 Deney Seti' Drawer for flagship 3D labs (iOS Safari + Android + Desktop!)
+      const panelEl = document.querySelector('.rightcol')
+        || document.querySelector('aside.side-col')
+        || document.querySelector('.grid > .panel');
+      if (fsBtn && panelEl && !document.getElementById('azFsBar')) {
+        const drawer = document.createElement('div');
+        drawer.id = 'azFsDrawer';
+        drawer.className = 'az-fs-drawer';
+        drawer.innerHTML = `
+          <div class="az-fs-drawer-hd">
+            <span>🧪 DENEY SETİ &amp; AYARLAR</span>
+            <button type="button" class="az-fs-drawer-x" id="azFsDrawerClose">✕ Kapat</button>
+          </div>
+          <div class="az-fs-drawer-body" id="azFsDrawerBody"></div>
+        `;
+        const fsBar = document.createElement('div');
+        fsBar.id = 'azFsBar';
+        fsBar.className = 'az-fs-bar';
+        fsBar.innerHTML = `
+          <button type="button" class="az-fs-btn pri" id="azFsExpBtn">🧪 Deney Seti</button>
+          <button type="button" class="az-fs-btn" id="azFsPlayBtn">⏯ Oynat/Dur</button>
+          <button type="button" class="az-fs-btn" id="azFsResetBtn">↺ Sıfırla</button>
+          <button type="button" class="az-fs-btn" id="azFsSndBtn">🔊 Dinle</button>
+          <button type="button" class="az-fs-btn exit" id="azFsExitBtn">✕ Çık</button>
+        `;
+        // Prevent clicks inside fullscreen drawer/bar from rotating the 3D canvas behind them!
+        ['pointerdown', 'touchstart', 'mousedown', 'wheel'].forEach(ev => {
+          drawer.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
+          fsBar.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
+        });
+        stageEl.appendChild(drawer);
+        stageEl.appendChild(fsBar);
+
+        const drawerBody = drawer.querySelector('#azFsDrawerBody');
+        const expBtn = fsBar.querySelector('#azFsExpBtn');
+        const placeholder = document.createComment('az-panel-home');
+        let panelDocked = false;
+
+        const fireResize = () => {
+          try { global.dispatchEvent(new Event('resize')); } catch (e) {}
+          setTimeout(() => { try { global.dispatchEvent(new Event('resize')); } catch (e) {} }, 120);
+          setTimeout(() => { try { global.dispatchEvent(new Event('resize')); } catch (e) {} }, 320);
+        };
+
+        const toggleDrawer = (forceOpen) => {
+          const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+          drawer.classList.toggle('open', open);
+          expBtn.classList.toggle('open', open);
+          expBtn.textContent = open ? '🧪 Deney Setini Gizle' : '🧪 Deney Seti';
+          SFX.click();
+        };
+
+        const enterFs = () => {
+          if (document.body.classList.contains('az-fs')) return;
+          if (!panelDocked && panelEl.parentNode) {
+            panelEl.parentNode.insertBefore(placeholder, panelEl);
+            drawerBody.appendChild(panelEl);
+            panelDocked = true;
+          }
+          document.body.classList.add('az-fs');
+          fsBtn.classList.add('on');
+          fsBtn.textContent = '✕';
+          fsBtn.title = 'Tam Ekrandan Çık';
+          try { document.documentElement.requestFullscreen?.().catch?.(() => {}); } catch (e) {}
+          fireResize();
+          SFX.tool();
+        };
+
+        const exitFs = () => {
+          if (!document.body.classList.contains('az-fs')) return;
+          drawer.classList.remove('open');
+          expBtn.classList.remove('open');
+          expBtn.textContent = '🧪 Deney Seti';
+          document.body.classList.remove('az-fs');
+          if (panelDocked && placeholder.parentNode) {
+            placeholder.parentNode.insertBefore(panelEl, placeholder);
+            placeholder.remove();
+            panelDocked = false;
+          }
+          fsBtn.classList.remove('on');
+          fsBtn.textContent = '⛶';
+          fsBtn.title = 'Tam Ekran';
+          if (document.fullscreenElement) {
+            try { document.exitFullscreen?.().catch?.(() => {}); } catch (e) {}
+          }
+          fireResize();
+          SFX.click();
+        };
+
+        // Override native raw #camFs click with our iPhone-safe Fullscreen + Deney Seti experience!
+        fsBtn.onclick = null;
+        fsBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (document.body.classList.contains('az-fs')) exitFs();
+          else enterFs();
+        }, true);
+
+        expBtn.onclick = () => toggleDrawer();
+        drawer.querySelector('#azFsDrawerClose').onclick = () => toggleDrawer(false);
+        fsBar.querySelector('#azFsExitBtn').onclick = () => exitFs();
+        fsBar.querySelector('#azFsPlayBtn').onclick = () => {
+          (document.getElementById('btnPlay') || document.getElementById('btnRun') || document.getElementById('go'))?.click();
+        };
+        fsBar.querySelector('#azFsResetBtn').onclick = () => {
+          (document.getElementById('btnReset') || document.getElementById('reset'))?.click();
+        };
+        fsBar.querySelector('#azFsSndBtn').onclick = () => {
+          (document.getElementById('btnAudio') || document.getElementById('btnSnd') || document.getElementById('snd'))?.click();
+        };
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && document.body.classList.contains('az-fs')) exitFs();
+        });
+        document.addEventListener('fullscreenchange', () => {
+          if (!document.fullscreenElement && document.body.classList.contains('az-fs')) {
+            // Keep CSS fullscreen only if user didn't hit ESC from native FS; if native FS exited, sync clean exit
+            exitFs();
+          }
+        });
+      }
+
+      // 0-3s Gen-Z Action Challenge Hook on our 3B Studio Lab simulations (compact bottom-right pill on desktop)
       if (usesRoom && !document.getElementById('azHookChip')) {
         const chip = document.createElement('div');
         chip.id = 'azHookChip';
