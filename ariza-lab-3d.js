@@ -1188,17 +1188,52 @@
       }
       body.az-fs #stageBox,
       body.az-fs #stageCard,
-      body.az-fs #vpCard {
+      body.az-fs #vpCard,
+      body.az-fs .stick.az-fs-target {
         position: fixed !important;
         inset: 0 !important;
         width: 100vw !important;
         height: 100dvh !important;
         max-height: none !important;
         margin: 0 !important;
+        padding: 0 !important;
         border-radius: 0 !important;
         border: 0 !important;
         z-index: 99990 !important;
         background: #060d18 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      body.az-fs .stick.az-fs-target > *:not(.yg-wrap):not(canvas):not(.az-fs-bar):not(.az-fs-drawer):not(.az-tools-layer):not(#azAutoFsBtn) {
+        display: none !important;
+      }
+      body.az-fs .stick.az-fs-target .yg-wrap,
+      body.az-fs .stick.az-fs-target canvas#c {
+        max-width: 100vw !important;
+        max-height: 100dvh !important;
+        width: auto !important;
+        height: 100% !important;
+        object-fit: contain !important;
+      }
+      #azAutoFsBtn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 35;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        border: 1.5px solid rgba(91, 224, 255, 0.55);
+        background: rgba(7, 17, 32, 0.84);
+        color: #f8fafc;
+        font-size: 16px;
+        font-weight: 900;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(6px);
       }
       body.az-fs #stageBox #cv,
       body.az-fs #stageCard #cv,
@@ -1334,7 +1369,7 @@
 
     // 2. Camera Bar: Inject 💡 Stüdyo toggle (only on ArizaLab3D.drawRoom sims)
     const usesRoom = document.documentElement.innerHTML.indexOf('ArizaLab3D.drawRoom') !== -1;
-    const fsBtn = document.getElementById('camFs') || (document.getElementById('vpCard') ? document.getElementById('fsBtn') : null);
+    let fsBtn = document.getElementById('camFs') || (document.getElementById('vpCard') ? document.getElementById('fsBtn') : null);
     const camBar = (fsBtn && fsBtn.parentElement) || document.querySelector('.cam-bar');
     if (usesRoom && camBar && !document.getElementById('camLabNeon')) {
       camBar.style.flexWrap = 'nowrap';
@@ -1361,10 +1396,23 @@
     if (stageEl) {
       buildToolsLayer(stageEl);
 
-      // 3b. Enhanced Fullscreen + Collapsible '🧪 Deney Seti' Drawer for flagship 3D labs (iOS Safari + Android + Desktop!)
+      // If a sim (like momentum3d.html) has NO native fullscreen button (#camFs / #fsBtn), add one automatically!
+      if (!fsBtn && !document.getElementById('fsBtn') && stageEl.classList.contains('stick')) {
+        stageEl.classList.add('az-fs-target');
+        const autoFs = document.createElement('button');
+        autoFs.id = 'azAutoFsBtn';
+        autoFs.type = 'button';
+        autoFs.title = 'Tam Ekran';
+        autoFs.textContent = '⛶';
+        stageEl.appendChild(autoFs);
+        fsBtn = autoFs;
+      }
+
+      // 3b. Enhanced Fullscreen + Collapsible '🧪 Deney Seti' Drawer for flagship 3D labs + momentum3d (iOS Safari + Android + Desktop!)
       const panelEl = document.querySelector('.rightcol')
         || document.querySelector('aside.side-col')
-        || document.querySelector('.grid > .panel');
+        || document.querySelector('.grid > .panel')
+        || (stageEl.classList.contains('az-fs-target') ? document.getElementById('tabs') : null);
       if (fsBtn && panelEl && !document.getElementById('azFsBar')) {
         const drawer = document.createElement('div');
         drawer.id = 'azFsDrawer';
